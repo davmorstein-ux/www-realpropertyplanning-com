@@ -110,8 +110,8 @@ function mapStatus(s) {
 const field = (block, name) => block.match(new RegExp(`\\n    ${name}: "([^"]*)",`))?.[1];
 const setField = (block, name, value, after) => {
   const line = `    ${name}: "${value}",`;
-  if (new RegExp(`\\n    ${name}: `).test(block)) return block.replace(new RegExp(`\\n    ${name}: [^\\n]*`), "\n" + line);
-  return block.replace(new RegExp(`(\\n    ${after}: [^\\n]*)`), `$1\n${line}`);
+  if (new RegExp(`\\n    ${name}: `).test(block)) return block.replace(new RegExp(`\\n    ${name}: [^\\n]*`), () => "\n" + line);
+  return block.replace(new RegExp(`(\\n    ${after}: [^\\n]*)`), (m, g1) => `${g1}\n${line}`);
 };
 const dropField = (block, name) => block.replace(new RegExp(`\\n    ${name}: [^\\n]*`), "");
 const slug = (city, num) =>

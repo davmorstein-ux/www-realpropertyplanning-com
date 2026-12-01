@@ -346,6 +346,19 @@ export const REDIRECTS: SiteRedirect[] = [
   // Nov 22, 2026 (David): these two belong to AFH Club only.
   { from: "/bookkeeping-services", to: "/afh-club/bookkeeping-services" },
   { from: "/water-mold-fire-cleanup", to: "/afh-club/water-mold-fire-cleanup" },
+  /* AFH listings that expired or were cancelled (2026-12-01). Removed under NWMLS IDX rules. */
+  { from: "/afh-club/listings/lynnwood-nwmls-2510101", to: "/afh-club/listings" },
+  { from: "/afh-club/listings/mukilteo-nwmls-2503566", to: "/afh-club/listings" },
+  { from: "/afh-club/listings/puyallup-nwmls-2533607", to: "/afh-club/listings" },
+  { from: "/afh-club/listings/auburn-nwmls-2510524", to: "/afh-club/listings" },
+  { from: "/afh-club/listings/lakewood-nwmls-2532876", to: "/afh-club/listings" },
+  { from: "/afh-club/listings/tacoma-nwmls-2557892", to: "/afh-club/listings" },
+  { from: "/afh-club/listings/marysville-nwmls-2525884", to: "/afh-club/listings" },
+  { from: "/afh-club/listings/marysville-nwmls-2504821", to: "/afh-club/listings" },
+  { from: "/afh-club/listings/ferndale-nwmls-2521076", to: "/afh-club/listings" },
+  { from: "/afh-club/listings/tacoma-nwmls-2569461", to: "/afh-club/listings" },
+  { from: "/afh-club/listings/des-moines-nwmls-2590294", to: "/afh-club/listings" },
+  { from: "/afh-club/listings/edmonds-nwmls-2496559", to: "/afh-club/listings" },
 ];
 
 /** Where a path finally lands after redirects. Link to this, never to a retired

@@ -691,7 +691,7 @@ html body main div.rpp-door-hero p.rpp-door-slogan.rpp-door-slogan.rpp-door-slog
 html body main#main-content.rpp-home-one-font div.rpp-door-hero p.rpp-door-slogan span.rpp-door-accent.rpp-door-accent { font-weight: 600 !important; }
 html body main div.rpp-door-hero h1#rpp-hero-heading.rpp-door-line.rpp-door-line.rpp-door-line { margin-top: 12px !important; text-wrap: pretty; }
 @media (min-width: 901px) {
-  html body main div.rpp-door-hero h1#rpp-hero-heading.rpp-door-line.rpp-door-line.rpp-door-line { min-width: max(100%, 24.5em); } /* two lines on laptops (Nov 21, 2026, David) */
+  html body main div.rpp-door-hero h1#rpp-hero-heading.rpp-door-line.rpp-door-line.rpp-door-line { min-width: max(100%, 24.5em); } /* two lines on laptops (Nov 21, 2026) */
 }
 /* Headline as wide as the sentence (Nov 21, 2026, David: "cleaner"): from 1180px
    the headline is larger and the sentence sits exactly under it on two lines, so
@@ -842,7 +842,7 @@ html body main .rpp-funnel-grid a.rpp-jt-link.rpp-jt-link:focus-visible div.rpp-
    the garnet ring arrow, so it reads as a link. Supersedes the Nov 1 rule in
    index.css and the same-day quiet one-liner. */
 html body main p.rpp-myplan-link.rpp-myplan-link.rpp-myplan-link.rpp-myplan-link { font-size: 18px !important; font-weight: 400 !important; line-height: 1.4 !important; color: #78716c !important; }
-html body main p.rpp-myplan-link.rpp-myplan-link span.rpp-myplan-q.rpp-myplan-q { display: block; font-size: clamp(21px, 1.8vw, 25px) !important; font-weight: 500 !important; color: #44403c !important; margin-bottom: 6px; } /* darker and larger (Nov 21, 2026, David: hard to read) */
+html body main p.rpp-myplan-link.rpp-myplan-link span.rpp-myplan-q.rpp-myplan-q { display: block; font-size: clamp(21px, 1.8vw, 25px) !important; font-weight: 500 !important; color: #44403c !important; margin-bottom: 6px; } /* darker and larger (Nov 21, 2026: hard to read) */
 /* Nov 22, 2026 (David): the red underline is gone; the link is a garnet outline pill,
    the same look as the sitewide Learn More buttons, and fills garnet on hover. */
 html body main p.rpp-myplan-link.rpp-myplan-link a.rpp-myplan-quiet.rpp-myplan-quiet { display: inline-flex; align-items: center; gap: 12px; font-size: clamp(20px, 1.9vw, 26px) !important; font-weight: 700 !important; line-height: 1.3 !important; color: #8F1A2B !important; text-decoration: none !important; border: 2px solid #8F1A2B; border-radius: 999px; background: #ffffff; padding: 10px 14px 10px 26px; margin-top: 6px; transition: background-color 0.15s ease, color 0.15s ease; }
