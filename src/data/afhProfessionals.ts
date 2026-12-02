@@ -10,8 +10,8 @@ import lynnLiedlePhoto from "@/assets/providers/lynn-liedle-advantaclean-headsho
 import advantaCleanLogo from "@/assets/providers/advantaclean-logo.webp";
 import kaylinPhoto from "@/assets/providers/kaylin-cottingham-wilson-griffith-insurance-headshot.webp";
 import griffithLogo from "@/assets/providers/griffith-insurance-group-logo.webp";
-import exaelPhoto from "@/assets/providers/exael-zuniga-invision-marketing-headshot.webp";
-import invisionLogo from "@/assets/providers/invision-marketing-logo.webp";
+import timScholzePhoto from "@/assets/providers/tim-scholze-shale-photo-headshot.webp";
+import shalePhotoLogo from "@/assets/providers/shale-photo-logo.webp";
 import rachaelScottPhoto from "@/assets/providers/rachael-scott-ballpark-realty-headshot.webp";
 import ballparkRealtyLogo from "@/assets/providers/ballpark-realty-logo.webp";
 import sethRadduePhoto from "@/assets/providers/seth-raddue-tristar-finance-headshot.webp";
@@ -224,20 +224,23 @@ export const KAYLIN_COTTINGHAM_WILSON: AFHProfessional = {
   bio: "",
 };
 
-/* Added Sept 29, 2026 at the owner's request. */
-export const EXAEL_ZUNIGA: AFHProfessional = {
-  id: "exael-zuniga",
-  name: "Exael Zuniga",
-  title: "Invision Marketing",
-  company: "Invision Marketing",
-  photo: exaelPhoto,
-  photoAlt: "Photo of Exael Zuniga, Invision Marketing",
-  logo: invisionLogo,
-  logoAlt: "Invision Marketing logo",
-  phone: "(509) 948-0860",
-  email: "exael@invisionmarketing.io",
-  website: "https://invisionmarketing.io",
-  specialty: "Website design and marketing — Woodinville, WA",
+/* Added Dec 1, 2026 at the owner's request, replacing Exael Zuniga (Invision
+   Marketing), who was removed the same day. Name, title, phone, email,
+   website, headshot and logo supplied by the owner. No bio or license claim:
+   none was supplied. */
+export const TIM_SCHOLZE: AFHProfessional = {
+  id: "tim-scholze",
+  name: "Tim Scholze",
+  title: "Owner",
+  company: "ShalePhotoRE",
+  photo: timScholzePhoto,
+  photoAlt: "Photo of Tim Scholze, Owner of ShalePhotoRE",
+  logo: shalePhotoLogo,
+  logoAlt: "Shale Photo logo",
+  phone: "(206) 234-1995",
+  email: "tim@shalephoto.com",
+  website: "https://shalephotore.com",
+  specialty: "Real estate photography — Seattle, WA",
   bio: "",
 };
 
@@ -363,7 +366,7 @@ export const AFH_PROFESSIONAL_GROUPS: AFHProfessionalGroup[] = [
     profession: "Photographer",
     professionLines: ["Professional", "Photographer"],
     why: "A licensed care home is sold on its rooms, its light and its condition as much as on its numbers, and DSHS-required features (grab bars, ramps, door widths) have to be visible without making the home look institutional. A photographer who has shot care homes knows the difference.",
-    people: [],
+    people: [TIM_SCHOLZE],
   },
   {
     id: "house-cleaning",
@@ -404,14 +407,6 @@ export const AFH_PROFESSIONAL_GROUPS: AFHProfessionalGroup[] = [
     professionLines: ["Insurance", "Broker"],
     why: "An adult family home needs general and professional liability, property, workers' compensation for caregivers, and often abuse-and-molestation coverage, and a buyer cannot take over the seller's policies. A broker who writes care homes knows which carriers will bind the risk and what DSHS and lenders expect to see.",
     people: [KAYLIN_COTTINGHAM_WILSON],
-  },
-  {
-    id: "website-marketing",
-    label: "Website design and marketing",
-    profession: "Website Design & Marketing",
-    professionLines: ["Website Design", "& Marketing"],
-    why: "Families, case managers and hospital discharge planners look a home up online before they call. A clear website with accurate photos, the home's specialties and current contact details, and a listing that shows up in local search, is how an adult family home fills an empty bed without paying a placement fee.",
-    people: [EXAEL_ZUNIGA],
   },
   {
     id: "mortgage-lending",
@@ -490,8 +485,8 @@ export const AFH_PROFESSIONAL_SECTIONS: AFHProfessionalSection[] = [
   {
     id: "operate",
     title: "Operate",
-    lead: "Running the home day to day: management, insurance, marketing, and the books.",
-    groupIds: ["afh-management", "business-insurance", "website-marketing", "bookkeeping"],
+    lead: "Running the home day to day: management, insurance, and the books.",
+    groupIds: ["afh-management", "business-insurance", "bookkeeping"],
   },
   {
     id: "maintain",
