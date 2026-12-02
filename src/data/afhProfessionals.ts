@@ -365,7 +365,7 @@ export const AFH_PROFESSIONAL_GROUPS: AFHProfessionalGroup[] = [
     label: "Photography",
     profession: "Photographer",
     professionLines: ["Professional", "Photographer"],
-    why: "A licensed care home is sold on its rooms, its light and its condition as much as on its numbers, and DSHS-required features (grab bars, ramps, door widths) have to be visible without making the home look institutional. A photographer who has shot care homes knows the difference.",
+    why: "Families, case managers and hospital discharge planners look a home up online before they call. Clear, accurate photos of the resident rooms, common areas and outdoor space, on the home's own website and placement listings, show what the home offers and help fill an empty bed. Features like grab bars and ramps should be visible without making the home look institutional, and a photographer who has shot care homes knows the difference.",
     people: [TIM_SCHOLZE],
   },
   {
@@ -480,13 +480,13 @@ export const AFH_PROFESSIONAL_SECTIONS: AFHProfessionalSection[] = [
     id: "buy-sell",
     title: "Buy & Sell",
     lead: "Buying or selling an adult family home, the building, the business, or both.",
-    groupIds: ["real-estate", "mortgage-lending", "business-purpose-financing", "business-brokerage", "sba-lending", "photography"],
+    groupIds: ["real-estate", "mortgage-lending", "business-purpose-financing", "business-brokerage", "sba-lending"],
   },
   {
     id: "operate",
     title: "Operate",
-    lead: "Running the home day to day: management, insurance, and the books.",
-    groupIds: ["afh-management", "business-insurance", "bookkeeping"],
+    lead: "Running the home day to day: management, insurance, photos, and the books.",
+    groupIds: ["afh-management", "business-insurance", "photography", "bookkeeping"],
   },
   {
     id: "maintain",
