@@ -1792,7 +1792,7 @@ export const afhListings: AFHListing[] = [
     listingContactEmail: "team@nationsrealtyllc.com",
     mlsNum: "2593832",
     businessNotes:
-      "Operating adult family home. The listing prices the business separately at $250,000. A buyer applies for a new DSHS license; the license does not transfer in a sale.",
+      "Operating adult family home. The listing prices the business separately at $250,000. The business sale was handled separately and is not included in the sold price shown, which is for the house only. A buyer applies for a new DSHS license; the license does not transfer in a sale.",
   },
   {
     id: 98,
