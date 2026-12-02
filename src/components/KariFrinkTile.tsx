@@ -20,6 +20,10 @@ export const KARI_FRINK = {
   website: "https://lnwadvisors.com",
 } as const;
 
+/** Bio Kari sent David (Dec 1, 2026); shown in the hover panel over her headshot. */
+export const KARI_BIO =
+  "Kari develops and oversees wealth strategies for high-net-worth and ultra-high-net-worth individuals and families, including trust administration. With nearly 20 years in wealth management, she builds client relationships on empathy, care and clear communication, creating financial roadmaps clients understand and feel confident about. In her trust work, she focuses on honoring the grantor's intent and educating beneficiaries to be good stewards of trust assets for current and future generations. Previously, she held client associate roles at The Private Bank at Wells Fargo and Jordahl & Sliter Wealth Management.";
+
 const KariFrinkTile = ({ specialty }: { specialty: string }) => (
   <ProviderTile
     name={KARI_FRINK.name}
@@ -32,6 +36,7 @@ const KariFrinkTile = ({ specialty }: { specialty: string }) => (
     phone={KARI_FRINK.phone}
     phone2={KARI_FRINK.phone2}
     website={KARI_FRINK.website}
+    bio={KARI_BIO}
     specialty={specialty}
   />
 );

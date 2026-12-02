@@ -50,3 +50,18 @@ export function isOverElement(el: HTMLElement | null, x: number, y: number): boo
   const r = el.getBoundingClientRect();
   return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
 }
+
+/**
+ * Where the bio panel's top edge sits (Dec 1, 2026). It used to open a fixed
+ * 80px from the top of the window, but the desktop header is about 95px tall
+ * and stays on top of the page, so the panel's photo, name and title were
+ * hidden behind it. The panel now opens a little below wherever the header's
+ * bottom edge is when it opens.
+ */
+export const BIO_PANEL_GAP = 16;
+export function bioPanelTop(): number {
+  if (typeof document === "undefined") return 80;
+  const header = document.querySelector("header");
+  const bottom = header ? header.getBoundingClientRect().bottom : 0;
+  return Math.max(0, Math.round(bottom)) + BIO_PANEL_GAP;
+}

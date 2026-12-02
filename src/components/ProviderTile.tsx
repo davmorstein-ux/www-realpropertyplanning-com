@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { bioTransition, isOverHeadshot } from "@/lib/bioHoverZone";
+import { bioPanelTop, bioTransition, isOverHeadshot } from "@/lib/bioHoverZone";
 import { trackProviderClick, withReferralParams } from "@/lib/providerTracking";
 
 interface ProviderTileProps {
@@ -99,6 +99,7 @@ export default function ProviderTile({
     };
   }, [hovered, bio]);
 
+  const panelTop = hovered ? bioPanelTop() : 80;
   const hasTwoPeople = !!(photo2 && name2);
 
   return (
@@ -136,7 +137,7 @@ export default function ProviderTile({
             className="rpp-provider-bio-scroll"
             style={{
               position: "fixed",
-              top: "80px",
+              top: panelTop,
               left: "50%",
               transform: visible ? "translateX(-50%) scale(1)" : "translateX(-50%) scale(0.97)",
               zIndex: 2147483647,
@@ -144,7 +145,7 @@ export default function ProviderTile({
               borderRadius: 8,
               maxWidth: 1000,
               width: "92vw",
-              maxHeight: "calc(100vh - 120px)",
+              maxHeight: `calc(100vh - ${panelTop + 24}px)`,
               overflowY: "auto",
               boxShadow: "0 24px 80px rgba(10,22,40,0.5)",
               opacity: visible ? 1 : 0,
@@ -156,6 +157,7 @@ export default function ProviderTile({
           >
             {/* Modal header */}
             <div
+              className="rpp-dark-surface"
               style={{
                 background: "var(--rpp-accent-dark, #142c52)",
                 padding: "20px 24px",

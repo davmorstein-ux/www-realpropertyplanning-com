@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, type ReactNode } from "react";
-import { bioTransition, isOverHeadshot } from "@/lib/bioHoverZone";
+import { bioPanelTop, bioTransition, isOverHeadshot } from "@/lib/bioHoverZone";
 import { createPortal } from "react-dom";
 import ProviderVideoTrigger from "./ProviderVideoTrigger";
 
@@ -166,6 +166,7 @@ export default function ProviderHoverPanel({
     [],
   );
 
+  const panelTop = hovered ? bioPanelTop() : 80;
   const hasTwoPeople = !!(photo2 && name2);
 
   return (
@@ -193,7 +194,7 @@ export default function ProviderHoverPanel({
               aria-label={`About ${name}`}
               style={{
                 position: "fixed",
-                top: "80px",
+                top: panelTop,
                 left: "50%",
                 transform: visible ? "translateX(-50%) scale(1)" : "translateX(-50%) scale(0.97)",
                 zIndex: 2147483647,
@@ -201,7 +202,7 @@ export default function ProviderHoverPanel({
                 borderRadius: 8,
                 maxWidth: 1000,
                 width: "92vw",
-                maxHeight: "calc(100vh - 160px)",
+                maxHeight: `calc(100vh - ${panelTop + 24}px)`,
                 overflowY: "auto",
                 boxShadow: "0 24px 80px rgba(10,22,40,0.5)",
                 opacity: visible ? 1 : 0,
@@ -213,6 +214,7 @@ export default function ProviderHoverPanel({
             >
               {/* Panel header */}
               <div
+                className="rpp-dark-surface"
                 style={{
                   background: "#142c52",
                   padding: "20px 24px",
