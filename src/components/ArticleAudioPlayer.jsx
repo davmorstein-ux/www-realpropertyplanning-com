@@ -420,7 +420,7 @@ export default function ArticleAudioPlayer({ audioSrc = "" }) {
           <HeadphoneIcon size={26} color={COLORS.brass} />
           <div>
             <div style={pillLabelStyle}>Listen to this Article</div>
-            <div className="rpp-dark-muted" style={pillSubStyle}>AI-generated audio · Real Property Planning</div>
+            <div className="rpp-dark-muted" style={pillSubStyle}>Real Property Planning</div>
           </div>
         </div>
       )}
@@ -433,7 +433,7 @@ export default function ArticleAudioPlayer({ audioSrc = "" }) {
             <HeadphoneIcon size={30} color={COLORS.brass} />
             <div style={labelStyle}>
               <p style={titleStyle}>Listen to this Article</p>
-              <p className="rpp-dark-muted" style={subtitleStyle}>AI-generated audio overview · Real Property Planning</p>
+              <p className="rpp-dark-muted" style={subtitleStyle}>Audio overview · Real Property Planning</p>
             </div>
             <button
               style={dismissStyle}
