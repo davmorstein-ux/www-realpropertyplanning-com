@@ -136,10 +136,10 @@ const CURATED_LINKS = PRIMARY_NAV;
 const MOBILE_HEADER_BELOW = 951;
 
 /* HOMEPAGE HEADER (Dec 10, 2026, David's B2 homepage). White like the page, no
-   line under it, search and call without rings, charcoal instead of navy, and
-   on screens from 1440px (was 1280px until David saw the menu cover the logo on
-   his laptop, Dec 10, 2026; "safe center" and overflow keep it inside its row) the logo, menu and buttons share one row (the two
-   tiers become one flex row through display: contents). Only "/" gets it; if
+   line under it, search and call without rings, charcoal instead of navy. The menu keeps
+   the site's usual two rows on laptops. A one-row version (logo, menu and buttons
+   together) was tried on Dec 10, 2026 and removed the same day: on David's Windows
+   laptop the menu covered the logo, then vanished. Do not bring it back. Only "/" gets it; if
    David wants it sitewide, drop the isHome test. Tap targets stay 44px. */
 const HOME_HEADER_CSS = `
 header.rpp-hdr-home.rpp-hdr-home { background-color: #ffffff !important; border-bottom-color: transparent !important; }
@@ -159,18 +159,6 @@ header.rpp-hdr-home .rpp-hdr-tools a.rpp-header-connect { margin-left: 8px; }
 }
 header.rpp-hdr-home .rpp-pn-trigger.rpp-pn-trigger { text-transform: none !important; letter-spacing: 0 !important; font-size: 16px !important; }
 header.rpp-hdr-home .rpp-pn-trigger.rpp-pn-trigger span { text-transform: none !important; letter-spacing: 0 !important; }
-@media (min-width: 1440px) {
-  header.rpp-hdr-home.rpp-hdr-home { display: flex; align-items: center; gap: 12px; padding: 10px max(20px, calc((100vw - 1400px) / 2)) !important; }
-  header.rpp-hdr-home .rpp-hdr-tier1 { display: contents !important; }
-  header.rpp-hdr-home .rpp-hdr-brand { order: 1; width: 184px !important; }
-  header.rpp-hdr-home .rpp-hdr-brand img { width: 184px !important; height: auto !important; }
-  html body header.rpp-hdr-home div.rpp-header-navrow.rpp-header-navrow { order: 2; flex: 1 1 auto; margin: 0 !important; padding: 0 !important; }
-  header.rpp-hdr-home .rpp-header-navrow .rpp-primarynav { justify-content: safe center; --pn-gap: 0px; overflow: hidden; }
-  /* html body: outranks PrimaryNav's own 1280px rules. Side padding grows with the window. */
-  html body header.rpp-hdr-home .rpp-primarynav .rpp-pn-trigger.rpp-pn-trigger { padding: 6px clamp(6px, calc(6px + (100vw - 1440px) / 22), 13px) !important; gap: 5px !important; font-size: 15px !important; }
-  header.rpp-hdr-home .rpp-hdr-tools a.rpp-header-connect.rpp-header-connect { padding: 0 16px !important; margin-left: 4px; }
-  header.rpp-hdr-home .rpp-hdr-tools { order: 3; flex: 0 0 auto !important; gap: 0 !important; }
-}
 `;
 
 const Header = () => {
