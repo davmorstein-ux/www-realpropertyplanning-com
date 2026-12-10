@@ -10,7 +10,7 @@ import kccLogo from "@/assets/king-county-collaborative-law-logo.webp";
 
 /* HOMEPAGE FOOTER (Dec 10, 2026, David's B2 homepage): the same footer and the
    same links on white, and on phones the four link groups fold up behind their
-   titles. Only "/" gets it. */
+   titles. Sitewide since Dec 10, 2026 (David); AFH Club pages keep the Club's green. */
 const HOME_FOOTER_CSS = `
 footer.rpp-ftr-home.rpp-ftr-home { background-color: #ffffff !important; padding-top: 2rem !important; }
 footer.rpp-ftr-home .rpp-footer-news .rpp-news.rpp-news { --rpp-news-accent: #8F1A2B !important; --rpp-news-accent-hover: #741422 !important; background: #ffffff; border: 1px solid #d6d3d1; border-radius: 26px; padding: 40px 44px; }
@@ -26,6 +26,7 @@ footer.rpp-ftr-home .rpp-footer-link.rpp-footer-link, footer.rpp-ftr-home .rpp-f
 footer.rpp-ftr-home .rpp-footer-disclaimer.rpp-footer-disclaimer { color: #44403c !important; font-size: 16px !important; }
 footer.rpp-ftr-home .rpp-footer-disclaimer.rpp-footer-disclaimer a { color: #1c1917 !important; }
 @media (hover: hover) { footer.rpp-ftr-home a.rpp-footer-link.rpp-footer-link:hover, footer.rpp-ftr-home a.rpp-footer-nap.rpp-footer-nap:hover { color: #8F1A2B !important; } }
+footer.rpp-ftr-home.rpp-ftr-afh .rpp-footer-news .rpp-news.rpp-news { --rpp-news-accent: #0a5648 !important; --rpp-news-accent-hover: #073f35 !important; }
 footer.rpp-ftr-home .rpp-ftr-rule { border-top: 1px solid #e7e5e4 !important; }
 footer.rpp-ftr-home button.rpp-ftr-fold { display: flex !important; width: 100%; align-items: center; justify-content: space-between; min-height: 56px; margin: 0 !important; padding: 0 2px !important; background: none !important; border: 0 !important; color: #1c1917 !important; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: 18px !important; font-weight: 600 !important; text-align: left; cursor: pointer; }
 footer.rpp-ftr-home button.rpp-ftr-fold:focus-visible { outline: 3px solid #8F1A2B !important; outline-offset: 2px; }
@@ -73,7 +74,7 @@ const Footer = () => {
     mq.addEventListener?.("change", set);
     return () => mq.removeEventListener?.("change", set);
   }, []);
-  const fold = isHome && phone;
+  const fold = phone;
   /* Newsletter signup on every page (Oct 16, 2026). Before this the general
      signup appeared on one page out of 170+, so nobody found it. AFH Club pages
      get the AFH list; everything else the family list. Not shown on
@@ -83,7 +84,7 @@ const Footer = () => {
      (Oct 25, 2026), so a visitor never sees the offer twice. */
   const showNews = !["/newsletter", "/my-plan", "/family-home-planning"].includes(pathname.replace(/\/$/, ""));
   return (
-    <footer className={isHome ? "rpp-ftr-home" : undefined} data-nosnippet="true" style={{ backgroundColor: "#23211f", padding: "2.5rem 0 1.5rem" }}>
+    <footer className={`rpp-ftr-home${isAFH ? " rpp-ftr-afh" : ""}`} data-nosnippet="true" style={{ backgroundColor: "#23211f", padding: "2.5rem 0 1.5rem" }}>
       <style dangerouslySetInnerHTML={{ __html: `
         .rpp-footer-news { margin: 0 auto 2.75rem; max-width: 760px; }
         .rpp-footer-news .rpp-news.rpp-news { margin: 0 auto; max-width: 760px; }
@@ -185,7 +186,7 @@ const Footer = () => {
           text-decoration: underline !important;
         }
       ` }} />
-      {isHome && <style dangerouslySetInnerHTML={{ __html: HOME_FOOTER_CSS }} />}
+      <style dangerouslySetInnerHTML={{ __html: HOME_FOOTER_CSS }} />
 
       <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 1.5rem" }}>
         {showNews && (

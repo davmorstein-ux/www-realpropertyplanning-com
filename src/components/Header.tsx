@@ -139,8 +139,8 @@ const MOBILE_HEADER_BELOW = 951;
    line under it, search and call without rings, charcoal instead of navy. The menu keeps
    the site's usual two rows on laptops. A one-row version (logo, menu and buttons
    together) was tried on Dec 10, 2026 and removed the same day: on David's Windows
-   laptop the menu covered the logo, then vanished. Do not bring it back. Only "/" gets it; if
-   David wants it sitewide, drop the isHome test. Tap targets stay 44px. */
+   laptop the menu covered the logo, then vanished. Do not bring it back. Sitewide since Dec 10, 2026 (David);
+   on AFH Club pages Get Connected is the Club's green. Tap targets stay 44px. */
 const HOME_HEADER_CSS = `
 header.rpp-hdr-home.rpp-hdr-home { background-color: #ffffff !important; border-bottom-color: transparent !important; }
 header.rpp-hdr-home button.rpp-header-search-toggle.rpp-header-search-toggle,
@@ -152,6 +152,8 @@ header.rpp-hdr-home a.rpp-header-connect.rpp-header-connect { background: #8F1A2
 header.rpp-hdr-home button.wf-trigger > span { width: 27px !important; height: 20px !important; }
 header.rpp-hdr-home button.wf-trigger > span > span { height: 3px !important; border-radius: 3px !important; background: #0a2140 !important; box-shadow: none !important; }
 header.rpp-hdr-home .rpp-hdr-tools { gap: 6px !important; }
+header.rpp-hdr-home.rpp-hdr-afh a.rpp-header-connect.rpp-header-connect { background: #0a5648 !important; border-color: #0a5648 !important; }
+@media (hover: hover) { header.rpp-hdr-home.rpp-hdr-afh a.rpp-header-connect.rpp-header-connect:hover { background: #073f35 !important; border-color: #073f35 !important; } }
 header.rpp-hdr-home .rpp-hdr-tools a.rpp-header-connect { margin-left: 8px; }
 @media (hover: hover) {
   header.rpp-hdr-home button.rpp-header-search-toggle.rpp-header-search-toggle:hover, header.rpp-hdr-home a.rpp-header-phone.rpp-header-phone:hover { color: #8F1A2B !important; background: #f5f5f4 !important; border-color: transparent !important; }
@@ -173,7 +175,8 @@ const Header = () => {
   }, [pathname]);
   const headerRef = useRef<HTMLElement>(null);
   /* Homepage look (Dec 10, 2026): see HOME_HEADER_CSS. */
-  const isHome = pathname === "/";
+  /* Dec 10, 2026: the B2 header look is on every page (David). AFH Club keeps green. */
+  const isAFH = pathname.startsWith("/afh-club");
 
   /* The final nav entry is centred beneath the phone button, which means it
      needs the phone's width. That was a hardcoded estimate and it kept drifting
@@ -330,7 +333,7 @@ const Header = () => {
 
       <header
         ref={headerRef}
-        className={isHome ? "rpp-hdr-home" : undefined}
+        className={`rpp-hdr-home${isAFH ? " rpp-hdr-afh" : ""}`}
         data-nosnippet="true"
         style={{
           /* FIXED ON PHONES, STICKY ON DESKTOP: the tremor fix.
@@ -464,7 +467,7 @@ const Header = () => {
           color: "#272421",
         }}
       >
-        {isHome && <style dangerouslySetInnerHTML={{ __html: HOME_HEADER_CSS }} />}
+        <style dangerouslySetInnerHTML={{ __html: HOME_HEADER_CSS }} />
         {/* Two-column desktop header: the logo occupies a full-height left
             column while the nav links and search stack in the right column.
             Mobile keeps the original stacked structure untouched. */}
