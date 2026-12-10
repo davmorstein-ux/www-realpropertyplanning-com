@@ -146,6 +146,10 @@ header.rpp-hdr-home button.rpp-header-search-toggle.rpp-header-search-toggle,
 header.rpp-hdr-home a.rpp-header-phone.rpp-header-phone { border-color: transparent !important; color: #1c1917 !important; background: transparent !important; }
 header.rpp-hdr-home button.rpp-header-search-toggle svg, header.rpp-hdr-home a.rpp-header-phone svg { width: 24px !important; height: 24px !important; stroke-width: 1.9; }
 header.rpp-hdr-home a.rpp-header-connect.rpp-header-connect { background: #8F1A2B !important; border-color: #8F1A2B !important; color: #ffffff !important; order: 3; }
+/* Menu symbol (Dec 10, 2026, David's drawing without its ring): three longer,
+   thicker, rounded lines in dark navy. */
+header.rpp-hdr-home button.wf-trigger > span { width: 27px !important; height: 20px !important; }
+header.rpp-hdr-home button.wf-trigger > span > span { height: 3px !important; border-radius: 3px !important; background: #0a2140 !important; box-shadow: none !important; }
 header.rpp-hdr-home .rpp-hdr-tools { gap: 6px !important; }
 header.rpp-hdr-home .rpp-hdr-tools a.rpp-header-connect { margin-left: 8px; }
 @media (hover: hover) {

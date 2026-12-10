@@ -4,7 +4,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import AskBox from "@/components/AskBox";
-import DoorHero from "@/components/DoorHero";
 import HomeTileIntro from "@/components/HomeTileIntro";
 import RppArrow from "@/components/RppArrow";
 import { HOMEPAGE_CALCULATOR_CLAIM } from "@/data/calculatorIndex";
@@ -33,6 +32,9 @@ import mvmPhoto from "@/assets/perf/mvm-banner-phone.webp";
 import carePhoto from "@/assets/home/calc-photo-care.webp";
 import carePhoto800 from "@/assets/home/calc-photo-care-800.webp";
 import carePhoto480 from "@/assets/home/calc-photo-care-480.webp";
+import door320 from "@/assets/hero/door-inward-320.webp";
+import door480 from "@/assets/hero/door-inward-480.webp";
+import door720 from "@/assets/hero/door-inward-720.webp";
 import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
 
 /**
@@ -47,6 +49,10 @@ import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
  *  - White page, no tinted boxes behind titles. Photo, then title, nothing else.
  *  - "Life, continued." with the three topics as bold bullets beside the door.
  *    The four-line sentence was "too heavy"; do not bring a sentence back here.
+ *  - The door (later the same day): David's own image, a still picture. It opens
+ *    INWARD, toward the viewer, as real front doors and the logo's door do. Its
+ *    bright red was shifted to the page's garnet and the greens calmed a little.
+ *    The old swinging door (DoorHero, door-open/ frames) is only used by V3.
  *  - One button colour, garnet. AFH Club stays hunter green.
  *
  * The h1 holds the slogan, the state and the three topics, so the subject of the
@@ -73,6 +79,8 @@ const GUIDES = [
   { title: "We inherited a house", guide: "What to do with it", href: "/guides/inherited-house-washington", img: popKeys, sm: popKeys400 },
 ];
 
+const DOOR_SET = `${door320} 320w, ${door480} 480w, ${door720} 720w`;
+
 const CSS = `
 main#main-content.hb { background: #ffffff; color: #1c1917; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; --hb-red: #8F1A2B; --hb-red-dark: #741422; overflow-x: clip; }
 main#main-content.hb :is(h1, h2, h3, p, span, a, li, b) { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; }
@@ -90,17 +98,17 @@ main#main-content.hb a.hb-more svg { width: 25px; height: 25px; flex: none; }
 
 /* HERO */
 main#main-content.hb div.rpp-door-hero { background: #ffffff !important; padding: 44px 0 0 !important; margin: 0 !important; border: 0 !important; }
-main#main-content.hb div.rpp-door-hero div.rpp-door-inner { display: block !important; position: relative; width: min(480px, calc(100% - 40px)) !important; max-width: none !important; margin: 0 auto !important; padding: 0 !important; }
+main#main-content.hb div.rpp-door-hero div.rpp-door-inner { --door-w: clamp(98px, calc(63vw - 102px), 164px); display: block !important; position: relative; width: min(480px, calc(100% - 40px)) !important; max-width: none !important; margin: 0 auto !important; padding: 0 !important; }
 main#main-content.hb h1.hb-h1 { margin: 0 !important; padding: 0 !important; text-align: left !important; font-size: 23px !important; line-height: 1.2 !important; color: #1c1917 !important; max-width: none !important; }
 main#main-content.hb h1.hb-h1 span.hb-slogan { display: block; text-align: center; white-space: nowrap; font-size: clamp(42px, 13vw, 64px) !important; font-weight: 700 !important; line-height: 1.07 !important; letter-spacing: -0.045em !important; color: #1c1917 !important; margin: 0 0 40px; }
 main#main-content.hb h1.hb-h1 span.hb-slogan span { font-size: inherit !important; font-weight: inherit !important; letter-spacing: inherit !important; line-height: inherit !important; color: var(--hb-red) !important; }
-main#main-content.hb h1.hb-h1 span.hb-topics { --door-h: clamp(172px, 56vw, 236px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: var(--door-h); }
+main#main-content.hb h1.hb-h1 span.hb-topics { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: calc(var(--door-w) * 1.5); }
 main#main-content.hb h1.hb-h1 span.hb-lead { display: block; max-width: 9em; text-wrap: wrap; font-size: 18px !important; font-weight: 400 !important; line-height: 1.35 !important; letter-spacing: 0 !important; color: #44403c !important; margin: 0 0 10px; }
 main#main-content.hb h1.hb-h1 span.hb-topic { display: block; position: relative; padding: 7px 0 7px 22px; white-space: nowrap; font-size: clamp(20px, 5.9vw, 26px) !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; color: #1c1917 !important; }
 main#main-content.hb h1.hb-h1 span.hb-topic::before { content: ""; position: absolute; left: 0; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: var(--hb-red); }
 main#main-content.hb h1.hb-h1 span.hb-sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
 main#main-content.hb div.rpp-door-hero picture { position: absolute; right: 0; bottom: 0; display: block; line-height: 0; }
-main#main-content.hb div.rpp-door-hero img.rpp-door-img { display: block !important; position: static !important; width: auto !important; height: clamp(172px, 56vw, 236px) !important; max-width: none !important; max-height: none !important; margin: 0 !important; object-fit: contain; filter: none; }
+main#main-content.hb div.rpp-door-hero img.rpp-door-img { display: block !important; position: static !important; width: var(--door-w) !important; height: calc(var(--door-w) * 1.5) !important; max-width: none !important; max-height: none !important; margin: 0 !important; object-fit: cover; border-radius: 16px !important; }
 
 /* FOUR CHOICES, and the guides below: photo, then title. No box. */
 main#main-content.hb section.hb-start { padding: 60px 0 50px !important; }
@@ -171,12 +179,11 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   main#main-content.hb h2.hb-h, main#main-content.hb .hb-ask h2.rpp-ask-h { font-size: clamp(38px, 3.6vw, 52px) !important; }
   main#main-content.hb p.hb-p, main#main-content.hb .hb-ask .rpp-ask-headrow p.rpp-ask-sub { font-size: 21px !important; }
   main#main-content.hb div.rpp-door-hero { padding-top: 30px !important; }
-  main#main-content.hb div.rpp-door-hero div.rpp-door-inner { width: 560px !important; }
+  main#main-content.hb div.rpp-door-hero div.rpp-door-inner { --door-w: clamp(172px, 22.700vh, 206px); width: 560px !important; }
   main#main-content.hb h1.hb-h1 span.hb-slogan { font-size: clamp(76px, 7.8vw, 112px) !important; margin: 0 -200px 24px; }
-  main#main-content.hb h1.hb-h1 span.hb-topics { min-height: clamp(250px, 33vh, 300px); }
   main#main-content.hb h1.hb-h1 span.hb-lead { font-size: 20px !important; max-width: none; margin-bottom: 12px; }
   main#main-content.hb h1.hb-h1 span.hb-topic { font-size: 30px !important; padding: 6px 0 6px 26px; }
-  main#main-content.hb div.rpp-door-hero img.rpp-door-img { height: clamp(250px, 33vh, 300px) !important; }
+  main#main-content.hb div.rpp-door-hero img.rpp-door-img { border-radius: 22px !important; }
   main#main-content.hb section.hb-start { padding: 28px 0 60px !important; }
   main#main-content.hb section.hb-start h2.hb-h { font-size: 38px !important; margin-bottom: 24px !important; }
   main#main-content.hb .hb-four { gap: 44px 20px !important; }
@@ -216,7 +223,11 @@ const RPPHomeV4 = () => {
 
         {/* Slogan, state, topics and door. The topics are plain text, not links:
             the four choices right below are where people tap. */}
-        <DoorHero alt={t("hero.doorAlt")}>
+        {/* data-door="open": HomeTileIntro waits for it. Keep <picture> without a
+            class and media/srcSet/sizes in this order: vite.config.ts reads them
+            for the preload links. */}
+        <div className="rpp-door-hero" data-door="open">
+          <div className="rpp-door-inner">
           <h1 id="rpp-hero-heading" className="hb-h1">
             <span className="hb-slogan">{t("hero.sloganStart")} <span>{t("hero.sloganAccent")}</span></span>{" "}
             <span className="hb-topics">
@@ -226,7 +237,12 @@ const RPPHomeV4 = () => {
               <span className="hb-topic">{t("hero.topic3")}</span>
             </span>
           </h1>
-        </DoorHero>
+            <picture>
+              <source media="(max-width: 760px)" srcSet={DOOR_SET} sizes="144px" width={480} height={720} />
+              <img id="rpp-hero-image" className="rpp-door-img" src={door480} srcSet={DOOR_SET} sizes="206px" width={480} height={720} alt={t("hero.doorAlt")} fetchPriority="high" decoding="sync" />
+            </picture>
+          </div>
+        </div>
 
         <section id="rpp-start-here" className="hb-band hb-start">
           <div className="hb-wrap">
