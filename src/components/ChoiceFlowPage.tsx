@@ -12,6 +12,7 @@ import JourneyShortcuts from "@/components/JourneyShortcuts";
 import TopicProfessionals from "@/components/TopicProfessionals";
 import { professionalsForTopic } from "@/data/topicProfessionals";
 import RppArrow from "@/components/RppArrow";
+import { HUB_ICONS, HubIcon } from "@/lib/hubIcons";
 
 import BackLink from "@/components/BackLink";
 /** Same rule as scripts/build-aging-parent-routes.mjs, so the prerendered
@@ -108,6 +109,12 @@ const ChoiceGrid = ({ node, isRoot }: { node: FlowNode; isRoot: boolean }) => {
     <ul className={`apf-grid apf-grid-${items.length}`}>
       {items.map((it) => (
         <li key={it.to}>
+          {HUB_ICONS[it.to] ? (
+            <Link to={it.to} className="apf-pick apf-pick--icon">
+              <HubIcon to={it.to} />
+              <span className="apf-icon-label">{it.label}</span>
+            </Link>
+          ) : (
           <Link to={it.to} className="apf-pick">
             {it.image && <img src={it.image} alt="" width={800} height={600} loading="lazy" decoding="async" />}
             <span className="apf-pick-label">
@@ -115,6 +122,7 @@ const ChoiceGrid = ({ node, isRoot }: { node: FlowNode; isRoot: boolean }) => {
               <span className="apf-arrow" aria-hidden="true"><RppArrow size="100%" /></span>
             </span>
           </Link>
+          )}
         </li>
       ))}
     </ul>

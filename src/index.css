@@ -6909,3 +6909,49 @@ html body main .gold-cta.gold-cta.rpp-cta-afh { border-color: #0a5648 !important
   }
   html body main .rpp-m2 .gold-cta.gold-cta svg.rpp-arrow { width: 24px !important; height: 24px !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   JOURNEY HUBS, WHITE WITH LINE ICONS (Dec 10, 2026, David, to match the B2
+   homepage). The four hubs (Helping an Aging Parent, Estate, Plan Ahead, Find a
+   Professional guide) and their topic pages: white page, headings in DM Sans,
+   and choice tiles with one thin garnet icon (src/lib/hubIcons.tsx) instead of
+   a photo. Scoped to main.apf. No backticks in this block.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html body main.apf.apf { background: #ffffff !important; }
+html body main.apf .bg-cream, html body main.apf section, html body main.apf > div { background-color: #ffffff !important; }
+html body main.apf :is(h1, h2, h3) { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; letter-spacing: -0.02em; }
+html body main.apf h1, html body main.apf .rpp-hero-band-text { font-weight: 700 !important; color: #1c1917 !important; }
+html body main.apf .apf-ask.apf-ask.apf-ask { font-weight: 600 !important; }
+html body main.apf ul.apf-grid.apf-grid { gap: 14px; }
+html body main.apf a.apf-pick.apf-pick.apf-pick--icon {
+  flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 16px;
+  min-height: 150px; padding: 18px 16px 18px; overflow: visible;
+  background: #ffffff !important; border: 1px solid #e7e5e4; border-radius: 18px; box-shadow: none;
+}
+html body main.apf a.apf-pick--icon span.apf-icon { display: block; line-height: 0; color: #8F1A2B; }
+html body main.apf a.apf-pick--icon span.apf-icon svg { width: 40px; height: 40px; }
+html body main.apf a.apf-pick--icon span.apf-icon-label.apf-icon-label {
+  display: block; font-size: 19px !important; font-weight: 700 !important; line-height: 1.22 !important;
+  letter-spacing: -0.01em; color: #1c1917 !important; text-wrap: balance;
+}
+html body main.apf a.apf-pick.apf-pick.apf-pick--icon:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; }
+@media (hover: hover) {
+  html body main.apf a.apf-pick.apf-pick.apf-pick--icon:hover { transform: translateY(-2px); border-color: #8F1A2B; box-shadow: 0 6px 16px rgba(28, 25, 23, .08); }
+  html body main.apf a.apf-pick--icon:hover span.apf-icon-label.apf-icon-label { color: #8F1A2B !important; }
+}
+@media (min-width: 900px) {
+  html body main.apf a.apf-pick.apf-pick.apf-pick--icon { min-height: 170px; padding: 24px 22px; gap: 20px; }
+  html body main.apf a.apf-pick--icon span.apf-icon svg { width: 44px; height: 44px; }
+  html body main.apf a.apf-pick--icon span.apf-icon-label.apf-icon-label { font-size: 21px !important; }
+}
+@media (max-width: 340px) { html body main.apf a.apf-pick.apf-pick.apf-pick--icon { min-height: 0; } }
+html body main.apf a.apf-wide-link.apf-wide-link { border-color: #e7e5e4; border-radius: 18px; box-shadow: none; }
+html body main.apf .apf-wide-text.apf-wide-text > span:first-child { color: #1c1917 !important; }
+html body main.apf a.apf-wide-link .apf-arrow { color: #8F1A2B !important; }
+html body main.apf div.rpp-hero-band.rpp-hero-band.rpp-hero-band.rpp-hero-band { background: #ffffff !important; border-bottom: 0 !important; }
+html body main.apf div.rpp-hero-band :is(h1, h2).rpp-hero-band-text.rpp-hero-band-text.rpp-hero-band-text { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-weight: 700 !important; letter-spacing: -0.025em !important; }
+html body main.apf div.rpp-hero-band.rpp-hero-band.rpp-hero-band::after { background: #8F1A2B; }
+html body main.apf.apf a.apf-pick.apf-pick.apf-pick.apf-pick--icon { background: #ffffff !important; outline: 0 !important; border: 1px solid #e7e5e4 !important; border-radius: 18px !important; box-shadow: none !important; }
+@media (hover: hover) { html body main.apf.apf a.apf-pick.apf-pick.apf-pick.apf-pick--icon:hover { border-color: #8F1A2B !important; box-shadow: 0 6px 16px rgba(28, 25, 23, .08) !important; } }
+/* The faint logo watermark (body::before) stays off on these pages. */
+body:has(main.apf)::before, html body:has(main.apf) div.min-h-screen::before, html body main.apf section::before, html body main.apf div.bg-cream::before { display: none !important; }

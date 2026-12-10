@@ -8,12 +8,19 @@
 import { Link } from "react-router-dom";
 import type { SimpleChoice, NotSureBar } from "@/lib/simple-topics";
 import RppArrow from "@/components/RppArrow";
+import { HUB_ICONS, HubIcon } from "@/lib/hubIcons";
 
 const SimpleHubChoices = ({ choices, notSure }: { choices: SimpleChoice[]; notSure: NotSureBar }) => (
   <>
     <ul className={`apf-grid apf-grid-${choices.length}`}>
       {choices.map((it) => (
         <li key={it.to}>
+          {HUB_ICONS[it.to] ? (
+            <Link to={it.to} className="apf-pick apf-pick--icon">
+              <HubIcon to={it.to} />
+              <span className="apf-icon-label">{it.label}</span>
+            </Link>
+          ) : (
           <Link to={it.to} className="apf-pick">
             <img src={it.image} alt="" width={800} height={500} loading="lazy" decoding="async" />
             <span className="apf-pick-label">
@@ -21,6 +28,7 @@ const SimpleHubChoices = ({ choices, notSure }: { choices: SimpleChoice[]; notSu
               <span className="apf-arrow" aria-hidden="true"><RppArrow size="100%" /></span>
             </span>
           </Link>
+          )}
         </li>
       ))}
     </ul>
