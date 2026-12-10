@@ -74,9 +74,11 @@ interface Props {
    *  one row, no example pills; the placeholder itself types the placeholder and
    *  then each example in turn, erasing each, and ends blank. */
   demo?: boolean;
+  /** Mark after the heading in demo mode (the homepage uses a full stop). */
+  titleEnd?: string;
 }
 
-export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", contactReason = "site-question", examples = EXAMPLES, placeholder = "How long does probate take?", bare = false, demo = false }: Props) {
+export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", contactReason = "site-question", examples = EXAMPLES, placeholder = "How long does probate take?", bare = false, demo = false, titleEnd = ":" }: Props) {
   const id = useId();
   const [q, setQ] = useState("");
   const [asked, setAsked] = useState("");
@@ -186,7 +188,7 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       {demo ? (
         <div className="rpp-ask-headrow">
-          <h2 className="rpp-ask-h" id={`${id}-h`}>{title}:</h2>
+          <h2 className="rpp-ask-h" id={`${id}-h`}>{title}{titleEnd}</h2>
           <p className="rpp-ask-sub">In plain words. No names or personal details.</p>
         </div>
       ) : (

@@ -135,6 +135,39 @@ const CURATED_LINKS = PRIMARY_NAV;
 
 const MOBILE_HEADER_BELOW = 951;
 
+/* HOMEPAGE HEADER (Dec 10, 2026, David's B2 homepage). White like the page, no
+   line under it, search and call without rings, charcoal instead of navy, and
+   on screens from 1240px the logo, menu and buttons share one row (the two
+   tiers become one flex row through display: contents). Only "/" gets it; if
+   David wants it sitewide, drop the isHome test. Tap targets stay 44px. */
+const HOME_HEADER_CSS = `
+header.rpp-hdr-home.rpp-hdr-home { background-color: #ffffff !important; border-bottom-color: transparent !important; }
+header.rpp-hdr-home button.rpp-header-search-toggle.rpp-header-search-toggle,
+header.rpp-hdr-home a.rpp-header-phone.rpp-header-phone { border-color: transparent !important; color: #1c1917 !important; background: transparent !important; }
+header.rpp-hdr-home button.rpp-header-search-toggle svg, header.rpp-hdr-home a.rpp-header-phone svg { width: 24px !important; height: 24px !important; stroke-width: 1.9; }
+header.rpp-hdr-home a.rpp-header-connect.rpp-header-connect { background: #8F1A2B !important; border-color: #8F1A2B !important; color: #ffffff !important; order: 3; }
+header.rpp-hdr-home .rpp-hdr-tools { gap: 6px !important; }
+header.rpp-hdr-home .rpp-hdr-tools a.rpp-header-connect { margin-left: 8px; }
+@media (hover: hover) {
+  header.rpp-hdr-home button.rpp-header-search-toggle.rpp-header-search-toggle:hover, header.rpp-hdr-home a.rpp-header-phone.rpp-header-phone:hover { color: #8F1A2B !important; background: #f5f5f4 !important; border-color: transparent !important; }
+  header.rpp-hdr-home a.rpp-header-connect.rpp-header-connect:hover { background: #741422 !important; border-color: #741422 !important; }
+}
+header.rpp-hdr-home .rpp-pn-trigger.rpp-pn-trigger { text-transform: none !important; letter-spacing: 0 !important; font-size: 16px !important; }
+header.rpp-hdr-home .rpp-pn-trigger.rpp-pn-trigger span { text-transform: none !important; letter-spacing: 0 !important; }
+@media (min-width: 1280px) {
+  header.rpp-hdr-home.rpp-hdr-home { display: flex; align-items: center; gap: 12px; padding: 10px max(20px, calc((100vw - 1400px) / 2)) !important; }
+  header.rpp-hdr-home .rpp-hdr-tier1 { display: contents !important; }
+  header.rpp-hdr-home .rpp-hdr-brand { order: 1; width: 184px !important; }
+  header.rpp-hdr-home .rpp-hdr-brand img { width: 184px !important; height: auto !important; }
+  html body header.rpp-hdr-home div.rpp-header-navrow.rpp-header-navrow { order: 2; flex: 1 1 auto; margin: 0 !important; padding: 0 !important; }
+  header.rpp-hdr-home .rpp-header-navrow .rpp-primarynav { justify-content: center; --pn-gap: 0px; }
+  /* html body: outranks PrimaryNav's own 1280px rules. Side padding grows with the window. */
+  html body header.rpp-hdr-home .rpp-primarynav .rpp-pn-trigger.rpp-pn-trigger { padding: 6px clamp(5px, calc(5px + (100vw - 1280px) / 22), 13px) !important; gap: 5px !important; font-size: 15px !important; }
+  header.rpp-hdr-home .rpp-hdr-tools a.rpp-header-connect.rpp-header-connect { padding: 0 16px !important; margin-left: 4px; }
+  header.rpp-hdr-home .rpp-hdr-tools { order: 3; flex: 0 0 auto !important; gap: 0 !important; }
+}
+`;
+
 const Header = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   /* Starts false on every render, server and browser alike, so a prerendered
@@ -146,6 +179,8 @@ const Header = () => {
     setSearchOpen(false);
   }, [pathname]);
   const headerRef = useRef<HTMLElement>(null);
+  /* Homepage look (Dec 10, 2026): see HOME_HEADER_CSS. */
+  const isHome = pathname === "/";
 
   /* The final nav entry is centred beneath the phone button, which means it
      needs the phone's width. That was a hardcoded estimate and it kept drifting
@@ -302,6 +337,7 @@ const Header = () => {
 
       <header
         ref={headerRef}
+        className={isHome ? "rpp-hdr-home" : undefined}
         data-nosnippet="true"
         style={{
           /* FIXED ON PHONES, STICKY ON DESKTOP: the tremor fix.
@@ -435,6 +471,7 @@ const Header = () => {
           color: "#272421",
         }}
       >
+        {isHome && <style dangerouslySetInnerHTML={{ __html: HOME_HEADER_CSS }} />}
         {/* Two-column desktop header: the logo occupies a full-height left
             column while the nav links and search stack in the right column.
             Mobile keeps the original stacked structure untouched. */}
@@ -537,7 +574,7 @@ const Header = () => {
                 less separation between labels, not more. Giving the nav its
                 own tier below costs roughly 40px of header height and buys it
                 the full page width. */}
-            <div style={{ display: "flex", alignItems: "center", gap: 28, minWidth: 0 }}>
+            <div className="rpp-hdr-tier1" style={{ display: "flex", alignItems: "center", gap: 28, minWidth: 0 }}>
               {/* Brand block: logo on top, hamburger and search side by side
                   beneath it. The hamburger was previously to the LEFT of the
                   logo, which pushed the whole brand block inward and left the
@@ -546,7 +583,7 @@ const Header = () => {
               {/* Logo alone. The search moved down to the nav tier: stacking it
                   under the logo made the left column ~112px tall on its own and
                   pushed the whole header to ~190px. */}
-              <div style={{ width: LOGO_WIDTH, flexShrink: 0 }}>
+              <div className="rpp-hdr-brand" style={{ width: LOGO_WIDTH, flexShrink: 0 }}>
                 {/* The logo is the site's home button, but nothing said so:
                     no label, no tooltip, no hover state. The accessible name
                     and title below carry that meaning to screen readers and
@@ -582,7 +619,7 @@ const Header = () => {
                 </Link>
               </div>
 
-              <div style={{ flex: 1, minWidth: 0, display: "flex", justifyContent: "flex-end", alignItems: "stretch", gap: 14, position: "relative", height: 44 }}>
+              <div className="rpp-hdr-tools" style={{ flex: 1, minWidth: 0, display: "flex", justifyContent: "flex-end", alignItems: "stretch", gap: 14, position: "relative", height: 44 }}>
                 {/* Search lives behind an icon on desktop (Sept 2026 header
                     tidy-up): the full field was the widest thing in the nav
                     row and pushed the last category against the right edge.

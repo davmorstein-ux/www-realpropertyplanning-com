@@ -1,3 +1,4 @@
+import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import NewsletterSignup from "@/components/NewsletterSignup";
 
@@ -7,8 +8,72 @@ import naosaBadge from "@/assets/perf/senior-advocates-naosa-badge-212.webp";
 import naepcLogo from "@/assets/estate-planners-naepc-badge-washington.webp";
 import kccLogo from "@/assets/king-county-collaborative-law-logo.webp";
 
+/* HOMEPAGE FOOTER (Dec 10, 2026, David's B2 homepage): the same footer and the
+   same links on white, and on phones the four link groups fold up behind their
+   titles. Only "/" gets it. */
+const HOME_FOOTER_CSS = `
+footer.rpp-ftr-home.rpp-ftr-home { background-color: #ffffff !important; padding-top: 2rem !important; }
+footer.rpp-ftr-home .rpp-footer-news .rpp-news.rpp-news { --rpp-news-accent: #8F1A2B !important; --rpp-news-accent-hover: #741422 !important; background: #ffffff; border: 1px solid #d6d3d1; border-radius: 26px; padding: 40px 44px; }
+footer.rpp-ftr-home .rpp-footer-news .rpp-news-heading.rpp-news-heading.rpp-news-heading { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: 32px !important; font-weight: 700 !important; line-height: 1.12 !important; letter-spacing: -0.03em !important; color: #1c1917 !important; text-wrap: balance; }
+footer.rpp-ftr-home .rpp-news-body.rpp-news-body { font-size: 19px !important; line-height: 1.5 !important; color: #44403c !important; }
+footer.rpp-ftr-home .rpp-news-input.rpp-news-input { min-height: 54px; border: 1.5px solid #78716c !important; border-radius: 999px !important; padding: 12px 22px !important; font-size: 18px !important; }
+footer.rpp-ftr-home .rpp-news-submit.rpp-news-submit { min-height: 54px; border-radius: 999px !important; padding: 12px 26px !important; font-size: 18px !important; font-weight: 600 !important; }
+footer.rpp-ftr-home .rpp-news-fine.rpp-news-fine { font-size: 16px !important; }
+footer.rpp-ftr-home p.rpp-footer-news-other.rpp-footer-news-other { color: #1c1917 !important; font-size: 17px; }
+footer.rpp-ftr-home p.rpp-footer-news-other.rpp-footer-news-other a { color: #0a5648 !important; }
+footer.rpp-ftr-home .rpp-footer-col-heading.rpp-footer-col-heading { color: #1c1917 !important; font-size: 17px !important; letter-spacing: 0 !important; text-transform: none !important; border-bottom: 0 !important; }
+footer.rpp-ftr-home .rpp-footer-link.rpp-footer-link, footer.rpp-ftr-home .rpp-footer-nap.rpp-footer-nap, footer.rpp-ftr-home .rpp-footer-tagline.rpp-footer-tagline { color: #44403c !important; }
+footer.rpp-ftr-home .rpp-footer-disclaimer.rpp-footer-disclaimer { color: #44403c !important; font-size: 16px !important; }
+footer.rpp-ftr-home .rpp-footer-disclaimer.rpp-footer-disclaimer a { color: #1c1917 !important; }
+@media (hover: hover) { footer.rpp-ftr-home a.rpp-footer-link.rpp-footer-link:hover, footer.rpp-ftr-home a.rpp-footer-nap.rpp-footer-nap:hover { color: #8F1A2B !important; } }
+footer.rpp-ftr-home .rpp-ftr-rule { border-top: 1px solid #e7e5e4 !important; }
+footer.rpp-ftr-home button.rpp-ftr-fold { display: flex !important; width: 100%; align-items: center; justify-content: space-between; min-height: 56px; margin: 0 !important; padding: 0 2px !important; background: none !important; border: 0 !important; color: #1c1917 !important; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: 18px !important; font-weight: 600 !important; text-align: left; cursor: pointer; }
+footer.rpp-ftr-home button.rpp-ftr-fold:focus-visible { outline: 3px solid #8F1A2B !important; outline-offset: 2px; }
+footer.rpp-ftr-home button.rpp-ftr-fold svg { width: 20px; height: 20px; flex: none; }
+@media (max-width: 760px) {
+  footer.rpp-ftr-home .rpp-footer-news .rpp-news.rpp-news { padding: 32px 22px; }
+  footer.rpp-ftr-home .rpp-footer-news .rpp-news-heading.rpp-news-heading.rpp-news-heading { font-size: 30px !important; }
+  footer.rpp-ftr-home .rpp-news-submit.rpp-news-submit { width: 100%; }
+  footer.rpp-ftr-home .rpp-footer-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; }
+  footer.rpp-ftr-home .rpp-ftr-col { border-bottom: 1px solid #e7e5e4; }
+  footer.rpp-ftr-home .rpp-ftr-links { padding: 0 2px 18px; }
+  footer.rpp-ftr-home .rpp-ftr-links a.rpp-footer-link.rpp-footer-link, footer.rpp-ftr-home .rpp-ftr-links a.rpp-footer-nap.rpp-footer-nap { font-size: 18px !important; padding: 10px 0 !important; }
+}
+`;
+
+/** One footer group. With `fold` (homepage on phones) its title opens and closes it;
+ *  the links stay in the HTML either way. */
+const FooterGroup = ({ title, fold, heading, children }: { title: string; fold: boolean; heading?: ReactNode; children: ReactNode }) => {
+  const [open, setOpen] = useState(false);
+  const id = `ftr-${title.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+  return (
+    <div className="rpp-ftr-col">
+      {fold ? (
+        <button type="button" className="rpp-ftr-fold" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)}>
+          {title}
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d={open ? "M4 10h12" : "M4 10h12M10 4v12"} /></svg>
+        </button>
+      ) : (
+        heading ?? <span className="rpp-footer-col-heading">{title}</span>
+      )}
+      <div id={id} className="rpp-ftr-links" hidden={fold && !open}>{children}</div>
+    </div>
+  );
+};
+
 const Footer = () => {
   const { pathname } = useLocation();
+  const isHome = pathname === "/";
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia?.("(max-width: 760px)");
+    if (!mq) return;
+    const set = () => setPhone(mq.matches);
+    set();
+    mq.addEventListener?.("change", set);
+    return () => mq.removeEventListener?.("change", set);
+  }, []);
+  const fold = isHome && phone;
   /* Newsletter signup on every page (Oct 16, 2026). Before this the general
      signup appeared on one page out of 170+, so nobody found it. AFH Club pages
      get the AFH list; everything else the family list. Not shown on
@@ -18,7 +83,7 @@ const Footer = () => {
      (Oct 25, 2026), so a visitor never sees the offer twice. */
   const showNews = !["/newsletter", "/my-plan", "/family-home-planning"].includes(pathname.replace(/\/$/, ""));
   return (
-    <footer data-nosnippet="true" style={{ backgroundColor: "#23211f", padding: "2.5rem 0 1.5rem" }}>
+    <footer className={isHome ? "rpp-ftr-home" : undefined} data-nosnippet="true" style={{ backgroundColor: "#23211f", padding: "2.5rem 0 1.5rem" }}>
       <style dangerouslySetInnerHTML={{ __html: `
         .rpp-footer-news { margin: 0 auto 2.75rem; max-width: 760px; }
         .rpp-footer-news .rpp-news.rpp-news { margin: 0 auto; max-width: 760px; }
@@ -120,6 +185,7 @@ const Footer = () => {
           text-decoration: underline !important;
         }
       ` }} />
+      {isHome && <style dangerouslySetInnerHTML={{ __html: HOME_FOOTER_CSS }} />}
 
       <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 1.5rem" }}>
         {showNews && (
@@ -128,6 +194,17 @@ const Footer = () => {
               variant={isAFH ? "afhFooter" : "footer"}
               list={isAFH ? "afh" : "family"}
               source={`footer:${pathname}`}
+              /* Shorter words on the homepage (Dec 10, 2026); same list, same PDF. */
+              {...(isHome
+                ? {
+                    checklist: true,
+                    copy: {
+                      heading: "Before the big decisions, start here.",
+                      body: "A free 7-step checklist: who can sign, how the home is owned, and when to sell. Plus an occasional newsletter.",
+                      cta: "Send me the checklist",
+                    },
+                  }
+                : {})}
             />
             <p className="rpp-footer-news-other">
               {isAFH ? (
@@ -142,10 +219,7 @@ const Footer = () => {
         <div className="rpp-footer-grid">
           {/* Brand & NAP — same heading class and link typography as the
               three columns to its right, so the four read as one system. */}
-          <div>
-            <Link to="/" className="rpp-footer-col-heading">
-              Real Property Planning
-            </Link>
+          <FooterGroup title={fold ? "Contact" : "Real Property Planning"} fold={fold} heading={<Link to="/" className="rpp-footer-col-heading">Real Property Planning</Link>}>
             <p className="rpp-footer-tagline">
               Independent education and professional resources for Washington families.
             </p>
@@ -156,11 +230,10 @@ const Footer = () => {
               info@realpropertyplanning.com
             </a>
             <div className="rpp-footer-nap">PO Box 1462, Woodinville, WA 98072</div>
-          </div>
+          </FooterGroup>
 
           {/* Guided Journeys */}
-          <div>
-            <span className="rpp-footer-col-heading">Guided Journeys</span>
+          <FooterGroup title="Guided Journeys" fold={fold}>
             <Link to="/helping-an-aging-parent" className="rpp-footer-link">
               Helping an Aging Parent
             </Link>
@@ -179,11 +252,10 @@ const Footer = () => {
             <Link to="/estate-planning-powers-of-attorney" className="rpp-footer-link">
               Estate Planning &amp; POA
             </Link>
-          </div>
+          </FooterGroup>
 
           {/* Topics & Resources (was "Services" until Sept 27, 2026: the hub provides none) */}
-          <div>
-            <span className="rpp-footer-col-heading">Topics &amp; Resources</span>
+          <FooterGroup title="Topics &amp; Resources" fold={fold}>
             <Link to="/probate-estate-sales" className="rpp-footer-link">
               Probate &amp; Estate Sales
             </Link>
@@ -218,11 +290,10 @@ const Footer = () => {
             <Link to="/featured-professionals" className="rpp-footer-link">
               Featured Professionals
             </Link>
-          </div>
+          </FooterGroup>
 
           {/* About */}
-          <div>
-            <span className="rpp-footer-col-heading">About</span>
+          <FooterGroup title="About" fold={fold}>
             <Link to="/about" className="rpp-footer-link">
               About
             </Link>
@@ -275,11 +346,12 @@ const Footer = () => {
             <Link to="/afh-club/site-map" className="rpp-footer-link">
               AFH Club Site Map
             </Link>
-          </div>
+          </FooterGroup>
         </div>
 
         {/* Affiliations */}
         <div
+          className="rpp-ftr-rule"
           style={{
             borderTop: "1px solid rgba(255,255,255,0.08)",
             paddingTop: "1.5rem",
@@ -342,7 +414,7 @@ const Footer = () => {
         </div>
 
         {/* Disclaimer — compact */}
-        <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: "1rem" }}>
+        <div className="rpp-ftr-rule" style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: "1rem" }}>
           {/* CONDENSED to match the body DisclaimerSection. The full text is
               one click away at /disclaimer, and the body version — which has
               no data-nosnippet — is the one search engines and AI answer

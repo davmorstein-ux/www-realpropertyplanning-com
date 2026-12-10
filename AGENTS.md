@@ -147,3 +147,9 @@ GA4 `G-0X2GPKCW65` is set up in the `ga-gate` block of `index.html` and starts o
 ## Lovable-hosted files (`*.asset.json`) — do not use (Nov 19, 2026)
 
 Files uploaded through Lovable's editor arrive as `name.ext.asset.json` pointers to `/__l5e/assets-v1/...`, which only Lovable's host served. Since the Nov 1 move to Cloudflare those addresses return nothing (headshots, logos and 20 article narrations were silently missing until Nov 19). All 50 were recovered as real files beside their `.asset.json` and every import now points at the real file. Import images and audio as normal files from `src/assets/` (or `public/`); if a new `.asset.json` appears, download the file it points to and import that instead.
+
+## Homepage "B2" (Dec 10, 2026; on branch preview/home-b2 until David says to merge)
+- Live file is `src/pages/RPPHomeV4.tsx`. `RPPHomeV3.tsx` is the previous homepage, kept so App.tsx can be switched back; notes elsewhere about V3's tiles, bands and hero describe that older page.
+- White page, no tinted boxes, one garnet button colour (#8F1A2B), AFH Club green. Phones first (over 80% of visitors). The "four tiles on the first phone screen" goal was dropped because it made the page look congested.
+- The homepage-only header and footer looks are `HOME_HEADER_CSS` (Header.tsx) and `HOME_FOOTER_CSS` (Footer.tsx). Other pages are unchanged.
+- When a tile photo changes, change its description in `en.json` (`funnel.tiles.*.imgAlt`) too: three had gone stale.

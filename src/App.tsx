@@ -6,7 +6,7 @@ import { isValidElement, type ReactElement } from "react";
 import { useEffect, useState, type ReactNode } from "react";
 import ScrollToTop from "./components/ScrollToTop";
 import PulseNavigator from "./components/PulseNavigator";
-import RPPHomeV3 from "./pages/RPPHomeV3";
+import RPPHomeV4 from "./pages/RPPHomeV4";
 import LanguageRoute from "./components/LanguageRoute";
 
 // All other routes are lazy-loaded so the homepage bundle stays small.
@@ -307,7 +307,7 @@ export const AppRoutes = () => (
         path="/"
         element={
           <LanguageRoute lang="en">
-            <RPPHomeV3 />
+            <RPPHomeV4 />
           </LanguageRoute>
         }
       />

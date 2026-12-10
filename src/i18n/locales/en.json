@@ -27,6 +27,10 @@
     "doorTopic3": "Probate",
     "doorLine": "Real Property Planning is where families find answers on estate planning, probate and senior housing moves in Washington State.",
     "eyebrow": "WASHINGTON REAL ESTATE & TRANSITION RESOURCE",
+    "topicsLead": "Washington State answers on",
+    "topic1": "Estate planning",
+    "topic2": "Probate",
+    "topic3": "Senior housing",
     "headline": "Coordinated Real Estate & Transition Support for Probate, Downsizing & Estates",
     "subheadline": "Helping Washington families and executors navigate complex property sales alongside trusted local transition specialists."
   },
@@ -36,7 +40,7 @@
     "tiles": {
       "planAhead": {
         "title": "I’m planning ahead",
-        "imgAlt": "Older couple reviewing an estate plan together at home"
+        "imgAlt": "Smiling older woman watering pink flowers in her garden"
       },
       "helpingParent": {
         "title": "I’m helping a parent",
@@ -44,11 +48,11 @@
       },
       "handlingEstate": {
         "title": "I’m handling an estate",
-        "imgAlt": "Family reviewing an estate property plan with documents"
+        "imgAlt": "Two people looking through a family photo album over tea"
       },
       "needProfessional": {
         "title": "I need a professional",
-        "imgAlt": "Man at a laptop browsing professional resources"
+        "imgAlt": "Advisor holding a document and talking with an older couple"
       }
     }
   },

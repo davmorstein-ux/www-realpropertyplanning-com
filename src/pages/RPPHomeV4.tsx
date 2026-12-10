@@ -1,0 +1,346 @@
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
+import AskBox from "@/components/AskBox";
+import DoorHero from "@/components/DoorHero";
+import HomeTileIntro from "@/components/HomeTileIntro";
+import RppArrow from "@/components/RppArrow";
+import { HOMEPAGE_CALCULATOR_CLAIM } from "@/data/calculatorIndex";
+import { HOMEPAGE_GUIDE_CLAIM } from "@/data/guideLibrary";
+import tileHelping from "@/assets/tiles/tile-helping-loved-one-v3.webp";
+import tileHelpingSm from "@/assets/tiles/tile-helping-loved-one-v3-640.webp";
+import tileHelpingXs from "@/assets/tiles/tile-helping-loved-one-v3-420.webp";
+import tileEstate from "@/assets/tiles/tile-handling-estate-v3.webp";
+import tileEstateSm from "@/assets/tiles/tile-handling-estate-v3-640.webp";
+import tileEstateXs from "@/assets/tiles/tile-handling-estate-v3-420.webp";
+import tilePlanning from "@/assets/tiles/tile-planning-ahead-v4.webp";
+import tilePlanningSm from "@/assets/tiles/tile-planning-ahead-v4-640.webp";
+import tilePlanningXs from "@/assets/tiles/tile-planning-ahead-v4-420.webp";
+import tilePro from "@/assets/tiles/tile-find-professionals-v5.webp";
+import tileProSm from "@/assets/tiles/tile-find-professionals-v5-640.webp";
+import tileProXs from "@/assets/tiles/tile-find-professionals-v5-420.webp";
+import popClipboard from "@/assets/perf/popular-clipboard-v3.webp";
+import popClipboard400 from "@/assets/perf/popular-clipboard-v3-400.webp";
+import popScale from "@/assets/perf/popular-scale-v3.webp";
+import popScale400 from "@/assets/perf/popular-scale-v3-400.webp";
+import popHouse from "@/assets/perf/popular-house-v3.webp";
+import popHouse400 from "@/assets/perf/popular-house-v3-400.webp";
+import popKeys from "@/assets/perf/popular-keys-v3.webp";
+import popKeys400 from "@/assets/perf/popular-keys-v3-400.webp";
+import mvmPhoto from "@/assets/perf/mvm-banner-phone.webp";
+import carePhoto from "@/assets/home/calc-photo-care.webp";
+import carePhoto800 from "@/assets/home/calc-photo-care-800.webp";
+import carePhoto480 from "@/assets/home/calc-photo-care-480.webp";
+import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
+
+/**
+ * Homepage "B2" (Dec 10, 2026, David, from mock-ups modelled on the feel of
+ * Apple's product pages). Replaces RPPHomeV3, which is kept so the route in
+ * App.tsx can be switched back in one line.
+ *
+ * What David decided, and why:
+ *  - Phones first: over 80% of visitors are on phones.
+ *  - Room to breathe. The old goal of fitting all four tiles on the first phone
+ *    screen is what made the top of the page look congested; it is dropped.
+ *  - White page, no tinted boxes behind titles. Photo, then title, nothing else.
+ *  - "Life, continued." with the three topics as bold bullets beside the door.
+ *    The four-line sentence was "too heavy"; do not bring a sentence back here.
+ *  - One button colour, garnet. AFH Club stays hunter green.
+ *
+ * The h1 holds the slogan, the state and the three topics, so the subject of the
+ * page is in its main heading. vite.config.ts ROUTE_METADATA["/"].h1 matches it.
+ *
+ * CSS: everything is scoped under main#main-content.hb, whose id outranks the
+ * !important element rules in index.css. Class names start hb- and avoid the
+ * substrings index.css restyles (card, tile, section, btn, cta). The homepage
+ * looks of the header and footer live in those components (rpp-hdr-home,
+ * rpp-ftr-home). No backticks inside the CSS.
+ */
+
+const TILES = [
+  { key: "helpingParent", href: "/helping-an-aging-parent", img: [tileHelpingXs, tileHelpingSm, tileHelping] },
+  { key: "handlingEstate", href: "/estate-probate-inherited-property", img: [tileEstateXs, tileEstateSm, tileEstate] },
+  { key: "planAhead", href: "/planning-before-a-crisis", img: [tilePlanningXs, tilePlanningSm, tilePlanning] },
+  { key: "needProfessional", href: "/building-your-professional-team", img: [tileProXs, tileProSm, tilePro] },
+] as const;
+
+const GUIDES = [
+  { title: "I’m the executor. Where do I start?", guide: "Executor's 10-step checklist", href: "/resources/washington-executors-10-step-checklist", img: popClipboard, sm: popClipboard400 },
+  { title: "The house has to go through probate", guide: "How probate sales work", href: "/guides/how-probate-real-estate-works", img: popScale, sm: popScale400 },
+  { title: "Mom or Dad needs more care", guide: "Senior housing & care options", href: "/understanding-housing-care-options", img: popHouse, sm: popHouse400 },
+  { title: "We inherited a house", guide: "What to do with it", href: "/guides/inherited-house-washington", img: popKeys, sm: popKeys400 },
+];
+
+const CSS = `
+main#main-content.hb { background: #ffffff; color: #1c1917; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; --hb-red: #8F1A2B; --hb-red-dark: #741422; overflow-x: clip; }
+main#main-content.hb :is(h1, h2, h3, p, span, a, li, b) { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; }
+main#main-content.hb .hb-wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 0; }
+main#main-content.hb a { text-decoration: none !important; }
+main#main-content.hb section.hb-band { background: #ffffff !important; padding: 46px 0 !important; margin: 0 !important; }
+main#main-content.hb h2.hb-h { font-size: 33px !important; font-weight: 700 !important; line-height: 1.1 !important; letter-spacing: -0.03em !important; color: #1c1917 !important; margin: 0 !important; padding: 0 !important; text-wrap: balance; }
+main#main-content.hb p.hb-p { font-size: 19px !important; font-weight: 400 !important; line-height: 1.5 !important; color: #44403c !important; margin: 14px auto 0 !important; max-width: 23em !important; text-wrap: balance; }
+main#main-content.hb a:focus-visible { outline: 3px solid var(--hb-red) !important; outline-offset: 5px !important; border-radius: 14px; }
+
+/* Garnet pill: the one button look on this page. */
+main#main-content.hb .hb-pill { display: inline-flex !important; align-items: center; justify-content: center; min-height: 52px; padding: 12px 28px !important; border-radius: 999px !important; border: 0 !important; background: var(--hb-red) !important; color: #ffffff !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.2 !important; letter-spacing: 0 !important; white-space: nowrap; box-shadow: none !important; transition: background-color 0.15s ease; }
+main#main-content.hb a.hb-more { display: inline-flex !important; align-items: center; gap: 10px; min-height: 44px; font-size: 19px !important; font-weight: 600 !important; line-height: 1.3 !important; color: var(--hb-red) !important; }
+main#main-content.hb a.hb-more svg { width: 25px; height: 25px; flex: none; }
+
+/* HERO */
+main#main-content.hb div.rpp-door-hero { background: #ffffff !important; padding: 44px 0 0 !important; margin: 0 !important; border: 0 !important; }
+main#main-content.hb div.rpp-door-hero div.rpp-door-inner { display: block !important; position: relative; width: min(480px, calc(100% - 40px)) !important; max-width: none !important; margin: 0 auto !important; padding: 0 !important; }
+main#main-content.hb h1.hb-h1 { margin: 0 !important; padding: 0 !important; text-align: left !important; font-size: 23px !important; line-height: 1.2 !important; color: #1c1917 !important; max-width: none !important; }
+main#main-content.hb h1.hb-h1 span.hb-slogan { display: block; text-align: center; white-space: nowrap; font-size: clamp(42px, 13vw, 64px) !important; font-weight: 700 !important; line-height: 1.07 !important; letter-spacing: -0.045em !important; color: #1c1917 !important; margin: 0 0 40px; }
+main#main-content.hb h1.hb-h1 span.hb-slogan span { font-size: inherit !important; font-weight: inherit !important; letter-spacing: inherit !important; line-height: inherit !important; color: var(--hb-red) !important; }
+main#main-content.hb h1.hb-h1 span.hb-topics { --door-h: clamp(172px, 56vw, 236px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: var(--door-h); }
+main#main-content.hb h1.hb-h1 span.hb-lead { display: block; max-width: 9em; text-wrap: wrap; font-size: 18px !important; font-weight: 400 !important; line-height: 1.35 !important; letter-spacing: 0 !important; color: #44403c !important; margin: 0 0 10px; }
+main#main-content.hb h1.hb-h1 span.hb-topic { display: block; position: relative; padding: 7px 0 7px 22px; white-space: nowrap; font-size: clamp(20px, 5.9vw, 26px) !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; color: #1c1917 !important; }
+main#main-content.hb h1.hb-h1 span.hb-topic::before { content: ""; position: absolute; left: 0; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: var(--hb-red); }
+main#main-content.hb h1.hb-h1 span.hb-sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
+main#main-content.hb div.rpp-door-hero picture { position: absolute; right: 0; bottom: 0; display: block; line-height: 0; }
+main#main-content.hb div.rpp-door-hero img.rpp-door-img { display: block !important; position: static !important; width: auto !important; height: clamp(172px, 56vw, 236px) !important; max-width: none !important; max-height: none !important; margin: 0 !important; object-fit: contain; filter: none; }
+
+/* FOUR CHOICES, and the guides below: photo, then title. No box. */
+main#main-content.hb section.hb-start { padding: 60px 0 50px !important; }
+main#main-content.hb section.hb-start h2.hb-h { text-align: center !important; font-size: clamp(23px, 6.9vw, 34px) !important; letter-spacing: -0.035em !important; margin: 0 0 32px !important; }
+main#main-content.hb .hb-four { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 16px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
+main#main-content.hb .hb-four > li { margin: 0 !important; padding: 0 !important; list-style: none !important; }
+main#main-content.hb a.hb-pic { display: block !important; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; height: 100%; }
+main#main-content.hb a.hb-pic img { display: block !important; width: 100% !important; height: auto !important; max-width: none !important; margin: 0 !important; border-radius: 18px !important; object-fit: cover; background: #efeeec; }
+main#main-content.hb .hb-start a.hb-pic img { aspect-ratio: 1160 / 793; }
+main#main-content.hb .hb-guides a.hb-pic img { aspect-ratio: 1; }
+main#main-content.hb a.hb-pic span.hb-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 13px 2px 0; }
+main#main-content.hb a.hb-pic span.hb-name { font-size: clamp(18px, 5.1vw, 22px) !important; font-weight: 700 !important; line-height: 1.18 !important; letter-spacing: -0.015em !important; color: #1c1917 !important; text-wrap: balance; }
+/* Ring arrows on laptops only: on phones they were clutter (David saw both). */
+main#main-content.hb a.hb-pic span.hb-go { display: none; color: var(--hb-red) !important; line-height: 0 !important; flex: none; }
+
+/* ASK A QUESTION */
+main#main-content.hb section.hb-ask { text-align: center; }
+main#main-content.hb .hb-ask .rpp-ask.rpp-ask { background: #ffffff; border: 0; border-radius: 0; box-shadow: none; padding: 0; max-width: 760px; }
+main#main-content.hb .hb-ask .rpp-ask-headrow { display: block; margin: 0 0 30px; }
+main#main-content.hb .hb-ask h2.rpp-ask-h { text-align: center !important; font-size: 33px !important; font-weight: 700 !important; line-height: 1.1 !important; letter-spacing: -0.03em !important; color: #1c1917 !important; }
+main#main-content.hb .hb-ask .rpp-ask-headrow p.rpp-ask-sub { text-align: center !important; font-size: 19px !important; line-height: 1.5 !important; color: #44403c !important; margin: 14px auto 0 !important; max-width: none !important; text-wrap: balance; }
+main#main-content.hb .hb-ask .rpp-ask-form { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 8px; border: 1.5px solid #78716c; border-radius: 28px; padding: 10px; background: #ffffff; }
+main#main-content.hb .hb-ask .rpp-ask-form:focus-within { border-color: var(--hb-red); box-shadow: 0 0 0 3px rgba(143, 26, 43, 0.22); }
+main#main-content.hb .hb-ask textarea.rpp-ask-input { flex: none !important; width: 100% !important; height: 72px !important; min-height: 0 !important; padding: 10px 14px !important; font-size: 18px !important; line-height: 1.4 !important; border: 0 !important; outline: none !important; box-shadow: none !important; background: transparent !important; }
+main#main-content.hb .hb-ask textarea.rpp-ask-input::placeholder { color: #57534e; opacity: 1; }
+main#main-content.hb .hb-ask button.rpp-ask-send { width: 100%; min-height: 54px; padding: 10px 28px !important; border-radius: 999px !important; background: var(--hb-red) !important; color: #ffffff !important; font-size: 18px !important; font-weight: 600 !important; }
+main#main-content.hb .hb-ask .rpp-ask-result { text-align: left; }
+main#main-content.hb .hb-ask .rpp-ask-answer { background: #ffffff; border: 1px solid #d6d3d1; border-radius: 20px; }
+main#main-content.hb .hb-ask .rpp-ask-result a.rpp-ask-link { color: var(--hb-red) !important; text-decoration: underline !important; }
+main#main-content.hb .hb-ask a.hb-more { margin-top: 30px; }
+
+/* GUIDES */
+main#main-content.hb .hb-top { margin: 0 0 26px; }
+main#main-content.hb .hb-top a.hb-more { margin-top: 8px; }
+
+/* TWO PANELS */
+main#main-content.hb .hb-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 84px; }
+main#main-content.hb a.hb-panel { display: flex !important; flex-direction: column; align-items: center; text-align: center; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+main#main-content.hb a.hb-panel .hb-pill { margin: 24px 0 30px; }
+main#main-content.hb a.hb-panel img { display: block !important; width: 100% !important; height: auto !important; aspect-ratio: 808 / 444; object-fit: cover; border-radius: 22px !important; margin: auto 0 0 !important; max-width: none !important; }
+
+/* WHAT IS HERE */
+main#main-content.hb .hb-nums { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 40px 14px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
+main#main-content.hb .hb-nums > li { margin: 0 !important; padding: 0 !important; list-style: none !important; }
+main#main-content.hb .hb-nums a { display: flex !important; flex-direction: column; align-items: center; text-align: center; min-height: 44px; }
+main#main-content.hb .hb-nums span.hb-fig { display: flex; align-items: center; justify-content: center; height: 58px; font-size: 54px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: -0.04em !important; color: var(--hb-red) !important; }
+main#main-content.hb .hb-nums span.hb-fig svg { width: 52px; height: 52px; }
+main#main-content.hb .hb-nums span.hb-what { margin-top: 8px; font-size: 18px !important; font-weight: 500 !important; line-height: 1.35 !important; color: #1c1917 !important; }
+
+/* AFH CLUB: its own audience, its own green. */
+main#main-content.hb a.hb-afh { display: flex !important; flex-direction: column; align-items: center; gap: 24px; text-align: center; background: #0a5648 !important; border: 0 !important; border-radius: 24px !important; padding: 38px 22px !important; box-shadow: none !important; }
+main#main-content.hb a.hb-afh span.hb-afh-name { display: flex; align-items: center; justify-content: center; font-size: 32px !important; font-weight: 600 !important; line-height: 1.1 !important; letter-spacing: 0.02em !important; color: #ffffff !important; }
+main#main-content.hb a.hb-afh span.hb-afh-name img { height: 0.95em !important; width: auto !important; margin: 0 1px 0 0 !important; display: block; }
+main#main-content.hb a.hb-afh span.hb-afh-who { display: block; margin-top: 10px; font-size: 19px !important; font-weight: 400 !important; line-height: 1.45 !important; color: #ffffff !important; text-wrap: balance; }
+main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; color: #0a5648 !important; }
+
+@media (hover: hover) {
+  main#main-content.hb .hb-pill:hover, main#main-content.hb a.hb-panel:hover .hb-pill, main#main-content.hb .hb-ask button.rpp-ask-send:hover { background: var(--hb-red-dark) !important; }
+  main#main-content.hb a.hb-afh:hover span.hb-pill { background: #e7f0ed !important; }
+  main#main-content.hb a.hb-pic img { transition: opacity 0.18s ease; }
+  main#main-content.hb a.hb-pic:hover img, main#main-content.hb a.hb-panel:hover img { opacity: 0.92; }
+  main#main-content.hb a.hb-pic:hover span.hb-name, main#main-content.hb .hb-nums a:hover span.hb-what { color: var(--hb-red) !important; }
+}
+
+/* TABLETS AND LAPTOPS */
+@media (min-width: 761px) {
+  main#main-content.hb section.hb-band { padding: 64px 0 !important; }
+  main#main-content.hb h2.hb-h, main#main-content.hb .hb-ask h2.rpp-ask-h { font-size: clamp(38px, 3.6vw, 52px) !important; }
+  main#main-content.hb p.hb-p, main#main-content.hb .hb-ask .rpp-ask-headrow p.rpp-ask-sub { font-size: 21px !important; }
+  main#main-content.hb div.rpp-door-hero { padding-top: 30px !important; }
+  main#main-content.hb div.rpp-door-hero div.rpp-door-inner { width: 560px !important; }
+  main#main-content.hb h1.hb-h1 span.hb-slogan { font-size: clamp(76px, 7.8vw, 112px) !important; margin: 0 -200px 24px; }
+  main#main-content.hb h1.hb-h1 span.hb-topics { min-height: clamp(250px, 33vh, 300px); }
+  main#main-content.hb h1.hb-h1 span.hb-lead { font-size: 20px !important; max-width: none; margin-bottom: 12px; }
+  main#main-content.hb h1.hb-h1 span.hb-topic { font-size: 30px !important; padding: 6px 0 6px 26px; }
+  main#main-content.hb div.rpp-door-hero img.rpp-door-img { height: clamp(250px, 33vh, 300px) !important; }
+  main#main-content.hb section.hb-start { padding: 28px 0 60px !important; }
+  main#main-content.hb section.hb-start h2.hb-h { font-size: 38px !important; margin-bottom: 24px !important; }
+  main#main-content.hb .hb-four { gap: 44px 20px !important; }
+  main#main-content.hb a.hb-pic img { border-radius: 24px !important; }
+  main#main-content.hb a.hb-pic span.hb-row { padding: 16px 4px 0; }
+  main#main-content.hb a.hb-pic span.hb-go { display: block; }
+  main#main-content.hb a.hb-pic span.hb-name { font-size: 23px !important; }
+  main#main-content.hb .hb-ask .rpp-ask-form { flex-direction: row; align-items: center; border-radius: 999px; padding: 9px 9px 9px 26px; }
+  main#main-content.hb .hb-ask textarea.rpp-ask-input { flex: 1 1 auto !important; width: auto !important; height: 54px !important; padding: 13px 6px !important; font-size: 19px !important; }
+  main#main-content.hb .hb-ask .rpp-ask-form:has(textarea) button.rpp-ask-send { width: auto; align-self: center; }
+  main#main-content.hb .hb-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 36px; }
+  main#main-content.hb .hb-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  main#main-content.hb .hb-two h2.hb-h { font-size: clamp(30px, 3vw, 42px) !important; }
+  main#main-content.hb .hb-two p.hb-p { font-size: 20px !important; }
+  main#main-content.hb a.hb-panel img { border-radius: 28px !important; }
+  main#main-content.hb .hb-nums { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  main#main-content.hb .hb-nums span.hb-fig { height: 70px; font-size: 66px !important; }
+  main#main-content.hb .hb-nums span.hb-fig svg { width: 62px; height: 62px; }
+  main#main-content.hb a.hb-afh { flex-direction: row; justify-content: space-between; text-align: left; border-radius: 30px !important; padding: 42px 56px !important; }
+  main#main-content.hb a.hb-afh span.hb-afh-name { justify-content: flex-start; font-size: 36px !important; }
+}
+@media (min-width: 1000px) {
+  main#main-content.hb .hb-four { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
+@media (prefers-reduced-motion: reduce) { main#main-content.hb * { transition: none !important; } }
+`;
+
+const RPPHomeV4 = () => {
+  const { t } = useTranslation();
+  return (
+    <>
+      <SEOHead title={t("seo.title")} description={t("seo.description")} canonical="https://realpropertyplanning.com" />
+      <HomeTileIntro />
+      <Header />
+      <main id="main-content" className="hb">
+        <style dangerouslySetInnerHTML={{ __html: CSS }} />
+
+        {/* Slogan, state, topics and door. The topics are plain text, not links:
+            the four choices right below are where people tap. */}
+        <DoorHero alt={t("hero.doorAlt")}>
+          <h1 id="rpp-hero-heading" className="hb-h1">
+            <span className="hb-slogan">{t("hero.sloganStart")} <span>{t("hero.sloganAccent")}</span></span>{" "}
+            <span className="hb-topics">
+              <span className="hb-lead">{t("hero.topicsLead")}</span>{" "}
+              <span className="hb-topic">{t("hero.topic1")}<span className="hb-sr">, </span></span>
+              <span className="hb-topic">{t("hero.topic2")}<span className="hb-sr"> and </span></span>
+              <span className="hb-topic">{t("hero.topic3")}</span>
+            </span>
+          </h1>
+        </DoorHero>
+
+        <section id="rpp-start-here" className="hb-band hb-start">
+          <div className="hb-wrap">
+            <h2 className="hb-h">{t("funnel.heading")}</h2>
+            <ul className="hb-four">
+              {TILES.map(({ key, href, img }) => (
+                <li key={key}>
+                  <Link to={href} data-home-tile={key} data-pulse className="hb-pic">
+                    <img
+                      src={img[1]}
+                      srcSet={`${img[0]} 420w, ${img[1]} 640w, ${img[2]} 1160w`}
+                      sizes="(max-width: 999px) 46vw, 280px"
+                      alt={t(`funnel.tiles.${key}.imgAlt`)}
+                      width={1160}
+                      height={793}
+                      loading="eager"
+                      decoding="async"
+                    />
+                    <span className="hb-row">
+                      <span className="hb-name">{t(`funnel.tiles.${key}.title`)}</span>
+                      <span className="hb-go" aria-hidden="true"><RppArrow size={29} /></span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="hb-band hb-ask">
+          <div className="hb-wrap">
+            <AskBox demo accent="#8F1A2B" titleEnd="." />
+            <Link to="/my-plan" className="hb-more">Get a free step-by-step plan <RppArrow /></Link>
+          </div>
+        </section>
+
+        <section className="hb-band hb-guides">
+          <div className="hb-wrap">
+            <div className="hb-top">
+              <h2 className="hb-h">Popular guides.</h2>
+              <Link to="/guides-and-resources" className="hb-more">Browse all guides <RppArrow /></Link>
+            </div>
+            <ul className="hb-four">
+              {GUIDES.map((g) => (
+                <li key={g.href}>
+                  <Link to={g.href} data-pulse className="hb-pic" aria-label={`${g.title} ${g.guide}`}>
+                    <img src={g.sm} srcSet={`${g.sm} 400w, ${g.img} 800w`} sizes="(max-width: 999px) 46vw, 280px" alt="" width={800} height={800} loading="lazy" decoding="async" />
+                    <span className="hb-row"><span className="hb-name">{g.title}</span></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="hb-band">
+          <div className="hb-wrap hb-two">
+            <Link to="/medicare-vs-medicaid" data-pulse className="hb-panel">
+              <h2 className="hb-h">Medicare vs. Medicaid.</h2>
+              <p className="hb-p">What each pays for, who qualifies, and which one covers senior living.</p>
+              <span className="hb-pill">Compare them</span>
+              <img src={mvmPhoto} alt="" width={808} height={444} loading="lazy" decoding="async" />
+            </Link>
+            <Link to="/cost-of-care-calculator" data-pulse className="hb-panel">
+              <h2 className="hb-h">What does care cost?</h2>
+              <p className="hb-p">See typical monthly costs in Washington for six care options.</p>
+              <span className="hb-pill">{t("costOfCare.cta")}</span>
+              <img src={carePhoto800} srcSet={`${carePhoto480} 480w, ${carePhoto800} 800w, ${carePhoto} 1200w`} sizes="(max-width: 760px) 92vw, 580px" alt="" width={1200} height={800} loading="lazy" decoding="async" />
+            </Link>
+          </div>
+        </section>
+
+        {/* The two figures come from their data files, each with a test that
+            fails if the site holds fewer than the homepage claims. */}
+        <section className="hb-band">
+          <div className="hb-wrap">
+            <ul className="hb-nums" aria-label="What the site offers">
+              <li><Link to="/guides-and-resources"><span className="hb-fig">{HOMEPAGE_GUIDE_CLAIM}+</span> <span className="hb-what">free guides</span></Link></li>
+              <li><Link to="/calculators"><span className="hb-fig">{HOMEPAGE_CALCULATOR_CLAIM}+</span> <span className="hb-what">calculators</span></Link></li>
+              <li>
+                <Link to="/newsletter">
+                  <span className="hb-fig" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="M3.5 7l8.5 6 8.5-6" /></svg>
+                  </span>
+                  <span className="hb-what">Free newsletter</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/featured-professionals">
+                  <span className="hb-fig" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="3.6" /><path d="M4.8 20c.8-3.7 3.7-5.8 7.2-5.8s6.4 2.1 7.2 5.8" /></svg>
+                  </span>
+                  <span className="hb-what">Licensed professionals</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="hb-band">
+          <div className="hb-wrap">
+            <Link to="/afh-club" data-pulse className="hb-afh rpp-dark-surface" aria-label="Explore AFH Club, for adult family home owners and buyers">
+              <span>
+                <span className="hb-afh-name"><img src={afhGlyph} alt="" width={200} height={194} loading="lazy" decoding="async" />FH Club</span>
+                <span className="hb-afh-who">For adult family home owners and buyers.</span>
+              </span>
+              <span className="hb-pill">Explore AFH Club</span>
+            </Link>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+};
+
+export default RPPHomeV4;
