@@ -11,7 +11,8 @@
  * Dec 10, 2026 (David: the box looked "very messy and not well laid out"):
  * redrawn to match the site's new look. No navy bar or heavy frame; each person
  * is one tappable row (photo, bold name, plain role, garnet arrow) with thin
- * dividers, the service type leads (larger and bolder than the names, David), and the founder note sits on
+ * dividers, the service type leads (larger and bolder than the names, in the logo's
+ * blue #00295E, sampled from rpp-logo-v30; David), and the founder note sits on
  * David's own row instead of as a loose sentence at the end.
  *
  * A page-scoped style block and "tpx-" classes: index.css restyles classes containing
@@ -28,7 +29,7 @@ const CSS = `
 aside.topic-pros.topic-pros { background: #ffffff; border: 1px solid #e7e5e4; border-radius: 20px; padding: 26px 24px 18px; text-align: left; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; color: #1c1917; }
 aside.topic-pros .tpx-h.tpx-h { font-size: 24px !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.02em; color: #1c1917 !important; margin: 0 0 8px !important; }
 aside.topic-pros .tpx-sub.tpx-sub { font-size: 17px !important; line-height: 1.5 !important; color: #44403c !important; margin: 0 0 18px !important; }
-aside.topic-pros .tpx-cat.tpx-cat { font-size: 21px !important; font-weight: 800 !important; line-height: 1.25 !important; letter-spacing: -0.015em; color: #1c1917 !important; margin: 26px 0 4px !important; }
+aside.topic-pros .tpx-cat.tpx-cat { font-size: 21px !important; font-weight: 800 !important; line-height: 1.25 !important; letter-spacing: -0.015em; color: #00295E !important; margin: 26px 0 4px !important; }
 aside.topic-pros ul.tpx-list { list-style: none; padding: 0; margin: 0; }
 aside.topic-pros ul.tpx-list > li { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #f0eeec; }
 aside.topic-pros ul.tpx-list > li:last-child { border-bottom: 0; }
