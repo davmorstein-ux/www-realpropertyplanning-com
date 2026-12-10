@@ -11,7 +11,7 @@
  * Dec 10, 2026 (David: the box looked "very messy and not well laid out"):
  * redrawn to match the site's new look. No navy bar or heavy frame; each person
  * is one tappable row (photo, bold name, plain role, garnet arrow) with thin
- * dividers, the category names are quiet labels, and the founder note sits on
+ * dividers, the service type leads (larger and bolder than the names, David), and the founder note sits on
  * David's own row instead of as a loose sentence at the end.
  *
  * A page-scoped style block and "tpx-" classes: index.css restyles classes containing
@@ -28,14 +28,14 @@ const CSS = `
 aside.topic-pros.topic-pros { background: #ffffff; border: 1px solid #e7e5e4; border-radius: 20px; padding: 26px 24px 18px; text-align: left; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; color: #1c1917; }
 aside.topic-pros .tpx-h.tpx-h { font-size: 24px !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.02em; color: #1c1917 !important; margin: 0 0 8px !important; }
 aside.topic-pros .tpx-sub.tpx-sub { font-size: 17px !important; line-height: 1.5 !important; color: #44403c !important; margin: 0 0 18px !important; }
-aside.topic-pros .tpx-cat.tpx-cat { font-size: 16px !important; font-weight: 600 !important; color: #57534e !important; margin: 18px 0 2px !important; }
+aside.topic-pros .tpx-cat.tpx-cat { font-size: 21px !important; font-weight: 800 !important; line-height: 1.25 !important; letter-spacing: -0.015em; color: #1c1917 !important; margin: 26px 0 4px !important; }
 aside.topic-pros ul.tpx-list { list-style: none; padding: 0; margin: 0; }
 aside.topic-pros ul.tpx-list > li { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #f0eeec; }
 aside.topic-pros ul.tpx-list > li:last-child { border-bottom: 0; }
 aside.topic-pros a.tpx-row.tpx-row { display: flex !important; align-items: flex-start; gap: 14px; padding: 12px 2px !important; min-height: 72px; text-decoration: none !important; color: inherit !important; }
 aside.topic-pros a.tpx-row img.tpx-photo, aside.topic-pros a.tpx-row span.tpx-photo { width: 52px !important; height: 52px !important; flex: 0 0 52px; border-radius: 50%; object-fit: cover; background: #f0eeec; display: block; margin: 0 !important; }
 aside.topic-pros span.tpx-text { flex: 1 1 auto; min-width: 0; display: block; }
-aside.topic-pros span.tpx-name.tpx-name { display: block; font-size: 18px !important; font-weight: 700 !important; line-height: 1.3 !important; color: #1c1917 !important; }
+aside.topic-pros span.tpx-name.tpx-name { display: block; font-size: 17px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #1c1917 !important; }
 aside.topic-pros span.tpx-role.tpx-role { display: block; font-size: 16px !important; font-weight: 400 !important; line-height: 1.4 !important; color: #44403c !important; margin-top: 2px; }
 aside.topic-pros span.tpx-go { flex: none; margin-top: 13px; width: 26px; height: 26px; color: #8F1A2B; line-height: 0; }
 aside.topic-pros span.tpx-go svg { width: 26px !important; height: 26px !important; vertical-align: 0 !important; }
