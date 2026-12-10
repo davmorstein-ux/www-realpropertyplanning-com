@@ -261,7 +261,7 @@ main,
 @layer base {
   :root {
     /* Premium Estate Advisory Palette */
-    --background: 40 20% 98%;
+    --background: 0 0% 100%;
     --foreground: 220 35% 15%;
 
     --card: 0 0% 100%;
@@ -304,7 +304,7 @@ main,
     --navy-light: 30 6% 28%;
     --ivory: 40 30% 96%;
     --ivory-dark: 40 20% 92%;
-    --cream: 38 40% 96%;
+    --cream: 30 10% 97%;
     --warm-bg: 35 25% 95%;
     --slate: 30 6% 32%;
     --slate-light: 30 5% 48%;
@@ -4015,7 +4015,7 @@ a[href="/cost-of-care-calculator"] h3.coc-heading {
 main .rpp-direct-answer-steps .rpp-direct-answer-step .rpp-direct-answer-step-label {
   color: #1B3A6B !important;
   display: block !important;
-  font-family: Georgia, serif !important;
+  font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important;
   font-size: 32px !important;
   font-weight: 900 !important;
   line-height: 1.12 !important;
@@ -6640,7 +6640,7 @@ html body main :is(h2.rpp-funnel-heading.rpp-funnel-heading.rpp-funnel-heading, 
 html body main a.rpp-coc-card h3.coc-heading.coc-heading, html body main a.rpp-coc-card h3.coc-heading.coc-heading span,
 html body main a.rpp-coc-card h3.rpp-rmv-heading.rpp-rmv-heading, html body main a.rpp-coc-card h3.rpp-rmv-heading.rpp-rmv-heading span,
 html body p.rpp-news-heading.rpp-news-heading {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important;
   font-weight: 600 !important;
   letter-spacing: -0.005em !important;
 }
@@ -6664,7 +6664,7 @@ html body main a.rpp-pr-tile.rpp-pr-tile.rpp-pr-tile {
   }
 }
 html body main a.rpp-pr-tile span.rpp-pr-situation.rpp-pr-situation.rpp-pr-situation {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important;
   font-weight: 600 !important;
   font-size: 23px !important;
   line-height: 1.2 !important;
@@ -6723,7 +6723,7 @@ html body div.rpp-hero-band.rpp-hero-band.rpp-hero-band {
   line-height: 1.2 !important;
 }
 html body div.rpp-hero-band :is(h1, h2).rpp-hero-band-text.rpp-hero-band-text {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important;
   font-weight: 600 !important;
   color: #1c1917 !important;
   font-size: clamp(30px, 3.8vw, 46px) !important;
@@ -6745,7 +6745,7 @@ html body div.rpp-hero-band.rpp-hero-band[style*="rgb(24, 43, 25)"]::after { bac
 /* 2. Headings */
 html body main:not(:has(.rpp-hero-slogan)) :is(h1, h2):not(.rpp-afh-hero-title):not([class*="eyebrow"]),
 html body main:not(:has(.rpp-hero-slogan)) h3.font-serif {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important;
   font-weight: 600 !important;
   letter-spacing: -0.005em;
 }
@@ -6764,7 +6764,7 @@ html body main a.rpp-itile.rpp-itile.rpp-itile {
 html body main a.interior-tile .tile-white__inner,
 html body main a.interior-tile .tile-white__face { background: transparent !important; }
 html body main a.interior-tile.interior-tile::before { display: none !important; }
-html body main.apf a.apf-pick .apf-pick-label.apf-pick-label { font-family: 'Playfair Display', Georgia, serif !important; font-weight: 600 !important; color: #1f1c19 !important; font-size: 20px !important; }
+html body main.apf a.apf-pick .apf-pick-label.apf-pick-label { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-weight: 600 !important; color: #1f1c19 !important; font-size: 20px !important; }
 @media (hover: hover) {
   html body main a.interior-tile.interior-tile:hover,
   html body main.apf a.apf-pick.apf-pick.apf-pick:hover,
@@ -6776,7 +6776,7 @@ html body main.apf a.apf-pick .apf-pick-label.apf-pick-label { font-family: 'Pla
 html body div.rpp-hero-band :is(h1, h2).rpp-hero-band-text.rpp-hero-band-text { word-spacing: normal !important; }
 /* Serif card titles need a little more size and weight than the sans did. */
 html body main a.interior-tile h3.font-serif.font-serif { font-size: clamp(20px, 1.6vw, 23px) !important; color: #1c1917 !important; line-height: 1.25 !important; }
-html body main.apf a.apf-pick .apf-pick-label.apf-pick-label > span:not(.apf-arrow) { font-family: 'Playfair Display', Georgia, serif !important; font-weight: 600 !important; color: #1f1c19 !important; font-size: inherit !important; }
+html body main.apf a.apf-pick .apf-pick-label.apf-pick-label > span:not(.apf-arrow) { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-weight: 600 !important; color: #1f1c19 !important; font-size: inherit !important; }
 
 /* COUNTY PAGE HERO, NEW STYLE (Oct 31, 2026). The 22 county pages
    (CountyPageTemplate.tsx) had a full navy hero; it now matches the cream
@@ -6792,7 +6792,7 @@ html body main section.rpp-county-hero p.rpp-county-eyebrow.rpp-county-eyebrow {
 }
 html body main section.rpp-county-hero h1.rpp-county-h1.rpp-county-h1 {
   color: #1c1917 !important;
-  font-family: 'Playfair Display', Georgia, serif !important;
+  font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important;
   font-weight: 600 !important;
   font-size: clamp(30px, 3.8vw, 46px) !important;
   text-align: center !important;
@@ -6955,3 +6955,27 @@ html body main.apf.apf a.apf-pick.apf-pick.apf-pick.apf-pick--icon { background:
 @media (hover: hover) { html body main.apf.apf a.apf-pick.apf-pick.apf-pick.apf-pick--icon:hover { border-color: #8F1A2B !important; box-shadow: 0 6px 16px rgba(28, 25, 23, .08) !important; } }
 /* The faint logo watermark (body::before) stays off on these pages. */
 body:has(main.apf)::before, html body:has(main.apf) div.min-h-screen::before, html body main.apf section::before, html body main.apf div.bg-cream::before { display: none !important; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PAGE BODIES, B2 STYLE (Dec 10, 2026, David: bring every page up to the new
+   homepage). Supersedes the Oct 31, 2026 "inner pages" serif/cream pass above:
+   - Headings are DM Sans (the Playfair declarations above now name DM Sans);
+     page titles bold with tight letter-spacing.
+   - Page background white; --cream is now a barely-there neutral (#f8f7f6)
+     used only to separate a band from the next.
+   - Title band white, with a short garnet rule under the title.
+   - The faint logo watermark behind sections is off.
+   - Guide tiles and picture tiles: white, thin border, no heavy shadow.
+   AFH Club's own hero and green elements are untouched. No backticks here.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html body main :is(h1, h2):not(.rpp-afh-hero-title):not([class*="eyebrow"]) { font-weight: 700 !important; letter-spacing: -0.02em !important; }
+html body div.rpp-hero-band.rpp-hero-band.rpp-hero-band.rpp-hero-band:not([style*="182B19"]):not([style*="rgb(24, 43, 25)"]) { background: #ffffff !important; border-bottom: 0 !important; }
+html body div.rpp-hero-band :is(h1, h2).rpp-hero-band-text.rpp-hero-band-text.rpp-hero-band-text { font-weight: 700 !important; letter-spacing: -0.025em !important; background: transparent !important; border-bottom: 0 !important; }
+html body div.rpp-hero-band.rpp-hero-band.rpp-hero-band:not([style*="182B19"]):not([style*="rgb(24, 43, 25)"])::after { background: #8F1A2B; }
+.bg-background::before, .bg-cream::before, .bg-secondary::before, .bg-muted::before, .bg-card::before, body::before { display: none !important; }
+html body main a.interior-tile.interior-tile.interior-tile, html body main a.rpp-itile.rpp-itile.rpp-itile.rpp-itile {
+  background: #ffffff !important; outline: 0 !important; border: 1px solid #e7e5e4 !important; border-radius: 18px !important; box-shadow: none !important;
+}
+@media (hover: hover) {
+  html body main a.interior-tile.interior-tile.interior-tile:hover, html body main a.rpp-itile.rpp-itile.rpp-itile.rpp-itile:hover { border-color: #8F1A2B !important; box-shadow: 0 6px 16px rgba(28, 25, 23, .08) !important; transform: translateY(-2px); }
+}

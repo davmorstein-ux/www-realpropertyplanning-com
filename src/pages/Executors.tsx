@@ -194,7 +194,7 @@ const Executors = () => (
                     <div
                       className="key-responsibilities-divider"
                       style={{
-                        fontFamily: "Arial, Helvetica, sans-serif",
+                        fontFamily: "'DM Sans', 'DM Sans Fallback', system-ui, sans-serif",
                         fontSize: 15,
                         fontWeight: 900,
                         letterSpacing: "0.1em",
