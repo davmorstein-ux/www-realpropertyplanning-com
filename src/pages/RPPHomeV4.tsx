@@ -32,9 +32,9 @@ import mvmPhoto from "@/assets/perf/mvm-banner-phone.webp";
 import carePhoto from "@/assets/home/calc-photo-care.webp";
 import carePhoto800 from "@/assets/home/calc-photo-care-800.webp";
 import carePhoto480 from "@/assets/home/calc-photo-care-480.webp";
-import door320 from "@/assets/hero/door-inward-320.webp";
-import door480 from "@/assets/hero/door-inward-480.webp";
-import door720 from "@/assets/hero/door-inward-720.webp";
+import door320 from "@/assets/hero/door-freestanding-320.webp";
+import door480 from "@/assets/hero/door-freestanding-480.webp";
+import door720 from "@/assets/hero/door-freestanding-720.webp";
 import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
 
 /**
@@ -52,6 +52,8 @@ import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
  *  - The door (later the same day): David's own image, a still picture. It opens
  *    INWARD, toward the viewer, as real front doors and the logo's door do. Its
  *    bright red was shifted to the page's garnet and the greens calmed a little.
+ *    Square corners, no floor: the door and its frame stand on the white page.
+ *    Do not round it like the photos (David: rounded frame corners "look odd").
  *    The old swinging door (DoorHero, door-open/ frames) is only used by V3.
  *  - One button colour, garnet. AFH Club stays hunter green.
  *
@@ -108,7 +110,7 @@ main#main-content.hb h1.hb-h1 span.hb-topic { display: block; position: relative
 main#main-content.hb h1.hb-h1 span.hb-topic::before { content: ""; position: absolute; left: 0; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: var(--hb-red); }
 main#main-content.hb h1.hb-h1 span.hb-sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
 main#main-content.hb div.rpp-door-hero picture { position: absolute; right: 0; bottom: 0; display: block; line-height: 0; }
-main#main-content.hb div.rpp-door-hero img.rpp-door-img { display: block !important; position: static !important; width: var(--door-w) !important; height: calc(var(--door-w) * 1.5) !important; max-width: none !important; max-height: none !important; margin: 0 !important; object-fit: cover; border-radius: 16px !important; }
+main#main-content.hb div.rpp-door-hero img.rpp-door-img { display: block !important; position: static !important; width: var(--door-w) !important; height: calc(var(--door-w) * 1.5) !important; max-width: none !important; max-height: none !important; margin: 0 !important; object-fit: contain; border-radius: 0 !important; }
 
 /* FOUR CHOICES, and the guides below: photo, then title. No box. */
 main#main-content.hb section.hb-start { padding: 60px 0 50px !important; }
@@ -183,7 +185,6 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   main#main-content.hb h1.hb-h1 span.hb-slogan { font-size: clamp(76px, 7.8vw, 112px) !important; margin: 0 -200px 24px; }
   main#main-content.hb h1.hb-h1 span.hb-lead { font-size: 20px !important; max-width: none; margin-bottom: 12px; }
   main#main-content.hb h1.hb-h1 span.hb-topic { font-size: 30px !important; padding: 6px 0 6px 26px; }
-  main#main-content.hb div.rpp-door-hero img.rpp-door-img { border-radius: 22px !important; }
   main#main-content.hb section.hb-start { padding: 28px 0 60px !important; }
   main#main-content.hb section.hb-start h2.hb-h { font-size: 38px !important; margin-bottom: 24px !important; }
   main#main-content.hb .hb-four { gap: 44px 20px !important; }
