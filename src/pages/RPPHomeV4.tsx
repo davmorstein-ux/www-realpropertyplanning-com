@@ -32,9 +32,9 @@ import mvmPhoto from "@/assets/perf/mvm-banner-phone.webp";
 import carePhoto from "@/assets/home/calc-photo-care.webp";
 import carePhoto800 from "@/assets/home/calc-photo-care-800.webp";
 import carePhoto480 from "@/assets/home/calc-photo-care-480.webp";
-import door320 from "@/assets/hero/door-walnut-320.webp";
-import door480 from "@/assets/hero/door-walnut-480.webp";
-import door720 from "@/assets/hero/door-walnut-720.webp";
+import door320 from "@/assets/hero/door-navy-320.webp";
+import door480 from "@/assets/hero/door-navy-480.webp";
+import door720 from "@/assets/hero/door-navy-720.webp";
 import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
 
 /**
@@ -55,6 +55,11 @@ import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
  *    Square corners, no floor: the door and its frame stand on the white page.
  *    Walnut-brown trim: white trim vanished into the page, and the honey-oak he
  *    first sent was darkened so it would not compete with the garnet.
+ *    Dec 11, 2026 (David): frame recoloured from walnut to the logo navy
+ *    (#00295C, sampled from rpp-logo-v30) so the door looks less like a typical
+ *    door and echoes the logo's red door in a navy "A". door-navy-*.webp is the
+ *    walnut image with only the frame recoloured; door-walnut-*.webp is kept
+ *    in case he wants it back.
  *    Do not round it like the photos (David: rounded frame corners "look odd").
  *    The old swinging door (DoorHero, door-open/ frames) is only used by V3.
  *  - One button colour, garnet. AFH Club stays hunter green.
