@@ -35,6 +35,7 @@ import carePhoto480 from "@/assets/home/calc-photo-care-480.webp";
 import door320 from "@/assets/hero/door-navy-320.webp";
 import door480 from "@/assets/hero/door-navy-480.webp";
 import door720 from "@/assets/hero/door-navy-720.webp";
+import door960 from "@/assets/hero/door-navy-960.webp";
 import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
 
 /**
@@ -55,11 +56,13 @@ import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
  *    Square corners, no floor: the door and its frame stand on the white page.
  *    Walnut-brown trim: white trim vanished into the page, and the honey-oak he
  *    first sent was darkened so it would not compete with the garnet.
- *    Dec 11, 2026 (David): frame recoloured from walnut to the logo navy
- *    (#00295C, sampled from rpp-logo-v30) so the door looks less like a typical
- *    door and echoes the logo's red door in a navy "A". door-navy-*.webp is the
- *    walnut image with only the frame recoloured; door-walnut-*.webp is kept
- *    in case he wants it back.
+ *    Dec 11, 2026 (David): navy frame so the door looks less like a typical
+ *    door and echoes the logo's red door in a navy "A". Same day he replaced
+ *    the picture with his new render (modern squared trim with a cap). Its blue
+ *    was matched to the logo navy (trim median now 1,41,92 vs logo #00295C) and
+ *    the door's red shifted to the site garnet, as with the walnut version.
+ *    door-navy-*.webp come from a 985x1478 master cut from his 1024x1536 file;
+ *    door-walnut-*.webp are kept in case he wants the walnut frame back.
  *    Do not round it like the photos (David: rounded frame corners "look odd").
  *    The old swinging door (DoorHero, door-open/ frames) is only used by V3.
  *  - One button colour, garnet. AFH Club stays hunter green.
@@ -88,7 +91,7 @@ const GUIDES = [
   { title: "We inherited a house", guide: "What to do with it", href: "/guides/inherited-house-washington", img: popKeys, sm: popKeys400 },
 ];
 
-const DOOR_SET = `${door320} 320w, ${door480} 480w, ${door720} 720w`;
+const DOOR_SET = `${door320} 320w, ${door480} 480w, ${door720} 720w, ${door960} 960w`;
 
 const CSS = `
 main#main-content.hb { background: #ffffff; color: #1c1917; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; --hb-red: #8F1A2B; --hb-red-dark: #741422; overflow-x: clip; }
