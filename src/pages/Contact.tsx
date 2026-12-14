@@ -48,6 +48,11 @@ const Contact = () => {
   });
   const [formLoadedAt] = useState(() => Date.now());
   const [turnstileToken, setTurnstileToken] = useState("");
+  /* Set when Send is pressed before the human check has passed; shows a plain
+     prompt beside the check box (Dec 13, 2026: the button used to be disabled
+     until the check passed, but it still looked fully active, so visitors
+     pressed it, nothing happened, and they left). */
+  const [needsVerify, setNeedsVerify] = useState(false);
   const turnstileContainerRef = useRef<HTMLDivElement>(null);
   const turnstileWidgetIdRef = useRef<string | undefined>(undefined);
 
@@ -65,7 +70,10 @@ const Contact = () => {
       if (!window.turnstile || !turnstileContainerRef.current || turnstileWidgetIdRef.current) return;
       turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
         sitekey: TURNSTILE_SITE_KEY,
-        callback: (token) => setTurnstileToken(token),
+        callback: (token) => {
+          setTurnstileToken(token);
+          setNeedsVerify(false);
+        },
         "expired-callback": () => setTurnstileToken(""),
         "error-callback": () => setTurnstileToken(""),
       });
@@ -110,6 +118,8 @@ const Contact = () => {
     e.preventDefault();
 
     if (!turnstileToken) {
+      setNeedsVerify(true);
+      turnstileContainerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       toast({
         title: t("contactPage.toasts.verificationTitle"),
         description: t("contactPage.toasts.verificationDescription"),
@@ -356,7 +366,7 @@ const Contact = () => {
                       </div>
                       <div className="space-y-2">
                         <Label htmlFor="role">{t("contactPage.form.roleLabel")}</Label>
-                        <Select value={role} onValueChange={setRole} required>
+                        <Select value={role} onValueChange={setRole}>
                           <SelectTrigger id="role" aria-label={t("contactPage.form.roleLabel")}>
                             <SelectValue placeholder={t("contactPage.form.roleSelectPlaceholder")} />
                           </SelectTrigger>
@@ -384,6 +394,14 @@ const Contact = () => {
                     </div>
 
                     <div ref={turnstileContainerRef} />
+                    {needsVerify && (
+                      <p
+                        role="alert"
+                        style={{ color: "#9a1c1c", fontWeight: 700, fontSize: "18px", lineHeight: 1.4 }}
+                      >
+                        {t("contactPage.form.verifyPrompt")}
+                      </p>
+                    )}
 
                     {/* Who receives the message, stated before sending (Sept 27, 2026, after an outside audit). */}
                     <p className="text-sm text-muted-foreground text-center" aria-live="polite">
@@ -401,7 +419,7 @@ const Contact = () => {
 
                     <Button
                       type="submit"
-                      disabled={isSubmitting || !turnstileToken}
+                      disabled={isSubmitting}
                       className="w-full text-lg font-bold py-7"
                     >
                       {isSubmitting ? t("contactPage.form.sendingButton") : t("contactPage.form.sendButton")}
