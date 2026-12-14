@@ -163,6 +163,7 @@ main#main-content.hb a.hb-panel .hb-pill { margin: 24px 0 30px; }
 main#main-content.hb a.hb-panel img { display: block !important; width: 100% !important; height: auto !important; aspect-ratio: 808 / 444; object-fit: cover; border-radius: 22px !important; margin: auto 0 0 !important; max-width: none !important; }
 
 /* WHAT IS HERE */
+main#main-content.hb section.hb-offers h2.hb-h { text-align: center !important; font-size: clamp(23px, 6.9vw, 34px) !important; letter-spacing: -0.035em !important; margin: 0 0 32px !important; }
 main#main-content.hb .hb-nums { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 40px 14px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
 main#main-content.hb .hb-nums > li { margin: 0 !important; padding: 0 !important; list-style: none !important; }
 main#main-content.hb .hb-nums a { display: flex !important; flex-direction: column; align-items: center; text-align: center; min-height: 44px; }
@@ -197,6 +198,7 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   main#main-content.hb h1.hb-h1 span.hb-topic { font-size: 30px !important; padding: 6px 0 6px 26px; }
   main#main-content.hb section.hb-start { padding: 28px 0 60px !important; }
   main#main-content.hb section.hb-start h2.hb-h { font-size: 38px !important; margin-bottom: 24px !important; }
+  main#main-content.hb section.hb-offers h2.hb-h { font-size: 38px !important; margin-bottom: 24px !important; }
   main#main-content.hb .hb-four { gap: 44px 20px !important; }
   main#main-content.hb a.hb-pic img { border-radius: 24px !important; }
   main#main-content.hb a.hb-pic span.hb-row { padding: 16px 4px 0; }
@@ -328,9 +330,12 @@ const RPPHomeV4 = () => {
 
         {/* The two figures come from their data files, each with a test that
             fails if the site holds fewer than the homepage claims. */}
-        <section className="hb-band">
+        <section className="hb-band hb-offers">
           <div className="hb-wrap">
-            <ul className="hb-nums" aria-label="What the site offers">
+            {/* Heading added Dec 14, 2026 (David: the figures had nothing above them
+                saying what they describe). Neutral voice, no "we". */}
+            <h2 className="hb-h" id="hb-offers-h">What you&rsquo;ll find here.</h2>
+            <ul className="hb-nums" aria-labelledby="hb-offers-h">
               <li><Link to="/guides-and-resources"><span className="hb-fig">{HOMEPAGE_GUIDE_CLAIM}+</span> <span className="hb-what">free guides</span></Link></li>
               <li><Link to="/calculators"><span className="hb-fig">{HOMEPAGE_CALCULATOR_CLAIM}+</span> <span className="hb-what">calculators</span></Link></li>
               <li>
