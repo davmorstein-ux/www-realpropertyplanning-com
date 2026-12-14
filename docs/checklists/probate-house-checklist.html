@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--
+  Source of public/probate-house-checklist.pdf (Dec 14, 2026).
+  Render: python3 scripts/render-checklist-pdf.py docs/checklists/probate-house-checklist.html public/probate-house-checklist.pdf
+  Facts checked Dec 14, 2026 against the RCW (leg.wa.gov) and DOR's estate tax table,
+  and match src/pages/probate/ProbateDeadlines.tsx. Change a figure there and here together.
+  Voice: the site never speaks as "we". General information, not legal advice.
+-->
+<title>Probate and the Family House: A Washington Checklist for Executors and Heirs</title>
+<style>
+  @page { size: letter; margin: 0.6in 0.7in 0.65in; }
+  :root { --navy: #1B3A6B; --brick: #B0352A; --ink: #1c1917; --cream: #faf8f4; --line: #d9d3c7; }
+  * { box-sizing: border-box; }
+  body { font-family: "DM Sans", sans-serif; color: var(--ink); font-size: 11.5pt; line-height: 1.42; margin: 0; }
+  .eyebrow { font-size: 8.5pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); margin: 0 0 6px; }
+  h1 { font-size: 22pt; line-height: 1.12; letter-spacing: -.02em; margin: 0 0 8px; }
+  .rule { width: 46px; height: 3px; background: var(--brick); margin: 0 0 12px; }
+  .lead { font-size: 12pt; margin: 0 0 14px; padding-bottom: 14px; border-bottom: 2px solid var(--navy); }
+  .howto { background: var(--cream); border-left: 4px solid var(--navy); border-radius: 4px; padding: 10px 14px; margin: 0 0 18px; font-size: 10.5pt; }
+  .step { display: grid; grid-template-columns: 30px 1fr; gap: 10px; margin: 0 0 16px; break-inside: avoid; }
+  .num { width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; font-size: 11pt; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  h2 { font-size: 14pt; margin: 0 0 3px; letter-spacing: -.01em; }
+  .why { font-size: 10.5pt; margin: 0 0 6px; }
+  .why b { color: var(--navy); }
+  ul.boxes { list-style: none; margin: 0; padding: 0; }
+  ul.boxes li { position: relative; padding-left: 22px; margin: 0 0 5px; font-size: 10.5pt; }
+  ul.boxes li::before { content: ""; position: absolute; left: 0; top: 3px; width: 11px; height: 11px; border: 1.4px solid var(--navy); border-radius: 2px; }
+  .cite { color: #44403c; font-size: 9.5pt; white-space: nowrap; }
+  .note { background: #fbf1ef; border-left: 4px solid var(--brick); border-radius: 4px; padding: 9px 13px; font-size: 10.3pt; margin: 6px 0 0; }
+  .page { break-before: page; }
+  table.fill { width: 100%; border-collapse: collapse; font-size: 10.5pt; margin: 4px 0 12px; }
+  table.fill th { text-align: left; font-weight: 700; padding: 6px 8px; background: var(--cream); border-bottom: 1.5px solid var(--navy); }
+  table.fill td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.fill td.blank { width: 42%; }
+  .lines div { border-bottom: 1px solid var(--line); height: 26px; }
+  .foot { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 9pt; color: #44403c; }
+</style>
+</head>
+<body>
+
+<p class="eyebrow">Real Property Planning · Free probate checklist</p>
+<h1>Probate and the Family House: A Washington Checklist for Executors and Heirs</h1>
+<div class="rule"></div>
+<p class="lead">For the family of someone who has died owning a home in Washington. Work through it in order, and bring it, with the last page filled in, to your first meeting with the estate's attorney.</p>
+
+<div class="howto"><b>How to use it:</b> tick each box as you go. The deadlines here are general Washington rules; the attorney handling the estate will confirm the dates that apply to you. This is general information, not legal advice.</div>
+
+<div class="step"><div class="num">1</div><div>
+  <h2>Protect the house in the first days</h2>
+  <p class="why"><b>Why it matters:</b> an empty house is the estate's biggest asset and its biggest risk until someone has legal authority.</p>
+  <ul class="boxes">
+    <li>Lock it, change or collect the keys, and note who still has one.</li>
+    <li>Call the homeowners insurer: report the death and ask what the policy requires for a vacant house. Many policies limit coverage after a set number of days empty.</li>
+    <li>Keep the heat, power and water on, and arrange regular checks and mail forwarding.</li>
+    <li>Do not sell, give away or divide belongings yet, however well meant.</li>
+  </ul>
+</div></div>
+
+<div class="step"><div class="num">2</div><div>
+  <h2>Find out how the house was owned</h2>
+  <p class="why"><b>Why it matters:</b> the deed, not the will, decides whether the house goes through probate at all.</p>
+  <ul class="boxes">
+    <li>Get a copy of the deed from the county's recorded documents (free online in most counties).</li>
+    <li>In a living trust? The successor trustee handles it, usually without probate.</li>
+    <li>Joint tenancy with right of survivorship? It belongs to the surviving owner.</li>
+    <li>A transfer on death deed? It works only if it was recorded before the death. <span class="cite">RCW 64.80.060</span></li>
+    <li>A married couple with a community property agreement? It may pass to the survivor without probate. <span class="cite">RCW 26.16.120</span></li>
+    <li>In the person's name alone, with none of the above? Plan on probate. The $100,000 small estate affidavit cannot transfer real estate. <span class="cite">RCW 11.62.010</span></li>
+  </ul>
+</div></div>
+
+<div class="step"><div class="num">3</div><div>
+  <h2>Find the will and gather the papers</h2>
+  <p class="why"><b>Why it matters:</b> the will has its own deadline, and the first weeks are usually lost hunting for documents.</p>
+  <ul class="boxes">
+    <li>Whoever holds the original will must deliver it to the superior court, or to the executor named in it, within 30 days of learning of the death; an executor holding it has 40 days. <span class="cite">RCW 11.20.010</span></li>
+    <li>Order several certified death certificates.</li>
+    <li>Collect the deed, latest property tax statement, insurance policy, and mortgage, reverse mortgage or home equity statements.</li>
+    <li>Find HOA documents, utility accounts, and any list of repairs or improvements.</li>
+  </ul>
+</div></div>
+
+<div class="step"><div class="num">4</div><div>
+  <h2>Get legal authority before acting</h2>
+  <p class="why"><b>Why it matters:</b> being named executor in the will does not, by itself, let anyone sell, rent or sign for the house.</p>
+  <ul class="boxes">
+    <li>The superior court must appoint the personal representative and issue letters first.</li>
+    <li>A power of attorney ended at the death; the parent's agent can no longer sign.</li>
+    <li>Ask the attorney about nonintervention powers. Most Washington estates get them, and they let the personal representative sell the house without a court order. <span class="cite">RCW 11.68.090</span></li>
+  </ul>
+</div></div>
+
+<div class="step"><div class="num">5</div><div>
+  <h2>Know the deadlines that follow appointment</h2>
+  <p class="why"><b>Why it matters:</b> these dates set the pace of the whole estate, and a missed one can cost the estate money.</p>
+  <ul class="boxes">
+    <li><b>20 days:</b> notify heirs and beneficiaries of the appointment. <span class="cite">RCW 11.28.237</span></li>
+    <li><b>3 months:</b> prepare the inventory, valuing everything as of the date of death. <span class="cite">RCW 11.44.015</span></li>
+    <li><b>4 months:</b> creditors' deadline after the notice to creditors is first published; without notice, claims can come for up to 24 months. <span class="cite">RCW 11.40.051</span></li>
+    <li><b>4 months:</b> anyone contesting the will must file within four months of it being admitted to probate. <span class="cite">RCW 11.24.010</span></li>
+    <li>DSHS must receive notice too: a copy of the notice to creditors, or a separate notice if no creditor notice is given within 30 days of appointment. <span class="cite">RCW 11.40.020, 11.28.237</span></li>
+  </ul>
+  <p class="note"><b>Medicaid point many families miss:</b> if the person received Medicaid long-term care at 55 or older, or state-funded long-term care at any age, Washington can claim repayment from the estate, including a house passed by transfer on death deed. Raise it with the attorney at the first meeting. <span class="cite">RCW 43.20B.080</span></p>
+</div></div>
+
+<div class="step"><div class="num">6</div><div>
+  <h2>Establish what the house is worth</h2>
+  <p class="why"><b>Why it matters:</b> the date-of-death value is used for the inventory, for estate tax, and usually as the heirs' tax basis when they sell.</p>
+  <ul class="boxes">
+    <li>Get a date-of-death appraisal from a certified appraiser. It can be done months later, looking back to the date of death.</li>
+    <li>A broker's market analysis helps set a list price, but it is not an appraisal.</li>
+    <li>Washington estate tax: for deaths from July 1, 2026 it applies to estates above $3,000,000, at 10 to 20 percent. Ask the attorney whether the estate is near that line.</li>
+  </ul>
+</div></div>
+
+<div class="step"><div class="num">7</div><div>
+  <h2>Decide what happens to the house</h2>
+  <p class="why"><b>Why it matters:</b> every month the estate holds the house costs tax, insurance, utilities and upkeep.</p>
+  <ul class="boxes">
+    <li>Sell, keep, rent, or have one heir buy out the others? Agree on it in writing.</li>
+    <li>List the monthly carrying costs and who is paying them until the estate settles.</li>
+    <li>If heirs disagree, an independent appraisal everyone relies on settles many disputes.</li>
+    <li>A sale with nonintervention powers does not have to wait for the creditor period to end.</li>
+  </ul>
+</div></div>
+
+<div class="foot">Real Property Planning · realpropertyplanning.com · General information about Washington law, not legal, tax or financial advice. Real Property Planning does not refer anyone to attorneys. Statutes cited are the Revised Code of Washington (RCW). Checked December 2026. Full explanations: realpropertyplanning.com/washington-probate-guide</div>
+
+<div class="page"></div>
+<p class="eyebrow">Take this page to the attorney</p>
+<h2 style="font-size:17pt;margin:0 0 4px">The estate at a glance</h2>
+<div class="rule"></div>
+
+<table class="fill">
+  <tr><th>Item</th><th>Write it here</th></tr>
+  <tr><td>Name of the person who died</td><td class="blank"></td></tr>
+  <tr><td>Date of death</td><td class="blank"></td></tr>
+  <tr><td>Property address and county</td><td class="blank"></td></tr>
+  <tr><td>How the deed is titled (step 2)</td><td class="blank"></td></tr>
+  <tr><td>Is there a will? Where is the original?</td><td class="blank"></td></tr>
+  <tr><td>Executor named in the will</td><td class="blank"></td></tr>
+  <tr><td>Mortgage, reverse mortgage or equity line (lender)</td><td class="blank"></td></tr>
+  <tr><td>Did the person receive Medicaid or state-paid long-term care?</td><td class="blank"></td></tr>
+  <tr><td>Heirs and beneficiaries (names, contact)</td><td class="blank"></td></tr>
+</table>
+
+<h2 style="font-size:14pt;margin:0 0 6px">Questions to ask at the first meeting</h2>
+<ul class="boxes">
+  <li>Does this house need probate, or does it pass another way?</li>
+  <li>Will the estate ask for nonintervention powers?</li>
+  <li>Should a notice to creditors be published, and when?</li>
+  <li>Could Medicaid estate recovery or Washington estate tax apply here?</li>
+  <li>What can the family do with the house, and its contents, before letters are issued?</li>
+  <li>What will the estate's legal work likely cost, and how is it billed?</li>
+</ul>
+
+<h2 style="font-size:14pt;margin:16px 0 6px">Key dates (fill in once the personal representative is appointed)</h2>
+<table class="fill">
+  <tr><th>Event</th><th>Date</th></tr>
+  <tr><td>Letters issued (appointment)</td><td class="blank"></td></tr>
+  <tr><td>Heirs notified (within 20 days)</td><td class="blank"></td></tr>
+  <tr><td>Notice to creditors first published</td><td class="blank"></td></tr>
+  <tr><td>Inventory due (3 months after appointment)</td><td class="blank"></td></tr>
+  <tr><td>Creditor period ends (4 months after publication)</td><td class="blank"></td></tr>
+</table>
+
+
+
+</body>
+</html>

@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import { isProbatePath } from "@/data/checklistPdf";
 
 import alcaLogo from "@/assets/senior-advocates-alca-partner-washington.webp";
 /* Oct 27, 2026 (performance): a 212px copy; the badge shows at about 100px. */
@@ -192,9 +193,10 @@ const Footer = () => {
         {showNews && (
           <div className="rpp-footer-news">
             <NewsletterSignup
-              variant={isAFH ? "afhFooter" : "footer"}
+              /* Probate and inherited-property pages offer the probate checklist (Dec 14, 2026). */
+              variant={isAFH ? "afhFooter" : isProbatePath(pathname) ? "probate" : "footer"}
               list={isAFH ? "afh" : "family"}
-              source={`footer:${pathname}`}
+              source={isProbatePath(pathname) && !isAFH ? `footer-probate:${pathname}` : `footer:${pathname}`}
               /* Shorter words on the homepage (Dec 10, 2026); same list, same PDF. */
               {...(isHome
                 ? {

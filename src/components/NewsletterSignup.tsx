@@ -2,10 +2,11 @@
 import { useId, useState, useEffect, useRef } from "react";
 import { trackSignup } from "@/lib/siteTracking";
 import { useLocation } from "react-router-dom";
-import { CHECKLIST_PDF } from "@/data/checklistPdf";
+import { CHECKLIST_PDF, PROBATE_CHECKLIST_PDF } from "@/data/checklistPdf";
 /* First page of the checklist PDF, shown beside the family signup so people
    see the actual thing they get (Oct 31, 2026). Regenerate if the PDF changes. */
 import checklistPage from "@/assets/perf/checklist-page1-300.webp";
+import probateChecklistPage from "@/assets/perf/probate-checklist-page1-300.webp";
 
 /**
  * Newsletter signup.
@@ -61,9 +62,10 @@ const COPY: Record<Variant, { heading: string; body: string; cta: string }> = {
     body: `Get ${CHECKLIST_LINE}. You'll also get occasional plain-English notes on inherited homes, probate, senior moves and the cost of care. Unsubscribe any time.`,
     cta: "Send me the checklist",
   },
+  /* Probate pages hand over the probate checklist, not the family one (Dec 14, 2026). */
   probate: {
-    heading: "Selling an inherited house? Start with the checklist",
-    body: `Get ${CHECKLIST_LINE}. You'll also get occasional Washington notes on probate, inherited homes and timing a sale. Unsubscribe any time.`,
+    heading: "Handling an estate with a house? Start with the checklist",
+    body: "Get the free probate checklist for Washington executors and heirs: protecting the house, how it was owned, the deadlines, and a page to fill in for the attorney. You'll also get occasional Washington notes on probate and inherited homes. Unsubscribe any time.",
     cta: "Send me the checklist",
   },
   senior: {
@@ -166,6 +168,11 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
      hand it over. Pages with their own copy decide for themselves (checklist prop). */
   const checklistDone = checklist ?? (list === "family" && !copyOverride);
   const tag = source || `${variant}:${pathname}`;
+  /* Which PDF this box hands over: the probate one for the probate variant. */
+  const isProbatePdf = variant === "probate";
+  const pdfHref = isProbatePdf ? PROBATE_CHECKLIST_PDF : CHECKLIST_PDF;
+  const pdfCover = isProbatePdf ? probateChecklistPage : checklistPage;
+  const pdfName = isProbatePdf ? "probate checklist" : "7-step checklist";
 
   useEffect(() => {
     if (!wantsTurnstile) return;
@@ -404,8 +411,8 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
             <>
               <p style={{ margin: "0 0 12px", fontWeight: 700 }}>Your checklist is ready.</p>
               <p style={{ margin: "0 0 12px" }}>
-                <a href={CHECKLIST_PDF} target="_blank" rel="noopener" style={{ fontWeight: 700, color: accent, textDecoration: "underline" }}>
-                  Download the 7-step checklist (PDF)
+                <a href={pdfHref} target="_blank" rel="noopener" style={{ fontWeight: 700, color: accent, textDecoration: "underline" }}>
+                  Download the {pdfName} (PDF)
                 </a>
               </p>
               <p style={{ margin: 0 }}>
@@ -425,8 +432,8 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         <form onSubmit={handleSubmit} noValidate>
           {checklistDone ? (
             <div className="rpp-news-intro">
-              <a className="rpp-news-cover" href={CHECKLIST_PDF} target="_blank" rel="noopener" aria-label="Preview the free 7-step checklist (PDF)">
-                <img src={checklistPage} alt="" width={300} height={388} loading="lazy" decoding="async" />
+              <a className="rpp-news-cover" href={pdfHref} target="_blank" rel="noopener" aria-label={`Preview the free ${pdfName} (PDF)`}>
+                <img src={pdfCover} alt="" width={300} height={388} loading="lazy" decoding="async" />
                 <span className="rpp-news-cover-tag" aria-hidden="true">Free PDF</span>
               </a>
               <div>
