@@ -210,7 +210,6 @@ main#main-content.hb .hb-nums li.hb-here svg.hb-env .hb-env-letter { opacity: 1;
 }
 main#main-content.hb .hb-nums span.hb-num { display: inline-block; }
 @keyframes hb-pop { 0% { transform: scale(1); } 40% { transform: scale(1.12) translateY(-3px); } 70% { transform: scale(0.98); } 100% { transform: scale(1); } }
-main#main-content.hb .hb-nums li.hb-here span.hb-num { animation: hb-pop 0.55s ease 0.8s 1 both; }
 main#main-content.hb svg.hb-pro { overflow: visible; }
 main#main-content.hb svg.hb-pro .hb-wave { opacity: 0; transform-box: view-box; transform-origin: 17.2px 15.6px; transform: rotate(75deg); transition: transform 0.3s ease, opacity 0.2s ease; }
 @keyframes hb-wave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-22deg); } 75% { transform: rotate(14deg); } }
@@ -314,9 +313,10 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
 /* "What you'll find here" pointer (Dec 15, 2026, David's idea): a navy arrow, the
    same shape as the Get Connected arrow, rests on the first figure. When the
    row comes into view it glides to each figure in turn (0.9 s move, 0.8 s
-   pause; shortened Dec 16, 2026 at David's request). Dec 16: the two numbers count
-   up from 0 as the row comes into view (the page's HTML keeps the real figures);
-   each number pops when the pointer lands, the envelope opens, the person waves and stays on the last. Decoration only: hidden from screen readers,
+   pause; shortened Dec 16, 2026 at David's request). Dec 16: the guides count up
+   from 0 as the row comes into view (the page's HTML keeps the real figures);
+   the calculators count when the pointer lands, the envelope opens, the person waves
+   (each only when the pointer reaches it); on laptops a hovered number pops and stays on the last. Decoration only: hidden from screen readers,
    never takes clicks, and absent for people who ask for reduced motion. */
 const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> }) => {
   const ptr = useRef<HTMLSpanElement>(null);
@@ -337,19 +337,22 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
     el.style.transition = "none";
     place(0);
     el.style.opacity = "1";
-    const countUp = () => {
-      list.querySelectorAll<HTMLElement>("span.hb-count").forEach((c) => {
-        const to = Number(c.dataset.to) || 0; const t0 = performance.now(), dur = 1100;
-        const tick = (now: number) => { const k = Math.min(1, (now - t0) / dur); c.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(tick); };
-        requestAnimationFrame(tick);
-      });
+    /* Count a figure up from 0. The guides count as the row comes into view (the
+       pointer starts there); the calculators wait at 0 until the pointer lands. */
+    const counters = Array.from(list.querySelectorAll<HTMLElement>("span.hb-count"));
+    const countUp = (c: HTMLElement | undefined) => {
+      if (!c) return;
+      const to = Number(c.dataset.to) || 0; const t0 = performance.now(), dur = 1000;
+      const tick = (now: number) => { const k = Math.min(1, (now - t0) / dur); c.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
     };
     const run = () => {
       if (started) return; started = true;
-      countUp();
+      counters.slice(1).forEach((c) => { c.textContent = "0"; });
+      countUp(counters[0]);
       el.style.transition = "transform 0.9s cubic-bezier(0.45, 0, 0.25, 1)";
       const step = (i: number, wait: number) => {
-        timers.push(window.setTimeout(() => { idx = i; place(i); if (i < 3) step(i + 1, 900 + 800); }, wait));
+        timers.push(window.setTimeout(() => { idx = i; place(i); if (i === 1) timers.push(window.setTimeout(() => countUp(counters[1]), 850)); if (i < 3) step(i + 1, 900 + 800); }, wait));
       };
       step(1, 800);
     };
