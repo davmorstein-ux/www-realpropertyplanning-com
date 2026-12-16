@@ -285,8 +285,8 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
 
 /* "What you'll find here" pointer (Dec 15, 2026, David's idea): a navy arrow, the
    same shape as the Get Connected arrow, rests on the first figure. When the
-   row comes into view it glides to each figure in turn (1.2 s move, 1.5 s
-   pause) and stays on the last. Decoration only: hidden from screen readers,
+   row comes into view it glides to each figure in turn (0.9 s move, 0.8 s
+   pause; shortened Dec 16, 2026 at David's request) and stays on the last. Decoration only: hidden from screen readers,
    never takes clicks, and absent for people who ask for reduced motion. */
 const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> }) => {
   const ptr = useRef<HTMLSpanElement>(null);
@@ -308,11 +308,11 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
     el.style.opacity = "1";
     const run = () => {
       if (started) return; started = true;
-      el.style.transition = "transform 1.2s cubic-bezier(0.45, 0, 0.25, 1)";
+      el.style.transition = "transform 0.9s cubic-bezier(0.45, 0, 0.25, 1)";
       const step = (i: number, wait: number) => {
-        timers.push(window.setTimeout(() => { idx = i; place(i); if (i < 3) step(i + 1, 1200 + 1500); }, wait));
+        timers.push(window.setTimeout(() => { idx = i; place(i); if (i < 3) step(i + 1, 900 + 800); }, wait));
       };
-      step(1, 1500);
+      step(1, 800);
     };
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { run(); io.disconnect(); } }, { threshold: 0.6 });
     io.observe(list);
