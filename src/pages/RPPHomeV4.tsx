@@ -136,7 +136,7 @@ main#main-content.hb h1.hb-h1 span.hb-lead { display: inline-block; text-transfo
 main#main-content.hb h1.hb-h1 span.hb-topic { display: block; position: relative; padding: 7px 0; white-space: nowrap; font-size: clamp(22px, 6.4vw, 27px) !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; color: #3d3d3d !important; }
 main#main-content.hb h1.hb-h1 span.hb-sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
 main#main-content.hb div.rpp-door-hero picture { position: relative; display: block; line-height: 0; margin: 26px 0 0; }
-main#main-content.hb div.rpp-door-hero picture::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, #ffffff 0%, rgba(255,255,255,0.6) 6%, rgba(255,255,255,0) 16%); }
+main#main-content.hb div.rpp-door-hero picture::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(255,255,255,1.000) 0.0%, rgba(255,255,255,0.969) 3.3%, rgba(255,255,255,0.884) 6.7%, rgba(255,255,255,0.762) 10.0%, rgba(255,255,255,0.619) 13.3%, rgba(255,255,255,0.470) 16.7%, rgba(255,255,255,0.330) 20.0%, rgba(255,255,255,0.209) 23.3%, rgba(255,255,255,0.115) 26.7%, rgba(255,255,255,0.051) 30.0%, rgba(255,255,255,0.016) 33.3%, rgba(255,255,255,0.002) 36.7%, rgba(255,255,255,0.000) 40.0%); }
 main#main-content.hb div.rpp-door-hero img.rpp-door-img { display: block !important; position: static !important; width: 100% !important; height: auto !important; aspect-ratio: 1200 / 1000; max-width: none !important; max-height: none !important; margin: 0 !important; object-fit: cover; object-position: 50% 40%; border-radius: 0 !important; }
 
 /* FOUR CHOICES, and the guides below: photo, then title. No box. */
@@ -268,15 +268,17 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   main#main-content.hb div.rpp-door-hero picture { position: absolute; z-index: 1; top: 0; right: 0; bottom: 0; width: 58%; margin: 0; }
   main#main-content.hb div.rpp-door-hero picture::after { background:
     linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.93) 5%, rgba(255,255,255,0.72) 11%, rgba(255,255,255,0.4) 18%, rgba(255,255,255,0.14) 25%, rgba(255,255,255,0) 31%),
-    linear-gradient(0deg, #ffffff 0%, rgba(255,255,255,0.55) 5%, rgba(255,255,255,0) 12%); }
+    linear-gradient(0deg, rgba(255,255,255,1.000) 0.0%, rgba(255,255,255,0.969) 3.0%, rgba(255,255,255,0.884) 6.0%, rgba(255,255,255,0.762) 9.0%, rgba(255,255,255,0.619) 12.0%, rgba(255,255,255,0.470) 15.0%, rgba(255,255,255,0.330) 18.0%, rgba(255,255,255,0.209) 21.0%, rgba(255,255,255,0.115) 24.0%, rgba(255,255,255,0.051) 27.0%, rgba(255,255,255,0.016) 30.0%, rgba(255,255,255,0.002) 33.0%, rgba(255,255,255,0.000) 36.0%); }
   main#main-content.hb div.rpp-door-hero img.rpp-door-img { width: 100% !important; height: 100% !important; aspect-ratio: auto; object-position: 60% 30%; }
 }
+/* Dec 15, 2026 (David): the bottom fade is longer and eased so the photo melts into
+   the page instead of ending in a white band. */
 /* Wider than the hero column: its right edge would show as a hard line, so it fades too. */
 @media (min-width: 1280px) {
   main#main-content.hb div.rpp-door-hero picture::after { background:
     linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.93) 5%, rgba(255,255,255,0.72) 11%, rgba(255,255,255,0.4) 18%, rgba(255,255,255,0.14) 25%, rgba(255,255,255,0) 31%),
     linear-gradient(270deg, #ffffff 0%, rgba(255,255,255,0.6) 3%, rgba(255,255,255,0) 9%),
-    linear-gradient(0deg, #ffffff 0%, rgba(255,255,255,0.55) 5%, rgba(255,255,255,0) 12%); }
+    linear-gradient(0deg, rgba(255,255,255,1.000) 0.0%, rgba(255,255,255,0.969) 3.0%, rgba(255,255,255,0.884) 6.0%, rgba(255,255,255,0.762) 9.0%, rgba(255,255,255,0.619) 12.0%, rgba(255,255,255,0.470) 15.0%, rgba(255,255,255,0.330) 18.0%, rgba(255,255,255,0.209) 21.0%, rgba(255,255,255,0.115) 24.0%, rgba(255,255,255,0.051) 27.0%, rgba(255,255,255,0.016) 30.0%, rgba(255,255,255,0.002) 33.0%, rgba(255,255,255,0.000) 36.0%); }
 }
 @media (prefers-reduced-motion: reduce) { main#main-content.hb * { transition: none !important; } }
 `;
