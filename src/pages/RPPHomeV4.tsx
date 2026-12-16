@@ -208,6 +208,20 @@ main#main-content.hb .hb-nums li.hb-here svg.hb-env .hb-env-letter { opacity: 1;
 @media (prefers-reduced-motion: reduce) {
   main#main-content.hb svg.hb-env .hb-env-flap, main#main-content.hb svg.hb-env .hb-env-letter { transition: none !important; }
 }
+main#main-content.hb .hb-nums span.hb-num { display: inline-block; }
+@keyframes hb-pop { 0% { transform: scale(1); } 40% { transform: scale(1.12) translateY(-3px); } 70% { transform: scale(0.98); } 100% { transform: scale(1); } }
+main#main-content.hb .hb-nums li.hb-here span.hb-num { animation: hb-pop 0.55s ease 0.8s 1 both; }
+main#main-content.hb svg.hb-pro { overflow: visible; }
+main#main-content.hb svg.hb-pro .hb-wave { opacity: 0; transform-box: view-box; transform-origin: 17.2px 15.6px; transform: rotate(75deg); transition: transform 0.3s ease, opacity 0.2s ease; }
+@keyframes hb-wave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-22deg); } 75% { transform: rotate(14deg); } }
+main#main-content.hb .hb-nums li.hb-here svg.hb-pro .hb-wave { opacity: 1; transform: rotate(0deg); transition-delay: 0.8s; animation: hb-wave 0.6s ease-in-out 1.15s 2; }
+@media (hover: hover) {
+  main#main-content.hb .hb-nums a:hover span.hb-num { animation: hb-pop 0.55s ease 0s 1 both; }
+  main#main-content.hb .hb-nums a:hover svg.hb-pro .hb-wave { opacity: 1; transform: rotate(0deg); transition-delay: 0s; animation: hb-wave 0.6s ease-in-out 0.3s 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  main#main-content.hb .hb-nums span.hb-num, main#main-content.hb svg.hb-pro .hb-wave { animation: none !important; transition: none !important; }
+}
 main#main-content.hb span.hb-pointer svg { display: block; width: 30px; height: 30px; fill: currentColor; stroke: #ffffff; stroke-width: 1.4; stroke-linejoin: round; transform: rotate(-90deg); }
 main#main-content.hb .hb-nums a { display: flex !important; flex-direction: column; align-items: center; text-align: center; min-height: 44px; }
 main#main-content.hb .hb-nums span.hb-fig { display: flex; align-items: center; justify-content: center; height: 58px; font-size: 54px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: -0.04em !important; color: var(--hb-red) !important; }
@@ -300,7 +314,9 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
 /* "What you'll find here" pointer (Dec 15, 2026, David's idea): a navy arrow, the
    same shape as the Get Connected arrow, rests on the first figure. When the
    row comes into view it glides to each figure in turn (0.9 s move, 0.8 s
-   pause; shortened Dec 16, 2026 at David's request) and stays on the last. Decoration only: hidden from screen readers,
+   pause; shortened Dec 16, 2026 at David's request). Dec 16: the two numbers count
+   up from 0 as the row comes into view (the page's HTML keeps the real figures);
+   each number pops when the pointer lands, the envelope opens, the person waves and stays on the last. Decoration only: hidden from screen readers,
    never takes clicks, and absent for people who ask for reduced motion. */
 const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> }) => {
   const ptr = useRef<HTMLSpanElement>(null);
@@ -321,8 +337,16 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
     el.style.transition = "none";
     place(0);
     el.style.opacity = "1";
+    const countUp = () => {
+      list.querySelectorAll<HTMLElement>("span.hb-count").forEach((c) => {
+        const to = Number(c.dataset.to) || 0; const t0 = performance.now(), dur = 1100;
+        const tick = (now: number) => { const k = Math.min(1, (now - t0) / dur); c.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+      });
+    };
     const run = () => {
       if (started) return; started = true;
+      countUp();
       el.style.transition = "transform 0.9s cubic-bezier(0.45, 0, 0.25, 1)";
       const step = (i: number, wait: number) => {
         timers.push(window.setTimeout(() => { idx = i; place(i); if (i < 3) step(i + 1, 900 + 800); }, wait));
@@ -461,8 +485,8 @@ const RPPHomeV4 = () => {
                 saying what they describe). Neutral voice, no "we". */}
             <h2 className="hb-h" id="hb-offers-h">What you&rsquo;ll find here.</h2>
             <ul className="hb-nums" aria-labelledby="hb-offers-h" ref={offersRef}>
-              <li><Link to="/guides-and-resources"><span className="hb-fig">{HOMEPAGE_GUIDE_CLAIM}+</span> <span className="hb-what">free guides</span></Link></li>
-              <li><Link to="/calculators"><span className="hb-fig">{HOMEPAGE_CALCULATOR_CLAIM}+</span> <span className="hb-what">calculators</span></Link></li>
+              <li><Link to="/guides-and-resources"><span className="hb-fig hb-num"><span className="hb-count" data-to={HOMEPAGE_GUIDE_CLAIM}>{HOMEPAGE_GUIDE_CLAIM}</span>+</span> <span className="hb-what">free guides</span></Link></li>
+              <li><Link to="/calculators"><span className="hb-fig hb-num"><span className="hb-count" data-to={HOMEPAGE_CALCULATOR_CLAIM}>{HOMEPAGE_CALCULATOR_CLAIM}</span>+</span> <span className="hb-what">calculators</span></Link></li>
               <li>
                 <Link to="/newsletter">
                   <span className="hb-fig" aria-hidden="true">
@@ -474,7 +498,7 @@ const RPPHomeV4 = () => {
               <li>
                 <Link to="/featured-professionals">
                   <span className="hb-fig" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="3.6" /><path d="M4.8 20c.8-3.7 3.7-5.8 7.2-5.8s6.4 2.1 7.2 5.8" /></svg>
+                    <svg className="hb-pro" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="3.6" /><path d="M4.8 20c.8-3.7 3.7-5.8 7.2-5.8s6.4 2.1 7.2 5.8" /><g className="hb-wave"><path d="M17.2 15.6 20.3 10.9" /><circle cx="20.9" cy="9.9" r="1.15" /></g></svg>
                   </span>
                   <span className="hb-what">Licensed professionals</span>
                 </Link>
