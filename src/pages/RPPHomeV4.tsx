@@ -200,7 +200,9 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   main#main-content.hb .hb-pill:hover, main#main-content.hb a.hb-panel:hover .hb-pill, main#main-content.hb .hb-ask button.rpp-ask-send:hover { background: var(--hb-red-dark) !important; }
   main#main-content.hb a.hb-afh:hover span.hb-pill { background: #e7f0ed !important; }
   main#main-content.hb a.hb-pic img { transition: opacity 0.18s ease; }
-  main#main-content.hb a.hb-pic:hover img { opacity: 0.92; }
+  /* !important: index.css has img { opacity: revert !important }, which had silently
+     cancelled this dimming since Dec 10. */
+  main#main-content.hb a.hb-pic:hover img { opacity: 0.86 !important; }
   main#main-content.hb .hb-guides a.hb-pic:hover span.hb-glyph, main#main-content.hb a.hb-panel:hover { border-color: var(--hb-red) !important; }
   main#main-content.hb a.hb-pic:hover span.hb-name, main#main-content.hb .hb-nums a:hover span.hb-what { color: var(--hb-red) !important; }
 }
