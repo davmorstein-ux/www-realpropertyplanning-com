@@ -73,7 +73,8 @@ import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
  *    visible faces, no cane, a setting that could pass for Washington and a pale
  *    sky. The sky was whitened in the image files (hair edges kept) so the photo
  *    rises out of the white page; laptops fade its left and bottom edges into the
- *    page. Headline: "Life," in Kaushan Script, garnet, larger and tilted; then
+ *    page. Headline: "Life" in Kaushan Script, garnet, larger and tilted (its comma is
+ *    hidden from view but kept for screen readers and search); then
  *    "continued." in bold charcoal #3d3d3d. The lead is a small charcoal capitals
  *    label with a thin black rule ("WASHINGTON STATE GUIDANCE ON", no colon), and
  *    the three topics have small garnet house shapes as bullets (flat, not 3D;
@@ -130,7 +131,7 @@ main#main-content.hb div.rpp-door-hero { position: relative; background: #ffffff
 main#main-content.hb div.rpp-door-hero div.rpp-door-inner { display: block !important; position: relative; z-index: 2; width: min(480px, calc(100% - 40px)) !important; max-width: none !important; margin: 0 auto !important; padding: 0 !important; }
 main#main-content.hb h1.hb-h1 { margin: 0 !important; padding: 0 !important; text-align: left !important; font-size: 23px !important; line-height: 1.2 !important; color: #1c1917 !important; max-width: none !important; }
 main#main-content.hb h1.hb-h1 span.hb-slogan { display: block; white-space: nowrap; font-size: clamp(36px, 10.6vw, 52px) !important; font-weight: 700 !important; line-height: 1.1 !important; letter-spacing: -0.045em !important; color: #3d3d3d !important; margin: 0; padding: 0.12em 0 0 0.17em; }
-main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-life { display: inline-block; font-family: 'Kaushan Script', 'DM Sans', 'DM Sans Fallback', cursive !important; font-size: 1.62em !important; font-weight: 400 !important; letter-spacing: 0 !important; line-height: 1 !important; color: var(--hb-red) !important; margin-right: -0.06em; transform: rotate(-7deg); transform-origin: left bottom; }
+main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-life { display: inline-block; font-family: 'Kaushan Script', 'DM Sans', 'DM Sans Fallback', cursive !important; font-size: 1.62em !important; font-weight: 400 !important; letter-spacing: 0 !important; line-height: 1 !important; color: var(--hb-red) !important; margin-right: 0.04em; transform: rotate(-7deg); transform-origin: left bottom; }
 main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-cont { font-size: inherit !important; font-weight: inherit !important; letter-spacing: inherit !important; line-height: inherit !important; color: #3d3d3d !important; }
 main#main-content.hb h1.hb-h1 span.hb-topics { display: block; margin: 40px 0 0; }
 main#main-content.hb h1.hb-h1 span.hb-lead { display: inline-block; text-transform: uppercase; font-size: 15px !important; font-weight: 700 !important; line-height: 1.3 !important; letter-spacing: 0.16em !important; color: #3d3d3d !important; padding: 0 0 10px; margin: 0 0 12px; border-bottom: 1px solid #1c1917; white-space: nowrap; }
@@ -258,6 +259,12 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
 
 const RPPHomeV4 = () => {
   const { t } = useTranslation();
+  /* Dec 15, 2026 (David): no comma drawn after the script "Life" (it looked
+     cluttered; the change of font, colour and tilt already makes the pause).
+     The comma stays in the heading text for screen readers and search. */
+  const sloganStart = t("hero.sloganStart");
+  const lifeComma = /,\s*$/.test(sloganStart);
+  const lifeWord = sloganStart.replace(/,\s*$/, "");
   return (
     <>
       <SEOHead title={t("seo.title")} description={t("seo.description")} canonical="https://realpropertyplanning.com" />
@@ -274,7 +281,7 @@ const RPPHomeV4 = () => {
         <div className="rpp-door-hero" data-door="open">
           <div className="rpp-door-inner">
           <h1 id="rpp-hero-heading" className="hb-h1">
-            <span className="hb-slogan"><span className="hb-life">{t("hero.sloganStart")}</span> <span className="hb-cont">{t("hero.sloganAccent")}</span></span>{" "}
+            <span className="hb-slogan"><span className="hb-life">{lifeWord}{lifeComma && <span className="hb-sr">,</span>}</span> <span className="hb-cont">{t("hero.sloganAccent")}</span></span>{" "}
             <span className="hb-topics">
               <span className="hb-lead">{t("hero.topicsLead")}</span>{" "}
               <span className="hb-topic">{t("hero.topic1")}<span className="hb-sr">, </span></span>
