@@ -254,7 +254,10 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
 }
 @media (min-width: 1000px) {
   main#main-content.hb .hb-four { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
-  main#main-content.hb div.rpp-door-hero { padding: 0 !important; min-height: clamp(540px, 44vw, 660px); display: flex; align-items: center; }
+  /* Dec 15, 2026 (David): on wide screens the photo ran to the window's edge while
+     everything below sits in the 1180px column, so the page looked pushed left.
+     The hero now shares that column (a little wider), centred. */
+  main#main-content.hb div.rpp-door-hero { padding: 0 !important; min-height: clamp(540px, 44vw, 660px); display: flex; align-items: center; max-width: 1240px; margin: 0 auto !important; }
   main#main-content.hb div.rpp-door-hero div.rpp-door-inner { width: min(1180px, calc(100% - 40px)) !important; padding: 40px 0 56px !important; }
   main#main-content.hb h1.hb-h1 { max-width: 44% !important; }
   main#main-content.hb h1.hb-h1 span.hb-slogan { font-size: clamp(54px, 4.9vw, 70px) !important; }
@@ -264,6 +267,13 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
     linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.93) 5%, rgba(255,255,255,0.72) 11%, rgba(255,255,255,0.4) 18%, rgba(255,255,255,0.14) 25%, rgba(255,255,255,0) 31%),
     linear-gradient(0deg, #ffffff 0%, rgba(255,255,255,0.55) 5%, rgba(255,255,255,0) 12%); }
   main#main-content.hb div.rpp-door-hero img.rpp-door-img { width: 100% !important; height: 100% !important; aspect-ratio: auto; object-position: 60% 30%; }
+}
+/* Wider than the hero column: its right edge would show as a hard line, so it fades too. */
+@media (min-width: 1280px) {
+  main#main-content.hb div.rpp-door-hero picture::after { background:
+    linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.93) 5%, rgba(255,255,255,0.72) 11%, rgba(255,255,255,0.4) 18%, rgba(255,255,255,0.14) 25%, rgba(255,255,255,0) 31%),
+    linear-gradient(270deg, #ffffff 0%, rgba(255,255,255,0.6) 3%, rgba(255,255,255,0) 9%),
+    linear-gradient(0deg, #ffffff 0%, rgba(255,255,255,0.55) 5%, rgba(255,255,255,0) 12%); }
 }
 @media (prefers-reduced-motion: reduce) { main#main-content.hb * { transition: none !important; } }
 `;
