@@ -6,6 +6,7 @@ import SEOHead from "@/components/SEOHead";
 import AskBox from "@/components/AskBox";
 import HomeTileIntro from "@/components/HomeTileIntro";
 import RppArrow from "@/components/RppArrow";
+import { Calculator, ClipboardCheck, HandHeart, KeyRound, Scale, Stethoscope } from "lucide-react";
 import { HOMEPAGE_CALCULATOR_CLAIM } from "@/data/calculatorIndex";
 import { HOMEPAGE_GUIDE_CLAIM } from "@/data/guideLibrary";
 import tileHelping from "@/assets/tiles/tile-helping-loved-one-v3.webp";
@@ -20,18 +21,6 @@ import tilePlanningXs from "@/assets/tiles/tile-planning-ahead-v4-420.webp";
 import tilePro from "@/assets/tiles/tile-find-professionals-v5.webp";
 import tileProSm from "@/assets/tiles/tile-find-professionals-v5-640.webp";
 import tileProXs from "@/assets/tiles/tile-find-professionals-v5-420.webp";
-import popClipboard from "@/assets/perf/popular-clipboard-v3.webp";
-import popClipboard400 from "@/assets/perf/popular-clipboard-v3-400.webp";
-import popScale from "@/assets/perf/popular-scale-v3.webp";
-import popScale400 from "@/assets/perf/popular-scale-v3-400.webp";
-import popHouse from "@/assets/perf/popular-house-v3.webp";
-import popHouse400 from "@/assets/perf/popular-house-v3-400.webp";
-import popKeys from "@/assets/perf/popular-keys-v3.webp";
-import popKeys400 from "@/assets/perf/popular-keys-v3-400.webp";
-import mvmPhoto from "@/assets/perf/mvm-banner-phone.webp";
-import carePhoto from "@/assets/home/calc-photo-care.webp";
-import carePhoto800 from "@/assets/home/calc-photo-care-800.webp";
-import carePhoto480 from "@/assets/home/calc-photo-care-480.webp";
 import field1200 from "@/assets/hero/hero-field-1200.webp";
 import field1800 from "@/assets/hero/hero-field-1800.webp";
 import field2400 from "@/assets/hero/hero-field-2400.webp";
@@ -98,11 +87,16 @@ const TILES = [
   { key: "needProfessional", href: "/building-your-professional-team", img: [tileProXs, tileProSm, tilePro] },
 ] as const;
 
+/* Dec 15, 2026 (David): garnet line art instead of the AI-generated object photos
+   (outside feedback: they looked AI-made, and the Medicare/Medicaid picture showed
+   made-up benefit cards). Same icon set as the journey hubs (lucide-react). White
+   with a thin outline: no tinted boxes on this page. Photos are for people (hero,
+   four choices); line art is for topics and tools. */
 const GUIDES = [
-  { title: "I’m the executor. Where do I start?", guide: "Executor's 10-step checklist", href: "/resources/washington-executors-10-step-checklist", img: popClipboard, sm: popClipboard400 },
-  { title: "The house has to go through probate", guide: "How probate sales work", href: "/guides/how-probate-real-estate-works", img: popScale, sm: popScale400 },
-  { title: "Mom or Dad needs more care", guide: "Senior housing & care options", href: "/understanding-housing-care-options", img: popHouse, sm: popHouse400 },
-  { title: "We inherited a house", guide: "What to do with it", href: "/guides/inherited-house-washington", img: popKeys, sm: popKeys400 },
+  { title: "I’m the executor. Where do I start?", guide: "Executor's 10-step checklist", href: "/resources/washington-executors-10-step-checklist", Icon: ClipboardCheck },
+  { title: "The house has to go through probate", guide: "How probate sales work", href: "/guides/how-probate-real-estate-works", Icon: Scale },
+  { title: "Mom or Dad needs more care", guide: "Senior housing & care options", href: "/understanding-housing-care-options", Icon: HandHeart },
+  { title: "We inherited a house", guide: "What to do with it", href: "/guides/inherited-house-washington", Icon: KeyRound },
 ];
 
 const FIELD_SET = `${field1200} 1200w, ${field1800} 1800w, ${field2400} 2400w`;
@@ -149,7 +143,8 @@ main#main-content.hb .hb-four > li { margin: 0 !important; padding: 0 !important
 main#main-content.hb a.hb-pic { display: block !important; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; height: 100%; }
 main#main-content.hb a.hb-pic img { display: block !important; width: 100% !important; height: auto !important; max-width: none !important; margin: 0 !important; border-radius: 18px !important; object-fit: cover; background: #efeeec; }
 main#main-content.hb .hb-start a.hb-pic img { aspect-ratio: 1160 / 793; }
-main#main-content.hb .hb-guides a.hb-pic img { aspect-ratio: 1; }
+main#main-content.hb .hb-guides span.hb-glyph { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; background: #ffffff; border: 1px solid #d6d3d1; border-radius: 18px; color: var(--hb-red); transition: border-color 0.15s ease; }
+main#main-content.hb .hb-guides span.hb-glyph svg { width: 40%; height: 40%; max-width: 72px; max-height: 72px; flex: none; }
 main#main-content.hb a.hb-pic span.hb-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 13px 2px 0; }
 main#main-content.hb a.hb-pic span.hb-name { font-size: clamp(18px, 5.1vw, 22px) !important; font-weight: 700 !important; line-height: 1.18 !important; letter-spacing: -0.015em !important; color: #1c1917 !important; text-wrap: balance; }
 /* Ring arrows on laptops only: on phones they were clutter (David saw both). */
@@ -176,10 +171,11 @@ main#main-content.hb .hb-top { margin: 0 0 26px; }
 main#main-content.hb .hb-top a.hb-more { margin-top: 8px; }
 
 /* TWO PANELS */
-main#main-content.hb .hb-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 84px; }
-main#main-content.hb a.hb-panel { display: flex !important; flex-direction: column; align-items: center; text-align: center; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
-main#main-content.hb a.hb-panel .hb-pill { margin: 24px 0 30px; }
-main#main-content.hb a.hb-panel img { display: block !important; width: 100% !important; height: auto !important; aspect-ratio: 808 / 444; object-fit: cover; border-radius: 22px !important; margin: auto 0 0 !important; max-width: none !important; }
+main#main-content.hb .hb-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+main#main-content.hb a.hb-panel { display: flex !important; flex-direction: column; align-items: center; text-align: center; background: #ffffff !important; border: 1px solid #d6d3d1 !important; border-radius: 24px !important; box-shadow: none !important; padding: 38px 22px 40px !important; transition: border-color 0.15s ease; }
+main#main-content.hb a.hb-panel span.hb-badge { display: flex; align-items: center; justify-content: center; width: 84px; height: 84px; border-radius: 50%; border: 1.5px solid rgba(143, 26, 43, 0.2); color: var(--hb-red); margin: 0 0 22px; }
+main#main-content.hb a.hb-panel span.hb-badge svg { width: 44px; height: 44px; flex: none; }
+main#main-content.hb a.hb-panel .hb-pill { margin: 24px 0 0; }
 
 /* WHAT IS HERE */
 main#main-content.hb section.hb-offers h2.hb-h { text-align: center !important; font-size: clamp(23px, 6.9vw, 34px) !important; letter-spacing: -0.035em !important; margin: 0 0 32px !important; }
@@ -201,7 +197,8 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   main#main-content.hb .hb-pill:hover, main#main-content.hb a.hb-panel:hover .hb-pill, main#main-content.hb .hb-ask button.rpp-ask-send:hover { background: var(--hb-red-dark) !important; }
   main#main-content.hb a.hb-afh:hover span.hb-pill { background: #e7f0ed !important; }
   main#main-content.hb a.hb-pic img { transition: opacity 0.18s ease; }
-  main#main-content.hb a.hb-pic:hover img, main#main-content.hb a.hb-panel:hover img { opacity: 0.92; }
+  main#main-content.hb a.hb-pic:hover img { opacity: 0.92; }
+  main#main-content.hb .hb-guides a.hb-pic:hover span.hb-glyph, main#main-content.hb a.hb-panel:hover { border-color: var(--hb-red) !important; }
   main#main-content.hb a.hb-pic:hover span.hb-name, main#main-content.hb .hb-nums a:hover span.hb-what { color: var(--hb-red) !important; }
 }
 
@@ -232,7 +229,9 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   main#main-content.hb .hb-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   main#main-content.hb .hb-two h2.hb-h { font-size: clamp(30px, 3vw, 42px) !important; }
   main#main-content.hb .hb-two p.hb-p { font-size: 20px !important; }
-  main#main-content.hb a.hb-panel img { border-radius: 28px !important; }
+  main#main-content.hb a.hb-panel { border-radius: 28px !important; padding: 46px 32px 48px !important; }
+  main#main-content.hb .hb-guides span.hb-glyph { border-radius: 22px; }
+  main#main-content.hb .hb-guides span.hb-glyph svg { width: 30%; height: 30%; }
   main#main-content.hb .hb-nums { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
   main#main-content.hb .hb-nums span.hb-fig { height: 70px; font-size: 66px !important; }
   main#main-content.hb .hb-nums span.hb-fig svg { width: 62px; height: 62px; }
@@ -339,7 +338,7 @@ const RPPHomeV4 = () => {
               {GUIDES.map((g) => (
                 <li key={g.href}>
                   <Link to={g.href} data-pulse className="hb-pic" aria-label={`${g.title} ${g.guide}`}>
-                    <img src={g.sm} srcSet={`${g.sm} 400w, ${g.img} 800w`} sizes="(max-width: 999px) 46vw, 280px" alt="" width={800} height={800} loading="lazy" decoding="async" />
+                    <span className="hb-glyph"><g.Icon aria-hidden="true" focusable="false" strokeWidth={1.5} /></span>
                     <span className="hb-row"><span className="hb-name">{g.title}</span></span>
                   </Link>
                 </li>
@@ -351,16 +350,16 @@ const RPPHomeV4 = () => {
         <section className="hb-band">
           <div className="hb-wrap hb-two">
             <Link to="/medicare-vs-medicaid" data-pulse className="hb-panel">
+              <span className="hb-badge"><Stethoscope aria-hidden="true" focusable="false" strokeWidth={1.5} /></span>
               <h2 className="hb-h">Medicare vs. Medicaid.</h2>
               <p className="hb-p">What each pays for, who qualifies, and which one covers senior living.</p>
               <span className="hb-pill">Compare them</span>
-              <img src={mvmPhoto} alt="" width={808} height={444} loading="lazy" decoding="async" />
             </Link>
             <Link to="/cost-of-care-calculator" data-pulse className="hb-panel">
+              <span className="hb-badge"><Calculator aria-hidden="true" focusable="false" strokeWidth={1.5} /></span>
               <h2 className="hb-h">What does care cost?</h2>
               <p className="hb-p">See typical monthly costs in Washington for six care options.</p>
               <span className="hb-pill">{t("costOfCare.cta")}</span>
-              <img src={carePhoto800} srcSet={`${carePhoto480} 480w, ${carePhoto800} 800w, ${carePhoto} 1200w`} sizes="(max-width: 760px) 92vw, 580px" alt="" width={1200} height={800} loading="lazy" decoding="async" />
             </Link>
           </div>
         </section>
