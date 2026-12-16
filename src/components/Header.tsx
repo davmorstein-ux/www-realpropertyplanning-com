@@ -146,7 +146,11 @@ header.rpp-hdr-home.rpp-hdr-home { background-color: #ffffff !important; border-
 header.rpp-hdr-home button.rpp-header-search-toggle.rpp-header-search-toggle,
 header.rpp-hdr-home a.rpp-header-phone.rpp-header-phone { border-color: transparent !important; color: #1c1917 !important; background: transparent !important; }
 header.rpp-hdr-home button.rpp-header-search-toggle svg, header.rpp-hdr-home a.rpp-header-phone svg { width: 24px !important; height: 24px !important; stroke-width: 1.9; }
-header.rpp-hdr-home a.rpp-header-connect.rpp-header-connect { background: #8F1A2B !important; border-color: #8F1A2B !important; color: #ffffff !important; order: 3; }
+/* Get Connected (Dec 15, 2026, David): navy pill with a white send-arrow, so the
+   garnet "Life" in the homepage headline is the only red at the top of the page.
+   Navy matched to his sample and the logo blue. AFH Club stays green. */
+header.rpp-hdr-home a.rpp-header-connect.rpp-header-connect { background: #0D3A76 !important; border-color: #0D3A76 !important; color: #ffffff !important; order: 3; gap: 9px; padding: 0 22px 0 18px !important; }
+header.rpp-hdr-home a.rpp-header-connect svg.rpp-connect-arrow { width: 17px; height: 17px; flex: none; fill: currentColor; }
 /* Menu symbol (Dec 10, 2026, David's drawing without its ring): three longer,
    thicker, rounded lines in dark navy. */
 header.rpp-hdr-home button.wf-trigger > span { width: 27px !important; height: 20px !important; }
@@ -157,7 +161,7 @@ header.rpp-hdr-home.rpp-hdr-afh a.rpp-header-connect.rpp-header-connect { backgr
 header.rpp-hdr-home .rpp-hdr-tools a.rpp-header-connect { margin-left: 8px; }
 @media (hover: hover) {
   header.rpp-hdr-home button.rpp-header-search-toggle.rpp-header-search-toggle:hover, header.rpp-hdr-home a.rpp-header-phone.rpp-header-phone:hover { color: #8F1A2B !important; background: #f5f5f4 !important; border-color: transparent !important; }
-  header.rpp-hdr-home a.rpp-header-connect.rpp-header-connect:hover { background: #741422 !important; border-color: #741422 !important; }
+  header.rpp-hdr-home a.rpp-header-connect.rpp-header-connect:hover { background: #082A57 !important; border-color: #082A57 !important; }
 }
 header.rpp-hdr-home .rpp-pn-trigger.rpp-pn-trigger { text-transform: none !important; letter-spacing: 0 !important; font-size: 16px !important; }
 header.rpp-hdr-home .rpp-pn-trigger.rpp-pn-trigger span { text-transform: none !important; letter-spacing: 0 !important; }
@@ -682,6 +686,7 @@ const Header = () => {
                     whiteSpace: "nowrap",
                   }}
                 >
+                  <svg className="rpp-connect-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 11.2 21.5 3.5 13.8 22.5 11.6 13.6z" /></svg>
                   Get Connected
                 </Link>
                 <a href="tel:2069003015"
