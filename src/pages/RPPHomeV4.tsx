@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Header from "@/components/Header";
@@ -188,6 +189,10 @@ main#main-content.hb a.hb-panel .hb-pill { margin: 24px 0 0; }
 main#main-content.hb section.hb-offers h2.hb-h { text-align: center !important; font-size: clamp(23px, 6.9vw, 34px) !important; letter-spacing: -0.035em !important; margin: 0 0 32px !important; }
 main#main-content.hb .hb-nums { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 40px 14px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
 main#main-content.hb .hb-nums > li { margin: 0 !important; padding: 0 !important; list-style: none !important; }
+main#main-content.hb ul.hb-nums { position: relative; }
+main#main-content.hb ul.hb-nums > li.hb-pointer-slot { position: absolute !important; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+main#main-content.hb span.hb-pointer { position: absolute; left: 0; top: 0; z-index: 2; display: block; width: 30px; height: 30px; opacity: 0; pointer-events: none; color: #0D3A76; filter: drop-shadow(0 2px 3px rgba(13, 58, 118, 0.28)); }
+main#main-content.hb span.hb-pointer svg { display: block; width: 30px; height: 30px; fill: currentColor; stroke: #ffffff; stroke-width: 1.4; stroke-linejoin: round; transform: rotate(-90deg); }
 main#main-content.hb .hb-nums a { display: flex !important; flex-direction: column; align-items: center; text-align: center; min-height: 44px; }
 main#main-content.hb .hb-nums span.hb-fig { display: flex; align-items: center; justify-content: center; height: 58px; font-size: 54px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: -0.04em !important; color: var(--hb-red) !important; }
 main#main-content.hb .hb-nums span.hb-fig svg { width: 52px; height: 52px; }
@@ -263,8 +268,53 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
 @media (prefers-reduced-motion: reduce) { main#main-content.hb * { transition: none !important; } }
 `;
 
+/* "What you'll find here" pointer (Dec 15, 2026, David's idea): a navy arrow, the
+   same shape as the Get Connected arrow, rests on the first figure. When the
+   row comes into view it glides to each figure in turn (1.2 s move, 1.5 s
+   pause) and stays on the last. Decoration only: hidden from screen readers,
+   never takes clicks, and absent for people who ask for reduced motion. */
+const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> }) => {
+  const ptr = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const list = listRef.current, el = ptr.current;
+    if (!list || !el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.style.display = "none"; return; }
+    let idx = 0, started = false;
+    const timers: number[] = [];
+    const place = (i: number) => {
+      const figs = list.querySelectorAll<HTMLElement>("span.hb-fig");
+      const f = figs[i]; if (!f) return;
+      const lr = list.getBoundingClientRect(), fr = f.getBoundingClientRect();
+      const inner = f.querySelector("svg") ? f.querySelector("svg")!.getBoundingClientRect() : (() => { const r = document.createRange(); r.selectNodeContents(f); return r.getBoundingClientRect(); })();
+      el.style.transform = `translate(${Math.round(inner.right - lr.left - 6)}px, ${Math.round(fr.bottom - lr.top - 14)}px)`;
+    };
+    el.style.transition = "none";
+    place(0);
+    el.style.opacity = "1";
+    const run = () => {
+      if (started) return; started = true;
+      el.style.transition = "transform 1.2s cubic-bezier(0.45, 0, 0.25, 1)";
+      const step = (i: number, wait: number) => {
+        timers.push(window.setTimeout(() => { idx = i; place(i); if (i < 3) step(i + 1, 1200 + 1500); }, wait));
+      };
+      step(1, 1500);
+    };
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { run(); io.disconnect(); } }, { threshold: 0.6 });
+    io.observe(list);
+    const onResize = () => { const t = el.style.transition; el.style.transition = "none"; place(idx); void el.offsetWidth; el.style.transition = t; };
+    window.addEventListener("resize", onResize);
+    return () => { io.disconnect(); timers.forEach(clearTimeout); window.removeEventListener("resize", onResize); };
+  }, [listRef]);
+  return (
+    <span ref={ptr} className="hb-pointer" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M2.5 11.2 21.5 3.5 13.8 22.5 11.6 13.6z" /></svg>
+    </span>
+  );
+};
+
 const RPPHomeV4 = () => {
   const { t } = useTranslation();
+  const offersRef = useRef<HTMLUListElement>(null);
   /* Dec 15, 2026 (David): no comma drawn after the script "Life" (it looked
      cluttered; the change of font, colour and tilt already makes the pause).
      The comma stays in the heading text for screen readers and search. */
@@ -380,7 +430,7 @@ const RPPHomeV4 = () => {
             {/* Heading added Dec 14, 2026 (David: the figures had nothing above them
                 saying what they describe). Neutral voice, no "we". */}
             <h2 className="hb-h" id="hb-offers-h">What you&rsquo;ll find here.</h2>
-            <ul className="hb-nums" aria-labelledby="hb-offers-h">
+            <ul className="hb-nums" aria-labelledby="hb-offers-h" ref={offersRef}>
               <li><Link to="/guides-and-resources"><span className="hb-fig">{HOMEPAGE_GUIDE_CLAIM}+</span> <span className="hb-what">free guides</span></Link></li>
               <li><Link to="/calculators"><span className="hb-fig">{HOMEPAGE_CALCULATOR_CLAIM}+</span> <span className="hb-what">calculators</span></Link></li>
               <li>
@@ -399,6 +449,7 @@ const RPPHomeV4 = () => {
                   <span className="hb-what">Licensed professionals</span>
                 </Link>
               </li>
+              <li className="hb-pointer-slot" aria-hidden="true"><OfferPointer listRef={offersRef} /></li>
             </ul>
           </div>
         </section>
