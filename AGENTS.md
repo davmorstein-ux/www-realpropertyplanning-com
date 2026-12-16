@@ -71,6 +71,7 @@ navy style (names kept for the call sites). The global
 `main a[class*="btn"]` / `[class*="cta"]` rule in index.css is navy too, so a
 class name holding "btn" on a dark band needs its own white override.
 Maroon (#6b1b22 / #7f1d1d) is retired; do not bring it back for buttons.
+Dec 15, 2026 (David): pills are filled navy #0D3A76 (hover #082A57) with white words and an arrow, like the header Get Connected pill (send arrow there and on Send; a plain right arrow elsewhere). The garnet outlined `.gold-cta` / `.article-resource-btn` pills and the homepage pills became navy. Garnet #8F1A2B stays for line icons, small links and the homepage "Life"; do not use it for buttons.
 
 ## Hero images: homepage, plus one photo band per topic section (Oct 28, 2026)
 

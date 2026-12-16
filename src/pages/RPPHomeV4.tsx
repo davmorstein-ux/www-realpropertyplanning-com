@@ -6,7 +6,7 @@ import SEOHead from "@/components/SEOHead";
 import AskBox from "@/components/AskBox";
 import HomeTileIntro from "@/components/HomeTileIntro";
 import RppArrow from "@/components/RppArrow";
-import { Calculator, ClipboardCheck, HandHeart, KeyRound, Scale, Stethoscope } from "lucide-react";
+import { ArrowRight, Calculator, ClipboardCheck, HandHeart, KeyRound, Scale, Stethoscope } from "lucide-react";
 import { HOMEPAGE_CALCULATOR_CLAIM } from "@/data/calculatorIndex";
 import { HOMEPAGE_GUIDE_CLAIM } from "@/data/guideLibrary";
 import tileHelping from "@/assets/tiles/tile-helping-loved-one-v3.webp";
@@ -96,14 +96,14 @@ const GUIDES = [
   { title: "I’m the executor. Where do I start?", guide: "Executor's 10-step checklist", href: "/resources/washington-executors-10-step-checklist", Icon: ClipboardCheck },
   { title: "The house has to go through probate", guide: "How probate sales work", href: "/guides/how-probate-real-estate-works", Icon: Scale },
   { title: "Mom or Dad needs more care", guide: "Senior housing & care options", href: "/understanding-housing-care-options", Icon: HandHeart },
-  { title: "We inherited a house", guide: "What to do with it", href: "/guides/inherited-house-washington", Icon: KeyRound },
+  { title: "We inherited a house.\nWhat do we do?", guide: "What to do with it", href: "/guides/inherited-house-washington", Icon: KeyRound },
 ];
 
 const FIELD_SET = `${field1200} 1200w, ${field1800} 1800w, ${field2400} 2400w`;
 const FIELD_PHONE_SET = `${fieldPhone480} 480w, ${fieldPhone800} 800w, ${fieldPhone1200} 1200w`;
 
 const CSS = `
-main#main-content.hb { background: #ffffff; color: #1c1917; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; --hb-red: #8F1A2B; --hb-red-dark: #741422; overflow-x: clip; }
+main#main-content.hb { background: #ffffff; color: #1c1917; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; --hb-red: #8F1A2B; --hb-red-dark: #741422; --hb-navy: #0D3A76; --hb-navy-dark: #082A57; overflow-x: clip; }
 main#main-content.hb :is(h1, h2, h3, p, span, a, li, b) { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; }
 main#main-content.hb .hb-wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 0; }
 main#main-content.hb a { text-decoration: none !important; }
@@ -112,10 +112,13 @@ main#main-content.hb h2.hb-h { font-size: 33px !important; font-weight: 700 !imp
 main#main-content.hb p.hb-p { font-size: 19px !important; font-weight: 400 !important; line-height: 1.5 !important; color: #44403c !important; margin: 14px auto 0 !important; max-width: 23em !important; text-wrap: balance; }
 main#main-content.hb a:focus-visible { outline: 3px solid var(--hb-red) !important; outline-offset: 5px !important; border-radius: 14px; }
 
-/* Garnet pill: the one button look on this page. */
-main#main-content.hb .hb-pill { display: inline-flex !important; align-items: center; justify-content: center; min-height: 52px; padding: 12px 28px !important; border-radius: 999px !important; border: 0 !important; background: var(--hb-red) !important; color: #ffffff !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.2 !important; letter-spacing: 0 !important; white-space: nowrap; box-shadow: none !important; transition: background-color 0.15s ease; }
+/* Navy pill (Dec 15, 2026, David: buttons navy like the header Get Connected,
+   garnet for line art and "Life"). Right arrow after the words; Send keeps a
+   send arrow. */
+main#main-content.hb .hb-pill { display: inline-flex !important; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 12px 24px 12px 28px !important; border-radius: 999px !important; border: 0 !important; background: var(--hb-navy) !important; color: #ffffff !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.2 !important; letter-spacing: 0 !important; white-space: nowrap; box-shadow: none !important; transition: background-color 0.15s ease; }
 main#main-content.hb a.hb-more { display: inline-flex !important; align-items: center; gap: 10px; min-height: 44px; font-size: 19px !important; font-weight: 600 !important; line-height: 1.3 !important; color: var(--hb-red) !important; }
 main#main-content.hb a.hb-more svg { width: 25px; height: 25px; flex: none; }
+main#main-content.hb .hb-pill svg.hb-pill-arrow { width: 19px; height: 19px; flex: none; }
 
 /* HERO (Dec 15, 2026). Phones and tablets: headline, label, topics, then the
    photo full width. Laptops (1000px+): text on the left, photo on the right 58%,
@@ -146,7 +149,7 @@ main#main-content.hb .hb-start a.hb-pic img { aspect-ratio: 1160 / 793; }
 main#main-content.hb .hb-guides span.hb-glyph { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; background: #ffffff; border: 1px solid #d6d3d1; border-radius: 18px; color: var(--hb-red); transition: border-color 0.15s ease; }
 /* Guide titles centred under their icon cards (Dec 15, 2026, David). */
 main#main-content.hb .hb-guides a.hb-pic span.hb-row { justify-content: center; text-align: center; }
-main#main-content.hb .hb-guides a.hb-pic span.hb-name { text-align: center !important; }
+main#main-content.hb .hb-guides a.hb-pic span.hb-name { text-align: center !important; white-space: pre-line; }
 main#main-content.hb .hb-guides span.hb-glyph svg { width: 40%; height: 40%; max-width: 72px; max-height: 72px; flex: none; }
 main#main-content.hb a.hb-pic span.hb-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 13px 2px 0; }
 main#main-content.hb a.hb-pic span.hb-name { font-size: clamp(18px, 5.1vw, 22px) !important; font-weight: 700 !important; line-height: 1.18 !important; letter-spacing: -0.015em !important; color: #1c1917 !important; text-wrap: balance; }
@@ -160,10 +163,11 @@ main#main-content.hb .hb-ask .rpp-ask-headrow { display: block; margin: 0 0 30px
 main#main-content.hb .hb-ask h2.rpp-ask-h { text-align: center !important; font-size: 33px !important; font-weight: 700 !important; line-height: 1.1 !important; letter-spacing: -0.03em !important; color: #1c1917 !important; }
 main#main-content.hb .hb-ask .rpp-ask-headrow p.rpp-ask-sub { text-align: center !important; font-size: 19px !important; line-height: 1.5 !important; color: #44403c !important; margin: 14px auto 0 !important; max-width: none !important; text-wrap: balance; }
 main#main-content.hb .hb-ask .rpp-ask-form { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 8px; border: 1.5px solid #78716c; border-radius: 28px; padding: 10px; background: #ffffff; }
-main#main-content.hb .hb-ask .rpp-ask-form:focus-within { border-color: var(--hb-red); box-shadow: 0 0 0 3px rgba(143, 26, 43, 0.22); }
+main#main-content.hb .hb-ask .rpp-ask-form:focus-within { border-color: var(--hb-navy); box-shadow: 0 0 0 3px rgba(13, 58, 118, 0.2); }
 main#main-content.hb .hb-ask textarea.rpp-ask-input { flex: none !important; width: 100% !important; height: 72px !important; min-height: 0 !important; padding: 10px 14px !important; font-size: 18px !important; line-height: 1.4 !important; border: 0 !important; outline: none !important; box-shadow: none !important; background: transparent !important; }
 main#main-content.hb .hb-ask textarea.rpp-ask-input::placeholder { color: #57534e; opacity: 1; }
-main#main-content.hb .hb-ask button.rpp-ask-send { width: 100%; min-height: 54px; padding: 10px 28px !important; border-radius: 999px !important; background: var(--hb-red) !important; color: #ffffff !important; font-size: 18px !important; font-weight: 600 !important; }
+main#main-content.hb .hb-ask button.rpp-ask-send { display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 54px; padding: 10px 28px 10px 24px !important; border-radius: 999px !important; background: var(--hb-navy) !important; color: #ffffff !important; font-size: 18px !important; font-weight: 600 !important; }
+main#main-content.hb .hb-ask button.rpp-ask-send::before { content: ""; width: 17px; height: 17px; flex: none; background: #ffffff; clip-path: polygon(10.4% 46.7%, 89.6% 14.6%, 57.5% 93.7%, 48.3% 56.7%); }
 main#main-content.hb .hb-ask .rpp-ask-result { text-align: left; }
 main#main-content.hb .hb-ask .rpp-ask-answer { background: #ffffff; border: 1px solid #d6d3d1; border-radius: 20px; }
 main#main-content.hb .hb-ask .rpp-ask-result a.rpp-ask-link { color: var(--hb-red) !important; text-decoration: underline !important; }
@@ -197,7 +201,7 @@ main#main-content.hb a.hb-afh span.hb-afh-who { display: block; margin-top: 10px
 main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; color: #0a5648 !important; }
 
 @media (hover: hover) {
-  main#main-content.hb .hb-pill:hover, main#main-content.hb a.hb-panel:hover .hb-pill, main#main-content.hb .hb-ask button.rpp-ask-send:hover { background: var(--hb-red-dark) !important; }
+  main#main-content.hb .hb-pill:hover, main#main-content.hb a.hb-panel:hover .hb-pill, main#main-content.hb .hb-ask button.rpp-ask-send:hover { background: var(--hb-navy-dark) !important; }
   main#main-content.hb a.hb-afh:hover span.hb-pill { background: #e7f0ed !important; }
   main#main-content.hb a.hb-pic img { transition: opacity 0.18s ease; }
   /* !important: index.css has img { opacity: revert !important }, which had silently
@@ -358,13 +362,13 @@ const RPPHomeV4 = () => {
               <span className="hb-badge"><Stethoscope aria-hidden="true" focusable="false" strokeWidth={1.5} /></span>
               <h2 className="hb-h">Medicare vs. Medicaid.</h2>
               <p className="hb-p">What each pays for, who qualifies, and which one covers senior living.</p>
-              <span className="hb-pill">Compare them</span>
+              <span className="hb-pill">Compare them<ArrowRight className="hb-pill-arrow" aria-hidden="true" focusable="false" strokeWidth={2.4} /></span>
             </Link>
             <Link to="/cost-of-care-calculator" data-pulse className="hb-panel">
               <span className="hb-badge"><Calculator aria-hidden="true" focusable="false" strokeWidth={1.5} /></span>
               <h2 className="hb-h">What does care cost?</h2>
               <p className="hb-p">See typical monthly costs in Washington for six care options.</p>
-              <span className="hb-pill">{t("costOfCare.cta")}</span>
+              <span className="hb-pill">{t("costOfCare.cta")}<ArrowRight className="hb-pill-arrow" aria-hidden="true" focusable="false" strokeWidth={2.4} /></span>
             </Link>
           </div>
         </section>
