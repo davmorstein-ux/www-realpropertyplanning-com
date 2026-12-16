@@ -194,6 +194,20 @@ main#main-content.hb .hb-nums > li { margin: 0 !important; padding: 0 !important
 main#main-content.hb ul.hb-nums { position: relative; }
 main#main-content.hb ul.hb-nums > li.hb-pointer-slot { position: absolute !important; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
 main#main-content.hb span.hb-pointer { position: absolute; left: 0; top: 0; z-index: 2; display: block; width: 30px; height: 30px; opacity: 0; pointer-events: none; color: #0D3A76; filter: drop-shadow(0 2px 3px rgba(13, 58, 118, 0.28)); }
+/* Newsletter envelope (Dec 16, 2026, David): the flap flips open and a letter rises
+   when the pointer lands on it (or on hover), and closes when the pointer moves on. */
+main#main-content.hb svg.hb-env { overflow: visible; }
+main#main-content.hb svg.hb-env .hb-env-flap { transform-box: view-box; transform-origin: 12px 6.2px; transition: transform 0.35s ease 0s; }
+main#main-content.hb svg.hb-env .hb-env-letter { opacity: 0; transform: translateY(4px); transition: transform 0.35s ease 0s, opacity 0.2s ease 0s; }
+main#main-content.hb .hb-nums li.hb-here svg.hb-env .hb-env-flap { transform: scaleY(-1); transition-delay: 0.75s; }
+main#main-content.hb .hb-nums li.hb-here svg.hb-env .hb-env-letter { opacity: 1; transform: translateY(-5px); transition-delay: 1.05s; }
+@media (hover: hover) {
+  main#main-content.hb .hb-nums a:hover svg.hb-env .hb-env-flap { transform: scaleY(-1); transition-delay: 0s; }
+  main#main-content.hb .hb-nums a:hover svg.hb-env .hb-env-letter { opacity: 1; transform: translateY(-5px); transition-delay: 0.25s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  main#main-content.hb svg.hb-env .hb-env-flap, main#main-content.hb svg.hb-env .hb-env-letter { transition: none !important; }
+}
 main#main-content.hb span.hb-pointer svg { display: block; width: 30px; height: 30px; fill: currentColor; stroke: #ffffff; stroke-width: 1.4; stroke-linejoin: round; transform: rotate(-90deg); }
 main#main-content.hb .hb-nums a { display: flex !important; flex-direction: column; align-items: center; text-align: center; min-height: 44px; }
 main#main-content.hb .hb-nums span.hb-fig { display: flex; align-items: center; justify-content: center; height: 58px; font-size: 54px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: -0.04em !important; color: var(--hb-red) !important; }
@@ -299,6 +313,7 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
     const place = (i: number) => {
       const figs = list.querySelectorAll<HTMLElement>("span.hb-fig");
       const f = figs[i]; if (!f) return;
+      list.querySelectorAll(":scope > li").forEach((li, n) => li.classList.toggle("hb-here", n === i));
       const lr = list.getBoundingClientRect(), fr = f.getBoundingClientRect();
       const inner = f.querySelector("svg") ? f.querySelector("svg")!.getBoundingClientRect() : (() => { const r = document.createRange(); r.selectNodeContents(f); return r.getBoundingClientRect(); })();
       el.style.transform = `translate(${Math.round(inner.right - lr.left - 6)}px, ${Math.round(fr.bottom - lr.top - 14)}px)`;
@@ -451,7 +466,7 @@ const RPPHomeV4 = () => {
               <li>
                 <Link to="/newsletter">
                   <span className="hb-fig" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="M3.5 7l8.5 6 8.5-6" /></svg>
+                    <svg className="hb-env" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2" /><path className="hb-env-flap" d="M3.5 7l8.5 6 8.5-6" /><g className="hb-env-letter"><rect x="6.5" y="7" width="11" height="8.5" rx="0.8" fill="#ffffff" /><path d="M9 10h6M9 12.6h4" /></g></svg>
                   </span>
                   <span className="hb-what">Free newsletter</span>
                 </Link>
