@@ -77,8 +77,8 @@ import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
  *    hidden from view but kept for screen readers and search); then
  *    "continued." in bold charcoal #3d3d3d. The lead is a small charcoal capitals
  *    label with a thin black rule ("WASHINGTON STATE GUIDANCE ON", no colon), and
- *    the three topics have small garnet house shapes as bullets (flat, not 3D;
- *    garnet, not navy). He chose all of these from mock-ups; the door files stay
+ *    the three topics with no bullets (garnet house bullets were tried and
+ *    removed the same day so "Life" is the only red). He chose all of these; the door files stay
  *    in src/assets/hero for V3 and in case he wants it back.
  *
  * The h1 holds the slogan, the state and the three topics, so the subject of the
@@ -135,9 +135,7 @@ main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-life { display: inline-bloc
 main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-cont { font-size: inherit !important; font-weight: inherit !important; letter-spacing: inherit !important; line-height: inherit !important; color: #3d3d3d !important; }
 main#main-content.hb h1.hb-h1 span.hb-topics { display: block; margin: 40px 0 0; }
 main#main-content.hb h1.hb-h1 span.hb-lead { display: inline-block; text-transform: uppercase; font-size: 15px !important; font-weight: 700 !important; line-height: 1.3 !important; letter-spacing: 0.16em !important; color: #3d3d3d !important; padding: 0 0 10px; margin: 0 0 12px; border-bottom: 1px solid #1c1917; white-space: nowrap; }
-main#main-content.hb h1.hb-h1 span.hb-topic { display: block; position: relative; padding: 7px 0 7px 32px; white-space: nowrap; font-size: clamp(22px, 6.4vw, 27px) !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; color: #3d3d3d !important; }
-/* A small flat house: roof point, eaves, walls. */
-main#main-content.hb h1.hb-h1 span.hb-topic::before { content: ""; position: absolute; left: 1px; top: 50%; width: 18px; height: 18px; margin-top: -10px; background: var(--hb-red); clip-path: polygon(50% 0, 100% 44%, 87% 44%, 87% 100%, 13% 100%, 13% 44%, 0 44%); }
+main#main-content.hb h1.hb-h1 span.hb-topic { display: block; position: relative; padding: 7px 0; white-space: nowrap; font-size: clamp(22px, 6.4vw, 27px) !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; color: #3d3d3d !important; }
 main#main-content.hb h1.hb-h1 span.hb-sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
 main#main-content.hb div.rpp-door-hero picture { position: relative; display: block; line-height: 0; margin: 26px 0 0; }
 main#main-content.hb div.rpp-door-hero picture::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, #ffffff 0%, rgba(255,255,255,0.6) 6%, rgba(255,255,255,0) 16%); }
