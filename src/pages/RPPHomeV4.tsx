@@ -149,10 +149,12 @@ main#main-content.hb a.hb-pic img { display: block !important; width: 100% !impo
 main#main-content.hb .hb-start a.hb-pic img { aspect-ratio: 1160 / 793; }
 main#main-content.hb .hb-guides span.hb-glyph { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; background: #ffffff; border: 1px solid #d6d3d1; border-radius: 18px; color: var(--hb-red); transition: border-color 0.15s ease; }
 /* Guide titles centred under their icon cards (Dec 15, 2026, David). */
-main#main-content.hb .hb-guides a.hb-pic span.hb-row { justify-content: center; text-align: center; }
+/* Titles centred under every photo tile and icon card (Dec 15, 2026, David); on
+   laptops the ring arrow sits right after the title. */
+main#main-content.hb a.hb-pic span.hb-name { text-align: center !important; }
 main#main-content.hb .hb-guides a.hb-pic span.hb-name { text-align: center !important; white-space: pre-line; }
 main#main-content.hb .hb-guides span.hb-glyph svg { width: 40%; height: 40%; max-width: 72px; max-height: 72px; flex: none; }
-main#main-content.hb a.hb-pic span.hb-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 13px 2px 0; }
+main#main-content.hb a.hb-pic span.hb-row { display: flex; justify-content: center; text-align: center; align-items: flex-start; gap: 10px; padding: 13px 2px 0; }
 main#main-content.hb a.hb-pic span.hb-name { font-size: clamp(18px, 5.1vw, 22px) !important; font-weight: 700 !important; line-height: 1.18 !important; letter-spacing: -0.015em !important; color: #1c1917 !important; text-wrap: balance; }
 /* Ring arrows on laptops only: on phones they were clutter (David saw both). */
 main#main-content.hb a.hb-pic span.hb-go { display: none; color: var(--hb-red) !important; line-height: 0 !important; flex: none; }
@@ -234,7 +236,8 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   main#main-content.hb .hb-four { gap: 44px 20px !important; }
   main#main-content.hb a.hb-pic img { border-radius: 24px !important; }
   main#main-content.hb a.hb-pic span.hb-row { padding: 16px 4px 0; }
-  main#main-content.hb a.hb-pic span.hb-go { display: block; }
+  /* Dec 15, 2026: no ring arrow beside the centred titles (it pushed them off
+     centre); the whole photo and title are the link, as on the guide cards. */
   main#main-content.hb a.hb-pic span.hb-name { font-size: 23px !important; }
   main#main-content.hb .hb-ask .rpp-ask-form { flex-direction: row; align-items: center; border-radius: 999px; padding: 9px 9px 9px 26px; }
   main#main-content.hb .hb-ask textarea.rpp-ask-input { flex: 1 1 auto !important; width: auto !important; height: 54px !important; padding: 13px 6px !important; font-size: 19px !important; }
