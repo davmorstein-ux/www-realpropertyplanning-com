@@ -69,7 +69,7 @@ const eyebrowText = (label: string) =>
 
 /* The sample newsletter covers beside the checklist (Dec 17, 2026). Topics the family
    newsletter actually covers; colours from the site (garnet, navy, AFH green) plus two
-   for variety. Laptops show all six in a row beside the checklist; phones cascade them. */
+   for variety. All six sit in a row beside the checklist, overlapped more on phones. */
 const NEWSLETTER_COVERS = [
   { name: "Inherited a house? First steps", color: "#8F1A2B", tilt: "2deg" },
   { name: "Medicare vs. Medicaid", color: "#0D3A76", tilt: "-2deg" },
@@ -334,6 +334,7 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
            are drawn in HTML, so their titles stay sharp at any size. Decorative only:
            the strip is hidden from screen readers apart from the checklist link. */
         .rpp-news-intro { display: flex; flex-direction: column; gap: 22px; }
+        html body .rpp-news-intro > p.rpp-news-eyebrow.rpp-news-eyebrow { margin-bottom: -10px !important; }
         .rpp-news-strip { position: relative; height: calc(var(--rpp-np-w) * 1.294 + 16px); --rpp-np-w: 96px; --rpp-np-n: 7; isolation: isolate; margin-top: 6px; }
         .rpp-news-cover.rpp-news-cover { position: absolute; left: 0; top: 4px; z-index: 10; display: block; width: var(--rpp-np-w); transform: rotate(-3deg); text-decoration: none !important; }
         .rpp-news-cover img { display: block; width: 100% !important; height: auto !important; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 8px 18px rgba(0,0,0,0.20); background: #fff; }
@@ -366,21 +367,14 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         @keyframes rpp-news-deal { from { left: calc((var(--i) - 1) * (100% - var(--rpp-np-w)) / (var(--rpp-np-n) - 1)); opacity: 0; transform: none; } 15% { opacity: 1; } }
         @keyframes rpp-news-pop { from { transform: scale(0); } to { transform: scale(1); } }
         @keyframes rpp-news-draw { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
-        /* Phones (Dec 17, 2026, David wanted all six or seven pages there too): a row of
-           seven is too narrow to read, so the pages cascade down and to the right, each
-           on top of the one before and dropped just far enough to leave its title
-           showing. The checklist lands last, on top, bottom right, fully visible. */
+        /* Phones (Dec 17, 2026, David: all six or seven pages, straight across, titles
+           need not be fully readable): the same row as on a laptop, overlapped more.
+           The checklist stays on top; each cover peeks out from behind the one before. */
         @media (max-width: 520px) {
-          .rpp-news-strip { --rpp-np-w: 92px; --rpp-np-drop: 50px; --rpp-np-stepx: calc((100% - var(--rpp-np-w)) / 6); height: calc(6 * var(--rpp-np-drop) + var(--rpp-np-w) * 1.294 + 14px); }
-          .rpp-news-np { left: calc((var(--i) - 1) * var(--rpp-np-stepx)); top: calc((var(--i) - 1) * var(--rpp-np-drop)); z-index: var(--i); transform: rotate(calc(var(--r) * 0.35)); }
-          .rpp-news-cover.rpp-news-cover { left: calc(6 * var(--rpp-np-stepx)); top: calc(6 * var(--rpp-np-drop) + 4px); z-index: 20; }
-          .rpp-news-np-head { padding-top: 8px; }
-          .rpp-news-np-kicker.rpp-news-np-kicker { display: none; }
-          .rpp-news-np-name.rpp-news-np-name { font-size: 12.5px !important; }
-          .rpp-news-armed:not(.rpp-news-go) .rpp-news-np { left: 0; top: 0; }
-          .rpp-news-go .rpp-news-np { animation-name: rpp-news-deal-ph; }
-          @keyframes rpp-news-deal-ph { from { left: calc(max(var(--i) - 2, 0) * var(--rpp-np-stepx)); top: calc(max(var(--i) - 2, 0) * var(--rpp-np-drop)); opacity: 0; transform: none; } 15% { opacity: 1; } }
-          @keyframes rpp-news-rise { from { opacity: 0; transform: translateY(-40px) rotate(-10deg); } to { opacity: 1; transform: rotate(-3deg); } }
+          .rpp-news-strip { --rpp-np-w: 84px; }
+          .rpp-news-np { transform: rotate(calc(var(--r) * 0.5)); }
+          .rpp-news-np-kicker.rpp-news-np-kicker { font-size: 8px !important; }
+          .rpp-news-np-name.rpp-news-np-name { font-size: 12px !important; }
         }
         html body p.rpp-news-eyebrow.rpp-news-eyebrow {
           font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important;
@@ -534,6 +528,7 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         <form onSubmit={handleSubmit} noValidate>
           {checklistDone ? (
             <div className="rpp-news-intro">
+              {copy.eyebrow && <p className="rpp-news-eyebrow">{eyebrowText(copy.eyebrow)}</p>}
               <div ref={coverRef} className={`rpp-news-strip${coverAnim}`}>
               <a className="rpp-news-cover" href={pdfHref} target="_blank" rel="noopener" aria-label={`Preview the free ${pdfName} (PDF)`}>
                 <img src={pdfCover} alt="" width={300} height={388} loading="lazy" decoding="async" />
@@ -554,7 +549,6 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
               ))}
               </div>
               <div>
-                {copy.eyebrow && <p className="rpp-news-eyebrow">{eyebrowText(copy.eyebrow)}</p>}
                 <p className="rpp-news-heading">{copy.heading}</p>
                 <p className="rpp-news-body">{copy.body}</p>
               </div>
