@@ -47,7 +47,8 @@ const jsonLd = articleSchema({
    17px (h2 + p) and squeezes line height on all of them, so the article scopes its own. */
 const PAGE_CSS = `main article.rpp-op p { font-size: 18px !important; line-height: 1.75 !important; }
 main article.rpp-op p.rpp-op-src { font-size: 16px !important; }
-main article.rpp-op p.rpp-op-by { font-size: 17px !important; }`;
+main article.rpp-op p.rpp-op-by { font-size: 17px !important; }
+main figure.rpp-op-cover { max-width: 1024px !important; width: 100% !important; margin: 0 0 40px !important; }`;
 const P = ({ children }: { children: React.ReactNode }) => (
   <p className="text-muted-foreground leading-relaxed mb-6">{children}</p>
 );
@@ -74,7 +75,7 @@ const BrokerWholesalerOrFlipper = () => (
       <section className="py-10 md:py-14 bg-background">
         <div className="container px-6 lg:px-8">
           <style>{PAGE_CSS}</style>
-          <figure className="max-w-5xl mx-auto mb-10" style={{ aspectRatio: "1600 / 533", maxWidth: 1024, margin: "0 auto 40px" }}>
+          <figure className="rpp-op-cover" style={{ aspectRatio: "1600 / 533", maxWidth: 1024, margin: "0 0 40px" }}>
             <img
               src={cover1600}
               srcSet={`${cover900} 900w, ${cover1600} 1600w`}
