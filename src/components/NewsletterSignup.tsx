@@ -192,17 +192,20 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
     const el = coverRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const r = el.getBoundingClientRect();
-    if (r.top < window.innerHeight && r.bottom > 0) return; /* already on screen at load: just show it */
+    /* Plays even when the box is already on screen as the page loads: Safari puts a
+       reloaded page back where the reader was, and skipping it then meant David never
+       saw it (Dec 17, 2026). Two frames between arming and playing so the browser
+       paints the starting positions before the slide begins. */
     setCoverAnim(" rpp-news-armed");
+    let raf = 0;
     const io = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) {
-        setCoverAnim(" rpp-news-armed rpp-news-go");
         io.disconnect();
+        raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => setCoverAnim(" rpp-news-armed rpp-news-go")); });
       }
-    }, { threshold: 0.6 });
+    }, { threshold: 0.5 });
     io.observe(el);
-    return () => io.disconnect();
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [status]);
 
   const formLoadedAt = useRef<number>(Date.now());
@@ -352,18 +355,17 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         .rpp-news-tick path { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 0; }
         /* Waiting below the fold: checklist lower and tilted; covers stacked behind it; extras hidden. */
         .rpp-news-armed:not(.rpp-news-go) .rpp-news-cover.rpp-news-cover { opacity: 0; transform: translateY(18px) rotate(-10deg); }
-        .rpp-news-armed:not(.rpp-news-go) .rpp-news-np { left: 0; opacity: 0; transform: none; }
+        .rpp-news-armed .rpp-news-np { transition: left 0.38s cubic-bezier(.25,.8,.35,1), transform 0.38s ease, opacity 0.12s linear; transition-delay: calc(0.3s + var(--i) * 0.2s); }
+        .rpp-news-armed:not(.rpp-news-go) .rpp-news-np { left: calc((var(--i) - 1) * (100% - var(--rpp-np-w)) / (var(--rpp-np-n) - 1)); opacity: 0; transform: none; transition: none; }
         .rpp-news-armed:not(.rpp-news-go) .rpp-news-tick { transform: scale(0); }
         .rpp-news-armed:not(.rpp-news-go) .rpp-news-tick path { stroke-dashoffset: 22; }
         .rpp-news-armed:not(.rpp-news-go) .rpp-news-cover-tag { transform: scale(0); }
         .rpp-news-go .rpp-news-cover.rpp-news-cover { animation: rpp-news-rise 0.6s cubic-bezier(.2,.8,.3,1) backwards; }
-        .rpp-news-go .rpp-news-np { animation: rpp-news-deal 0.38s cubic-bezier(.25,.8,.35,1) calc(0.3s + var(--i) * 0.2s) backwards; }
-        .rpp-news-go .rpp-news-tick { animation: rpp-news-pop 0.4s cubic-bezier(.3,1.6,.5,1) 1.75s both; }
+                .rpp-news-go .rpp-news-tick { animation: rpp-news-pop 0.4s cubic-bezier(.3,1.6,.5,1) 1.75s both; }
         .rpp-news-go .rpp-news-tick path { animation: rpp-news-draw 0.4s ease-out 2s both; }
         .rpp-news-go .rpp-news-cover-tag { animation: rpp-news-pop 0.4s cubic-bezier(.3,1.6,.5,1) 2.25s both; }
         @keyframes rpp-news-rise { from { opacity: 0; transform: translateY(18px) rotate(-10deg); } to { opacity: 1; transform: rotate(-3deg); } }
-        /* Each cover starts tucked behind the one before it and slides out to its own place, one after another (Dec 17, 2026: six or seven pages sliding out from one another). */
-        @keyframes rpp-news-deal { from { left: calc((var(--i) - 1) * (100% - var(--rpp-np-w)) / (var(--rpp-np-n) - 1)); opacity: 0; transform: none; } 15% { opacity: 1; } }
+        /* Each page starts tucked behind the one before it and slides out to its own place, one after another (Dec 17, 2026). A transition, not keyframes, so Safari plays it too. */
         @keyframes rpp-news-pop { from { transform: scale(0); } to { transform: scale(1); } }
         @keyframes rpp-news-draw { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
         /* Phones (Dec 17, 2026, David: all six or seven pages, straight across, titles
