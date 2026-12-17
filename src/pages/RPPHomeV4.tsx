@@ -328,21 +328,23 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   /* Dec 15, 2026 (David): on wide screens the photo ran to the window's edge while
      everything below sits in the 1180px column, so the page looked pushed left.
      The hero now shares that column (a little wider), centred. */
-  main#main-content.hb div.rpp-door-hero { padding: 0 !important; min-height: clamp(540px, 44vw, 660px); display: flex; align-items: center; max-width: 1240px; margin: 0 auto !important; }
+  main#main-content.hb div.rpp-door-hero { padding: 0 !important; min-height: clamp(660px, 52vw, 790px); display: flex; align-items: center; max-width: 1240px; margin: 0 auto !important; }
   main#main-content.hb div.rpp-door-hero div.rpp-door-inner { width: min(1180px, calc(100% - 40px)) !important; padding: 40px 0 56px !important; }
   main#main-content.hb h1.hb-h1 { max-width: 44% !important; }
   main#main-content.hb h1.hb-h1 span.hb-slogan { font-size: clamp(54px, 4.9vw, 70px) !important; }
   main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 56px; }
-  main#main-content.hb div.rpp-door-hero picture { position: absolute; z-index: 1; top: 0; right: 0; bottom: 0; width: 58%; margin: 0; }
+  main#main-content.hb div.rpp-door-hero picture { position: absolute; z-index: 1; top: 0; right: 0; bottom: 150px; width: 58%; margin: 0; }
   main#main-content.hb div.rpp-door-hero picture::after { background:
     linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.93) 5%, rgba(255,255,255,0.72) 11%, rgba(255,255,255,0.4) 18%, rgba(255,255,255,0.14) 25%, rgba(255,255,255,0) 31%),
     linear-gradient(0deg, rgba(255,255,255,1.000) 0.0%, rgba(255,255,255,0.969) 3.0%, rgba(255,255,255,0.884) 6.0%, rgba(255,255,255,0.762) 9.0%, rgba(255,255,255,0.619) 12.0%, rgba(255,255,255,0.470) 15.0%, rgba(255,255,255,0.330) 18.0%, rgba(255,255,255,0.209) 21.0%, rgba(255,255,255,0.115) 24.0%, rgba(255,255,255,0.051) 27.0%, rgba(255,255,255,0.016) 30.0%, rgba(255,255,255,0.002) 33.0%, rgba(255,255,255,0.000) 36.0%); }
   main#main-content.hb div.rpp-door-hero img.rpp-door-img { width: 100% !important; height: 100% !important; aspect-ratio: auto; object-position: 60% 30%; }
   /* Wide screens: the photo is absolute in the hero, so the slide box is too (static wrapper). */
   main#main-content.hb div.rpp-door-hero div.hb-rot { position: static; margin: 0; }
-  main#main-content.hb div.rpp-door-hero picture.hb-slide { inset: 0 0 0 auto; z-index: 1; }
-  main#main-content.hb div.hb-cap-wide { display: block; max-width: 44%; margin-top: 44px; }
-  main#main-content.hb div.hb-cap-narrow { display: none; }
+  main#main-content.hb div.rpp-door-hero picture.hb-slide { inset: 0 0 150px auto; z-index: 1; }
+  /* Laptop (Dec 17, 2026, David): the caption sits under the photo, centred on it, no box. */
+  main#main-content.hb div.hb-cap-narrow { position: absolute; right: 0; bottom: 22px; width: 58%; margin: 0; text-align: center; }
+  main#main-content.hb div.hb-cap-narrow a.hb-cap-link { align-items: center; }
+  main#main-content.hb div.hb-cap-narrow div.hb-cap-ctl { justify-content: center; }
 }
 /* Dec 15, 2026 (David): the bottom fade is longer and eased so the photo melts into
    the page instead of ending in a white band. */
@@ -549,7 +551,6 @@ const RPPHomeV4 = () => {
               <span className="hb-topic">{t("hero.topic3")}</span>
             </span>
           </h1>
-          <HeroCaption rot={rot} where="wide" />
           </div>
           <HeroPictures rot={rot}>
           <picture>
