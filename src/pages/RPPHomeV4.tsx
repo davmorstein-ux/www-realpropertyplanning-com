@@ -382,6 +382,7 @@ const RPPHomeV4 = () => {
     <>
       <SEOHead title={t("seo.title")} description={t("seo.description")} canonical="https://realpropertyplanning.com" />
       <HomeTileIntro />
+      <HomeTileIntro selector="[data-home-guide]" storageKey="rpp-guide-wave-seen" afterHero={false} />
       <Header />
       <main id="main-content" className="hb">
         <style dangerouslySetInnerHTML={{ __html: CSS }} />
@@ -453,7 +454,7 @@ const RPPHomeV4 = () => {
             <ul className="hb-four">
               {GUIDES.map((g) => (
                 <li key={g.href}>
-                  <Link to={g.href} data-pulse className="hb-pic" aria-label={`${g.title} ${g.guide}`}>
+                  <Link to={g.href} data-home-guide data-pulse className="hb-pic" aria-label={`${g.title} ${g.guide}`}>
                     <span className="hb-glyph"><g.Icon aria-hidden="true" focusable="false" strokeWidth={1.5} /></span>
                     <span className="hb-row"><span className="hb-name">{g.title}</span></span>
                   </Link>

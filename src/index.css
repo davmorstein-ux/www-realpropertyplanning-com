@@ -5822,9 +5822,17 @@ html body [data-home-tile].rpp-intro-pulse {
   transform-origin: center center;
   backface-visibility: hidden;
 }
+/* Popular guides (Dec 16, 2026, David): only the line icon pulses, not the card,
+   and more strongly (15%) because a small icon needs it to be seen. */
+html body [data-home-guide].rpp-intro-pulse span.hb-glyph svg {
+  --rpp-intro-pulse-scale: 1.15;
+  animation: rpp-intro-double-pulse var(--rpp-pulse-duration) var(--rpp-pulse-easing) 1 both !important;
+  transform-origin: center center;
+}
 @media (prefers-reduced-motion: reduce) {
   html body [data-pulse].rpp-pulsing { animation: none !important; }
-  html body [data-home-tile].rpp-intro-pulse { animation: none !important; }
+  html body [data-home-tile].rpp-intro-pulse,
+  html body [data-home-guide].rpp-intro-pulse span.hb-glyph svg { animation: none !important; }
 }
 
 /* ============================================================

@@ -19,16 +19,21 @@
  *   --rpp-intro-pulse-scale in index.css) than the click pulse (3%).
  * - Uses its own class (rpp-intro-pulse), not rpp-pulsing, so it never
  *   interferes with PulseNavigator or the click tracking that checks that class.
+ * - Dec 16, 2026 (David): the same wave also runs on the four Popular guides
+ *   line-icon cards (data-home-guide), starting only when that row scrolls into
+ *   view; it has its own once-per-session key and does not wait for the hero.
  */
 import { useEffect } from "react";
 
-const KEY = "rpp-tile-wave-seen";
 const STAGGER_MS = 900; // one tile finishes before the next starts (matches --rpp-pulse-duration)
 const START_DELAY_MS = 400;
 const PASSES = 2;
 const PAUSE_MS = 2500; // between passes
 
-export default function HomeTileIntro() {
+type Props = { selector?: string; storageKey?: string; afterHero?: boolean };
+
+export default function HomeTileIntro({ selector = "[data-home-tile]", storageKey = "rpp-tile-wave-seen", afterHero = true }: Props = {}) {
+  const KEY = storageKey;
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
@@ -37,7 +42,7 @@ export default function HomeTileIntro() {
     } catch {
       /* storage blocked: play anyway */
     }
-    const tiles = Array.from(document.querySelectorAll<HTMLElement>("[data-home-tile]"));
+    const tiles = Array.from(document.querySelectorAll<HTMLElement>(selector));
     if (tiles.length === 0 || !("IntersectionObserver" in window)) return;
 
     const timers: number[] = [];
@@ -91,7 +96,7 @@ export default function HomeTileIntro() {
     const AFTER_DOOR_MS = 500;
     const afterDoor = (fn: () => void) => {
       const hero = document.querySelector<HTMLElement>(".rpp-door-hero");
-      if (!hero || hero.dataset.door === "open") {
+      if (!afterHero || !hero || hero.dataset.door === "open") {
         fn();
         return;
       }
@@ -129,7 +134,7 @@ export default function HomeTileIntro() {
       io.disconnect();
       stop();
     };
-  }, []);
+  }, [KEY, selector, afterHero]);
 
   return null;
 }
