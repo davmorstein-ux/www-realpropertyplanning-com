@@ -26,6 +26,8 @@ import { Link } from "react-router-dom";
 import AuthorByline from "@/components/AuthorByline";
 import ProbateStartHere from "@/components/ProbateStartHere";
 import { FEATURED_BROKER } from "@/data/featuredProfessionals";
+import cover900 from "@/assets/estate/broker-wholesaler-flipper-900.webp";
+import cover1600 from "@/assets/estate/broker-wholesaler-flipper-1600.webp";
 
 const PATH = "/guides/sell-inherited-house-broker-wholesaler-flipper";
 const TITLE = "Selling an Inherited House in Washington? A Licensed Broker, a Wholesaler, or a House Flipper?";
@@ -72,6 +74,18 @@ const BrokerWholesalerOrFlipper = () => (
       <section className="py-10 md:py-14 bg-background">
         <div className="container px-6 lg:px-8">
           <style>{PAGE_CSS}</style>
+          <figure className="max-w-5xl mx-auto mb-10" style={{ aspectRatio: "1600 / 533", maxWidth: 1024, margin: "0 auto 40px" }}>
+            <img
+              src={cover1600}
+              srcSet={`${cover900} 900w, ${cover1600} 1600w`}
+              sizes="(min-width: 1100px) 1024px, 100vw"
+              width={1600}
+              height={533}
+              alt="An older single-story house with three yard signs: List with a licensed broker (open market, competing buyers), Sell to a wholesaler (fast offer, often assigned to someone else), and Sell to a flipper (as-is sale, they profit on the repairs). A chalkboard sign reads: Inherited a house? Know your options."
+              style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 12, display: "block" }}
+              fetchPriority="high"
+            />
+          </figure>
           <article className="rpp-op max-w-3xl mx-auto">
             <p className="rpp-op-by text-foreground font-semibold mb-8">
               By {FEATURED_BROKER.name}, Washington real estate broker with {FEATURED_BROKER.brokerage} and founder of Real Property Planning
