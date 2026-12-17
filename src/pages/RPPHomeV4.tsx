@@ -31,7 +31,7 @@ import fieldPhone1200 from "@/assets/hero/hero-field-phone-1200.webp";
 import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
 /* Hero slides 2-4 (Dec 17, 2026, TEST): stand-in pictures until David picks real photos. */
 import slideExecutor from "@/assets/hero/slide-executor-placeholder-1600.webp"; /* iStock comp 2238131359, watermarked: test only, buy before going live */
-import slideProbate from "@/assets/estate/hub-probate.webp";
+import slideProbate from "@/assets/hero/slide-probate-placeholder-1600.webp"; /* iStock comp 2196693088, watermarked: test only, buy before going live */
 import slideInherited from "@/assets/estate/hub-first-steps.webp";
 
 /**
@@ -427,7 +427,7 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
 const HERO_SLIDES: { caption: string; sub: string; href: string; img?: string; alt?: string; pos?: string }[] = [
   { caption: "Mom or Dad needs more care?", sub: "Compare housing and care options", href: "/understanding-housing-care-options" },
   { caption: "I’m the executor. Where do I start?", sub: "The executor’s 10-step checklist", href: "/resources/washington-executors-10-step-checklist", img: slideExecutor, alt: "A man in a green shirt reading a letter at his kitchen table, a laptop open beside him", pos: "38% 30%" },
-  { caption: "The house has to go through probate.", sub: "How a probate sale works", href: "/guides/how-probate-real-estate-works", img: slideProbate, alt: "A leather folder, pen and gavel on a desk" },
+  { caption: "The house has to go through probate.", sub: "How a probate sale works", href: "/guides/how-probate-real-estate-works", img: slideProbate, alt: "A brick craftsman bungalow with a small Home for Sale sign in the front yard", pos: "18% 35%" },
   { caption: "We inherited a house. What do we do?", sub: "Your options, step by step", href: "/guides/inherited-house-washington", img: slideInherited, alt: "The front porch of a house at dusk" },
 ];
 
