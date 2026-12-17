@@ -340,10 +340,10 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         @media (hover: hover) { .rpp-news-cover.rpp-news-cover:hover { transform: rotate(-1deg) translateY(-2px); transition: transform 0.2s ease; } }
         /* A sample newsletter cover. --i is its place in the row (1 = next to the checklist). */
         .rpp-news-np { position: absolute; top: 4px; z-index: calc(10 - var(--i)); width: var(--rpp-np-w); aspect-ratio: 300 / 388; left: calc(var(--i) * (100% - var(--rpp-np-w)) / (var(--rpp-np-n) - 1)); background: #fff; border-radius: 3px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 8px 18px rgba(0,0,0,0.18); transform: rotate(var(--r)); display: flex; flex-direction: column; }
-        .rpp-news-np-head { background: var(--c); padding: 9px 8px 10px; flex: 0 0 58%; display: flex; flex-direction: column; justify-content: flex-end; }
-        .rpp-news-np-kicker.rpp-news-np-kicker { display: block; font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 9px !important; font-weight: 700 !important; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.85) !important; margin-bottom: 4px; }
-        .rpp-news-np-name.rpp-news-np-name { display: block; font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 13.5px !important; font-weight: 700 !important; line-height: 1.12 !important; color: #fff !important; text-wrap: balance; }
-        .rpp-news-np-rows { flex: 1; padding: 9px 8px; display: flex; flex-direction: column; gap: 6px; }
+        .rpp-news-np-head { background: #fff; padding: 11px 9px 8px; display: flex; flex-direction: column; border-bottom: 2px solid var(--c); margin: 0 9px; padding-left: 0; padding-right: 0; }
+        .rpp-news-np-kicker.rpp-news-np-kicker { display: block; font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 9px !important; font-weight: 700 !important; letter-spacing: 0.1em; text-transform: uppercase; color: #57534e !important; margin-bottom: 4px; }
+        .rpp-news-np-name.rpp-news-np-name { display: block; font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 13.5px !important; font-weight: 700 !important; line-height: 1.12 !important; color: var(--c) !important; text-wrap: balance; }
+        .rpp-news-np-rows { flex: 1; padding: 9px 9px; display: flex; flex-direction: column; gap: 6px; }
         .rpp-news-np-rows i { display: block; height: 4px; border-radius: 2px; background: #e2ded9; }
         .rpp-news-np-rows i:nth-child(2) { width: 85%; } .rpp-news-np-rows i:nth-child(3) { width: 92%; } .rpp-news-np-rows i:nth-child(4) { width: 60%; }
         .rpp-news-tick { position: absolute; top: -12px; right: -12px; width: 30px; height: 30px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
