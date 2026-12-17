@@ -56,6 +56,7 @@ export const PROBATE_START_HERE_ROUTES: string[] = [
   "/guides/appraisal-before-selling-inherited-property",
   "/guides/pricing-house-trust-estate",
   "/guides/sell-inherited-house-as-is-or-fix",
+  "/guides/sell-inherited-house-broker-wholesaler-flipper",
   "/guides/repairs-before-selling-probate-home-washington",
   // City probate pages
   "/seattle-probate-estate-real-estate",

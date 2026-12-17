@@ -141,6 +141,7 @@ const FiftyFivePlusCommunities = lazy(() => import("./pages/senior-transitions/F
 const HowLongSellProbateProperty = lazy(() => import("./pages/guides/HowLongSellProbateProperty"));
 const ExecutorFirstStepsHouse = lazy(() => import("./pages/guides/ExecutorFirstStepsHouse"));
 const SellInheritedHouseAsIsOrFix = lazy(() => import("./pages/guides/SellInheritedHouseAsIsOrFix"));
+const BrokerWholesalerOrFlipper = lazy(() => import("./pages/guides/BrokerWholesalerOrFlipper"));
 const ProbateVsTrustSaleWashington = lazy(() => import("./pages/guides/ProbateVsTrustSaleWashington"));
 const WhoHasAuthoritySellProbateProperty = lazy(() => import("./pages/guides/WhoHasAuthoritySellProbateProperty"));
 const RepairsBeforeSellingProbateHomeWashington = lazy(
@@ -541,6 +542,7 @@ export const AppRoutes = () => (
       <Route path="/guides/how-long-sell-probate-property" element={<HowLongSellProbateProperty />} />
       <Route path="/guides/executor-first-steps-house" element={<ExecutorFirstStepsHouse />} />
       <Route path="/guides/sell-inherited-house-as-is-or-fix" element={<SellInheritedHouseAsIsOrFix />} />
+      <Route path="/guides/sell-inherited-house-broker-wholesaler-flipper" element={<BrokerWholesalerOrFlipper />} />
       <Route path="/guides/probate-vs-trust-sale-washington" element={<ProbateVsTrustSaleWashington />} />
       <Route
         path="/guides/who-has-authority-sell-probate-property-washington"

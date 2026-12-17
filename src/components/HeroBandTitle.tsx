@@ -45,6 +45,8 @@ const KEEP_UPPER = new Set([
   /* Street directions in listing addresses ("10702 SE 318th Place" was
      rendering as "Se 318Th", Oct 6, 2026). */
   "NE", "NW", "SE", "SW",
+  /* Trademark: always "REALTOR®" in capitals (Dec 16, 2026). */
+  "REALTOR", "REALTORS",
 ]);
 
 const capitalizeWord = (part: string): string => {
@@ -60,6 +62,7 @@ const capitalizeWord = (part: string): string => {
 export const titleCase = (input: string): string => {
   const parts = input.split(/(\s+)/);
   let firstWordSeen = false;
+  let afterStop = false;
   return parts.map((part) => {
     if (!part || /^\s+$/.test(part)) return part;
     const m = part.match(/^([^A-Za-z0-9]*)([A-Za-z0-9]*)([^A-Za-z0-9]*)$/);
@@ -71,8 +74,12 @@ export const titleCase = (input: string): string => {
     const upper = part.toUpperCase();
     if (KEEP_UPPER.has(upper)) { firstWordSeen = true; return upper; }
     const lower = part.toLowerCase();
-    if (!firstWordSeen) { firstWordSeen = true; return capitalizeWord(part); }
-    if (KEEP_LOWER.has(lower)) return lower;
+    if (!firstWordSeen) { firstWordSeen = true; afterStop = /[?!:]$/.test(part); return capitalizeWord(part); }
+    /* A word after "?", "!" or ":" starts a new clause, so it is capitalised even
+       if it is a small word ("…in Washington? A REALTOR®…", Dec 16, 2026). */
+    const startsClause = afterStop;
+    afterStop = /[?!:]$/.test(part);
+    if (!startsClause && KEEP_LOWER.has(lower)) return lower;
     return capitalizeWord(part);
   }).join("");
 };
