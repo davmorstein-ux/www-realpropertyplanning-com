@@ -152,21 +152,29 @@ main#main-content.hb div.rpp-door-hero picture.hb-slide img.rpp-door-img { heigh
 main#main-content.hb div.rpp-door-hero picture.hb-slide.hb-on { opacity: 1; }
 /* The field photo's sky is already near-white; other slides get a soft top fade so they don't start on a hard line. */
 main#main-content.hb div.rpp-door-hero picture.hb-slide::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 14%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.6) 35%, rgba(255,255,255,0) 100%); }
-main#main-content.hb div.hb-cap { position: relative; z-index: 3; margin-top: -46px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 20px; }
-main#main-content.hb div.hb-cap-stack { display: grid; width: min(420px, 100%); }
-main#main-content.hb a.hb-cap-link { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 4px; background: rgba(255,255,255,0.96); border-radius: 16px; padding: 14px 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 10px 24px rgba(0,0,0,0.12); text-decoration: none !important; opacity: 0; visibility: hidden; transition: opacity 1.1s ease, visibility 0s linear 1.1s; }
+main#main-content.hb div.hb-cap { position: relative; z-index: 3; text-align: left; }
+main#main-content.hb div.hb-cap-wide { display: none; }
+main#main-content.hb div.hb-cap-narrow { width: min(480px, calc(100% - 40px)); margin: 6px auto 0; }
+main#main-content.hb p.hb-cap-label { margin: 0 0 10px !important; font-size: 13px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: 0.14em; text-transform: uppercase; color: #8F1A2B !important; }
+main#main-content.hb div.hb-cap-stack { display: grid; }
+main#main-content.hb a.hb-cap-link { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 8px; text-decoration: none !important; opacity: 0; visibility: hidden; transition: opacity 1.1s ease, visibility 0s linear 1.1s; }
 main#main-content.hb a.hb-cap-link.hb-on { opacity: 1; visibility: visible; transition: opacity 1.3s ease 0.6s, visibility 0s; }
-main#main-content.hb a.hb-cap-link span.hb-cap-q { font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 21px !important; font-weight: 700 !important; line-height: 1.2 !important; color: #1c1917 !important; letter-spacing: -0.01em; }
-main#main-content.hb a.hb-cap-link span.hb-cap-sub { display: flex; align-items: center; gap: 6px; font-size: 17px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; }
-main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 18px; height: 18px; flex: none; }
-@media (hover: hover) { main#main-content.hb a.hb-cap-link:hover span.hb-cap-sub { text-decoration: underline; text-underline-offset: 3px; } }
-main#main-content.hb div.hb-cap-ctl { display: flex; align-items: center; gap: 2px; }
-main#main-content.hb button.hb-cap-pause { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0 !important; margin: 0 4px 0 0; border: 0 !important; background: transparent !important; color: #44403c !important; cursor: pointer; }
-main#main-content.hb button.hb-cap-pause svg { width: 22px; height: 22px; }
-main#main-content.hb button.hb-cap-dot { width: 32px; height: 44px; padding: 0 !important; margin: 0; border: 0 !important; background: transparent !important; cursor: pointer; position: relative; }
-main#main-content.hb button.hb-cap-dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: #ffffff; border: 2px solid #0D3A76; box-sizing: border-box; }
-main#main-content.hb button.hb-cap-dot.hb-on::before { background: #0D3A76; }
-main#main-content.hb :is(button.hb-cap-pause, button.hb-cap-dot):focus-visible { outline: 3px solid #8F1A2B; outline-offset: -4px; border-radius: 8px; }
+main#main-content.hb a.hb-cap-link span.hb-cap-q { font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 24px !important; font-weight: 700 !important; line-height: 1.2 !important; color: #1c1917 !important; letter-spacing: -0.015em; }
+main#main-content.hb a.hb-cap-link span.hb-cap-sub { display: inline-flex; align-items: center; gap: 6px; font-size: 18px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; }
+main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 18px; height: 18px; flex: none; transition: transform .2s ease; }
+@media (hover: hover) { main#main-content.hb a.hb-cap-link:hover span.hb-cap-sub { text-decoration: underline; text-underline-offset: 4px; } main#main-content.hb a.hb-cap-link:hover span.hb-cap-sub svg { transform: translateX(3px); } }
+main#main-content.hb div.hb-cap-ctl { display: flex; align-items: center; gap: 2px; margin-top: 14px; }
+main#main-content.hb span.hb-cap-track { position: relative; display: block; width: 140px; height: 2px; background: #e7e5e4; border-radius: 1px; overflow: hidden; margin-right: 10px; }
+main#main-content.hb span.hb-cap-fill { position: absolute; inset: 0; background: #0D3A76; transform-origin: 0 50%; transform: scaleX(0); }
+main#main-content.hb span.hb-cap-fill.hb-run { animation: hb-cap-fill linear forwards; }
+@keyframes hb-cap-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+main#main-content.hb span.hb-cap-count { min-width: 44px; text-align: center; font-size: 15px !important; font-weight: 600; color: #57534e; font-variant-numeric: tabular-nums; }
+main#main-content.hb button.hb-cap-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 44px; padding: 0 !important; margin: 0; border: 0 !important; background: transparent !important; color: #57534e !important; cursor: pointer; border-radius: 8px; }
+main#main-content.hb button.hb-cap-btn.hb-cap-btn svg { width: 18px !important; height: 18px !important; min-width: 18px; flex: none; }
+/* A sitewide rule adds an arrow-in-a-circle after buttons; not here. */
+main#main-content.hb button.hb-cap-btn.hb-cap-btn::after, main#main-content.hb button.hb-cap-btn.hb-cap-btn::before { content: none !important; display: none !important; }
+@media (hover: hover) { main#main-content.hb button.hb-cap-btn:hover { color: #0D3A76 !important; } }
+main#main-content.hb button.hb-cap-btn:focus-visible { outline: 3px solid #8F1A2B; outline-offset: -4px; }
 main#main-content.hb div.rpp-door-hero picture::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(255,255,255,1.000) 0.0%, rgba(255,255,255,0.969) 3.3%, rgba(255,255,255,0.884) 6.7%, rgba(255,255,255,0.762) 10.0%, rgba(255,255,255,0.619) 13.3%, rgba(255,255,255,0.470) 16.7%, rgba(255,255,255,0.330) 20.0%, rgba(255,255,255,0.209) 23.3%, rgba(255,255,255,0.115) 26.7%, rgba(255,255,255,0.051) 30.0%, rgba(255,255,255,0.016) 33.3%, rgba(255,255,255,0.002) 36.7%, rgba(255,255,255,0.000) 40.0%); }
 main#main-content.hb div.rpp-door-hero img.rpp-door-img { display: block !important; position: static !important; width: 100% !important; height: auto !important; aspect-ratio: 1200 / 1000; max-width: none !important; max-height: none !important; margin: 0 !important; object-fit: cover; object-position: 50% 40%; border-radius: 0 !important; }
 
@@ -283,6 +291,7 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   main#main-content.hb p.hb-p, main#main-content.hb .hb-ask .rpp-ask-headrow p.rpp-ask-sub { font-size: 21px !important; }
   main#main-content.hb div.rpp-door-hero { padding-top: 44px !important; }
   main#main-content.hb div.rpp-door-hero div.rpp-door-inner { width: min(640px, calc(100% - 80px)) !important; }
+  main#main-content.hb div.hb-cap-narrow { width: min(640px, calc(100% - 80px)); }
   main#main-content.hb h1.hb-h1 span.hb-slogan { font-size: 62px !important; }
   main#main-content.hb h1.hb-h1 span.hb-lead { font-size: 16px !important; }
   main#main-content.hb h1.hb-h1 span.hb-topic { font-size: 30px !important; }
@@ -332,7 +341,8 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   /* Wide screens: the photo is absolute in the hero, so the slide box is too (static wrapper). */
   main#main-content.hb div.rpp-door-hero div.hb-rot { position: static; margin: 0; }
   main#main-content.hb div.rpp-door-hero picture.hb-slide { inset: 0 0 0 auto; z-index: 1; }
-  main#main-content.hb div.hb-cap { position: absolute; margin-top: 0; left: auto; right: 0; width: 58%; bottom: 30px; }
+  main#main-content.hb div.hb-cap-wide { display: block; max-width: 44%; margin-top: 44px; }
+  main#main-content.hb div.hb-cap-narrow { display: none; }
 }
 /* Dec 15, 2026 (David): the bottom fade is longer and eased so the photo melts into
    the page instead of ending in a white band. */
@@ -431,56 +441,80 @@ const HERO_SLIDES: { caption: string; sub: string; href: string; img?: string; a
   { caption: "We inherited a house. What do we do?", sub: "Your options, step by step", href: "/guides/inherited-house-washington", img: slideInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it", pos: "60% 0%" },
 ];
 
-const HeroSlides = ({ children }: { children: React.ReactNode }) => {
+/* Dec 17, 2026 (David: the white caption card looked like a pop-up): the caption no
+   longer sits on the photo. On a laptop it is part of the text column under the topics;
+   on phones and tablets it sits under the photo as plain text. A thin line fills while
+   each slide shows; pause and previous/next buttons sit beside "1 / 4". */
+const SLIDE_MS = 5500;
+type HeroRot = { on: number; ready: boolean; paused: boolean; reduce: boolean; go: (i: number) => void; togglePause: () => void };
+
+const useHeroRotation = (): HeroRot => {
   const [on, setOn] = useState(0);
   const [ready, setReady] = useState(false);
   const [paused, setPaused] = useState(false);
-  const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const reduce = typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   useEffect(() => {
-    const go = () => window.setTimeout(() => setReady(true), 1200);
-    if (document.readyState === "complete") { const t = go(); return () => clearTimeout(t); }
-    let t = 0; const onLoad = () => { t = go(); };
+    const start = () => window.setTimeout(() => setReady(true), 1200);
+    if (document.readyState === "complete") { const t = start(); return () => clearTimeout(t); }
+    let t = 0; const onLoad = () => { t = start(); };
     window.addEventListener("load", onLoad, { once: true });
     return () => { window.removeEventListener("load", onLoad); clearTimeout(t); };
   }, []);
   useEffect(() => {
     if (!ready || paused || reduce) return;
-    const t = window.setTimeout(() => setOn((n) => (n + 1) % HERO_SLIDES.length), 5500);
+    const t = window.setTimeout(() => setOn((n) => (n + 1) % HERO_SLIDES.length), SLIDE_MS);
     return () => clearTimeout(t);
   }, [ready, paused, reduce, on]);
+  const n = HERO_SLIDES.length;
+  return { on, ready, paused, reduce, go: (i) => { setReady(true); setOn(((i % n) + n) % n); }, togglePause: () => setPaused((p) => !p) };
+};
+
+const HeroPictures = ({ rot, children }: { rot: HeroRot; children: React.ReactNode }) => (
+  <div className="hb-rot">
+    {children}
+    {rot.ready && HERO_SLIDES.slice(1).map((sl, k) => (
+      <picture key={sl.href} className={`hb-slide${k + 1 <= rot.on ? " hb-on" : ""}`} aria-hidden={k + 1 !== rot.on}>
+        <img className="rpp-door-img" src={sl.img} alt={sl.alt} decoding="async" style={sl.pos ? { objectPosition: sl.pos } : undefined} />
+      </picture>
+    ))}
+  </div>
+);
+
+const HeroCaption = ({ rot, where }: { rot: HeroRot; where: "wide" | "narrow" }) => {
+  const n = HERO_SLIDES.length;
+  const moving = rot.ready && !rot.paused && !rot.reduce;
   return (
-    <div className="hb-rot">
-      {children}
-      {ready && HERO_SLIDES.slice(1).map((sl, k) => (
-        <picture key={sl.href} className={`hb-slide${k + 1 <= on ? " hb-on" : ""}`} aria-hidden={k + 1 !== on}>
-          <img className="rpp-door-img" src={sl.img} alt={sl.alt} decoding="async" style={sl.pos ? { objectPosition: sl.pos } : undefined} />
-        </picture>
-      ))}
-      <div className="hb-cap" aria-live={paused ? "polite" : "off"}>
-        <div className="hb-cap-stack">
-          {HERO_SLIDES.map((sl, i) => (
-            <Link key={sl.href} to={sl.href} className={`hb-cap-link${i === on ? " hb-on" : ""}`} tabIndex={i === on ? 0 : -1} aria-hidden={i !== on}>
-              <span className="hb-cap-q">{sl.caption}</span>
-              <span className="hb-cap-sub">{sl.sub} <ArrowRight aria-hidden="true" focusable="false" strokeWidth={2.25} /></span>
-            </Link>
-          ))}
-        </div>
-        <div className="hb-cap-ctl">
-          <button type="button" className="hb-cap-pause" onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play the slides" : "Pause the slides"} aria-pressed={paused}>
-            {paused
-              ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
-              : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>}
-          </button>
-          {HERO_SLIDES.map((sl, i) => (
-            <button key={sl.href} type="button" className={`hb-cap-dot${i === on ? " hb-on" : ""}`} onClick={() => { setOn(i); setReady(true); }} aria-label={`Show slide ${i + 1}: ${sl.caption}`} aria-current={i === on} />
-          ))}
-        </div>
+    <div className={`hb-cap hb-cap-${where}`} role="group" aria-roledescription="carousel" aria-label="Popular guides">
+      <p className="hb-cap-label">Popular guide</p>
+      <div className="hb-cap-stack" aria-live={rot.paused ? "polite" : "off"}>
+        {HERO_SLIDES.map((sl, i) => (
+          <Link key={sl.href} to={sl.href} className={`hb-cap-link${i === rot.on ? " hb-on" : ""}`} tabIndex={i === rot.on ? 0 : -1} aria-hidden={i !== rot.on}>
+            <span className="hb-cap-q">{sl.caption}</span>
+            <span className="hb-cap-sub">{sl.sub} <ArrowRight aria-hidden="true" focusable="false" strokeWidth={2.25} /></span>
+          </Link>
+        ))}
+      </div>
+      <div className="hb-cap-ctl">
+        <span className="hb-cap-track" aria-hidden="true"><span key={`${rot.on}-${moving}`} className={`hb-cap-fill${moving ? " hb-run" : ""}`} style={{ animationDuration: `${SLIDE_MS}ms` }} /></span>
+        <button type="button" className="hb-cap-btn" onClick={() => rot.go(rot.on - 1)} aria-label="Previous guide">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <span className="hb-cap-count" aria-live="off">{rot.on + 1} / {n}</span>
+        <button type="button" className="hb-cap-btn" onClick={() => rot.go(rot.on + 1)} aria-label="Next guide">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </button>
+        <button type="button" className="hb-cap-btn" onClick={rot.togglePause} aria-label={rot.paused ? "Play the slides" : "Pause the slides"} aria-pressed={rot.paused}>
+          {rot.paused
+            ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+            : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z" fill="currentColor" /></svg>}
+        </button>
       </div>
     </div>
   );
 };
 
 const RPPHomeV4 = () => {
+  const rot = useHeroRotation();
   const { t } = useTranslation();
   const offersRef = useRef<HTMLUListElement>(null);
   /* Dec 15, 2026 (David): no comma drawn after the script "Life" (it looked
@@ -515,13 +549,15 @@ const RPPHomeV4 = () => {
               <span className="hb-topic">{t("hero.topic3")}</span>
             </span>
           </h1>
+          <HeroCaption rot={rot} where="wide" />
           </div>
-          <HeroSlides>
+          <HeroPictures rot={rot}>
           <picture>
             <source media="(max-width: 999px)" srcSet={FIELD_PHONE_SET} sizes="100vw" width={1200} height={1000} />
             <img id="rpp-hero-image" className="rpp-door-img" src={field1800} srcSet={FIELD_SET} sizes="58vw" width={1800} height={1202} alt={t("hero.photoAlt")} fetchPriority="high" decoding="sync" />
           </picture>
-          </HeroSlides>
+          </HeroPictures>
+          <HeroCaption rot={rot} where="narrow" />
         </div>
 
         <section id="rpp-start-here" className="hb-band hb-start">
