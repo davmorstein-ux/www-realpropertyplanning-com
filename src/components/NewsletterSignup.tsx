@@ -7,6 +7,12 @@ import { CHECKLIST_PDF, PROBATE_CHECKLIST_PDF } from "@/data/checklistPdf";
    see the actual thing they get (Oct 31, 2026). Regenerate if the PDF changes. */
 import checklistPage from "@/assets/perf/checklist-page1-300.webp";
 import probateChecklistPage from "@/assets/perf/probate-checklist-page1-300.webp";
+import newsletterPage1 from "@/assets/perf/newsletter-page1-300.webp";
+import newsletterPage2 from "@/assets/perf/newsletter-page2-300.webp";
+import newsletterPage3 from "@/assets/perf/newsletter-page3-300.webp";
+import newsletterPage4 from "@/assets/perf/newsletter-page4-300.webp";
+import newsletterPage5 from "@/assets/perf/newsletter-page5-300.webp";
+import newsletterPage6 from "@/assets/perf/newsletter-page6-300.webp";
 
 /**
  * Newsletter signup.
@@ -71,6 +77,11 @@ const eyebrowText = (label: string) =>
    should be the same size and look like this image", one colour, "Free PDF" on the
    first page only). Each is the same first-page picture; only the slight tilt varies. */
 const PAGE_TILTS = ["2deg", "-1.5deg", "2.5deg", "-2deg", "1.5deg", "-1deg"];
+/* Dec 17, 2026 (David: "change the titles on each page so they do not all read the same"):
+   the same first page with a different title on each, drawn from the checklist PDF in
+   its own font. Titles are topics the family newsletter covers. The probate box keeps
+   copies of its own cover. */
+const NEWSLETTER_PAGES = [newsletterPage1, newsletterPage2, newsletterPage3, newsletterPage4, newsletterPage5, newsletterPage6];
 
 const COPY: Record<Variant, { heading: string; body: string; cta: string; eyebrow?: string }> = {
   general: {
@@ -526,7 +537,7 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
               </a>
               {PAGE_TILTS.map((tilt, i) => (
                 <span key={i} className="rpp-news-np" aria-hidden="true" style={{ ["--i" as string]: i + 1, ["--r" as string]: tilt } as React.CSSProperties}>
-                  <img src={pdfCover} alt="" width={300} height={388} loading="lazy" decoding="async" />
+                  <img src={isProbatePdf ? pdfCover : NEWSLETTER_PAGES[i]} alt="" width={300} height={388} loading="lazy" decoding="async" />
                 </span>
               ))}
               </div>
