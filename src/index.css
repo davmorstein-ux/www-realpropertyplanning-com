@@ -5817,22 +5817,26 @@ html body [data-pulse].rpp-pulsing {
 }
 /* Homepage tile wave (HomeTileIntro.tsx): the same double pulse, played
    once per tile in order when the row first comes into view. */
-html body [data-home-tile].rpp-intro-pulse {
+/* Dec 16, 2026 (David): only the photo pulses, not the title under it. */
+html body [data-home-tile].rpp-intro-pulse img {
   animation: rpp-intro-double-pulse var(--rpp-pulse-duration) var(--rpp-pulse-easing) 1 both !important;
   transform-origin: center center;
   backface-visibility: hidden;
 }
-/* Popular guides (Dec 16, 2026, David): only the line icon pulses, not the card,
+/* Popular guides and the two panels (Dec 16, 2026, David): only the line icon
+   pulses, not the card,
    and more strongly (15%) because a small icon needs it to be seen. */
-html body [data-home-guide].rpp-intro-pulse span.hb-glyph svg {
+html body [data-home-guide].rpp-intro-pulse span.hb-glyph svg,
+html body [data-home-panel].rpp-intro-pulse span.hb-badge svg {
   --rpp-intro-pulse-scale: 1.15;
   animation: rpp-intro-double-pulse var(--rpp-pulse-duration) var(--rpp-pulse-easing) 1 both !important;
   transform-origin: center center;
 }
 @media (prefers-reduced-motion: reduce) {
   html body [data-pulse].rpp-pulsing { animation: none !important; }
-  html body [data-home-tile].rpp-intro-pulse,
-  html body [data-home-guide].rpp-intro-pulse span.hb-glyph svg { animation: none !important; }
+  html body [data-home-tile].rpp-intro-pulse img,
+  html body [data-home-guide].rpp-intro-pulse span.hb-glyph svg,
+  html body [data-home-panel].rpp-intro-pulse span.hb-badge svg { animation: none !important; }
 }
 
 /* ============================================================

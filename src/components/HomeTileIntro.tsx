@@ -22,6 +22,8 @@
  * - Dec 16, 2026 (David): the same wave also runs on the four Popular guides
  *   line-icon cards (data-home-guide), starting only when that row scrolls into
  *   view; it has its own once-per-session key and does not wait for the hero.
+ *   A third instance does the same for the two panel icons (data-home-panel).
+ *   On the photo tiles and cards only the picture or icon pulses (index.css).
  */
 import { useEffect } from "react";
 

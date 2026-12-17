@@ -383,6 +383,7 @@ const RPPHomeV4 = () => {
       <SEOHead title={t("seo.title")} description={t("seo.description")} canonical="https://realpropertyplanning.com" />
       <HomeTileIntro />
       <HomeTileIntro selector="[data-home-guide]" storageKey="rpp-guide-wave-seen" afterHero={false} />
+      <HomeTileIntro selector="[data-home-panel]" storageKey="rpp-panel-wave-seen" afterHero={false} />
       <Header />
       <main id="main-content" className="hb">
         <style dangerouslySetInnerHTML={{ __html: CSS }} />
@@ -466,13 +467,13 @@ const RPPHomeV4 = () => {
 
         <section className="hb-band">
           <div className="hb-wrap hb-two">
-            <Link to="/medicare-vs-medicaid" data-pulse className="hb-panel">
+            <Link to="/medicare-vs-medicaid" data-home-panel data-pulse className="hb-panel">
               <span className="hb-badge"><Stethoscope aria-hidden="true" focusable="false" strokeWidth={1.5} /></span>
               <h2 className="hb-h">Medicare vs. Medicaid.</h2>
               <p className="hb-p">What each pays for, who qualifies, and which one covers senior living.</p>
               <span className="hb-pill">Compare them<ArrowRight className="hb-pill-arrow" aria-hidden="true" focusable="false" strokeWidth={2.4} /></span>
             </Link>
-            <Link to="/cost-of-care-calculator" data-pulse className="hb-panel">
+            <Link to="/cost-of-care-calculator" data-home-panel data-pulse className="hb-panel">
               <span className="hb-badge"><Calculator aria-hidden="true" focusable="false" strokeWidth={1.5} /></span>
               <h2 className="hb-h">What does care cost?</h2>
               <p className="hb-p">See typical monthly costs in Washington for six care options.</p>
