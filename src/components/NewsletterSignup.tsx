@@ -69,13 +69,14 @@ const eyebrowText = (label: string) =>
 
 /* The sample newsletter covers beside the checklist (Dec 17, 2026). Topics the family
    newsletter actually covers; colours from the site (garnet, navy, AFH green) plus two
-   for variety. Phones show the first two. */
+   for variety. Laptops show all six beside the checklist; phones show the first two. */
 const NEWSLETTER_COVERS = [
   { name: "Inherited a house? First steps", color: "#8F1A2B", tilt: "2deg" },
   { name: "Medicare vs. Medicaid", color: "#0D3A76", tilt: "-2deg" },
   { name: "AFH Club: homes for sale", color: "#0a5648", tilt: "3deg" },
   { name: "Probate, step by step", color: "#9A5B0F", tilt: "-1.5deg" },
   { name: "What care costs in Washington", color: "#2F6672", tilt: "2.5deg" },
+  { name: "Downsizing a longtime home", color: "#6B3F7A", tilt: "-2deg" },
 ];
 
 const COPY: Record<Variant, { heading: string; body: string; cta: string; eyebrow?: string }> = {
@@ -333,7 +334,7 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
            are drawn in HTML, so their titles stay sharp at any size. Decorative only:
            the strip is hidden from screen readers apart from the checklist link. */
         .rpp-news-intro { display: flex; flex-direction: column; gap: 22px; }
-        .rpp-news-strip { position: relative; height: calc(var(--rpp-np-w) * 1.294 + 16px); --rpp-np-w: 108px; --rpp-np-n: 6; isolation: isolate; margin-top: 6px; }
+        .rpp-news-strip { position: relative; height: calc(var(--rpp-np-w) * 1.294 + 16px); --rpp-np-w: 96px; --rpp-np-n: 7; isolation: isolate; margin-top: 6px; }
         .rpp-news-cover.rpp-news-cover { position: absolute; left: 0; top: 4px; z-index: 10; display: block; width: var(--rpp-np-w); transform: rotate(-3deg); text-decoration: none !important; }
         .rpp-news-cover img { display: block; width: 100% !important; height: auto !important; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 8px 18px rgba(0,0,0,0.20); background: #fff; }
         .rpp-news-cover-tag.rpp-news-cover-tag { position: absolute; left: -6px; bottom: 10px; background: #B0274F; color: #fff !important; font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 3px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
@@ -342,7 +343,7 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         .rpp-news-np { position: absolute; top: 4px; z-index: calc(10 - var(--i)); width: var(--rpp-np-w); aspect-ratio: 300 / 388; left: calc(var(--i) * (100% - var(--rpp-np-w)) / (var(--rpp-np-n) - 1)); background: #fff; border-radius: 3px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 8px 18px rgba(0,0,0,0.18); transform: rotate(var(--r)); display: flex; flex-direction: column; }
         .rpp-news-np-head { background: #fff; padding: 11px 9px 8px; display: flex; flex-direction: column; border-bottom: 2px solid var(--c); margin: 0 9px; padding-left: 0; padding-right: 0; }
         .rpp-news-np-kicker.rpp-news-np-kicker { display: block; font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 9px !important; font-weight: 700 !important; letter-spacing: 0.1em; text-transform: uppercase; color: #57534e !important; margin-bottom: 4px; }
-        .rpp-news-np-name.rpp-news-np-name { display: block; font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 13.5px !important; font-weight: 700 !important; line-height: 1.12 !important; color: var(--c) !important; text-wrap: balance; }
+        .rpp-news-np-name.rpp-news-np-name { display: block; font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 13px !important; font-weight: 700 !important; line-height: 1.12 !important; color: var(--c) !important; text-wrap: balance; }
         .rpp-news-np-rows { flex: 1; padding: 9px 9px; display: flex; flex-direction: column; gap: 6px; }
         .rpp-news-np-rows i { display: block; height: 4px; border-radius: 2px; background: #e2ded9; }
         .rpp-news-np-rows i:nth-child(2) { width: 85%; } .rpp-news-np-rows i:nth-child(3) { width: 92%; } .rpp-news-np-rows i:nth-child(4) { width: 60%; }
@@ -362,13 +363,13 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         .rpp-news-armed:not(.rpp-news-go) .rpp-news-tick path { stroke-dashoffset: 22; }
         .rpp-news-armed:not(.rpp-news-go) .rpp-news-cover-tag { transform: scale(0); }
         .rpp-news-go .rpp-news-cover.rpp-news-cover { animation: rpp-news-rise 0.6s cubic-bezier(.2,.8,.3,1) backwards; }
-        .rpp-news-go .rpp-news-np { animation: rpp-news-deal 0.7s cubic-bezier(.2,.8,.3,1) calc(0.35s + var(--i) * 0.14s) backwards; }
-        .rpp-news-go .rpp-news-tick { animation: rpp-news-pop 0.4s cubic-bezier(.3,1.6,.5,1) 1.45s both; }
-        .rpp-news-go .rpp-news-tick path { animation: rpp-news-draw 0.4s ease-out 1.7s both; }
-        .rpp-news-go .rpp-news-cover-tag { animation: rpp-news-pop 0.4s cubic-bezier(.3,1.6,.5,1) 1.95s both; }
+        .rpp-news-go .rpp-news-np { animation: rpp-news-deal 0.38s cubic-bezier(.25,.8,.35,1) calc(0.3s + var(--i) * 0.2s) backwards; }
+        .rpp-news-go .rpp-news-tick { animation: rpp-news-pop 0.4s cubic-bezier(.3,1.6,.5,1) 1.75s both; }
+        .rpp-news-go .rpp-news-tick path { animation: rpp-news-draw 0.4s ease-out 2s both; }
+        .rpp-news-go .rpp-news-cover-tag { animation: rpp-news-pop 0.4s cubic-bezier(.3,1.6,.5,1) 2.25s both; }
         @keyframes rpp-news-rise { from { opacity: 0; transform: translateY(18px) rotate(-10deg); } to { opacity: 1; transform: rotate(-3deg); } }
-        /* Each cover starts tucked behind the checklist and slides to its own place. */
-        @keyframes rpp-news-deal { from { left: 0; opacity: 0; transform: none; } 20% { opacity: 1; } }
+        /* Each cover starts tucked behind the one before it and slides out to its own place, one after another (Dec 17, 2026: six or seven pages sliding out from one another). */
+        @keyframes rpp-news-deal { from { left: calc((var(--i) - 1) * (100% - var(--rpp-np-w)) / (var(--rpp-np-n) - 1)); opacity: 0; transform: none; } 15% { opacity: 1; } }
         @keyframes rpp-news-pop { from { transform: scale(0); } to { transform: scale(1); } }
         @keyframes rpp-news-draw { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
         html body p.rpp-news-eyebrow.rpp-news-eyebrow {
