@@ -69,7 +69,7 @@ const eyebrowText = (label: string) =>
 
 /* The sample newsletter covers beside the checklist (Dec 17, 2026). Topics the family
    newsletter actually covers; colours from the site (garnet, navy, AFH green) plus two
-   for variety. Laptops show all six beside the checklist; phones show the first two. */
+   for variety. Laptops show all six in a row beside the checklist; phones cascade them. */
 const NEWSLETTER_COVERS = [
   { name: "Inherited a house? First steps", color: "#8F1A2B", tilt: "2deg" },
   { name: "Medicare vs. Medicaid", color: "#0D3A76", tilt: "-2deg" },
@@ -350,12 +350,6 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         .rpp-news-tick { position: absolute; top: -12px; right: -12px; width: 30px; height: 30px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
         .rpp-news-tick circle { fill: #0D3A76; stroke: #fff; stroke-width: 2; }
         .rpp-news-tick path { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 0; }
-        @media (max-width: 520px) {
-          .rpp-news-strip { --rpp-np-w: 86px; --rpp-np-n: 3; }
-          .rpp-news-np-name.rpp-news-np-name { font-size: 12.5px !important; }
-          .rpp-news-np-kicker.rpp-news-np-kicker { font-size: 8px !important; }
-          .rpp-news-np:nth-child(n + 4) { display: none; }
-        }
         /* Waiting below the fold: checklist lower and tilted; covers stacked behind it; extras hidden. */
         .rpp-news-armed:not(.rpp-news-go) .rpp-news-cover.rpp-news-cover { opacity: 0; transform: translateY(18px) rotate(-10deg); }
         .rpp-news-armed:not(.rpp-news-go) .rpp-news-np { left: 0; opacity: 0; transform: none; }
@@ -372,6 +366,22 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         @keyframes rpp-news-deal { from { left: calc((var(--i) - 1) * (100% - var(--rpp-np-w)) / (var(--rpp-np-n) - 1)); opacity: 0; transform: none; } 15% { opacity: 1; } }
         @keyframes rpp-news-pop { from { transform: scale(0); } to { transform: scale(1); } }
         @keyframes rpp-news-draw { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
+        /* Phones (Dec 17, 2026, David wanted all six or seven pages there too): a row of
+           seven is too narrow to read, so the pages cascade down and to the right, each
+           on top of the one before and dropped just far enough to leave its title
+           showing. The checklist lands last, on top, bottom right, fully visible. */
+        @media (max-width: 520px) {
+          .rpp-news-strip { --rpp-np-w: 92px; --rpp-np-drop: 50px; --rpp-np-stepx: calc((100% - var(--rpp-np-w)) / 6); height: calc(6 * var(--rpp-np-drop) + var(--rpp-np-w) * 1.294 + 14px); }
+          .rpp-news-np { left: calc((var(--i) - 1) * var(--rpp-np-stepx)); top: calc((var(--i) - 1) * var(--rpp-np-drop)); z-index: var(--i); transform: rotate(calc(var(--r) * 0.35)); }
+          .rpp-news-cover.rpp-news-cover { left: calc(6 * var(--rpp-np-stepx)); top: calc(6 * var(--rpp-np-drop) + 4px); z-index: 20; }
+          .rpp-news-np-head { padding-top: 8px; }
+          .rpp-news-np-kicker.rpp-news-np-kicker { display: none; }
+          .rpp-news-np-name.rpp-news-np-name { font-size: 12.5px !important; }
+          .rpp-news-armed:not(.rpp-news-go) .rpp-news-np { left: 0; top: 0; }
+          .rpp-news-go .rpp-news-np { animation-name: rpp-news-deal-ph; }
+          @keyframes rpp-news-deal-ph { from { left: calc(max(var(--i) - 2, 0) * var(--rpp-np-stepx)); top: calc(max(var(--i) - 2, 0) * var(--rpp-np-drop)); opacity: 0; transform: none; } 15% { opacity: 1; } }
+          @keyframes rpp-news-rise { from { opacity: 0; transform: translateY(-40px) rotate(-10deg); } to { opacity: 1; transform: rotate(-3deg); } }
+        }
         html body p.rpp-news-eyebrow.rpp-news-eyebrow {
           font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important;
           font-size: 14px !important;
