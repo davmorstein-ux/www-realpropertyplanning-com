@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Header from "@/components/Header";
@@ -29,6 +29,9 @@ import fieldPhone480 from "@/assets/hero/hero-field-phone-480.webp";
 import fieldPhone800 from "@/assets/hero/hero-field-phone-800.webp";
 import fieldPhone1200 from "@/assets/hero/hero-field-phone-1200.webp";
 import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
+/* Hero slides 2-4 (Dec 17, 2026, TEST): stand-in pictures until David picks real photos. */
+import slideProbate from "@/assets/estate/hub-probate.webp";
+import slideInherited from "@/assets/estate/hub-first-steps.webp";
 
 /**
  * Homepage "B2" (Dec 10, 2026, David, from mock-ups modelled on the feel of
@@ -140,6 +143,29 @@ main#main-content.hb h1.hb-h1 span.hb-lead { display: inline-block; text-transfo
 main#main-content.hb h1.hb-h1 span.hb-topic { display: block; position: relative; padding: 7px 0; white-space: nowrap; font-size: clamp(22px, 6.4vw, 27px) !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; color: #3d3d3d !important; }
 main#main-content.hb h1.hb-h1 span.hb-sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
 main#main-content.hb div.rpp-door-hero picture { position: relative; display: block; line-height: 0; margin: 26px 0 0; }
+/* Hero slides (Dec 17, 2026): the pictures share one box; .hb-rot carries the margin. */
+main#main-content.hb div.rpp-door-hero div.hb-rot { position: relative; margin: 26px 0 0; }
+main#main-content.hb div.rpp-door-hero div.hb-rot picture { margin: 0; }
+main#main-content.hb div.rpp-door-hero picture.hb-slide { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 1.2s ease; }
+main#main-content.hb div.rpp-door-hero picture.hb-slide img.rpp-door-img { height: 100% !important; aspect-ratio: auto; }
+main#main-content.hb div.rpp-door-hero picture.hb-slide.hb-on { opacity: 1; }
+/* The field photo's sky is already near-white; other slides get a soft top fade so they don't start on a hard line. */
+main#main-content.hb div.rpp-door-hero picture.hb-slide::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 14%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.6) 35%, rgba(255,255,255,0) 100%); }
+main#main-content.hb div.hb-cap { position: relative; z-index: 3; margin-top: -46px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 20px; }
+main#main-content.hb div.hb-cap-stack { display: grid; width: min(420px, 100%); }
+main#main-content.hb a.hb-cap-link { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 4px; background: rgba(255,255,255,0.96); border-radius: 16px; padding: 14px 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 10px 24px rgba(0,0,0,0.12); text-decoration: none !important; opacity: 0; visibility: hidden; transition: opacity 0.8s ease, visibility 0s linear 0.8s; }
+main#main-content.hb a.hb-cap-link.hb-on { opacity: 1; visibility: visible; transition: opacity 0.8s ease 0.3s, visibility 0s; }
+main#main-content.hb a.hb-cap-link span.hb-cap-q { font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 21px !important; font-weight: 700 !important; line-height: 1.2 !important; color: #1c1917 !important; letter-spacing: -0.01em; }
+main#main-content.hb a.hb-cap-link span.hb-cap-sub { display: flex; align-items: center; gap: 6px; font-size: 17px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; }
+main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 18px; height: 18px; flex: none; }
+@media (hover: hover) { main#main-content.hb a.hb-cap-link:hover span.hb-cap-sub { text-decoration: underline; text-underline-offset: 3px; } }
+main#main-content.hb div.hb-cap-ctl { display: flex; align-items: center; gap: 2px; }
+main#main-content.hb button.hb-cap-pause { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0 !important; margin: 0 4px 0 0; border: 0 !important; background: transparent !important; color: #44403c !important; cursor: pointer; }
+main#main-content.hb button.hb-cap-pause svg { width: 22px; height: 22px; }
+main#main-content.hb button.hb-cap-dot { width: 32px; height: 44px; padding: 0 !important; margin: 0; border: 0 !important; background: transparent !important; cursor: pointer; position: relative; }
+main#main-content.hb button.hb-cap-dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: #ffffff; border: 2px solid #0D3A76; box-sizing: border-box; }
+main#main-content.hb button.hb-cap-dot.hb-on::before { background: #0D3A76; }
+main#main-content.hb :is(button.hb-cap-pause, button.hb-cap-dot):focus-visible { outline: 3px solid #8F1A2B; outline-offset: -4px; border-radius: 8px; }
 main#main-content.hb div.rpp-door-hero picture::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(255,255,255,1.000) 0.0%, rgba(255,255,255,0.969) 3.3%, rgba(255,255,255,0.884) 6.7%, rgba(255,255,255,0.762) 10.0%, rgba(255,255,255,0.619) 13.3%, rgba(255,255,255,0.470) 16.7%, rgba(255,255,255,0.330) 20.0%, rgba(255,255,255,0.209) 23.3%, rgba(255,255,255,0.115) 26.7%, rgba(255,255,255,0.051) 30.0%, rgba(255,255,255,0.016) 33.3%, rgba(255,255,255,0.002) 36.7%, rgba(255,255,255,0.000) 40.0%); }
 main#main-content.hb div.rpp-door-hero img.rpp-door-img { display: block !important; position: static !important; width: 100% !important; height: auto !important; aspect-ratio: 1200 / 1000; max-width: none !important; max-height: none !important; margin: 0 !important; object-fit: cover; object-position: 50% 40%; border-radius: 0 !important; }
 
@@ -260,6 +286,7 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   main#main-content.hb h1.hb-h1 span.hb-lead { font-size: 16px !important; }
   main#main-content.hb h1.hb-h1 span.hb-topic { font-size: 30px !important; }
   main#main-content.hb div.rpp-door-hero picture { margin-top: 34px; }
+  main#main-content.hb div.rpp-door-hero div.hb-rot { margin-top: 34px; }
   main#main-content.hb div.rpp-door-hero img.rpp-door-img { aspect-ratio: 155 / 100; object-position: 50% 0; }
   main#main-content.hb section.hb-start { padding: 28px 0 60px !important; }
   main#main-content.hb section.hb-start h2.hb-h { font-size: 38px !important; margin-bottom: 24px !important; }
@@ -301,6 +328,10 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
     linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.93) 5%, rgba(255,255,255,0.72) 11%, rgba(255,255,255,0.4) 18%, rgba(255,255,255,0.14) 25%, rgba(255,255,255,0) 31%),
     linear-gradient(0deg, rgba(255,255,255,1.000) 0.0%, rgba(255,255,255,0.969) 3.0%, rgba(255,255,255,0.884) 6.0%, rgba(255,255,255,0.762) 9.0%, rgba(255,255,255,0.619) 12.0%, rgba(255,255,255,0.470) 15.0%, rgba(255,255,255,0.330) 18.0%, rgba(255,255,255,0.209) 21.0%, rgba(255,255,255,0.115) 24.0%, rgba(255,255,255,0.051) 27.0%, rgba(255,255,255,0.016) 30.0%, rgba(255,255,255,0.002) 33.0%, rgba(255,255,255,0.000) 36.0%); }
   main#main-content.hb div.rpp-door-hero img.rpp-door-img { width: 100% !important; height: 100% !important; aspect-ratio: auto; object-position: 60% 30%; }
+  /* Wide screens: the photo is absolute in the hero, so the slide box is too (static wrapper). */
+  main#main-content.hb div.rpp-door-hero div.hb-rot { position: static; margin: 0; }
+  main#main-content.hb div.rpp-door-hero picture.hb-slide { inset: 0 0 0 auto; z-index: 1; }
+  main#main-content.hb div.hb-cap { position: absolute; margin-top: 0; left: auto; right: 0; width: 58%; bottom: 30px; }
 }
 /* Dec 15, 2026 (David): the bottom fade is longer and eased so the photo melts into
    the page instead of ending in a white band. */
@@ -386,6 +417,68 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
   );
 };
 
+/* HERO SLIDES (Dec 17, 2026, David, TEST): the hero photo becomes four slides that
+   cross-fade, one per former "Popular guides" item, each with a caption that links to
+   its guide. The first slide is the existing photo (unchanged <picture>, so the build's
+   preload still finds it); the other three load after the page has, and are stacked
+   on top of it in the same box. Every 7s; a pause button and dots; no auto-advance for
+   reduced motion. Captions are close to the old guide titles, not verbatim. */
+const HERO_SLIDES = [
+  { caption: "Mom or Dad needs more care?", sub: "Compare housing and care options", href: "/understanding-housing-care-options" },
+  { caption: "I’m the executor. Where do I start?", sub: "The executor’s 10-step checklist", href: "/resources/washington-executors-10-step-checklist", img: tileEstate, alt: "Two people looking through a family photo album over tea" },
+  { caption: "The house has to go through probate.", sub: "How a probate sale works", href: "/guides/how-probate-real-estate-works", img: slideProbate, alt: "A leather folder, pen and gavel on a desk" },
+  { caption: "We inherited a house. What do we do?", sub: "Your options, step by step", href: "/guides/inherited-house-washington", img: slideInherited, alt: "The front porch of a house at dusk" },
+];
+
+const HeroSlides = ({ children }: { children: React.ReactNode }) => {
+  const [on, setOn] = useState(0);
+  const [ready, setReady] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  useEffect(() => {
+    const go = () => window.setTimeout(() => setReady(true), 1200);
+    if (document.readyState === "complete") { const t = go(); return () => clearTimeout(t); }
+    let t = 0; const onLoad = () => { t = go(); };
+    window.addEventListener("load", onLoad, { once: true });
+    return () => { window.removeEventListener("load", onLoad); clearTimeout(t); };
+  }, []);
+  useEffect(() => {
+    if (!ready || paused || reduce) return;
+    const t = window.setTimeout(() => setOn((n) => (n + 1) % HERO_SLIDES.length), 7000);
+    return () => clearTimeout(t);
+  }, [ready, paused, reduce, on]);
+  return (
+    <div className="hb-rot">
+      {children}
+      {ready && HERO_SLIDES.slice(1).map((sl, k) => (
+        <picture key={sl.href} className={`hb-slide${k + 1 <= on ? " hb-on" : ""}`} aria-hidden={k + 1 !== on}>
+          <img className="rpp-door-img" src={sl.img} alt={sl.alt} decoding="async" />
+        </picture>
+      ))}
+      <div className="hb-cap" aria-live={paused ? "polite" : "off"}>
+        <div className="hb-cap-stack">
+          {HERO_SLIDES.map((sl, i) => (
+            <Link key={sl.href} to={sl.href} className={`hb-cap-link${i === on ? " hb-on" : ""}`} tabIndex={i === on ? 0 : -1} aria-hidden={i !== on}>
+              <span className="hb-cap-q">{sl.caption}</span>
+              <span className="hb-cap-sub">{sl.sub} <ArrowRight aria-hidden="true" focusable="false" strokeWidth={2.25} /></span>
+            </Link>
+          ))}
+        </div>
+        <div className="hb-cap-ctl">
+          <button type="button" className="hb-cap-pause" onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play the slides" : "Pause the slides"} aria-pressed={paused}>
+            {paused
+              ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+              : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>}
+          </button>
+          {HERO_SLIDES.map((sl, i) => (
+            <button key={sl.href} type="button" className={`hb-cap-dot${i === on ? " hb-on" : ""}`} onClick={() => { setOn(i); setReady(true); }} aria-label={`Show slide ${i + 1}: ${sl.caption}`} aria-current={i === on} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const RPPHomeV4 = () => {
   const { t } = useTranslation();
   const offersRef = useRef<HTMLUListElement>(null);
@@ -398,8 +491,8 @@ const RPPHomeV4 = () => {
   return (
     <>
       <SEOHead title={t("seo.title")} description={t("seo.description")} canonical="https://realpropertyplanning.com" />
-      <HomeTileIntro />
-      <HomeTileIntro selector="[data-home-guide]" storageKey="rpp-guide-wave-seen" afterHero={false} />
+      {/* Dec 17, 2026 (David): with the hero now changing on its own, the four photo
+          tiles no longer pulse, and the Popular guides row moved into the hero slides. */}
       <HomeTileIntro selector="[data-home-panel]" storageKey="rpp-panel-wave-seen" afterHero={false} />
       <Header />
       <main id="main-content" className="hb">
@@ -422,10 +515,12 @@ const RPPHomeV4 = () => {
             </span>
           </h1>
           </div>
+          <HeroSlides>
           <picture>
             <source media="(max-width: 999px)" srcSet={FIELD_PHONE_SET} sizes="100vw" width={1200} height={1000} />
             <img id="rpp-hero-image" className="rpp-door-img" src={field1800} srcSet={FIELD_SET} sizes="58vw" width={1800} height={1202} alt={t("hero.photoAlt")} fetchPriority="high" decoding="sync" />
           </picture>
+          </HeroSlides>
         </div>
 
         <section id="rpp-start-here" className="hb-band hb-start">
@@ -460,25 +555,6 @@ const RPPHomeV4 = () => {
           <div className="hb-wrap">
             <AskBox demo accent="#8F1A2B" titleEnd="." />
             <Link to="/my-plan" className="hb-more">Get a free step-by-step plan <RppArrow /></Link>
-          </div>
-        </section>
-
-        <section className="hb-band hb-guides">
-          <div className="hb-wrap">
-            <div className="hb-top">
-              <h2 className="hb-h">Popular guides.</h2>
-              <Link to="/guides-and-resources" className="hb-more">Browse all guides <RppArrow /></Link>
-            </div>
-            <ul className="hb-four">
-              {GUIDES.map((g) => (
-                <li key={g.href}>
-                  <Link to={g.href} data-home-guide data-pulse className="hb-pic" aria-label={`${g.title} ${g.guide}`}>
-                    <span className="hb-glyph"><g.Icon aria-hidden="true" focusable="false" strokeWidth={1.5} /></span>
-                    <span className="hb-row"><span className="hb-name">{g.title}</span></span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
