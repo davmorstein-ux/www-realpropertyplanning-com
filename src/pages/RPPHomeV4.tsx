@@ -352,11 +352,24 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
     };
     const run = () => {
       if (started) return; started = true;
+      /* Tell the checklist box below when this row is finished, so its pages wait
+         (Dec 17, 2026, David: too much motion at once). */
+      (window as unknown as { __rppOffers?: string }).__rppOffers = "running";
       counters.slice(1).forEach((c) => { c.textContent = "0"; });
       countUp(counters[0]);
       el.style.transition = "transform 0.9s cubic-bezier(0.45, 0, 0.25, 1)";
       const step = (i: number, wait: number) => {
-        timers.push(window.setTimeout(() => { idx = i; place(i); if (i === 1) timers.push(window.setTimeout(() => countUp(counters[1]), 850)); if (i < 3) step(i + 1, 900 + 800); }, wait));
+        timers.push(window.setTimeout(() => {
+          idx = i; place(i);
+          if (i === 1) timers.push(window.setTimeout(() => countUp(counters[1]), 850));
+          if (i < 3) step(i + 1, 900 + 800);
+          /* The professional's wave starts 1.15s after the pointer lands and runs 1.2s. */
+          else timers.push(window.setTimeout(() => {
+            (window as unknown as { __rppOffers?: string; __rppOffersAt?: number }).__rppOffers = "done";
+            (window as unknown as { __rppOffersAt?: number }).__rppOffersAt = performance.now();
+            window.dispatchEvent(new Event("rpp-offers-done"));
+          }, 2350));
+        }, wait));
       };
       step(1, 800);
     };

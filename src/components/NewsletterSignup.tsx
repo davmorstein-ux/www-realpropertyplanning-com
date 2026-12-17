@@ -197,15 +197,33 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
        saw it (Dec 17, 2026). Two frames between arming and playing so the browser
        paints the starting positions before the slide begins. */
     setCoverAnim(" rpp-news-armed");
-    let raf = 0;
+    let raf = 0, timer = 0;
+    const play = () => { raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => setCoverAnim(" rpp-news-armed rpp-news-go")); }); };
+    /* On the homepage the "What you'll find here" row animates just above this box.
+       If it is still going, wait until half a second after it ends (Dec 17, 2026,
+       David: "too much motion happening all at once"). */
+    const w = window as unknown as { __rppOffers?: string; __rppOffersAt?: number };
+    const onDone = () => { clearTimeout(timer); timer = window.setTimeout(play, 500); };
     const io = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) {
         io.disconnect();
-        raf = requestAnimationFrame(() => { raf = requestAnimationFrame(() => setCoverAnim(" rpp-news-armed rpp-news-go")); });
+        /* If that row is still playing, wait for it (never more than 9s, so the pages
+           can't stay hidden). Both can come into view at the same moment, so a row that
+           hasn't started gets a third of a second to start. A row scrolled past without
+           playing doesn't hold this up. */
+        const decide = (again: boolean) => {
+          if (w.__rppOffers === "running") {
+            window.addEventListener("rpp-offers-done", onDone, { once: true });
+            timer = window.setTimeout(() => { window.removeEventListener("rpp-offers-done", onDone); play(); }, 9000);
+          } else if (w.__rppOffers === "done") timer = window.setTimeout(play, Math.max(0, (w.__rppOffersAt ?? 0) + 500 - performance.now()));
+          else if (again && document.querySelector("main .hb-nums")) timer = window.setTimeout(() => decide(false), 350);
+          else play();
+        };
+        decide(true);
       }
     }, { threshold: 0.5 });
     io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+    return () => { io.disconnect(); cancelAnimationFrame(raf); clearTimeout(timer); window.removeEventListener("rpp-offers-done", onDone); };
   }, [status]);
 
   const formLoadedAt = useRef<number>(Date.now());
