@@ -165,6 +165,30 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
      the difference is deliberate, not an inconsistency. */
   const [wantsTurnstile, setWantsTurnstile] = useState(false);
 
+  /* Dec 17, 2026 (David asked for an animation on the checklist picture): the first
+     time the box scrolls into view, a second page fans out behind the checklist, a
+     navy check mark draws itself on the corner, and the "Free PDF" tag pops in.
+     Runs once. Without IntersectionObserver, or with reduced motion, nothing is
+     hidden and nothing moves: the finished state is the default. */
+  const coverRef = useRef<HTMLAnchorElement>(null);
+  const [coverAnim, setCoverAnim] = useState("");
+  useEffect(() => {
+    const el = coverRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) return; /* already on screen at load: just show it */
+    setCoverAnim(" rpp-news-armed");
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        setCoverAnim(" rpp-news-armed rpp-news-go");
+        io.disconnect();
+      }
+    }, { threshold: 0.6 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [status]);
+
   const formLoadedAt = useRef<number>(Date.now());
   const turnstileContainerRef = useRef<HTMLDivElement>(null);
   const turnstileWidgetIdRef = useRef<string | null>(null);
@@ -298,6 +322,26 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         .rpp-news-cover img { display: block; width: 112px !important; height: auto !important; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 8px 18px rgba(0,0,0,0.20); background: #fff; }
         .rpp-news-cover-tag.rpp-news-cover-tag { position: absolute; left: -6px; bottom: 10px; background: #B0274F; color: #fff !important; font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 3px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
         @media (hover: hover) { .rpp-news-cover:hover { transform: rotate(-1deg) translateY(-2px); transition: transform 0.2s ease; } }
+        .rpp-news-cover.rpp-news-cover { isolation: isolate; }
+        .rpp-news-sheet2 { position: absolute; inset: 0; z-index: -1; background: #fff; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.10), 0 6px 14px rgba(0,0,0,0.14); transform: rotate(7deg) translate(6px, 2px); transform-origin: 50% 100%; }
+        .rpp-news-tick { position: absolute; top: -11px; right: -11px; width: 30px; height: 30px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
+        .rpp-news-tick circle { fill: #0D3A76; stroke: #fff; stroke-width: 2; }
+        .rpp-news-tick path { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 0; }
+        /* Waiting below the fold: page lower and more tilted, extras hidden. */
+        .rpp-news-cover.rpp-news-armed:not(.rpp-news-go) { opacity: 0; transform: translateY(18px) rotate(-10deg); }
+        .rpp-news-armed:not(.rpp-news-go) .rpp-news-sheet2 { transform: rotate(0deg); }
+        .rpp-news-armed:not(.rpp-news-go) .rpp-news-tick { transform: scale(0); }
+        .rpp-news-armed:not(.rpp-news-go) .rpp-news-tick path { stroke-dashoffset: 22; }
+        .rpp-news-armed:not(.rpp-news-go) .rpp-news-cover-tag { transform: scale(0); }
+        .rpp-news-go.rpp-news-go { animation: rpp-news-rise 0.6s cubic-bezier(.2,.8,.3,1) backwards; }
+        .rpp-news-go .rpp-news-sheet2 { animation: rpp-news-fan 0.55s cubic-bezier(.2,.8,.3,1) 0.45s both; }
+        .rpp-news-go .rpp-news-tick { animation: rpp-news-pop 0.4s cubic-bezier(.3,1.6,.5,1) 0.85s both; }
+        .rpp-news-go .rpp-news-tick path { animation: rpp-news-draw 0.4s ease-out 1.15s both; }
+        .rpp-news-go .rpp-news-cover-tag { animation: rpp-news-pop 0.4s cubic-bezier(.3,1.6,.5,1) 1.45s both; }
+        @keyframes rpp-news-rise { from { opacity: 0; transform: translateY(18px) rotate(-10deg); } to { opacity: 1; transform: rotate(-3deg); } }
+        @keyframes rpp-news-fan { from { transform: rotate(0deg); } to { transform: rotate(7deg) translate(6px, 2px); } }
+        @keyframes rpp-news-pop { from { transform: scale(0); } to { transform: scale(1); } }
+        @keyframes rpp-news-draw { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
         @media (max-width: 520px) {
           .rpp-news-intro { flex-direction: column; gap: 14px; }
           .rpp-news-cover.rpp-news-cover { flex-basis: auto; width: 96px; }
@@ -455,8 +499,13 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         <form onSubmit={handleSubmit} noValidate>
           {checklistDone ? (
             <div className="rpp-news-intro">
-              <a className="rpp-news-cover" href={pdfHref} target="_blank" rel="noopener" aria-label={`Preview the free ${pdfName} (PDF)`}>
+              <a ref={coverRef} className={`rpp-news-cover${coverAnim}`} href={pdfHref} target="_blank" rel="noopener" aria-label={`Preview the free ${pdfName} (PDF)`}>
+                <span className="rpp-news-sheet2" aria-hidden="true" />
                 <img src={pdfCover} alt="" width={300} height={388} loading="lazy" decoding="async" />
+                <svg className="rpp-news-tick" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                  <circle cx="16" cy="16" r="15" />
+                  <path d="M9.5 16.5l4.5 4.5 8.5-9" />
+                </svg>
                 <span className="rpp-news-cover-tag" aria-hidden="true">Free PDF</span>
               </a>
               <div>
