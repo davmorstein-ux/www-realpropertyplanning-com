@@ -30,6 +30,7 @@ import fieldPhone800 from "@/assets/hero/hero-field-phone-800.webp";
 import fieldPhone1200 from "@/assets/hero/hero-field-phone-1200.webp";
 import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
 /* Hero slides 2-4 (Dec 17, 2026, TEST): stand-in pictures until David picks real photos. */
+import slideExecutor from "@/assets/hero/slide-executor-placeholder-1600.webp"; /* iStock comp 2238131359, watermarked: test only, buy before going live */
 import slideProbate from "@/assets/estate/hub-probate.webp";
 import slideInherited from "@/assets/estate/hub-first-steps.webp";
 
@@ -423,9 +424,9 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
    preload still finds it); the other three load after the page has, and are stacked
    on top of it in the same box. Every 7s; a pause button and dots; no auto-advance for
    reduced motion. Captions are close to the old guide titles, not verbatim. */
-const HERO_SLIDES = [
+const HERO_SLIDES: { caption: string; sub: string; href: string; img?: string; alt?: string; pos?: string }[] = [
   { caption: "Mom or Dad needs more care?", sub: "Compare housing and care options", href: "/understanding-housing-care-options" },
-  { caption: "I’m the executor. Where do I start?", sub: "The executor’s 10-step checklist", href: "/resources/washington-executors-10-step-checklist", img: tileEstate, alt: "Two people looking through a family photo album over tea" },
+  { caption: "I’m the executor. Where do I start?", sub: "The executor’s 10-step checklist", href: "/resources/washington-executors-10-step-checklist", img: slideExecutor, alt: "A man in a green shirt reading a letter at his kitchen table, a laptop open beside him", pos: "38% 30%" },
   { caption: "The house has to go through probate.", sub: "How a probate sale works", href: "/guides/how-probate-real-estate-works", img: slideProbate, alt: "A leather folder, pen and gavel on a desk" },
   { caption: "We inherited a house. What do we do?", sub: "Your options, step by step", href: "/guides/inherited-house-washington", img: slideInherited, alt: "The front porch of a house at dusk" },
 ];
@@ -452,7 +453,7 @@ const HeroSlides = ({ children }: { children: React.ReactNode }) => {
       {children}
       {ready && HERO_SLIDES.slice(1).map((sl, k) => (
         <picture key={sl.href} className={`hb-slide${k + 1 <= on ? " hb-on" : ""}`} aria-hidden={k + 1 !== on}>
-          <img className="rpp-door-img" src={sl.img} alt={sl.alt} decoding="async" />
+          <img className="rpp-door-img" src={sl.img} alt={sl.alt} decoding="async" style={sl.pos ? { objectPosition: sl.pos } : undefined} />
         </picture>
       ))}
       <div className="hb-cap" aria-live={paused ? "polite" : "off"}>
