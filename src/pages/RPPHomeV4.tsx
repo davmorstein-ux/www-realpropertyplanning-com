@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Footer, { HomeChecklistSignup } from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import AskBox from "@/components/AskBox";
 import HomeTileIntro from "@/components/HomeTileIntro";
@@ -109,6 +109,10 @@ main#main-content.hb :is(h1, h2, h3, p, span, a, li, b) { font-family: 'DM Sans'
 main#main-content.hb .hb-wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 0; }
 main#main-content.hb a { text-decoration: none !important; }
 main#main-content.hb section.hb-band { background: #ffffff !important; padding: 46px 0 !important; margin: 0 !important; }
+/* The checklist signup sits just above the AFH Club band (Dec 17, 2026): one band's gap between them, not three. */
+main#main-content.hb section.hb-band.hb-news { padding-bottom: 0 !important; }
+main#main-content.hb section.hb-news .rpp-footer-news { margin-bottom: 0 !important; }
+main#main-content.hb section.hb-news .rpp-news-fine.rpp-news-fine a { font-weight: 400 !important; text-decoration: underline !important; text-underline-offset: 3px; }
 main#main-content.hb h2.hb-h { font-size: 33px !important; font-weight: 700 !important; line-height: 1.1 !important; letter-spacing: -0.03em !important; color: #1c1917 !important; margin: 0 !important; padding: 0 !important; text-wrap: balance; }
 main#main-content.hb p.hb-p { font-size: 19px !important; font-weight: 400 !important; line-height: 1.5 !important; color: #44403c !important; margin: 14px auto 0 !important; max-width: 23em !important; text-wrap: balance; }
 main#main-content.hb a:focus-visible { outline: 3px solid var(--hb-red) !important; outline-offset: 5px !important; border-radius: 14px; }
@@ -510,6 +514,12 @@ const RPPHomeV4 = () => {
               </li>
               <li className="hb-pointer-slot" aria-hidden="true"><OfferPointer listRef={offersRef} /></li>
             </ul>
+          </div>
+        </section>
+
+        <section className="hb-band hb-news">
+          <div className="hb-wrap">
+            <HomeChecklistSignup />
           </div>
         </section>
 

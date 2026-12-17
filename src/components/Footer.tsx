@@ -14,12 +14,12 @@ import kccLogo from "@/assets/king-county-collaborative-law-logo.webp";
    titles. Sitewide since Dec 10, 2026 (David); AFH Club pages keep the Club's green. */
 const HOME_FOOTER_CSS = `
 footer.rpp-ftr-home.rpp-ftr-home { background-color: #ffffff !important; padding-top: 2rem !important; }
-footer.rpp-ftr-home .rpp-footer-news .rpp-news.rpp-news { --rpp-news-accent: #0D3A76 !important; --rpp-news-accent-hover: #082A57 !important; background: #ffffff; border: 1px solid #d6d3d1; border-radius: 26px; padding: 40px 44px; }
-footer.rpp-ftr-home .rpp-footer-news .rpp-news-heading.rpp-news-heading.rpp-news-heading { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: 32px !important; font-weight: 700 !important; line-height: 1.12 !important; letter-spacing: -0.03em !important; color: #1c1917 !important; text-wrap: balance; }
-footer.rpp-ftr-home .rpp-news-body.rpp-news-body { font-size: 19px !important; line-height: 1.5 !important; color: #44403c !important; }
-footer.rpp-ftr-home .rpp-news-input.rpp-news-input { min-height: 54px; border: 1.5px solid #78716c !important; border-radius: 999px !important; padding: 12px 22px !important; font-size: 18px !important; }
-footer.rpp-ftr-home .rpp-news-submit.rpp-news-submit { min-height: 54px; border-radius: 999px !important; padding: 12px 26px !important; font-size: 18px !important; font-weight: 600 !important; }
-footer.rpp-ftr-home .rpp-news-fine.rpp-news-fine { font-size: 16px !important; }
+:is(footer.rpp-ftr-home, main#main-content.hb) .rpp-footer-news .rpp-news.rpp-news { --rpp-news-accent: #0D3A76 !important; --rpp-news-accent-hover: #082A57 !important; background: #ffffff; border: 1px solid #d6d3d1; border-radius: 26px; padding: 40px 44px; }
+:is(footer.rpp-ftr-home, main#main-content.hb) .rpp-footer-news .rpp-news-heading.rpp-news-heading.rpp-news-heading { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: 32px !important; font-weight: 700 !important; line-height: 1.12 !important; letter-spacing: -0.03em !important; color: #1c1917 !important; text-wrap: balance; }
+:is(footer.rpp-ftr-home, main#main-content.hb) .rpp-news-body.rpp-news-body { font-size: 19px !important; line-height: 1.5 !important; color: #44403c !important; }
+:is(footer.rpp-ftr-home, main#main-content.hb) .rpp-news-input.rpp-news-input { min-height: 54px; border: 1.5px solid #78716c !important; border-radius: 999px !important; padding: 12px 22px !important; font-size: 18px !important; }
+:is(footer.rpp-ftr-home, main#main-content.hb) .rpp-news-submit.rpp-news-submit { min-height: 54px; border-radius: 999px !important; padding: 12px 26px !important; font-size: 18px !important; font-weight: 600 !important; }
+:is(footer.rpp-ftr-home, main#main-content.hb) .rpp-news-fine.rpp-news-fine { font-size: 16px !important; }
 footer.rpp-ftr-home p.rpp-footer-news-other.rpp-footer-news-other { color: #1c1917 !important; font-size: 17px; }
 footer.rpp-ftr-home p.rpp-footer-news-other.rpp-footer-news-other a { color: #0a5648 !important; }
 footer.rpp-ftr-home .rpp-footer-col-heading.rpp-footer-col-heading { color: #1c1917 !important; font-size: 17px !important; letter-spacing: 0 !important; text-transform: none !important; border-bottom: 0 !important; }
@@ -33,15 +33,39 @@ footer.rpp-ftr-home button.rpp-ftr-fold { display: flex !important; width: 100%;
 footer.rpp-ftr-home button.rpp-ftr-fold:focus-visible { outline: 3px solid #8F1A2B !important; outline-offset: 2px; }
 footer.rpp-ftr-home button.rpp-ftr-fold svg { width: 20px; height: 20px; flex: none; }
 @media (max-width: 760px) {
-  footer.rpp-ftr-home .rpp-footer-news .rpp-news.rpp-news { padding: 32px 22px; }
-  footer.rpp-ftr-home .rpp-footer-news .rpp-news-heading.rpp-news-heading.rpp-news-heading { font-size: 30px !important; }
-  footer.rpp-ftr-home .rpp-news-submit.rpp-news-submit { width: 100%; }
+  :is(footer.rpp-ftr-home, main#main-content.hb) .rpp-footer-news .rpp-news.rpp-news { padding: 32px 22px; }
+  :is(footer.rpp-ftr-home, main#main-content.hb) .rpp-footer-news .rpp-news-heading.rpp-news-heading.rpp-news-heading { font-size: 30px !important; }
+  :is(footer.rpp-ftr-home, main#main-content.hb) .rpp-news-submit.rpp-news-submit { width: 100%; }
   footer.rpp-ftr-home .rpp-footer-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; }
   footer.rpp-ftr-home .rpp-ftr-col { border-bottom: 1px solid #e7e5e4; }
   footer.rpp-ftr-home .rpp-ftr-links { padding: 0 2px 18px; }
   footer.rpp-ftr-home .rpp-ftr-links a.rpp-footer-link.rpp-footer-link, footer.rpp-ftr-home .rpp-ftr-links a.rpp-footer-nap.rpp-footer-nap { font-size: 18px !important; padding: 10px 0 !important; }
 }
 `;
+
+/** The homepage's checklist signup (Dec 17, 2026, David: "AFH Club should be below
+ *  the newsletter"). On the homepage the box sits inside <main>, just above the AFH
+ *  Club band, instead of in the footer, so the order reads checklist, then AFH Club.
+ *  Same list, same PDF, same source tag as when it lived in the footer. The
+ *  "See the AFH Club newsletter" line is left off here: the AFH Club band right
+ *  below it does that job. Its styles are HOME_FOOTER_CSS, which the footer injects
+ *  on every page, scoped to main#main-content.hb as well. */
+export const HomeChecklistSignup = () => (
+  <div className="rpp-footer-news">
+    <NewsletterSignup
+      variant="footer"
+      list="family"
+      source="footer:/"
+      checklist
+      copy={{
+        eyebrow: "The family home · Free 7-step checklist",
+        heading: "Planning for Mom and Dad's house? Start here.",
+        body: "Who can sign, how the home is owned, and when to sell. Plus an occasional newsletter.",
+        cta: "Send me the checklist",
+      }}
+    />
+  </div>
+);
 
 /** One footer group. With `fold` (homepage on phones) its title opens and closes it;
  *  the links stay in the HTML either way. */
@@ -190,25 +214,13 @@ const Footer = () => {
       <style dangerouslySetInnerHTML={{ __html: HOME_FOOTER_CSS }} />
 
       <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 1.5rem" }}>
-        {showNews && (
+        {showNews && !isHome && (
           <div className="rpp-footer-news">
             <NewsletterSignup
               /* Probate and inherited-property pages offer the probate checklist (Dec 14, 2026). */
               variant={isAFH ? "afhFooter" : isProbatePath(pathname) ? "probate" : "footer"}
               list={isAFH ? "afh" : "family"}
               source={isProbatePath(pathname) && !isAFH ? `footer-probate:${pathname}` : `footer:${pathname}`}
-              /* Shorter words on the homepage (Dec 10, 2026); same list, same PDF. */
-              {...(isHome
-                ? {
-                    checklist: true,
-                    copy: {
-                      eyebrow: "The family home · Free 7-step checklist",
-                      heading: "Planning for Mom and Dad's house? Start here.",
-                      body: "Who can sign, how the home is owned, and when to sell. Plus an occasional newsletter.",
-                      cta: "Send me the checklist",
-                    },
-                  }
-                : {})}
             />
             <p className="rpp-footer-news-other">
               {isAFH ? (
