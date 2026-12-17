@@ -67,6 +67,17 @@ const FAMILY_HEADING = "Planning for Mom and Dad's house? Start here.";
 const eyebrowText = (label: string) =>
   label.split(" · ").map((part) => part.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).join(" · ");
 
+/* The sample newsletter covers beside the checklist (Dec 17, 2026). Topics the family
+   newsletter actually covers; colours from the site (garnet, navy, AFH green) plus two
+   for variety. Phones show the first two. */
+const NEWSLETTER_COVERS = [
+  { name: "Inherited a house? First steps", color: "#8F1A2B", tilt: "2deg" },
+  { name: "Medicare vs. Medicaid", color: "#0D3A76", tilt: "-2deg" },
+  { name: "AFH Club: homes for sale", color: "#0a5648", tilt: "3deg" },
+  { name: "Probate, step by step", color: "#9A5B0F", tilt: "-1.5deg" },
+  { name: "What care costs in Washington", color: "#2F6672", tilt: "2.5deg" },
+];
+
 const COPY: Record<Variant, { heading: string; body: string; cta: string; eyebrow?: string }> = {
   general: {
     eyebrow: FAMILY_EYEBROW,
@@ -170,7 +181,7 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
      navy check mark draws itself on the corner, and the "Free PDF" tag pops in.
      Runs once. Without IntersectionObserver, or with reduced motion, nothing is
      hidden and nothing moves: the finished state is the default. */
-  const coverRef = useRef<HTMLAnchorElement>(null);
+  const coverRef = useRef<HTMLDivElement>(null);
   const [coverAnim, setCoverAnim] = useState("");
   useEffect(() => {
     const el = coverRef.current;
@@ -315,49 +326,51 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
           margin: 40px auto;
           max-width: 640px;
         }
-        /* Checklist preview (Oct 31, 2026): the PDF's first page, slightly
-           tilted, beside the heading; above it on phones. */
-        .rpp-news-intro { display: flex; gap: 22px; align-items: flex-start; }
-        .rpp-news-cover.rpp-news-cover { position: relative; flex: 0 0 112px; display: block; transform: rotate(-3deg); margin-top: 4px; text-decoration: none !important; }
-        .rpp-news-cover img { display: block; width: 112px !important; height: auto !important; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 8px 18px rgba(0,0,0,0.20); background: #fff; }
+        /* Checklist preview (Oct 31, 2026), widened Dec 17, 2026 (David: "newsletter
+           pages spreading all the way across to the right", titles legible, mixed
+           colours). A strip across the top of the box: the checklist's first page on
+           the left, then sample newsletter covers spread to the right edge. The covers
+           are drawn in HTML, so their titles stay sharp at any size. Decorative only:
+           the strip is hidden from screen readers apart from the checklist link. */
+        .rpp-news-intro { display: flex; flex-direction: column; gap: 22px; }
+        .rpp-news-strip { position: relative; height: calc(var(--rpp-np-w) * 1.294 + 16px); --rpp-np-w: 108px; --rpp-np-n: 6; isolation: isolate; margin-top: 6px; }
+        .rpp-news-cover.rpp-news-cover { position: absolute; left: 0; top: 4px; z-index: 10; display: block; width: var(--rpp-np-w); transform: rotate(-3deg); text-decoration: none !important; }
+        .rpp-news-cover img { display: block; width: 100% !important; height: auto !important; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 8px 18px rgba(0,0,0,0.20); background: #fff; }
         .rpp-news-cover-tag.rpp-news-cover-tag { position: absolute; left: -6px; bottom: 10px; background: #B0274F; color: #fff !important; font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 3px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
-        @media (hover: hover) { .rpp-news-cover:hover { transform: rotate(-1deg) translateY(-2px); transition: transform 0.2s ease; } }
-        .rpp-news-cover.rpp-news-cover { isolation: isolate; }
-        /* Dec 17, 2026 (David: pages slide out to the right "so the icon looks like a long
-           newsletter"): three more pages fan out from behind the checklist, each a step
-           further right. The cover keeps room for them with a right margin. */
-        .rpp-news-cover.rpp-news-cover { margin-right: var(--rpp-news-fan, 66px); }
-        .rpp-news-sheet { position: absolute; inset: 0; background: #fff center / cover no-repeat; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.10), 0 6px 14px rgba(0,0,0,0.16); transform-origin: 30% 100%; }
-        .rpp-news-sheet1 { z-index: -1; transform: translateX(22px) rotate(3deg); filter: brightness(0.98); }
-        .rpp-news-sheet2 { z-index: -2; transform: translateX(44px) rotate(6deg); filter: brightness(0.96); }
-        .rpp-news-sheet3 { z-index: -3; transform: translateX(66px) rotate(9deg); filter: brightness(0.94); }
+        @media (hover: hover) { .rpp-news-cover.rpp-news-cover:hover { transform: rotate(-1deg) translateY(-2px); transition: transform 0.2s ease; } }
+        /* A sample newsletter cover. --i is its place in the row (1 = next to the checklist). */
+        .rpp-news-np { position: absolute; top: 4px; z-index: calc(10 - var(--i)); width: var(--rpp-np-w); aspect-ratio: 300 / 388; left: calc(var(--i) * (100% - var(--rpp-np-w)) / (var(--rpp-np-n) - 1)); background: #fff; border-radius: 3px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 8px 18px rgba(0,0,0,0.18); transform: rotate(var(--r)); display: flex; flex-direction: column; }
+        .rpp-news-np-head { background: var(--c); padding: 9px 8px 10px; flex: 0 0 58%; display: flex; flex-direction: column; justify-content: flex-end; }
+        .rpp-news-np-kicker.rpp-news-np-kicker { display: block; font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 9px !important; font-weight: 700 !important; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.85) !important; margin-bottom: 4px; }
+        .rpp-news-np-name.rpp-news-np-name { display: block; font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 13.5px !important; font-weight: 700 !important; line-height: 1.12 !important; color: #fff !important; text-wrap: balance; }
+        .rpp-news-np-rows { flex: 1; padding: 9px 8px; display: flex; flex-direction: column; gap: 6px; }
+        .rpp-news-np-rows i { display: block; height: 4px; border-radius: 2px; background: #e2ded9; }
+        .rpp-news-np-rows i:nth-child(2) { width: 85%; } .rpp-news-np-rows i:nth-child(3) { width: 92%; } .rpp-news-np-rows i:nth-child(4) { width: 60%; }
         .rpp-news-tick { position: absolute; top: -12px; right: -12px; width: 30px; height: 30px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
         .rpp-news-tick circle { fill: #0D3A76; stroke: #fff; stroke-width: 2; }
         .rpp-news-tick path { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 0; }
-        /* Waiting below the fold: page lower and more tilted, extras hidden. */
-        .rpp-news-cover.rpp-news-armed:not(.rpp-news-go) { opacity: 0; transform: translateY(18px) rotate(-10deg); }
-        .rpp-news-armed:not(.rpp-news-go) .rpp-news-sheet { transform: none; }
+        @media (max-width: 520px) {
+          .rpp-news-strip { --rpp-np-w: 86px; --rpp-np-n: 3; }
+          .rpp-news-np-name.rpp-news-np-name { font-size: 12.5px !important; }
+          .rpp-news-np-kicker.rpp-news-np-kicker { font-size: 8px !important; }
+          .rpp-news-np:nth-child(n + 4) { display: none; }
+        }
+        /* Waiting below the fold: checklist lower and tilted; covers stacked behind it; extras hidden. */
+        .rpp-news-armed:not(.rpp-news-go) .rpp-news-cover.rpp-news-cover { opacity: 0; transform: translateY(18px) rotate(-10deg); }
+        .rpp-news-armed:not(.rpp-news-go) .rpp-news-np { left: 0; opacity: 0; transform: none; }
         .rpp-news-armed:not(.rpp-news-go) .rpp-news-tick { transform: scale(0); }
         .rpp-news-armed:not(.rpp-news-go) .rpp-news-tick path { stroke-dashoffset: 22; }
         .rpp-news-armed:not(.rpp-news-go) .rpp-news-cover-tag { transform: scale(0); }
-        .rpp-news-go.rpp-news-go { animation: rpp-news-rise 0.6s cubic-bezier(.2,.8,.3,1) backwards; }
-        .rpp-news-go .rpp-news-sheet1 { animation: rpp-news-fan1 0.5s cubic-bezier(.2,.8,.3,1) 0.45s both; }
-        .rpp-news-go .rpp-news-sheet2 { animation: rpp-news-fan2 0.55s cubic-bezier(.2,.8,.3,1) 0.6s both; }
-        .rpp-news-go .rpp-news-sheet3 { animation: rpp-news-fan3 0.6s cubic-bezier(.2,.8,.3,1) 0.75s both; }
-        .rpp-news-go .rpp-news-tick { animation: rpp-news-pop 0.4s cubic-bezier(.3,1.6,.5,1) 1.25s both; }
-        .rpp-news-go .rpp-news-tick path { animation: rpp-news-draw 0.4s ease-out 1.5s both; }
-        .rpp-news-go .rpp-news-cover-tag { animation: rpp-news-pop 0.4s cubic-bezier(.3,1.6,.5,1) 1.8s both; }
+        .rpp-news-go .rpp-news-cover.rpp-news-cover { animation: rpp-news-rise 0.6s cubic-bezier(.2,.8,.3,1) backwards; }
+        .rpp-news-go .rpp-news-np { animation: rpp-news-deal 0.7s cubic-bezier(.2,.8,.3,1) calc(0.35s + var(--i) * 0.14s) backwards; }
+        .rpp-news-go .rpp-news-tick { animation: rpp-news-pop 0.4s cubic-bezier(.3,1.6,.5,1) 1.45s both; }
+        .rpp-news-go .rpp-news-tick path { animation: rpp-news-draw 0.4s ease-out 1.7s both; }
+        .rpp-news-go .rpp-news-cover-tag { animation: rpp-news-pop 0.4s cubic-bezier(.3,1.6,.5,1) 1.95s both; }
         @keyframes rpp-news-rise { from { opacity: 0; transform: translateY(18px) rotate(-10deg); } to { opacity: 1; transform: rotate(-3deg); } }
-        @keyframes rpp-news-fan1 { from { transform: none; } to { transform: translateX(22px) rotate(3deg); } }
-        @keyframes rpp-news-fan2 { from { transform: none; } to { transform: translateX(44px) rotate(6deg); } }
-        @keyframes rpp-news-fan3 { from { transform: none; } to { transform: translateX(66px) rotate(9deg); } }
+        /* Each cover starts tucked behind the checklist and slides to its own place. */
+        @keyframes rpp-news-deal { from { left: 0; opacity: 0; transform: none; } 20% { opacity: 1; } }
         @keyframes rpp-news-pop { from { transform: scale(0); } to { transform: scale(1); } }
         @keyframes rpp-news-draw { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
-        @media (max-width: 520px) {
-          .rpp-news-intro { flex-direction: column; gap: 14px; }
-          .rpp-news-cover.rpp-news-cover { flex-basis: auto; width: 96px; }
-          .rpp-news-cover img { width: 96px !important; }
-        }
         html body p.rpp-news-eyebrow.rpp-news-eyebrow {
           font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important;
           font-size: 14px !important;
@@ -510,10 +523,8 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         <form onSubmit={handleSubmit} noValidate>
           {checklistDone ? (
             <div className="rpp-news-intro">
-              <a ref={coverRef} className={`rpp-news-cover${coverAnim}`} href={pdfHref} target="_blank" rel="noopener" aria-label={`Preview the free ${pdfName} (PDF)`}>
-                {[1, 2, 3].map((n) => (
-                  <span key={n} className={`rpp-news-sheet rpp-news-sheet${n}`} aria-hidden="true" style={{ backgroundImage: `url(${pdfCover})` }} />
-                ))}
+              <div ref={coverRef} className={`rpp-news-strip${coverAnim}`}>
+              <a className="rpp-news-cover" href={pdfHref} target="_blank" rel="noopener" aria-label={`Preview the free ${pdfName} (PDF)`}>
                 <img src={pdfCover} alt="" width={300} height={388} loading="lazy" decoding="async" />
                 <svg className="rpp-news-tick" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
                   <circle cx="16" cy="16" r="15" />
@@ -521,6 +532,16 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
                 </svg>
                 <span className="rpp-news-cover-tag" aria-hidden="true">Free PDF</span>
               </a>
+              {NEWSLETTER_COVERS.map((c, i) => (
+                <span key={c.name} className="rpp-news-np" aria-hidden="true" style={{ ["--i" as string]: i + 1, ["--c" as string]: c.color, ["--r" as string]: c.tilt } as React.CSSProperties}>
+                  <span className="rpp-news-np-head">
+                    <span className="rpp-news-np-kicker">Newsletter</span>
+                    <span className="rpp-news-np-name">{c.name}</span>
+                  </span>
+                  <span className="rpp-news-np-rows"><i /><i /><i /><i /></span>
+                </span>
+              ))}
+              </div>
               <div>
                 {copy.eyebrow && <p className="rpp-news-eyebrow">{eyebrowText(copy.eyebrow)}</p>}
                 <p className="rpp-news-heading">{copy.heading}</p>
