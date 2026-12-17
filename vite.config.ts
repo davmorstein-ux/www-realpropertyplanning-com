@@ -755,6 +755,20 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
     h1: "What Should an Executor Do First With a House?",
     intro: "The first decisions an executor needs to make about estate property — from securing the home to planning for sale.",
   },
+  "/guides/sell-inherited-house-broker-wholesaler-flipper": {
+    title: "Selling an Inherited House in WA: Broker, Wholesaler or Flipper? | Real Property Planning",
+    description: "A Washington State broker compares listing an inherited or estate house, selling to a wholesaler, and selling to a flipper, and how to compare what the estate actually keeps. WA.",
+    h1: "Selling an Inherited House in Washington? A Licensed Broker, a Wholesaler, or a House Flipper?",
+    intro: "A Washington State broker's view on cash offers for inherited and estate houses: who actually buys the house in a wholesale assignment, what a flipper's offer has to cover, and how to compare the net proceeds of each option.",
+    quickAnswerQ: "Should I sell an inherited house to a wholesaler, a flipper, or list it in Washington State?",
+    quickAnswerA: "Compare what the estate actually keeps. Ask for a written estimate of net proceeds under each realistic option, including fees, closing costs, repairs, holding costs and lien payoffs, alongside the closing date, earnest money and the buyer's right to cancel or assign. A listing lets investors and other buyers compete for the house as-is; a wholesaler who assigns the contract has no duty to seek competing offers.",
+    article: { datePublished: "2026-12-16" },
+    faq: [
+      { q: "What is a real estate wholesaler?", a: "In a typical assignment deal, the wholesaler signs a purchase agreement as the buyer and, if the agreement permits assignment, transfers that right to an investor for a fee. The investor then closes on the house. A wholesaler buying for their own account generally has no obligation to list the property or solicit competing offers." },
+      { q: "What should I check before accepting a cash offer on an inherited house?", a: "Ask for proof of funds, check who is named as the buyer, and read the cancellation and assignment provisions. Ask whether the buyer can and will close if they never find an investor, and get the answer in writing." },
+      { q: "Must a Washington broker market a house publicly?", a: "When a broker markets residential property to a limited group, Washington law generally requires marketing it at the same time to the public and all other brokers, with an exception for the owner's or occupant's health or safety. It does not require the owner to allow access to the home." },
+    ],
+  },
   "/guides/sell-inherited-house-as-is-or-fix": {
     title: "Should You Sell an Inherited House As-Is or Fix It Up? | Real Property Planning",
     description: "A practical guide to deciding whether to sell an inherited property as-is or invest in repairs. Understand the trade-offs and when each approach makes sense.",

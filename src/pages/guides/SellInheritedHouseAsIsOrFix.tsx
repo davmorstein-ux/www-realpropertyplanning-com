@@ -213,6 +213,8 @@ const SellInheritedHouseAsIsOrFix = () => (
             <Link to="/guides/repairs-before-selling-probate-home-washington" className="text-accent hover:text-gold transition-colors underline underline-offset-4 text-sm">Estate Property Repairs Guide</Link>
             <span className="text-muted-foreground/40">·</span>
             <Link to="/guides/pricing-house-trust-estate" className="text-accent hover:text-gold transition-colors underline underline-offset-4 text-sm">Pricing a House in Trust or Estate</Link>
+            <span className="text-muted-foreground/40">·</span>
+            <Link to="/guides/sell-inherited-house-broker-wholesaler-flipper" className="text-accent hover:text-gold transition-colors underline underline-offset-4 text-sm">Broker, Wholesaler or Flipper?</Link>
           </div>
         </div>
       </div>

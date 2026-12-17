@@ -214,6 +214,7 @@ export const siteSearchIndex: SearchEntry[] = [
   { path: "/guides/sell-house-during-probate-washington", label: "Sell House During Probate Washington" },
   { path: "/sell-house-fund-senior-living", label: "Sell House Fund Senior Living" },
   { path: "/guides/sell-inherited-house-as-is-or-fix", label: "Sell Inherited House As Is Or Fix" },
+  { path: "/guides/sell-inherited-house-broker-wholesaler-flipper", label: "Broker, Wholesaler or Flipper? Selling an Inherited House" },
   { path: "/selling-an-inherited-home", label: "Selling An Inherited Home" },
   { path: "/professionals/senior-housing-advisors", label: "Senior Housing Advisors" },
   { path: "/articles/senior-housing-costs", label: "Senior Housing Costs" },

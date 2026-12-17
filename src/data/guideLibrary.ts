@@ -104,6 +104,7 @@ export const GUIDE_LIBRARY: GuideGroup[] = [
       { title: "Do You Need an Appraisal Before Selling Inherited Property?", href: "/guides/appraisal-before-selling-inherited-property" },
       { title: "How Do You Price a House in a Trust or Estate?", href: "/guides/pricing-house-trust-estate" },
       { title: "Preparing a Home for Sale During a Transition", href: "/preparing-home-for-sale-during-transition" },
+      { title: "Selling an Inherited House: A Licensed Broker, a Wholesaler, or a Flipper?", href: "/guides/sell-inherited-house-broker-wholesaler-flipper" },
       { title: "Should You Sell an Inherited House As-Is or Fix It First?", href: "/guides/sell-inherited-house-as-is-or-fix" },
       { title: "What Repairs Should Be Made Before Selling a Probate Home?", href: "/guides/repairs-before-selling-probate-home-washington" },
       { title: "Why Valuation Matters for Probate and Inherited Property", href: "/why-valuation-matters" },
