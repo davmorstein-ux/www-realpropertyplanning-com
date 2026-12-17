@@ -323,23 +323,34 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         .rpp-news-cover-tag.rpp-news-cover-tag { position: absolute; left: -6px; bottom: 10px; background: #B0274F; color: #fff !important; font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 3px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
         @media (hover: hover) { .rpp-news-cover:hover { transform: rotate(-1deg) translateY(-2px); transition: transform 0.2s ease; } }
         .rpp-news-cover.rpp-news-cover { isolation: isolate; }
-        .rpp-news-sheet2 { position: absolute; inset: 0; z-index: -1; background: #fff; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.10), 0 6px 14px rgba(0,0,0,0.14); transform: rotate(7deg) translate(6px, 2px); transform-origin: 50% 100%; }
-        .rpp-news-tick { position: absolute; top: -11px; right: -11px; width: 30px; height: 30px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
+        /* Dec 17, 2026 (David: pages slide out to the right "so the icon looks like a long
+           newsletter"): three more pages fan out from behind the checklist, each a step
+           further right. The cover keeps room for them with a right margin. */
+        .rpp-news-cover.rpp-news-cover { margin-right: var(--rpp-news-fan, 66px); }
+        .rpp-news-sheet { position: absolute; inset: 0; background: #fff center / cover no-repeat; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.10), 0 6px 14px rgba(0,0,0,0.16); transform-origin: 30% 100%; }
+        .rpp-news-sheet1 { z-index: -1; transform: translateX(22px) rotate(3deg); filter: brightness(0.98); }
+        .rpp-news-sheet2 { z-index: -2; transform: translateX(44px) rotate(6deg); filter: brightness(0.96); }
+        .rpp-news-sheet3 { z-index: -3; transform: translateX(66px) rotate(9deg); filter: brightness(0.94); }
+        .rpp-news-tick { position: absolute; top: -12px; right: -12px; width: 30px; height: 30px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
         .rpp-news-tick circle { fill: #0D3A76; stroke: #fff; stroke-width: 2; }
         .rpp-news-tick path { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 0; }
         /* Waiting below the fold: page lower and more tilted, extras hidden. */
         .rpp-news-cover.rpp-news-armed:not(.rpp-news-go) { opacity: 0; transform: translateY(18px) rotate(-10deg); }
-        .rpp-news-armed:not(.rpp-news-go) .rpp-news-sheet2 { transform: rotate(0deg); }
+        .rpp-news-armed:not(.rpp-news-go) .rpp-news-sheet { transform: none; }
         .rpp-news-armed:not(.rpp-news-go) .rpp-news-tick { transform: scale(0); }
         .rpp-news-armed:not(.rpp-news-go) .rpp-news-tick path { stroke-dashoffset: 22; }
         .rpp-news-armed:not(.rpp-news-go) .rpp-news-cover-tag { transform: scale(0); }
         .rpp-news-go.rpp-news-go { animation: rpp-news-rise 0.6s cubic-bezier(.2,.8,.3,1) backwards; }
-        .rpp-news-go .rpp-news-sheet2 { animation: rpp-news-fan 0.55s cubic-bezier(.2,.8,.3,1) 0.45s both; }
-        .rpp-news-go .rpp-news-tick { animation: rpp-news-pop 0.4s cubic-bezier(.3,1.6,.5,1) 0.85s both; }
-        .rpp-news-go .rpp-news-tick path { animation: rpp-news-draw 0.4s ease-out 1.15s both; }
-        .rpp-news-go .rpp-news-cover-tag { animation: rpp-news-pop 0.4s cubic-bezier(.3,1.6,.5,1) 1.45s both; }
+        .rpp-news-go .rpp-news-sheet1 { animation: rpp-news-fan1 0.5s cubic-bezier(.2,.8,.3,1) 0.45s both; }
+        .rpp-news-go .rpp-news-sheet2 { animation: rpp-news-fan2 0.55s cubic-bezier(.2,.8,.3,1) 0.6s both; }
+        .rpp-news-go .rpp-news-sheet3 { animation: rpp-news-fan3 0.6s cubic-bezier(.2,.8,.3,1) 0.75s both; }
+        .rpp-news-go .rpp-news-tick { animation: rpp-news-pop 0.4s cubic-bezier(.3,1.6,.5,1) 1.25s both; }
+        .rpp-news-go .rpp-news-tick path { animation: rpp-news-draw 0.4s ease-out 1.5s both; }
+        .rpp-news-go .rpp-news-cover-tag { animation: rpp-news-pop 0.4s cubic-bezier(.3,1.6,.5,1) 1.8s both; }
         @keyframes rpp-news-rise { from { opacity: 0; transform: translateY(18px) rotate(-10deg); } to { opacity: 1; transform: rotate(-3deg); } }
-        @keyframes rpp-news-fan { from { transform: rotate(0deg); } to { transform: rotate(7deg) translate(6px, 2px); } }
+        @keyframes rpp-news-fan1 { from { transform: none; } to { transform: translateX(22px) rotate(3deg); } }
+        @keyframes rpp-news-fan2 { from { transform: none; } to { transform: translateX(44px) rotate(6deg); } }
+        @keyframes rpp-news-fan3 { from { transform: none; } to { transform: translateX(66px) rotate(9deg); } }
         @keyframes rpp-news-pop { from { transform: scale(0); } to { transform: scale(1); } }
         @keyframes rpp-news-draw { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
         @media (max-width: 520px) {
@@ -500,7 +511,9 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
           {checklistDone ? (
             <div className="rpp-news-intro">
               <a ref={coverRef} className={`rpp-news-cover${coverAnim}`} href={pdfHref} target="_blank" rel="noopener" aria-label={`Preview the free ${pdfName} (PDF)`}>
-                <span className="rpp-news-sheet2" aria-hidden="true" />
+                {[1, 2, 3].map((n) => (
+                  <span key={n} className={`rpp-news-sheet rpp-news-sheet${n}`} aria-hidden="true" style={{ backgroundImage: `url(${pdfCover})` }} />
+                ))}
                 <img src={pdfCover} alt="" width={300} height={388} loading="lazy" decoding="async" />
                 <svg className="rpp-news-tick" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
                   <circle cx="16" cy="16" r="15" />
