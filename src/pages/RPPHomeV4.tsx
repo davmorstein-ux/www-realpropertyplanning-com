@@ -32,7 +32,7 @@ import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
 /* Hero slides 2-4 (Dec 17, 2026, TEST): stand-in pictures until David picks real photos. */
 import slideExecutor from "@/assets/hero/slide-executor-placeholder-1600.webp"; /* iStock comp 2238131359, watermarked: test only, buy before going live */
 import slideProbate from "@/assets/hero/slide-probate-placeholder-1600.webp"; /* iStock comp 2196693088, watermarked: test only, buy before going live */
-import slideInherited from "@/assets/estate/hub-first-steps.webp";
+import slideInherited from "@/assets/hero/slide-inherited-placeholder-1600.webp"; /* iStock comp 2152356157, mirrored so the hand is on the right; watermarked: test only, buy before going live */
 
 /**
  * Homepage "B2" (Dec 10, 2026, David, from mock-ups modelled on the feel of
@@ -428,7 +428,7 @@ const HERO_SLIDES: { caption: string; sub: string; href: string; img?: string; a
   { caption: "Mom or Dad needs more care?", sub: "Compare housing and care options", href: "/understanding-housing-care-options" },
   { caption: "I’m the executor. Where do I start?", sub: "The executor’s 10-step checklist", href: "/resources/washington-executors-10-step-checklist", img: slideExecutor, alt: "A man in a green shirt reading a letter at his kitchen table, a laptop open beside him", pos: "38% 30%" },
   { caption: "The house has to go through probate.", sub: "How a probate sale works", href: "/guides/how-probate-real-estate-works", img: slideProbate, alt: "A brick craftsman bungalow with a small Home for Sale sign in the front yard", pos: "18% 35%" },
-  { caption: "We inherited a house. What do we do?", sub: "Your options, step by step", href: "/guides/inherited-house-washington", img: slideInherited, alt: "The front porch of a house at dusk" },
+  { caption: "We inherited a house. What do we do?", sub: "Your options, step by step", href: "/guides/inherited-house-washington", img: slideInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it", pos: "60% 0%" },
 ];
 
 const HeroSlides = ({ children }: { children: React.ReactNode }) => {
