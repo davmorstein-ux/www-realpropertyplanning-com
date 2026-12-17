@@ -371,21 +371,11 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         .rpp-news-tick { position: absolute; top: -12px; right: -12px; width: 30px; height: 30px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
         .rpp-news-tick circle { fill: #0D3A76; stroke: #fff; stroke-width: 2; }
         .rpp-news-tick path { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 0; }
-        /* Waiting below the fold: checklist lower and tilted; covers stacked behind it; extras hidden. */
-        .rpp-news-armed:not(.rpp-news-go) .rpp-news-cover.rpp-news-cover { opacity: 0; transform: translateY(18px) rotate(-10deg); }
-        .rpp-news-armed .rpp-news-np { transition: left 0.85s cubic-bezier(.3,.7,.3,1), transform 0.85s ease, opacity 0.25s linear; transition-delay: calc(0.4s + var(--i) * 0.45s); }
+        /* Waiting below the fold: the checklist page, its check mark and its tag are already
+           in place (Dec 17, 2026, David); only the other pages are tucked behind it. */
+        .rpp-news-armed .rpp-news-np { transition: left 0.85s cubic-bezier(.3,.7,.3,1), transform 0.85s ease, opacity 0.25s linear; transition-delay: calc(0.2s + var(--i) * 0.45s); }
         .rpp-news-armed:not(.rpp-news-go) .rpp-news-np { left: calc((var(--i) - 1) * (100% - var(--rpp-np-w)) / (var(--rpp-np-n) - 1)); opacity: 0; transform: none; transition: none; }
-        .rpp-news-armed:not(.rpp-news-go) .rpp-news-tick { transform: scale(0); }
-        .rpp-news-armed:not(.rpp-news-go) .rpp-news-tick path { stroke-dashoffset: 22; }
-        .rpp-news-armed:not(.rpp-news-go) .rpp-news-cover-tag { transform: scale(0); }
-        .rpp-news-go .rpp-news-cover.rpp-news-cover { animation: rpp-news-rise 0.6s cubic-bezier(.2,.8,.3,1) backwards; }
-                .rpp-news-go .rpp-news-tick { animation: rpp-news-pop 0.45s cubic-bezier(.3,1.6,.5,1) 4s both; }
-        .rpp-news-go .rpp-news-tick path { animation: rpp-news-draw 0.45s ease-out 4.3s both; }
-        .rpp-news-go .rpp-news-cover-tag { animation: rpp-news-pop 0.45s cubic-bezier(.3,1.6,.5,1) 4.6s both; }
-        @keyframes rpp-news-rise { from { opacity: 0; transform: translateY(18px) rotate(-10deg); } to { opacity: 1; transform: rotate(-3deg); } }
         /* Each page starts tucked behind the one before it and slides out to its own place, one after another (Dec 17, 2026). A transition, not keyframes, so Safari plays it too. */
-        @keyframes rpp-news-pop { from { transform: scale(0); } to { transform: scale(1); } }
-        @keyframes rpp-news-draw { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
         /* Phones (Dec 17, 2026, David: all six or seven pages, straight across, titles
            need not be fully readable): the same row as on a laptop, overlapped more.
            The checklist stays on top; each cover peeks out from behind the one before. */
