@@ -56,10 +56,22 @@ export type NewsletterList = "family" | "afh";
    success (CHECKLIST_DONE below), so the promise in the heading is kept. */
 const CHECKLIST_LINE = "the 7-step checklist for Washington families: who can sign, how the home is owned, and when to sell";
 
-const COPY: Record<Variant, { heading: string; body: string; cta: string }> = {
+/* Dec 17, 2026 (David: "big decisions" was too vague for someone skimming): the
+   family-checklist boxes say what it is in a small label above the headline, and
+   the headline names whose house it is. The label is what the PDF's own title says. */
+const FAMILY_EYEBROW = "The family home · Free 7-step checklist";
+const FAMILY_HEADING = "Planning for Mom and Dad's house? Start here.";
+
+/* Each half of the label stays on one line, so a narrow box breaks it at the dot
+   ("The family home ·" / "Free 7-step checklist") and never mid-phrase. */
+const eyebrowText = (label: string) =>
+  label.split(" · ").map((part) => part.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).join(" · ");
+
+const COPY: Record<Variant, { heading: string; body: string; cta: string; eyebrow?: string }> = {
   general: {
-    heading: "Before the big decisions, start here",
-    body: `Get ${CHECKLIST_LINE}. You'll also get occasional plain-English notes on inherited homes, probate, senior moves and the cost of care. Unsubscribe any time.`,
+    eyebrow: FAMILY_EYEBROW,
+    heading: FAMILY_HEADING,
+    body: "Who can sign, how the home is owned, and when to sell. You'll also get occasional plain-English notes on inherited homes, probate, senior moves and the cost of care. Unsubscribe any time.",
     cta: "Send me the checklist",
   },
   /* Probate pages hand over the probate checklist, not the family one (Dec 14, 2026). */
@@ -76,8 +88,9 @@ const COPY: Record<Variant, { heading: string; body: string; cta: string }> = {
   footer: {
     /* Warmer headline (Oct 31, 2026, after an outside review: the box read as
        a plain form). The free checklist is now named in the body and shown. */
-    heading: "Before the big decisions, start here",
-    body: `Get ${CHECKLIST_LINE}, plus the occasional Real Property Planning newsletter. No sales pressure. Unsubscribe any time.`,
+    eyebrow: FAMILY_EYEBROW,
+    heading: FAMILY_HEADING,
+    body: "Who can sign, how the home is owned, and when to sell. Plus the occasional Real Property Planning newsletter. No sales pressure. Unsubscribe any time.",
     cta: "Send me the checklist",
   },
   afh: {
@@ -100,7 +113,7 @@ interface NewsletterSignupProps {
   /* Overrides the variant copy for a specific use, e.g. a city listing alert.
      The signup still lands in the same MailerLite group; the source tag is
      what tells the alerts apart. */
-  copy?: { heading: string; body: string; cta: string };
+  copy?: { heading: string; body: string; cta: string; eyebrow?: string };
   /* Which list. Defaults to "afh" on any /afh-club page and "family" elsewhere,
      so the AFH city alerts and Market Report join the AFH list on their own. */
   list?: NewsletterList;
@@ -290,6 +303,16 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
           .rpp-news-cover.rpp-news-cover { flex-basis: auto; width: 96px; }
           .rpp-news-cover img { width: 96px !important; }
         }
+        html body p.rpp-news-eyebrow.rpp-news-eyebrow {
+          font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important;
+          font-size: 14px !important;
+          font-weight: 700 !important;
+          line-height: 1.3 !important;
+          letter-spacing: 0.08em !important;
+          text-transform: uppercase !important;
+          color: var(--rpp-news-accent) !important;
+          margin: 0 0 8px !important;
+        }
         .rpp-news-heading.rpp-news-heading {
           font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important;
           font-size: 24px !important;
@@ -437,12 +460,14 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
                 <span className="rpp-news-cover-tag" aria-hidden="true">Free PDF</span>
               </a>
               <div>
+                {copy.eyebrow && <p className="rpp-news-eyebrow">{eyebrowText(copy.eyebrow)}</p>}
                 <p className="rpp-news-heading">{copy.heading}</p>
                 <p className="rpp-news-body">{copy.body}</p>
               </div>
             </div>
           ) : (
             <>
+              {copy.eyebrow && <p className="rpp-news-eyebrow">{eyebrowText(copy.eyebrow)}</p>}
               <p className="rpp-news-heading">{copy.heading}</p>
               <p className="rpp-news-body">{copy.body}</p>
             </>

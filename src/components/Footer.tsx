@@ -202,8 +202,9 @@ const Footer = () => {
                 ? {
                     checklist: true,
                     copy: {
-                      heading: "Before the big decisions, start here.",
-                      body: "A free 7-step checklist: who can sign, how the home is owned, and when to sell. Plus an occasional newsletter.",
+                      eyebrow: "The family home · Free 7-step checklist",
+                      heading: "Planning for Mom and Dad's house? Start here.",
+                      body: "Who can sign, how the home is owned, and when to sell. Plus an occasional newsletter.",
                       cta: "Send me the checklist",
                     },
                   }
