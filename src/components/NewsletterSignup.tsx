@@ -67,17 +67,10 @@ const FAMILY_HEADING = "Planning for Mom and Dad's house? Start here.";
 const eyebrowText = (label: string) =>
   label.split(" · ").map((part) => part.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).join(" · ");
 
-/* The sample newsletter covers beside the checklist (Dec 17, 2026). Topics the family
-   newsletter actually covers; colours from the site (garnet, navy, AFH green) plus two
-   for variety. All six sit in a row beside the checklist, overlapped more on phones. */
-const NEWSLETTER_COVERS = [
-  { name: "Inherited a house? First steps", color: "#8F1A2B", tilt: "2deg" },
-  { name: "Medicare vs. Medicaid", color: "#0D3A76", tilt: "-2deg" },
-  { name: "AFH Club: homes for sale", color: "#0a5648", tilt: "3deg" },
-  { name: "Probate, step by step", color: "#9A5B0F", tilt: "-1.5deg" },
-  { name: "What care costs in Washington", color: "#2F6672", tilt: "2.5deg" },
-  { name: "Downsizing a longtime home", color: "#6B3F7A", tilt: "-2deg" },
-];
+/* The pages that slide out from behind the checklist (Dec 17, 2026, David: "all pages
+   should be the same size and look like this image", one colour, "Free PDF" on the
+   first page only). Each is the same first-page picture; only the slight tilt varies. */
+const PAGE_TILTS = ["2deg", "-1.5deg", "2.5deg", "-2deg", "1.5deg", "-1deg"];
 
 const COPY: Record<Variant, { heading: string; body: string; cta: string; eyebrow?: string }> = {
   general: {
@@ -342,25 +335,7 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         @media (hover: hover) { .rpp-news-cover.rpp-news-cover:hover { transform: rotate(-1deg) translateY(-2px); transition: transform 0.2s ease; } }
         /* A sample newsletter cover. --i is its place in the row (1 = next to the checklist). */
         .rpp-news-np { position: absolute; top: 4px; z-index: calc(10 - var(--i)); width: var(--rpp-np-w); aspect-ratio: 300 / 388; left: calc(var(--i) * (100% - var(--rpp-np-w)) / (var(--rpp-np-n) - 1)); background: #fff; border-radius: 3px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 8px 18px rgba(0,0,0,0.18); transform: rotate(var(--r)); display: flex; flex-direction: column; }
-        /* Each newsletter page is laid out like the checklist's own first page (Dec 17, 2026,
-           David: "each of the pages should look like this one"): small kicker, title, short
-           rule, intro lines, a full-width rule, a boxed note, then numbered steps with tick
-           boxes. Only the title is real text; the rest are grey lines at page scale. */
-        .rpp-news-np { padding: 10px 8px 0; }
-        .rpp-news-np > * { flex-shrink: 0; }
-        .rpp-news-np-head { display: block; }
-        .rpp-news-np-kicker.rpp-news-np-kicker { display: block; font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 5px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: 0.06em; text-transform: uppercase; color: #3f4a5a !important; margin-bottom: 3px; white-space: nowrap; }
-        .rpp-news-np-name.rpp-news-np-name { display: block; font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1.1 !important; color: var(--c) !important; text-wrap: balance; }
-        .rpp-news-np-red { display: block; width: 18%; height: 1.5px; background: #B0274F; margin: 4px 0 4px; }
-        .rpp-news-np-l { display: block; height: 2px; border-radius: 1px; background: #cfcac4; margin-bottom: 2.5px; }
-        .rpp-news-np-rule { display: block; height: 1px; background: #0D3A76; margin: 3px 0 4px; }
-        .rpp-news-np-note { display: block; background: #f6f4f1; border-left: 1.5px solid #0D3A76; padding: 3px 3px 1px 4px; margin-bottom: 4px; }
-        .rpp-news-np-step { display: flex; align-items: center; gap: 3px; margin: 2px 0 3px; }
-        .rpp-news-np-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #0D3A76; }
-        .rpp-news-np-bold { display: block; flex: 1; height: 2.5px; border-radius: 1px; background: #57534e; }
-        .rpp-news-np-tick { display: flex; align-items: center; gap: 3px; margin: 0 0 2.5px 9px; }
-        .rpp-news-np-box { flex: none; width: 4px; height: 4px; border: 0.75px solid #8a837b; border-radius: 1px; }
-        .rpp-news-np-tick .rpp-news-np-l { flex: 1; margin: 0; }
+        .rpp-news-np img { display: block; width: 100% !important; height: auto !important; }
         .rpp-news-tick { position: absolute; top: -12px; right: -12px; width: 30px; height: 30px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
         .rpp-news-tick circle { fill: #0D3A76; stroke: #fff; stroke-width: 2; }
         .rpp-news-tick path { fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 0; }
@@ -386,7 +361,6 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         @media (max-width: 520px) {
           .rpp-news-strip { --rpp-np-w: 84px; }
           .rpp-news-np { transform: rotate(calc(var(--r) * 0.5)); }
-          .rpp-news-np-name.rpp-news-np-name { font-size: 11px !important; }
         }
         html body p.rpp-news-eyebrow.rpp-news-eyebrow {
           font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important;
@@ -550,22 +524,9 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
                 </svg>
                 <span className="rpp-news-cover-tag" aria-hidden="true">Free PDF</span>
               </a>
-              {NEWSLETTER_COVERS.map((c, i) => (
-                <span key={c.name} className="rpp-news-np" aria-hidden="true" style={{ ["--i" as string]: i + 1, ["--c" as string]: c.color, ["--r" as string]: c.tilt } as React.CSSProperties}>
-                  <span className="rpp-news-np-head">
-                    <span className="rpp-news-np-kicker">Real Property Planning</span>
-                    <span className="rpp-news-np-name">{c.name}</span>
-                  </span>
-                  <span className="rpp-news-np-red" />
-                  <span className="rpp-news-np-l" style={{ width: "96%" }} /><span className="rpp-news-np-l" style={{ width: "88%" }} /><span className="rpp-news-np-l" style={{ width: "62%" }} />
-                  <span className="rpp-news-np-rule" />
-                  <span className="rpp-news-np-note"><span className="rpp-news-np-l" style={{ width: "94%" }} /><span className="rpp-news-np-l" style={{ width: "70%" }} /></span>
-                  <span className="rpp-news-np-step"><span className="rpp-news-np-dot" /><span className="rpp-news-np-bold" style={{ maxWidth: "70%" }} /></span>
-                  {[90, 80, 86, 70].map((w) => (
-                    <span key={w} className="rpp-news-np-tick"><span className="rpp-news-np-box" /><span className="rpp-news-np-l" style={{ maxWidth: `${w}%` }} /></span>
-                  ))}
-                  <span className="rpp-news-np-step"><span className="rpp-news-np-dot" /><span className="rpp-news-np-bold" style={{ maxWidth: "60%" }} /></span>
-                  <span className="rpp-news-np-l" style={{ width: "92%" }} /><span className="rpp-news-np-l" style={{ width: "84%" }} />
+              {PAGE_TILTS.map((tilt, i) => (
+                <span key={i} className="rpp-news-np" aria-hidden="true" style={{ ["--i" as string]: i + 1, ["--r" as string]: tilt } as React.CSSProperties}>
+                  <img src={pdfCover} alt="" width={300} height={388} loading="lazy" decoding="async" />
                 </span>
               ))}
               </div>
