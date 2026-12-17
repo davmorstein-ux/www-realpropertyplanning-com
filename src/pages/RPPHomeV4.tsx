@@ -147,15 +147,15 @@ main#main-content.hb div.rpp-door-hero picture { position: relative; display: bl
 /* Hero slides (Dec 17, 2026): the pictures share one box; .hb-rot carries the margin. */
 main#main-content.hb div.rpp-door-hero div.hb-rot { position: relative; margin: 26px 0 0; }
 main#main-content.hb div.rpp-door-hero div.hb-rot picture { margin: 0; }
-main#main-content.hb div.rpp-door-hero picture.hb-slide { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 1.2s ease; }
+main#main-content.hb div.rpp-door-hero picture.hb-slide { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 2.2s cubic-bezier(.45,0,.25,1); }
 main#main-content.hb div.rpp-door-hero picture.hb-slide img.rpp-door-img { height: 100% !important; aspect-ratio: auto; }
 main#main-content.hb div.rpp-door-hero picture.hb-slide.hb-on { opacity: 1; }
 /* The field photo's sky is already near-white; other slides get a soft top fade so they don't start on a hard line. */
 main#main-content.hb div.rpp-door-hero picture.hb-slide::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 14%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.6) 35%, rgba(255,255,255,0) 100%); }
 main#main-content.hb div.hb-cap { position: relative; z-index: 3; margin-top: -46px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 20px; }
 main#main-content.hb div.hb-cap-stack { display: grid; width: min(420px, 100%); }
-main#main-content.hb a.hb-cap-link { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 4px; background: rgba(255,255,255,0.96); border-radius: 16px; padding: 14px 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 10px 24px rgba(0,0,0,0.12); text-decoration: none !important; opacity: 0; visibility: hidden; transition: opacity 0.8s ease, visibility 0s linear 0.8s; }
-main#main-content.hb a.hb-cap-link.hb-on { opacity: 1; visibility: visible; transition: opacity 0.8s ease 0.3s, visibility 0s; }
+main#main-content.hb a.hb-cap-link { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 4px; background: rgba(255,255,255,0.96); border-radius: 16px; padding: 14px 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 10px 24px rgba(0,0,0,0.12); text-decoration: none !important; opacity: 0; visibility: hidden; transition: opacity 1.1s ease, visibility 0s linear 1.1s; }
+main#main-content.hb a.hb-cap-link.hb-on { opacity: 1; visibility: visible; transition: opacity 1.3s ease 0.6s, visibility 0s; }
 main#main-content.hb a.hb-cap-link span.hb-cap-q { font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 21px !important; font-weight: 700 !important; line-height: 1.2 !important; color: #1c1917 !important; letter-spacing: -0.01em; }
 main#main-content.hb a.hb-cap-link span.hb-cap-sub { display: flex; align-items: center; gap: 6px; font-size: 17px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; }
 main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 18px; height: 18px; flex: none; }
@@ -422,7 +422,7 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
    cross-fade, one per former "Popular guides" item, each with a caption that links to
    its guide. The first slide is the existing photo (unchanged <picture>, so the build's
    preload still finds it); the other three load after the page has, and are stacked
-   on top of it in the same box. Every 7s; a pause button and dots; no auto-advance for
+   on top of it in the same box. Every 5.5s with a 2.2s fade (David, Dec 17: shorter, slower fade); a pause button and dots; no auto-advance for
    reduced motion. Captions are close to the old guide titles, not verbatim. */
 const HERO_SLIDES: { caption: string; sub: string; href: string; img?: string; alt?: string; pos?: string }[] = [
   { caption: "Mom or Dad needs more care?", sub: "Compare housing and care options", href: "/understanding-housing-care-options" },
@@ -445,7 +445,7 @@ const HeroSlides = ({ children }: { children: React.ReactNode }) => {
   }, []);
   useEffect(() => {
     if (!ready || paused || reduce) return;
-    const t = window.setTimeout(() => setOn((n) => (n + 1) % HERO_SLIDES.length), 7000);
+    const t = window.setTimeout(() => setOn((n) => (n + 1) % HERO_SLIDES.length), 5500);
     return () => clearTimeout(t);
   }, [ready, paused, reduce, on]);
   return (
