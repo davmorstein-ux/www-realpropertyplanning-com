@@ -22,17 +22,17 @@ import tilePlanningXs from "@/assets/tiles/tile-planning-ahead-v4-420.webp";
 import tilePro from "@/assets/tiles/tile-find-professionals-v5.webp";
 import tileProSm from "@/assets/tiles/tile-find-professionals-v5-640.webp";
 import tileProXs from "@/assets/tiles/tile-find-professionals-v5-420.webp";
-import field1200 from "@/assets/hero/hero-care-placeholder-1200.webp"; /* TEST: iStock comp 1684211965, watermarked; field photo files kept */
-import field1800 from "@/assets/hero/hero-care-placeholder-1800.webp"; /* TEST: iStock comp 1684211965, watermarked; field photo files kept */
-import field2400 from "@/assets/hero/hero-care-placeholder-2400.webp"; /* TEST: iStock comp 1684211965, watermarked; field photo files kept */
-import fieldPhone480 from "@/assets/hero/hero-care-placeholder-phone-480.webp";
-import fieldPhone800 from "@/assets/hero/hero-care-placeholder-phone-800.webp";
-import fieldPhone1200 from "@/assets/hero/hero-care-placeholder-phone-1200.webp";
+import field1200 from "@/assets/hero/hero-care-1200.webp"; /* iStock 1684211965 (licensed Dec 17, 2026) */
+import field1800 from "@/assets/hero/hero-care-1800.webp"; /* iStock 1684211965 (licensed Dec 17, 2026) */
+import field2400 from "@/assets/hero/hero-care-2400.webp"; /* iStock 1684211965 (licensed Dec 17, 2026) */
+import fieldPhone480 from "@/assets/hero/hero-care-phone-480.webp";
+import fieldPhone800 from "@/assets/hero/hero-care-phone-800.webp";
+import fieldPhone1200 from "@/assets/hero/hero-care-phone-1200.webp";
 import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
-/* Hero slides 2-4 (Dec 17, 2026, TEST): stand-in pictures until David picks real photos. */
-import slideExecutor from "@/assets/hero/slide-executor-placeholder-1600.webp"; /* iStock comp 2238131359, watermarked: test only, buy before going live */
-import slideProbate from "@/assets/hero/slide-probate-placeholder-1600.webp"; /* iStock comp 2196693088, watermarked: test only, buy before going live */
-import slideInherited from "@/assets/hero/slide-inherited-placeholder-1600.webp"; /* iStock comp 2152356157, mirrored so the hand is on the right; watermarked: test only, buy before going live */
+/* Hero slides (Dec 17, 2026): David's licensed iStock photos. */
+import slideExecutor from "@/assets/hero/slide-executor-1600.webp"; /* iStock 2238131359 (licensed) */
+import slideProbate from "@/assets/hero/slide-probate-1600.webp"; /* iStock 2196693088 (licensed) */
+import slideInherited from "@/assets/hero/slide-inherited-1600.webp"; /* iStock 2152356157 (licensed), mirrored so the hand is on the right, white added below */
 
 /**
  * Homepage "B2" (Dec 10, 2026, David, from mock-ups modelled on the feel of
