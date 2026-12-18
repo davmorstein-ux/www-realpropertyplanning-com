@@ -189,15 +189,11 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
       {demo ? (
         <div className="rpp-ask-headrow">
           <h2 className="rpp-ask-h" id={`${id}-h`}>{title}{titleEnd}</h2>
-          <p className="rpp-ask-sub">In plain words. No names or personal details.</p>
         </div>
       ) : (
         <>
           <h2 className="rpp-ask-h" id={`${id}-h`}>{title}</h2>
-          {/* One short line (Nov 13, 2026, David: the box was too tall). The sentence
-              explaining that answers come from the site's guides went; the button and
-              the answer itself say it. The privacy request stays. */}
-          <p className="rpp-ask-sub">Ask in plain words. No names or personal details.</p>
+
         </>
       )}
       <form
@@ -251,6 +247,11 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
           {busy ? "Looking…" : "Get answer"}
         </button>
       </form>
+      {/* Dec 18, 2026: the privacy request moved from under the heading to one small line
+          under the box, where people look as they type. Questions are recorded in
+          analytics; emails and phone numbers are scrubbed, but names and addresses can't
+          be caught reliably, so the line asks for those to be left out. */}
+      <p className="rpp-ask-privacy">Please leave out names and addresses.</p>
       {!demo && !res && !failed && examples.length > 0 && (
         <div className="rpp-ask-examples" ref={examplesRef}>
           <span className="rpp-ask-try">Try:</span>
@@ -332,6 +333,8 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
    text (14px), p margins and any class containing "btn" or "cta" (maroon). These
    classes avoid all of that; doubled classes beat the global rules. */
 const CSS = `
+.rpp-ask p.rpp-ask-privacy.rpp-ask-privacy { font-size: 15px !important; line-height: 1.4 !important; color: #57534e !important; margin: 10px 4px 0 !important; }
+.rpp-ask h2.rpp-ask-h.rpp-ask-h + form.rpp-ask-form { margin-top: 14px; }
 .rpp-ask.rpp-ask { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; background: #ffffff; border: 1.5px solid #d9d3c8; border-left: 5px solid var(--ask); border-radius: 14px; padding: 24px 24px 22px; max-width: 860px; margin: 0 auto; box-sizing: border-box; text-align: left; }
 .rpp-ask.rpp-ask-bare { border: 0; padding: 0; background: transparent; }
 .rpp-ask h2.rpp-ask-h.rpp-ask-h { font-size: clamp(24px, 3vw, 30px) !important; font-weight: 700 !important; line-height: 1.2 !important; color: #14283a !important; margin: 0 0 6px !important; text-align: left; }

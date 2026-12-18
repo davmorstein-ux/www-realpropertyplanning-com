@@ -206,7 +206,8 @@ main#main-content.hb a.hb-pic span.hb-go { display: none; color: var(--hb-red) !
 /* ASK A QUESTION */
 main#main-content.hb section.hb-ask { text-align: center; }
 main#main-content.hb .hb-ask .rpp-ask.rpp-ask { background: #ffffff; border: 0; border-radius: 0; box-shadow: none; padding: 0; max-width: 760px; }
-main#main-content.hb .hb-ask .rpp-ask-headrow { display: block; margin: 0 0 30px; }
+main#main-content.hb .hb-ask .rpp-ask-headrow { display: block; margin: 0 0 24px; }
+main#main-content.hb .hb-ask p.rpp-ask-privacy.rpp-ask-privacy { text-align: center; }
 main#main-content.hb .hb-ask h2.rpp-ask-h { text-align: center !important; font-size: 33px !important; font-weight: 700 !important; line-height: 1.1 !important; letter-spacing: -0.03em !important; color: #1c1917 !important; }
 main#main-content.hb .hb-ask .rpp-ask-headrow p.rpp-ask-sub { text-align: center !important; font-size: 19px !important; line-height: 1.5 !important; color: #44403c !important; margin: 14px auto 0 !important; max-width: none !important; text-wrap: balance; }
 main#main-content.hb .hb-ask .rpp-ask-form { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 8px; border: 1.5px solid #78716c; border-radius: 28px; padding: 10px; background: #ffffff; }
