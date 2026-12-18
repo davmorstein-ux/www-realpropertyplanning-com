@@ -150,7 +150,7 @@ main#main-content.hb div.rpp-door-hero picture { position: relative; display: bl
 /* Hero slides (Dec 17, 2026): the pictures share one box; .hb-rot carries the margin. */
 main#main-content.hb div.rpp-door-hero div.hb-rot { position: relative; margin: 26px 0 0; }
 main#main-content.hb div.rpp-door-hero div.hb-rot picture { margin: 0; }
-main#main-content.hb div.rpp-door-hero picture.hb-slide { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 1.3s cubic-bezier(.45,0,.25,1); }
+main#main-content.hb div.rpp-door-hero picture.hb-slide { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 1.7s cubic-bezier(.45,0,.25,1); }
 main#main-content.hb div.rpp-door-hero picture.hb-slide img.rpp-door-img { height: 100% !important; aspect-ratio: auto; }
 main#main-content.hb div.rpp-door-hero picture.hb-slide.hb-on { opacity: 1; }
 /* The field photo's sky is already near-white; other slides get a soft top fade so they don't start on a hard line. */
@@ -160,8 +160,8 @@ main#main-content.hb div.hb-cap-wide { display: none; }
 main#main-content.hb div.hb-cap-narrow { width: min(480px, calc(100% - 40px)); margin: 6px auto 0; }
 main#main-content.hb p.hb-cap-label { margin: 0 0 12px !important; font-size: 16px !important; font-weight: 800 !important; line-height: 1 !important; letter-spacing: 0.12em; text-transform: uppercase; color: #8F1A2B !important; }
 main#main-content.hb div.hb-cap-stack { display: grid; }
-main#main-content.hb a.hb-cap-link { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 8px; text-decoration: none !important; opacity: 0; visibility: hidden; transition: opacity 0.7s ease, visibility 0s linear 0.7s; }
-main#main-content.hb a.hb-cap-link.hb-on { opacity: 1; visibility: visible; transition: opacity 0.8s ease 0.3s, visibility 0s; }
+main#main-content.hb a.hb-cap-link { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 8px; text-decoration: none !important; opacity: 0; visibility: hidden; transition: opacity 0.9s ease, visibility 0s linear 0.9s; }
+main#main-content.hb a.hb-cap-link.hb-on { opacity: 1; visibility: visible; transition: opacity 1s ease 0.4s, visibility 0s; }
 main#main-content.hb a.hb-cap-link span.hb-cap-q { font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 24px !important; font-weight: 700 !important; line-height: 1.2 !important; color: #1c1917 !important; letter-spacing: -0.015em; }
 main#main-content.hb a.hb-cap-link span.hb-cap-sub { display: inline-flex; align-items: center; gap: 6px; font-size: 18px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; }
 main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 24px; height: 24px; flex: none; transition: transform .2s ease; }
@@ -424,6 +424,20 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
   main#main-content.hb section.hb-start { padding-top: 22px !important; }
   main#main-content.hb section.hb-start h2.hb-h { margin-bottom: 16px !important; }
 }
+
+/* "Get a free step-by-step plan" (Dec 18, 2026, David: the plain garnet link looked "cheap
+   and weak"): now a full-width row in the same white outlined style as the Medicare and
+   care-cost panels, with a garnet line icon, a bold title, one short line and the navy arrow. */
+main#main-content.hb a.hb-plan { display: flex !important; align-items: center; gap: 16px; max-width: 760px; margin: 26px auto 0; padding: 18px 20px; background: #fff; border: 1.5px solid #d6d3d1; border-radius: 18px; text-align: left; text-decoration: none !important; box-shadow: 0 1px 2px rgba(0,0,0,0.04); transition: border-color .2s ease, box-shadow .2s ease; }
+main#main-content.hb a.hb-plan span.hb-plan-icon { flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; color: var(--hb-red); }
+main#main-content.hb a.hb-plan span.hb-plan-icon svg { width: 40px; height: 40px; }
+main#main-content.hb a.hb-plan span.hb-plan-text { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+main#main-content.hb a.hb-plan span.hb-plan-t { font-size: 20px !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.015em; color: #1c1917 !important; }
+main#main-content.hb a.hb-plan span.hb-plan-s { font-size: 16px !important; font-weight: 500 !important; line-height: 1.35 !important; color: #57534e !important; }
+main#main-content.hb a.hb-plan span.hb-plan-go { flex: none; display: flex; color: var(--hb-navy); transition: transform .2s ease; }
+@media (hover: hover) { main#main-content.hb a.hb-plan:hover { border-color: var(--hb-navy); box-shadow: 0 6px 18px rgba(13,58,118,0.10); } main#main-content.hb a.hb-plan:hover span.hb-plan-go { transform: translateX(3px); } }
+main#main-content.hb a.hb-plan:focus-visible { outline: 3px solid var(--hb-red); outline-offset: 3px; }
+@media (max-width: 699px) { main#main-content.hb a.hb-plan { gap: 12px; padding: 16px 14px 16px 12px; } main#main-content.hb a.hb-plan span.hb-plan-icon { width: 40px; height: 44px; } main#main-content.hb a.hb-plan span.hb-plan-icon svg { width: 34px; height: 34px; } main#main-content.hb a.hb-plan span.hb-plan-t { font-size: 19px !important; } }
 @media (prefers-reduced-motion: reduce) { main#main-content.hb * { transition: none !important; } }
 `;
 
@@ -661,7 +675,14 @@ const RPPHomeV4 = () => {
         <section className="hb-band hb-ask">
           <div className="hb-wrap">
             <AskBox demo accent="#8F1A2B" titleEnd="." />
-            <Link to="/my-plan" className="hb-more">Get a free step-by-step plan <RppArrow /></Link>
+            <Link to="/my-plan" className="hb-plan">
+              <span className="hb-plan-icon" aria-hidden="true"><ClipboardCheck strokeWidth={1.6} /></span>
+              <span className="hb-plan-text">
+                <span className="hb-plan-t">Get a free step-by-step plan</span>
+                <span className="hb-plan-s">Answer a few questions about the house or a parent's move.</span>
+              </span>
+              <span className="hb-plan-go" aria-hidden="true"><RppArrow size={30} /></span>
+            </Link>
           </div>
         </section>
 
