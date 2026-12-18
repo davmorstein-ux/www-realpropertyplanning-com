@@ -530,7 +530,7 @@ const HERO_SLIDES: { caption: string; sub: string; href: string; img?: string; a
    longer sits on the photo. On a laptop it is part of the text column under the topics;
    on phones and tablets it sits under the photo as plain text. A thin line fills while
    each slide shows; pause and previous/next buttons sit beside "1 / 4". */
-const SLIDE_MS = 4000; /* Dec 17, 2026: shortened from 5.5s, then 4.5s, at the owner's request */
+const SLIDE_MS = 6000; /* Dec 18, 2026: 3s fade + about 3s fully still on each photo */
 type HeroRot = { on: number; ready: boolean; paused: boolean; reduce: boolean; go: (i: number) => void; togglePause: () => void };
 
 const useHeroRotation = (): HeroRot => {
@@ -548,8 +548,8 @@ const useHeroRotation = (): HeroRot => {
   }, []);
   useEffect(() => {
     if (!ready || paused || reduce) return;
-    /* The very first photo, seen on arrival, moves on after 3s (the owner found it stayed too long). */
-    const t = window.setTimeout(() => { firstDone.current = true; setOn((n) => (n + 1) % HERO_SLIDES.length); }, firstDone.current ? SLIDE_MS : 3000);
+    /* The very first photo, seen on arrival, moves on sooner than the rest (4s). */
+    const t = window.setTimeout(() => { firstDone.current = true; setOn((n) => (n + 1) % HERO_SLIDES.length); }, firstDone.current ? SLIDE_MS : 4000);
     return () => clearTimeout(t);
   }, [ready, paused, reduce, on]);
   const n = HERO_SLIDES.length;
