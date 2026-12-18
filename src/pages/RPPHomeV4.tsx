@@ -166,12 +166,12 @@ main#main-content.hb a.hb-cap-link span.hb-cap-q { font-family: 'DM Sans','DM Sa
 main#main-content.hb a.hb-cap-link span.hb-cap-sub { display: inline-flex; align-items: center; gap: 6px; font-size: 18px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; }
 main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 18px; height: 18px; flex: none; transition: transform .2s ease; }
 @media (hover: hover) { main#main-content.hb a.hb-cap-link:hover span.hb-cap-sub { text-decoration: underline; text-underline-offset: 4px; } main#main-content.hb a.hb-cap-link:hover span.hb-cap-sub svg { transform: translateX(3px); } }
-main#main-content.hb div.hb-cap-ctl { display: flex; align-items: center; gap: 2px; margin-top: 14px; }
-main#main-content.hb span.hb-cap-track { position: relative; display: block; width: 140px; height: 2px; background: #e7e5e4; border-radius: 1px; overflow: hidden; margin-right: 10px; }
-main#main-content.hb span.hb-cap-fill { position: absolute; inset: 0; background: #0D3A76; transform-origin: 0 50%; transform: scaleX(0); }
-main#main-content.hb span.hb-cap-fill.hb-run { animation: hb-cap-fill linear forwards; }
-@keyframes hb-cap-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-main#main-content.hb span.hb-cap-count { min-width: 44px; text-align: center; font-size: 15px !important; font-weight: 600; color: #57534e; font-variant-numeric: tabular-nums; }
+main#main-content.hb div.hb-cap-ctl { display: flex; align-items: center; gap: 0; margin-top: 10px; }
+main#main-content.hb button.hb-cap-dot { position: relative; width: 26px; height: 44px; padding: 0 !important; margin: 0; border: 0 !important; background: transparent !important; cursor: pointer; }
+main#main-content.hb button.hb-cap-dot.hb-cap-dot::before { content: ""; display: block !important; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #d6d3d1; transition: background .3s ease, transform .3s ease; }
+main#main-content.hb button.hb-cap-dot.hb-cap-dot::after { content: none !important; display: none !important; }
+main#main-content.hb button.hb-cap-dot.hb-on::before { background: #0D3A76; transform: scale(1.15); }
+main#main-content.hb button.hb-cap-dot:focus-visible { outline: 3px solid #8F1A2B; outline-offset: -8px; border-radius: 10px; }
 main#main-content.hb button.hb-cap-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 44px; padding: 0 !important; margin: 0; border: 0 !important; background: transparent !important; color: #57534e !important; cursor: pointer; border-radius: 8px; }
 main#main-content.hb button.hb-cap-btn.hb-cap-btn svg { width: 18px !important; height: 18px !important; min-width: 18px; flex: none; }
 /* A sitewide rule adds an arrow-in-a-circle after buttons; not here. */
@@ -534,7 +534,6 @@ const HeroPictures = ({ rot, children }: { rot: HeroRot; children: React.ReactNo
 
 const HeroCaption = ({ rot, where }: { rot: HeroRot; where: "wide" | "narrow" }) => {
   const n = HERO_SLIDES.length;
-  const moving = rot.ready && !rot.paused && !rot.reduce;
   return (
     <div className={`hb-cap hb-cap-${where}`} role="group" aria-roledescription="carousel" aria-label="Popular guides">
       <p className="hb-cap-label">Popular guide</p>
@@ -547,14 +546,9 @@ const HeroCaption = ({ rot, where }: { rot: HeroRot; where: "wide" | "narrow" })
         ))}
       </div>
       <div className="hb-cap-ctl">
-        <span className="hb-cap-track" aria-hidden="true"><span key={`${rot.on}-${moving}`} className={`hb-cap-fill${moving ? " hb-run" : ""}`} style={{ animationDuration: `${SLIDE_MS}ms` }} /></span>
-        <button type="button" className="hb-cap-btn" onClick={() => rot.go(rot.on - 1)} aria-label="Previous guide">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </button>
-        <span className="hb-cap-count" aria-live="off">{rot.on + 1} / {n}</span>
-        <button type="button" className="hb-cap-btn" onClick={() => rot.go(rot.on + 1)} aria-label="Next guide">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </button>
+        {HERO_SLIDES.map((sl, i) => (
+          <button key={sl.href} type="button" className={`hb-cap-dot${i === rot.on ? " hb-on" : ""}`} onClick={() => rot.go(i)} aria-label={`Show guide ${i + 1} of ${n}: ${sl.caption}`} aria-current={i === rot.on} />
+        ))}
         <button type="button" className="hb-cap-btn" onClick={rot.togglePause} aria-label={rot.paused ? "Play the slides" : "Pause the slides"} aria-pressed={rot.paused}>
           {rot.paused
             ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
