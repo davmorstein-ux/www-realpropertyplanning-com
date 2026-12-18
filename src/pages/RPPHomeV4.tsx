@@ -355,6 +355,36 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
     linear-gradient(270deg, #ffffff 0%, rgba(255,255,255,0.6) 3%, rgba(255,255,255,0) 9%),
     linear-gradient(0deg, rgba(255,255,255,1.000) 0.0%, rgba(255,255,255,0.969) 3.0%, rgba(255,255,255,0.884) 6.0%, rgba(255,255,255,0.762) 9.0%, rgba(255,255,255,0.619) 12.0%, rgba(255,255,255,0.470) 15.0%, rgba(255,255,255,0.330) 18.0%, rgba(255,255,255,0.209) 21.0%, rgba(255,255,255,0.115) 24.0%, rgba(255,255,255,0.051) 27.0%, rgba(255,255,255,0.016) 30.0%, rgba(255,255,255,0.002) 33.0%, rgba(255,255,255,0.000) 36.0%); }
 }
+
+/* FILM STRIP (Dec 17, 2026, David: nostalgia, and black makes the photos' colours pop).
+   Each photo sits in its own black frame; frames touch, so a row reads as one strip.
+   Sprocket holes are drawn per frame, a fixed number per frame, so the spacing stays
+   even across the joins. Laptop: one strip of four. Phone and tablet: two strips of two.
+   Captions stay under each frame, outside the black. */
+main#main-content.hb .hb-start .hb-four { column-gap: 0 !important; row-gap: 30px !important; }
+main#main-content.hb .hb-start span.hb-frame { position: relative; display: block; background: #0f0f0f; padding: 20px 4px; box-shadow: 0 10px 18px -10px rgba(0,0,0,0.45); --hb-holes: 5; }
+main#main-content.hb .hb-start span.hb-frame::before, main#main-content.hb .hb-start span.hb-frame::after { content: ""; position: absolute; left: 0; right: 0; height: 7px; background: linear-gradient(90deg, transparent 0 24%, #f4f2ee 24% 76%, transparent 76%) 0 0 / calc(100% / var(--hb-holes)) 100% repeat-x; border-radius: 1px; }
+main#main-content.hb .hb-start span.hb-frame::before { top: 7px; }
+main#main-content.hb .hb-start span.hb-frame::after { bottom: 7px; }
+main#main-content.hb .hb-start a.hb-pic span.hb-frame img { border-radius: 5px !important; }
+main#main-content.hb .hb-start .hb-four > li:nth-child(odd) span.hb-frame { border-radius: 12px 0 0 12px; box-shadow: -4px 0 0 0 #0f0f0f, 0 10px 18px -10px rgba(0,0,0,0.45); }
+main#main-content.hb .hb-start .hb-four > li:nth-child(even) span.hb-frame { border-radius: 0 12px 12px 0; box-shadow: 4px 0 0 0 #0f0f0f, 0 10px 18px -10px rgba(0,0,0,0.45); }
+main#main-content.hb .hb-start a.hb-pic span.hb-row { padding-left: 6px !important; padding-right: 6px !important; }
+@media (hover: hover) {
+  main#main-content.hb .hb-start a.hb-pic span.hb-frame img { transition: filter 0.2s ease; }
+  main#main-content.hb .hb-start a.hb-pic:hover span.hb-frame img { opacity: 1 !important; filter: brightness(1.08) saturate(1.05); }
+}
+@media (min-width: 1000px) {
+  main#main-content.hb .hb-start span.hb-frame { padding: 30px 7px; --hb-holes: 8; box-shadow: 0 14px 24px -14px rgba(0,0,0,0.45); }
+  main#main-content.hb .hb-start span.hb-frame::before, main#main-content.hb .hb-start span.hb-frame::after { height: 11px; }
+  main#main-content.hb .hb-start span.hb-frame::before { top: 10px; }
+  main#main-content.hb .hb-start span.hb-frame::after { bottom: 10px; }
+  main#main-content.hb .hb-start .hb-four > li span.hb-frame { border-radius: 0 !important; padding-left: 7px !important; padding-right: 7px !important; }
+  /* Same padding on every frame so all four photos are the same height; the ends get
+     their extra black edge from a solid shadow instead. */
+  main#main-content.hb .hb-start .hb-four > li:first-child span.hb-frame { border-radius: 14px 0 0 14px !important; box-shadow: -9px 0 0 0 #0f0f0f, 0 14px 24px -14px rgba(0,0,0,0.45); }
+  main#main-content.hb .hb-start .hb-four > li:last-child span.hb-frame { border-radius: 0 14px 14px 0 !important; box-shadow: 9px 0 0 0 #0f0f0f, 0 14px 24px -14px rgba(0,0,0,0.45); }
+}
 @media (prefers-reduced-motion: reduce) { main#main-content.hb * { transition: none !important; } }
 `;
 
@@ -567,8 +597,8 @@ const RPPHomeV4 = () => {
             <ul className="hb-four">
               {TILES.map(({ key, href, img }) => (
                 <li key={key}>
-                  <Link to={href} data-home-tile={key} data-pulse className="hb-pic">
-                    <img
+                  <Link to={href} data-home-tile={key} className="hb-pic">
+                    <span className="hb-frame"><img
                       src={img[1]}
                       srcSet={`${img[0]} 420w, ${img[1]} 640w, ${img[2]} 1160w`}
                       sizes="(max-width: 999px) 46vw, 280px"
@@ -577,7 +607,7 @@ const RPPHomeV4 = () => {
                       height={793}
                       loading="eager"
                       decoding="async"
-                    />
+                    /></span>
                     <span className="hb-row">
                       <span className="hb-name">{t(`funnel.tiles.${key}.title`)}</span>
                       <span className="hb-go" aria-hidden="true"><RppArrow size={29} /></span>
