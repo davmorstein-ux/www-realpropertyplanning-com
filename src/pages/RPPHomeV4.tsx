@@ -405,6 +405,25 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
   main#main-content.hb .hb-start span.hb-edge-right { right: 6px; }
   main#main-content.hb .hb-start span.hb-edge-num { bottom: 7px; }
 }
+
+/* PHONES (Dec 18, 2026, David on an iPhone 15 Pro Max: "What brings you here today?"
+   should show without scrolling). Tighter spacing, a shorter photo, a smaller caption. */
+@media (max-width: 699px) {
+  main#main-content.hb div.rpp-door-hero { padding-top: 14px !important; }
+  main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 22px; }
+  main#main-content.hb h1.hb-h1 span.hb-lead { font-size: 13px !important; }
+  main#main-content.hb h1.hb-h1 span.hb-topic { padding: 3px 0; font-size: 23px !important; }
+  main#main-content.hb div.rpp-door-hero div.hb-rot { margin-top: 12px; }
+  main#main-content.hb div.rpp-door-hero img.rpp-door-img { aspect-ratio: 16 / 10; object-position: 50% 30%; }
+  main#main-content.hb p.hb-cap-label { margin: 0 0 6px !important; font-size: 14px !important; }
+  main#main-content.hb a.hb-cap-link { gap: 4px; }
+  main#main-content.hb a.hb-cap-link span.hb-cap-q { font-size: 20px !important; }
+  main#main-content.hb a.hb-cap-link span.hb-cap-sub { font-size: 16px !important; }
+  main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 21px !important; height: 21px !important; }
+  main#main-content.hb div.hb-cap-ctl { margin-top: 0; }
+  main#main-content.hb section.hb-start { padding-top: 22px !important; }
+  main#main-content.hb section.hb-start h2.hb-h { margin-bottom: 16px !important; }
+}
 @media (prefers-reduced-motion: reduce) { main#main-content.hb * { transition: none !important; } }
 `;
 
