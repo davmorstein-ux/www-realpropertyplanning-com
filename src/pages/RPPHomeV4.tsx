@@ -504,6 +504,7 @@ const useHeroRotation = (): HeroRot => {
   const [on, setOn] = useState(0);
   const [ready, setReady] = useState(false);
   const [paused, setPaused] = useState(false);
+  const firstDone = useRef(false);
   const reduce = typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   useEffect(() => {
     const start = () => window.setTimeout(() => setReady(true), 200); /* the first photo no longer lingers */
@@ -514,7 +515,8 @@ const useHeroRotation = (): HeroRot => {
   }, []);
   useEffect(() => {
     if (!ready || paused || reduce) return;
-    const t = window.setTimeout(() => setOn((n) => (n + 1) % HERO_SLIDES.length), SLIDE_MS);
+    /* The very first photo, seen on arrival, moves on after 3s (the owner found it stayed too long). */
+    const t = window.setTimeout(() => { firstDone.current = true; setOn((n) => (n + 1) % HERO_SLIDES.length); }, firstDone.current ? SLIDE_MS : 3000);
     return () => clearTimeout(t);
   }, [ready, paused, reduce, on]);
   const n = HERO_SLIDES.length;
