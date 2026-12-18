@@ -22,12 +22,12 @@ import tilePlanningXs from "@/assets/tiles/tile-planning-ahead-v4-420.webp";
 import tilePro from "@/assets/tiles/tile-find-professionals-v5.webp";
 import tileProSm from "@/assets/tiles/tile-find-professionals-v5-640.webp";
 import tileProXs from "@/assets/tiles/tile-find-professionals-v5-420.webp";
-import field1200 from "@/assets/hero/hero-field-1200.webp";
-import field1800 from "@/assets/hero/hero-field-1800.webp";
-import field2400 from "@/assets/hero/hero-field-2400.webp";
-import fieldPhone480 from "@/assets/hero/hero-field-phone-480.webp";
-import fieldPhone800 from "@/assets/hero/hero-field-phone-800.webp";
-import fieldPhone1200 from "@/assets/hero/hero-field-phone-1200.webp";
+import field1200 from "@/assets/hero/hero-care-placeholder-1200.webp"; /* TEST: iStock comp 1684211965, watermarked; field photo files kept */
+import field1800 from "@/assets/hero/hero-care-placeholder-1800.webp"; /* TEST: iStock comp 1684211965, watermarked; field photo files kept */
+import field2400 from "@/assets/hero/hero-care-placeholder-2400.webp"; /* TEST: iStock comp 1684211965, watermarked; field photo files kept */
+import fieldPhone480 from "@/assets/hero/hero-care-placeholder-phone-480.webp";
+import fieldPhone800 from "@/assets/hero/hero-care-placeholder-phone-800.webp";
+import fieldPhone1200 from "@/assets/hero/hero-care-placeholder-phone-1200.webp";
 import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
 /* Hero slides 2-4 (Dec 17, 2026, TEST): stand-in pictures until David picks real photos. */
 import slideExecutor from "@/assets/hero/slide-executor-placeholder-1600.webp"; /* iStock comp 2238131359, watermarked: test only, buy before going live */
@@ -151,7 +151,7 @@ main#main-content.hb div.rpp-door-hero picture.hb-slide { position: absolute; in
 main#main-content.hb div.rpp-door-hero picture.hb-slide img.rpp-door-img { height: 100% !important; aspect-ratio: auto; }
 main#main-content.hb div.rpp-door-hero picture.hb-slide.hb-on { opacity: 1; }
 /* The field photo's sky is already near-white; other slides get a soft top fade so they don't start on a hard line. */
-main#main-content.hb div.rpp-door-hero picture.hb-slide::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 14%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.6) 35%, rgba(255,255,255,0) 100%); }
+main#main-content.hb div.rpp-door-hero div.hb-rot picture::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 14%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.6) 35%, rgba(255,255,255,0) 100%); }
 main#main-content.hb div.hb-cap { position: relative; z-index: 3; text-align: left; }
 main#main-content.hb div.hb-cap-wide { display: none; }
 main#main-content.hb div.hb-cap-narrow { width: min(480px, calc(100% - 40px)); margin: 6px auto 0; }
