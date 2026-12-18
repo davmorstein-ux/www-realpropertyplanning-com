@@ -158,13 +158,13 @@ main#main-content.hb div.rpp-door-hero div.hb-rot picture::before { content: "";
 main#main-content.hb div.hb-cap { position: relative; z-index: 3; text-align: left; }
 main#main-content.hb div.hb-cap-wide { display: none; }
 main#main-content.hb div.hb-cap-narrow { width: min(480px, calc(100% - 40px)); margin: 6px auto 0; }
-main#main-content.hb p.hb-cap-label { margin: 0 0 10px !important; font-size: 13px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: 0.14em; text-transform: uppercase; color: #8F1A2B !important; }
+main#main-content.hb p.hb-cap-label { margin: 0 0 12px !important; font-size: 16px !important; font-weight: 800 !important; line-height: 1 !important; letter-spacing: 0.12em; text-transform: uppercase; color: #8F1A2B !important; }
 main#main-content.hb div.hb-cap-stack { display: grid; }
 main#main-content.hb a.hb-cap-link { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 8px; text-decoration: none !important; opacity: 0; visibility: hidden; transition: opacity 1.1s ease, visibility 0s linear 1.1s; }
 main#main-content.hb a.hb-cap-link.hb-on { opacity: 1; visibility: visible; transition: opacity 1.3s ease 0.6s, visibility 0s; }
 main#main-content.hb a.hb-cap-link span.hb-cap-q { font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 24px !important; font-weight: 700 !important; line-height: 1.2 !important; color: #1c1917 !important; letter-spacing: -0.015em; }
 main#main-content.hb a.hb-cap-link span.hb-cap-sub { display: inline-flex; align-items: center; gap: 6px; font-size: 18px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; }
-main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 18px; height: 18px; flex: none; transition: transform .2s ease; }
+main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 24px; height: 24px; flex: none; transition: transform .2s ease; }
 @media (hover: hover) { main#main-content.hb a.hb-cap-link:hover span.hb-cap-sub { text-decoration: underline; text-underline-offset: 4px; } main#main-content.hb a.hb-cap-link:hover span.hb-cap-sub svg { transform: translateX(3px); } }
 main#main-content.hb div.hb-cap-ctl { display: flex; align-items: center; gap: 0; margin-top: 10px; }
 main#main-content.hb button.hb-cap-dot { position: relative; width: 26px; height: 44px; padding: 0 !important; margin: 0; border: 0 !important; background: transparent !important; cursor: pointer; }
@@ -541,7 +541,7 @@ const HeroCaption = ({ rot, where }: { rot: HeroRot; where: "wide" | "narrow" })
         {HERO_SLIDES.map((sl, i) => (
           <Link key={sl.href} to={sl.href} className={`hb-cap-link${i === rot.on ? " hb-on" : ""}`} tabIndex={i === rot.on ? 0 : -1} aria-hidden={i !== rot.on}>
             <span className="hb-cap-q">{sl.caption}</span>
-            <span className="hb-cap-sub">{sl.sub} <ArrowRight aria-hidden="true" focusable="false" strokeWidth={2.25} /></span>
+            <span className="hb-cap-sub">{sl.sub} <RppArrow size={24} /></span>
           </Link>
         ))}
       </div>
