@@ -363,6 +363,21 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
     linear-gradient(0deg, rgba(255,255,255,1.000) 0.0%, rgba(255,255,255,0.969) 3.0%, rgba(255,255,255,0.884) 6.0%, rgba(255,255,255,0.762) 9.0%, rgba(255,255,255,0.619) 12.0%, rgba(255,255,255,0.470) 15.0%, rgba(255,255,255,0.330) 18.0%, rgba(255,255,255,0.209) 21.0%, rgba(255,255,255,0.115) 24.0%, rgba(255,255,255,0.051) 27.0%, rgba(255,255,255,0.016) 30.0%, rgba(255,255,255,0.002) 33.0%, rgba(255,255,255,0.000) 36.0%); }
 }
 
+/* Dec 18, 2026: softer photo edges. The right edge was a hard cut and the bottom read
+   as a straight line; both now fade like the left side. Laptop: the headline block is
+   centred on the photo (not photo + caption), and sits a little higher. */
+@media (min-width: 1000px) {
+  main#main-content.hb div.rpp-door-hero picture::after { background:
+    linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.93) 5%, rgba(255,255,255,0.72) 11%, rgba(255,255,255,0.4) 18%, rgba(255,255,255,0.14) 25%, rgba(255,255,255,0) 31%),
+    linear-gradient(270deg, #ffffff 0%, rgba(255,255,255,0.9) 2.5%, rgba(255,255,255,0.62) 6%, rgba(255,255,255,0.3) 10%, rgba(255,255,255,0.08) 14%, rgba(255,255,255,0) 17%),
+    linear-gradient(0deg, #ffffff 0%, rgba(255,255,255,0.97) 4%, rgba(255,255,255,0.86) 9%, rgba(255,255,255,0.66) 15%, rgba(255,255,255,0.42) 22%, rgba(255,255,255,0.2) 30%, rgba(255,255,255,0.06) 38%, rgba(255,255,255,0) 44%) !important; }
+  main#main-content.hb div.rpp-door-hero div.hb-rot picture::before { height: 18%; background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.75) 30%, rgba(255,255,255,0.3) 65%, rgba(255,255,255,0) 100%); }
+  main#main-content.hb div.rpp-door-hero div.rpp-door-inner { padding: 0 0 250px !important; }
+}
+@media (max-width: 999px) {
+  main#main-content.hb div.rpp-door-hero picture::after { background: linear-gradient(0deg, #ffffff 0%, rgba(255,255,255,0.9) 6%, rgba(255,255,255,0.6) 14%, rgba(255,255,255,0.28) 23%, rgba(255,255,255,0.08) 31%, rgba(255,255,255,0) 37%) !important; }
+}
+
 /* FILM STRIP (Dec 17, 2026, David: nostalgia, and black makes the photos' colours pop).
    Each photo sits in its own black frame; frames touch, so a row reads as one strip.
    Sprocket holes are drawn per frame, a fixed number per frame, so the spacing stays
