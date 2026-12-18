@@ -150,7 +150,7 @@ main#main-content.hb div.rpp-door-hero picture { position: relative; display: bl
 /* Hero slides (Dec 17, 2026): the pictures share one box; .hb-rot carries the margin. */
 main#main-content.hb div.rpp-door-hero div.hb-rot { position: relative; margin: 26px 0 0; }
 main#main-content.hb div.rpp-door-hero div.hb-rot picture { margin: 0; }
-main#main-content.hb div.rpp-door-hero picture.hb-slide { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 1.7s cubic-bezier(.45,0,.25,1); }
+main#main-content.hb div.rpp-door-hero picture.hb-slide { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 2.5s cubic-bezier(.45,0,.25,1); }
 main#main-content.hb div.rpp-door-hero picture.hb-slide img.rpp-door-img { height: 100% !important; aspect-ratio: auto; }
 main#main-content.hb div.rpp-door-hero picture.hb-slide.hb-on { opacity: 1; }
 /* The field photo's sky is already near-white; other slides get a soft top fade so they don't start on a hard line. */
@@ -160,8 +160,8 @@ main#main-content.hb div.hb-cap-wide { display: none; }
 main#main-content.hb div.hb-cap-narrow { width: min(480px, calc(100% - 40px)); margin: 6px auto 0; }
 main#main-content.hb p.hb-cap-label { margin: 0 0 12px !important; font-size: 16px !important; font-weight: 800 !important; line-height: 1 !important; letter-spacing: 0.12em; text-transform: uppercase; color: #8F1A2B !important; }
 main#main-content.hb div.hb-cap-stack { display: grid; }
-main#main-content.hb a.hb-cap-link { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 8px; text-decoration: none !important; opacity: 0; visibility: hidden; transition: opacity 0.9s ease, visibility 0s linear 0.9s; }
-main#main-content.hb a.hb-cap-link.hb-on { opacity: 1; visibility: visible; transition: opacity 1s ease 0.4s, visibility 0s; }
+main#main-content.hb a.hb-cap-link { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 8px; text-decoration: none !important; opacity: 0; visibility: hidden; transition: opacity 1.3s ease, visibility 0s linear 1.3s; }
+main#main-content.hb a.hb-cap-link.hb-on { opacity: 1; visibility: visible; transition: opacity 1.5s ease 0.6s, visibility 0s; }
 main#main-content.hb a.hb-cap-link span.hb-cap-q { font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 24px !important; font-weight: 700 !important; line-height: 1.2 !important; color: #1c1917 !important; letter-spacing: -0.015em; }
 main#main-content.hb a.hb-cap-link span.hb-cap-sub { display: inline-flex; align-items: center; gap: 6px; font-size: 18px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; }
 main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 24px; height: 24px; flex: none; transition: transform .2s ease; }
