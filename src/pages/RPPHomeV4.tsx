@@ -115,9 +115,11 @@ main#main-content.hb { background: #ffffff; color: #1c1917; font-family: 'DM San
 main#main-content.hb :is(h1, h2, h3, p, span, a, li, b) { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; }
 main#main-content.hb .hb-wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 0; }
 main#main-content.hb a { text-decoration: none !important; }
-main#main-content.hb section.hb-band { background: #ffffff !important; padding: 46px 0 !important; margin: 0 !important; }
+/* One even rhythm between sections (Dec 18, 2026): 64px apart on phones, 88px on laptops. */
+main#main-content.hb section.hb-band.hb-start { padding-bottom: 14px !important; }
+main#main-content.hb section.hb-band { background: #ffffff !important; padding: 32px 0 !important; margin: 0 !important; }
 /* The checklist signup sits just above the AFH Club band (Dec 17, 2026): one band's gap between them, not three. */
-main#main-content.hb section.hb-band.hb-news { padding-bottom: 0 !important; }
+
 main#main-content.hb section.hb-news .rpp-footer-news { margin-bottom: 0 !important; }
 main#main-content.hb section.hb-news .rpp-news-fine.rpp-news-fine a { font-weight: 400 !important; text-decoration: underline !important; text-underline-offset: 3px; }
 main#main-content.hb h2.hb-h { font-size: 33px !important; font-weight: 700 !important; line-height: 1.1 !important; letter-spacing: -0.03em !important; color: #1c1917 !important; margin: 0 !important; padding: 0 !important; text-wrap: balance; }
@@ -289,7 +291,8 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
 
 /* TABLETS AND LAPTOPS */
 @media (min-width: 761px) {
-  main#main-content.hb section.hb-band { padding: 64px 0 !important; }
+  main#main-content.hb section.hb-band { padding: 44px 0 !important; }
+  main#main-content.hb section.hb-band.hb-start { padding-top: 42px !important; padding-bottom: 28px !important; }
   main#main-content.hb h2.hb-h, main#main-content.hb .hb-ask h2.rpp-ask-h { font-size: clamp(38px, 3.6vw, 52px) !important; }
   main#main-content.hb p.hb-p, main#main-content.hb .hb-ask .rpp-ask-headrow p.rpp-ask-sub { font-size: 21px !important; }
   main#main-content.hb div.rpp-door-hero { padding-top: 44px !important; }
@@ -323,7 +326,7 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   main#main-content.hb .hb-nums { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
   main#main-content.hb .hb-nums span.hb-fig { height: 70px; font-size: 66px !important; }
   main#main-content.hb .hb-nums span.hb-fig svg { width: 62px; height: 62px; }
-  main#main-content.hb a.hb-afh { flex-direction: row; justify-content: space-between; text-align: left; border-radius: 30px !important; padding: 42px 56px !important; }
+  main#main-content.hb a.hb-afh { flex-direction: row; justify-content: space-between; text-align: left; border-radius: 30px !important; padding: 42px 56px !important; max-width: 760px; margin-left: auto !important; margin-right: auto !important; }
   main#main-content.hb a.hb-afh span.hb-afh-name { justify-content: flex-start; font-size: 36px !important; }
 }
 @media (min-width: 1000px) {
@@ -428,7 +431,7 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
 /* "Get a free step-by-step plan" (Dec 18, 2026, David: the plain garnet link looked "cheap
    and weak"): now a full-width row in the same white outlined style as the Medicare and
    care-cost panels, with a garnet line icon, a bold title, one short line and the navy arrow. */
-main#main-content.hb a.hb-plan { display: flex !important; align-items: center; gap: 16px; max-width: 760px; margin: 26px auto 0; padding: 18px 20px; background: #fff; border: 1.5px solid #d6d3d1; border-radius: 18px; text-align: left; text-decoration: none !important; box-shadow: 0 1px 2px rgba(0,0,0,0.04); transition: border-color .2s ease, box-shadow .2s ease; }
+main#main-content.hb a.hb-plan { display: flex !important; align-items: center; gap: 16px; max-width: 760px; margin: 12px auto 0; padding: 18px 20px; background: #fff; border: 1.5px solid #d6d3d1; border-radius: 18px; text-align: left; text-decoration: none !important; box-shadow: 0 1px 2px rgba(0,0,0,0.04); transition: border-color .2s ease, box-shadow .2s ease; }
 main#main-content.hb a.hb-plan span.hb-plan-icon { flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; color: var(--hb-red); }
 main#main-content.hb a.hb-plan span.hb-plan-icon svg { width: 40px; height: 40px; }
 main#main-content.hb a.hb-plan span.hb-plan-text { flex: 1; display: flex; flex-direction: column; gap: 3px; }
@@ -437,6 +440,7 @@ main#main-content.hb a.hb-plan span.hb-plan-s { font-size: 16px !important; font
 main#main-content.hb a.hb-plan span.hb-plan-go { flex: none; display: flex; color: var(--hb-navy); transition: transform .2s ease; }
 @media (hover: hover) { main#main-content.hb a.hb-plan:hover { border-color: var(--hb-navy); box-shadow: 0 6px 18px rgba(13,58,118,0.10); } main#main-content.hb a.hb-plan:hover span.hb-plan-go { transform: translateX(3px); } }
 main#main-content.hb a.hb-plan:focus-visible { outline: 3px solid var(--hb-red); outline-offset: 3px; }
+main#main-content.hb .hb-ask .rpp-ask + a.hb-plan, main#main-content.hb .hb-ask a.hb-plan:first-of-type { margin-top: 28px; }
 @media (max-width: 699px) { main#main-content.hb a.hb-plan { gap: 12px; padding: 16px 14px 16px 12px; } main#main-content.hb a.hb-plan span.hb-plan-icon { width: 40px; height: 44px; } main#main-content.hb a.hb-plan span.hb-plan-icon svg { width: 34px; height: 34px; } main#main-content.hb a.hb-plan span.hb-plan-t { font-size: 19px !important; } }
 @media (prefers-reduced-motion: reduce) { main#main-content.hb * { transition: none !important; } }
 `;
@@ -495,6 +499,8 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
             (window as unknown as { __rppOffers?: string; __rppOffersAt?: number }).__rppOffers = "done";
             (window as unknown as { __rppOffersAt?: number }).__rppOffersAt = performance.now();
             window.dispatchEvent(new Event("rpp-offers-done"));
+            /* Fade the pointer away so it doesn't sit there like a stray mouse cursor. */
+            if (ptr.current) { ptr.current.style.transition = "opacity .7s ease"; ptr.current.style.opacity = "0"; }
           }, 2350));
         }, wait));
       };
@@ -683,22 +689,23 @@ const RPPHomeV4 = () => {
               </span>
               <span className="hb-plan-go" aria-hidden="true"><RppArrow size={30} /></span>
             </Link>
-          </div>
-        </section>
-
-        <section className="hb-band">
-          <div className="hb-wrap hb-two">
-            <Link to="/medicare-vs-medicaid" data-home-panel data-pulse className="hb-panel">
-              <span className="hb-badge"><Stethoscope aria-hidden="true" focusable="false" strokeWidth={1.5} /></span>
-              <h2 className="hb-h">Medicare vs. Medicaid.</h2>
-              <p className="hb-p">What each pays for, who qualifies, and which one covers senior living.</p>
-              <span className="hb-pill">Compare them<ArrowRight className="hb-pill-arrow" aria-hidden="true" focusable="false" strokeWidth={2.4} /></span>
+            {/* Dec 18, 2026: the Medicare and care-cost panels became rows in the same
+                style, grouped with the plan row. Only the icon pulses on first view. */}
+            <Link to="/medicare-vs-medicaid" className="hb-plan">
+              <span className="hb-plan-icon" data-home-panel aria-hidden="true"><Stethoscope strokeWidth={1.6} /></span>
+              <span className="hb-plan-text">
+                <span className="hb-plan-t">Medicare vs. Medicaid</span>
+                <span className="hb-plan-s">What each pays for, who qualifies, and which one covers senior living.</span>
+              </span>
+              <span className="hb-plan-go" aria-hidden="true"><RppArrow size={30} /></span>
             </Link>
-            <Link to="/cost-of-care-calculator" data-home-panel data-pulse className="hb-panel">
-              <span className="hb-badge"><Calculator aria-hidden="true" focusable="false" strokeWidth={1.5} /></span>
-              <h2 className="hb-h">What does care cost?</h2>
-              <p className="hb-p">See typical monthly costs in Washington for six care options.</p>
-              <span className="hb-pill">{t("costOfCare.cta")}<ArrowRight className="hb-pill-arrow" aria-hidden="true" focusable="false" strokeWidth={2.4} /></span>
+            <Link to="/cost-of-care-calculator" className="hb-plan">
+              <span className="hb-plan-icon" data-home-panel aria-hidden="true"><Calculator strokeWidth={1.6} /></span>
+              <span className="hb-plan-text">
+                <span className="hb-plan-t">What does care cost?</span>
+                <span className="hb-plan-s">Typical monthly costs in Washington for six care options.</span>
+              </span>
+              <span className="hb-plan-go" aria-hidden="true"><RppArrow size={30} /></span>
             </Link>
           </div>
         </section>

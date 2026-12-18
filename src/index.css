@@ -5827,7 +5827,8 @@ html body [data-home-tile].rpp-intro-pulse img {
    pulses, not the card,
    and more strongly (15%) because a small icon needs it to be seen. */
 html body [data-home-guide].rpp-intro-pulse span.hb-glyph svg,
-html body [data-home-panel].rpp-intro-pulse span.hb-badge svg {
+html body [data-home-panel].rpp-intro-pulse span.hb-badge svg,
+html body span[data-home-panel].rpp-intro-pulse svg {
   --rpp-intro-pulse-scale: 1.15;
   animation: rpp-intro-double-pulse var(--rpp-pulse-duration) var(--rpp-pulse-easing) 1 both !important;
   transform-origin: center center;
@@ -5836,7 +5837,8 @@ html body [data-home-panel].rpp-intro-pulse span.hb-badge svg {
   html body [data-pulse].rpp-pulsing { animation: none !important; }
   html body [data-home-tile].rpp-intro-pulse img,
   html body [data-home-guide].rpp-intro-pulse span.hb-glyph svg,
-  html body [data-home-panel].rpp-intro-pulse span.hb-badge svg { animation: none !important; }
+  html body [data-home-panel].rpp-intro-pulse span.hb-badge svg,
+  html body span[data-home-panel].rpp-intro-pulse svg { animation: none !important; }
 }
 
 /* ============================================================
