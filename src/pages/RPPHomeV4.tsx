@@ -497,7 +497,7 @@ const HERO_SLIDES: { caption: string; sub: string; href: string; img?: string; a
    longer sits on the photo. On a laptop it is part of the text column under the topics;
    on phones and tablets it sits under the photo as plain text. A thin line fills while
    each slide shows; pause and previous/next buttons sit beside "1 / 4". */
-const SLIDE_MS = 4500; /* Dec 17, 2026: David found 5.5s a little slow */
+const SLIDE_MS = 4500; /* Dec 17, 2026: shortened from 5.5s at the owner's request */
 type HeroRot = { on: number; ready: boolean; paused: boolean; reduce: boolean; go: (i: number) => void; togglePause: () => void };
 
 const useHeroRotation = (): HeroRot => {
