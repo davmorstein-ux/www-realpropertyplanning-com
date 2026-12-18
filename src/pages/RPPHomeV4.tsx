@@ -85,6 +85,9 @@ import slideInherited from "@/assets/hero/slide-inherited-placeholder-1600.webp"
  * rpp-ftr-home). No backticks inside the CSS.
  */
 
+/* Edge print under each film frame (Dec 17, 2026, David wanted the film's markings back, small). */
+const FILM_NUMBERS = ["24", "▸24A", "25", "▸25A"];
+
 const TILES = [
   { key: "helpingParent", href: "/helping-an-aging-parent", img: [tileHelpingXs, tileHelpingSm, tileHelping] },
   { key: "handlingEstate", href: "/estate-probate-inherited-property", img: [tileEstateXs, tileEstateSm, tileEstate] },
@@ -385,6 +388,23 @@ main#main-content.hb .hb-start a.hb-pic span.hb-row { padding-left: 6px !importa
   main#main-content.hb .hb-start .hb-four > li:first-child span.hb-frame { border-radius: 14px 0 0 14px !important; box-shadow: -9px 0 0 0 #0f0f0f, 0 14px 24px -14px rgba(0,0,0,0.45); }
   main#main-content.hb .hb-start .hb-four > li:last-child span.hb-frame { border-radius: 0 14px 14px 0 !important; box-shadow: 9px 0 0 0 #0f0f0f, 0 14px 24px -14px rgba(0,0,0,0.45); }
 }
+
+/* Film edge print: small, muted amber, in the black band outside the sprocket holes. */
+main#main-content.hb .hb-start span.hb-frame { padding-bottom: 30px; }
+main#main-content.hb .hb-start span.hb-frame::after { bottom: 17px; }
+main#main-content.hb .hb-start span.hb-edge { position: absolute; z-index: 1; font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 9px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: 0.12em; text-transform: uppercase; color: #c8933a !important; opacity: 0.85; white-space: nowrap; pointer-events: none; }
+main#main-content.hb .hb-start span.hb-edge-top { display: none; }
+main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transform: translateX(-50%); }
+@media (min-width: 1000px) {
+  main#main-content.hb .hb-start span.hb-frame { padding-top: 44px !important; padding-bottom: 44px !important; }
+  main#main-content.hb .hb-start span.hb-frame::before { top: 22px; }
+  main#main-content.hb .hb-start span.hb-frame::after { bottom: 22px; }
+  main#main-content.hb .hb-start span.hb-edge { font-size: 10.5px !important; }
+  main#main-content.hb .hb-start span.hb-edge-top { display: block; top: 7px; }
+  main#main-content.hb .hb-start span.hb-edge-left { left: 6px; }
+  main#main-content.hb .hb-start span.hb-edge-right { right: 6px; }
+  main#main-content.hb .hb-start span.hb-edge-num { bottom: 7px; }
+}
 @media (prefers-reduced-motion: reduce) { main#main-content.hb * { transition: none !important; } }
 `;
 
@@ -595,10 +615,14 @@ const RPPHomeV4 = () => {
           <div className="hb-wrap">
             <h2 className="hb-h">{t("funnel.heading")}</h2>
             <ul className="hb-four">
-              {TILES.map(({ key, href, img }) => (
+              {TILES.map(({ key, href, img }, i) => (
                 <li key={key}>
                   <Link to={href} data-home-tile={key} className="hb-pic">
-                    <span className="hb-frame"><img
+                    <span className="hb-frame">
+                    {i === 0 && <span className="hb-edge hb-edge-top hb-edge-left" aria-hidden="true">Real Property Planning</span>}
+                    {i === TILES.length - 1 && <span className="hb-edge hb-edge-top hb-edge-right" aria-hidden="true">ISO 400</span>}
+                    <span className="hb-edge hb-edge-num" aria-hidden="true">{FILM_NUMBERS[i]}</span>
+                    <img
                       src={img[1]}
                       srcSet={`${img[0]} 420w, ${img[1]} 640w, ${img[2]} 1160w`}
                       sizes="(max-width: 999px) 46vw, 280px"
