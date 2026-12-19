@@ -86,6 +86,34 @@ describe("My Real Property Plan", () => {
     expect(visibleQuestions("estate", { title: "alone" }).some((q) => q.id === "court")).toBe(true);
   });
 
+  /* Dec 18, 2026: an open case is not authority. Only a court appointment (letters) is. */
+  it("an open probate case alone never tells a named executor they can act", () => {
+    const named = buildPlan("estate", { role: "executor", title: "alone", court: "opened", goal: "sell" });
+    const auth = named.find((p) => p.id === "authority")!;
+    expect(auth.title).toBe("Confirm you've been appointed");
+    expect(auth.why).toMatch(/doesn't by itself give you authority/);
+    expect(auth.why).toMatch(/letters testamentary/);
+  });
+
+  it("a named executor with no case yet is told the court must appoint them first", () => {
+    for (const court of ["not-yet", "unsure"]) {
+      const auth = buildPlan("estate", { role: "executor", title: "alone", court }).find((p) => p.id === "authority")!;
+      expect(auth.title).toBe("Get your authority from the court");
+    }
+  });
+
+  it("a court-appointed personal representative is told about nonintervention powers, and skips the court question", () => {
+    const auth = buildPlan("estate", { role: "appointed", title: "alone", goal: "sell" }).find((p) => p.id === "authority")!;
+    expect(auth.title).toBe("Use your authority: the first 30 days");
+    expect(auth.why).toMatch(/nonintervention powers/);
+    expect(visibleQuestions("estate", { role: "appointed", title: "alone" }).some((q) => q.id === "court")).toBe(false);
+  });
+
+  it("a probate sale mentions court confirmation when there are no nonintervention powers", () => {
+    const sale = buildPlan("estate", { role: "appointed", title: "alone", goal: "sell" }).find((p) => p.id === "decide")!;
+    expect(sale.why).toMatch(/court's confirmation/);
+  });
+
   it("a dated house that's being sold gets the remodel calculator; a keep doesn't", () => {
     const base = { role: "executor", title: "alone", court: "opened", condition: "dated", occupied: "vacant" };
     const sell = buildPlan("estate", { ...base, goal: "sell" }).flatMap((p) => p.links.map((l) => l.href));

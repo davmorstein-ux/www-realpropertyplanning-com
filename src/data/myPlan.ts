@@ -72,7 +72,10 @@ export const QUESTIONS: Record<Situation, PlanQuestion[]> = {
       id: "role",
       prompt: "What is your role?",
       options: [
-        { value: "executor", label: "I'm named executor in the will (or the court appointed me)" },
+        /* Dec 18, 2026: being named in the will and being appointed by the court are
+           different things; only the appointment (letters) gives authority to act. */
+        { value: "appointed", label: "The court appointed me personal representative (I have letters testamentary or letters of administration)" },
+        { value: "executor", label: "I'm named executor in the will, but the court hasn't appointed me yet" },
         { value: "family", label: "I'm a family member or heir" },
         { value: "trustee", label: "I'm the trustee of a trust that holds the house" },
         { value: "unsure", label: "I'm not sure" },
@@ -97,7 +100,7 @@ export const QUESTIONS: Record<Situation, PlanQuestion[]> = {
         { value: "not-yet", label: "Not yet" },
         { value: "unsure", label: "I don't know" },
       ],
-      showIf: (a) => a.title === "alone" || a.title === "unsure",
+      showIf: (a) => (a.title === "alone" || a.title === "unsure") && a.role !== "appointed",
     },
     {
       id: "goal",
@@ -216,21 +219,31 @@ function estatePlan(a: Answers): PlanStep[] {
         { title: "A guide for trustees", href: "/trustees" },
       ],
     });
-  } else if (a.role === "executor" && a.court === "opened") {
+  } else if (a.role === "appointed") {
     steps.push({
       id: "authority",
       title: "Use your authority: the first 30 days",
-      why: "With the case open, you can act for the estate. The first weeks are about securing assets, notifying people, and keeping records of everything you do.",
+      why: "Your letters from the court are what let you act for the estate. Whether you can sell the house without going back to the court depends on whether the court granted you nonintervention powers; your letters or the court order will say. If you aren't sure, ask the estate's attorney. The first weeks are about securing assets, notifying people and keeping records of everything you do.",
       links: [
         { title: "An executor's first 30 days", href: "/executor-responsibilities-first-steps/first-30-days" },
         { title: "An executor's legal duties", href: "/executor-responsibilities-first-steps/legal-duties" },
+      ],
+    });
+  } else if (a.role === "executor" && a.court === "opened") {
+    steps.push({
+      id: "authority",
+      title: "Confirm you've been appointed",
+      why: "An open probate case doesn't by itself give you authority. You can act for the estate once the court appoints you and issues letters testamentary. Check with the estate's attorney or the court clerk whether that has happened, and whether you were given nonintervention powers.",
+      links: [
+        { title: "Probate and legal authority", href: "/estate-probate-inherited-property/probate-and-legal-authority" },
+        { title: "Washington probate: if you're the executor", href: "/washington-probate-guide/executor" },
       ],
     });
   } else if (a.role === "executor") {
     steps.push({
       id: "authority",
       title: "Get your authority from the court",
-      why: "Being named in the will isn't enough to sign for the house. The court has to appoint you first.",
+      why: "Being named in the will isn't enough to sign for the house. The court has to appoint you and issue letters testamentary first. Until then, no one can sign to sell it for the estate.",
       links: [
         { title: "Washington probate: if you're the executor", href: "/washington-probate-guide/executor" },
         { title: "Can an executor sell before probate?", href: "/guides/executor-sell-house-before-probate-washington" },
@@ -315,7 +328,7 @@ function estatePlan(a: Answers): PlanStep[] {
       id: "decide",
       title: "Plan the sale",
       why: probate
-        ? "In Washington, an estate house can often be sold during probate. Know the steps and how long it usually takes."
+        ? "In Washington, an estate house can often be sold during probate. With nonintervention powers, the personal representative can usually sell without court approval; without them, the sale may need the court's confirmation. Know the steps and how long it usually takes."
         : "A sale outside probate is usually simpler, but the steps and timing still need planning.",
       links: probate
         ? [
@@ -461,7 +474,7 @@ function parentPlan(a: Answers): PlanStep[] {
       id: "authority",
       title: crisis ? "Sort out who can sign, quickly" : "Put a durable power of attorney in place",
       why: crisis
-        ? "Without a power of attorney, the family may need a court guardianship before anyone can act on the house or accounts."
+        ? "Without a power of attorney, the family may need a court guardianship or conservatorship before anyone can act on the house or accounts."
         : "While your parent can still sign, a durable power of attorney avoids a court guardianship later.",
       links: crisis
         ? [
