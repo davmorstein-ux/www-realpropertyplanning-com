@@ -461,6 +461,12 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
   main#main-content.hb div.rpp-door-hero div.hb-rot { margin-top: 12px; }
   main#main-content.hb div.rpp-door-hero img.rpp-door-img { aspect-ratio: 16 / 10; object-position: 50% 30%; }
   main#main-content.hb div.rpp-door-hero div.hb-rot > picture:not(.hb-slide) img.rpp-door-img { object-position: 50% 0; }
+  /* Dec 19, 2026 (David): an old phone rule in index.css (#rpp-hero-image, object-position
+     34% center !important, written for an earlier hero photo) outranked the rule above and
+     cropped from the middle, cutting off both men's heads. The id and !important here win.
+     The top fade is a little shorter so the older man's white hair stays crisp. */
+  main#main-content.hb div.rpp-door-hero img#rpp-hero-image.rpp-door-img { object-position: 50% 0 !important; }
+  main#main-content.hb div.rpp-door-hero div.hb-rot > picture:not(.hb-slide)::before { height: 9%; }
   main#main-content.hb p.hb-cap-label { margin: 0 0 6px !important; font-size: 14px !important; }
   main#main-content.hb a.hb-cap-link { gap: 4px; }
   main#main-content.hb a.hb-cap-link span.hb-cap-q { font-size: 20px !important; }
