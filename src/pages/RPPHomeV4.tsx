@@ -147,16 +147,18 @@ main#main-content.hb div.rpp-door-hero div.rpp-door-inner { display: block !impo
 main#main-content.hb h1.hb-h1 { margin: 0 !important; padding: 0 !important; text-align: left !important; font-size: 23px !important; line-height: 1.2 !important; color: #1c1917 !important; max-width: none !important; }
 main#main-content.hb h1.hb-h1 span.hb-slogan { display: block; white-space: nowrap; font-size: clamp(36px, 10.6vw, 52px) !important; font-weight: 700 !important; line-height: 1.1 !important; letter-spacing: -0.045em !important; color: #3d3d3d !important; margin: 0; padding: 0.12em 0 0 0.17em; }
 main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-life { display: inline-block; font-family: 'Kaushan Life', 'Kaushan Script', 'DM Sans', 'DM Sans Fallback', cursive !important; font-size: 1.62em !important; font-weight: 400 !important; letter-spacing: 0 !important; line-height: 1 !important; color: var(--hb-red) !important; margin-right: 0.04em; transform: rotate(-7deg); transform-origin: left bottom; }
-/* Dec 19, 2026 (David): "Life" beats once, like a heart ("lub-dub"), just after the page
+/* Dec 19, 2026 (David): "Life" beats once, like a calm resting heart ("lub-dub": a firm beat,
+   a short pause, a softer beat, each swelling over about 0.4s), just after the page
    appears, then stays still. It keeps its tilt throughout. Skipped with reduced motion. */
 @keyframes hb-heartbeat {
-  0%   { transform: rotate(-7deg) scale(1); }
-  15%  { transform: rotate(-7deg) scale(1.15); }
-  30%  { transform: rotate(-7deg) scale(1); }
-  45%  { transform: rotate(-7deg) scale(1.1); }
-  70%, 100% { transform: rotate(-7deg) scale(1); }
+  0%   { transform: rotate(-7deg) scale(1); animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  15%  { transform: rotate(-7deg) scale(1.14); animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  30%  { transform: rotate(-7deg) scale(1); animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  42%  { transform: rotate(-7deg) scale(1.09); animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  60%, 100% { transform: rotate(-7deg) scale(1); }
 }
-main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-life { animation: hb-heartbeat 1.8s cubic-bezier(.4,0,.6,1) 0.9s 1 both; }
+}
+main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-life { animation: hb-heartbeat 2.6s linear 0.9s 1 both; }
 @media (prefers-reduced-motion: reduce) { main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-life { animation: none; } }
 main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-cont { font-size: inherit !important; font-weight: inherit !important; letter-spacing: inherit !important; line-height: inherit !important; color: #3d3d3d !important; }
 main#main-content.hb h1.hb-h1 span.hb-topics { display: block; margin: 40px 0 0; }
