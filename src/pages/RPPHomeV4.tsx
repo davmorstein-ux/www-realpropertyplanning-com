@@ -410,6 +410,7 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
    even across the joins. Laptop: one strip of four. Phone and tablet: two strips of two.
    Captions stay under each frame, outside the black. */
 main#main-content.hb .hb-start .hb-four { column-gap: 0 !important; row-gap: 30px !important; }
+main#main-content.hb .hb-start span.hb-slices { display: none; }
 main#main-content.hb .hb-start span.hb-frame { position: relative; display: block; background: #0f0f0f; padding: 20px 4px; box-shadow: 0 10px 18px -10px rgba(0,0,0,0.45); --hb-holes: 5; }
 main#main-content.hb .hb-start span.hb-frame::before, main#main-content.hb .hb-start span.hb-frame::after { content: ""; position: absolute; left: 0; right: 0; height: 7px; background: linear-gradient(90deg, transparent 0 24%, #f4f2ee 24% 76%, transparent 76%) 0 0 / calc(100% / var(--hb-holes)) 100% repeat-x; border-radius: 1px; }
 main#main-content.hb .hb-start span.hb-frame::before { top: 7px; }
@@ -432,17 +433,29 @@ main#main-content.hb .hb-start a.hb-pic span.hb-row { padding-left: 6px !importa
      their extra black edge from a solid shadow instead. */
   main#main-content.hb .hb-start .hb-four > li:first-child span.hb-frame { border-radius: 14px 0 0 14px !important; box-shadow: -9px 0 0 0 #0f0f0f, 0 14px 24px -14px rgba(0,0,0,0.45); }
   main#main-content.hb .hb-start .hb-four > li:last-child span.hb-frame { border-radius: 0 14px 14px 0 !important; box-shadow: 9px 0 0 0 #0f0f0f, 0 14px 24px -14px rgba(0,0,0,0.45); }
-  /* Dec 19, 2026 (David, test version): the strip curves like film bent around a drum
-     that faces the viewer. The two middle frames face forward; the two end frames turn
-     away from their inner edge, so the outer ends recede and narrow in perspective.
-     Darker ends and a soft oval shadow underneath sell the depth. Laptops only. */
-  main#main-content.hb .hb-start ul.hb-four { perspective: 1500px; perspective-origin: 50% 40%; position: relative; }
-  main#main-content.hb .hb-start ul.hb-four > li, main#main-content.hb .hb-start ul.hb-four > li a.hb-pic { transform-style: preserve-3d; }
-  main#main-content.hb .hb-start ul.hb-four > li:first-child span.hb-frame { transform: rotateY(-19deg); transform-origin: 100% 50%; }
-  main#main-content.hb .hb-start ul.hb-four > li:last-child span.hb-frame { transform: rotateY(19deg); transform-origin: 0% 50%; }
-  main#main-content.hb .hb-start ul.hb-four > li:first-child span.hb-frame img,
-  main#main-content.hb .hb-start ul.hb-four > li:last-child span.hb-frame img { filter: brightness(0.9); }
-  main#main-content.hb .hb-start ul.hb-four::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: -26px; height: 34px; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at center, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.10) 45%, rgba(0,0,0,0) 72%); }
+  /* Dec 19, 2026 (David, test version): the strip curves smoothly, like film wrapped
+     around a drum that faces the viewer. Each frame is drawn as 8 thin vertical slices
+     (32 across the strip), and each slice stands on the same imaginary cylinder, so the
+     bend is spread evenly instead of folding at the gaps. The ends recede and taper in
+     perspective and darken slightly, as light falls off a curve. The real frame stays
+     in place, invisible, for layout, the link and screen readers; the slices are copies
+     hidden from assistive technology. Laptops only; phones keep the flat strip. */
+  main#main-content.hb .hb-start ul.hb-four { container-type: inline-size; perspective: 1400px; perspective-origin: 50% 45%; }
+  main#main-content.hb .hb-start ul.hb-four > li, main#main-content.hb .hb-start ul.hb-four a.hb-pic, main#main-content.hb .hb-start span.hb-fwrap { transform-style: preserve-3d; }
+  main#main-content.hb .hb-start span.hb-fwrap { position: relative; display: block; }
+  main#main-content.hb .hb-start span.hb-fwrap > span.hb-frame:not(.hb-slice) { opacity: 0; }
+  main#main-content.hb .hb-start span.hb-slices { display: block; position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+  /* Each slice is a narrow window (span.hb-col) onto a full-size copy of the frame. */
+  main#main-content.hb .hb-start span.hb-col { position: absolute; top: 0; bottom: 0; overflow: hidden;
+    /* Slices overlap by about a pixel (0.75px each side) so no hairline seams show between them;
+       each turns about the centre of its own slice, not the centre of its widened window. */
+    left: calc(var(--m) * 3.125cqw - var(--pl, 0px) - 0.75px); width: calc(3.125cqw + var(--pl, 0px) + var(--pr, 0px) + 1.5px);
+    transform-origin: calc(var(--pl, 0px) + 0.75px + 1.5625cqw) 50%;
+    transform: translateX(calc(var(--dx) * 1cqw)) translateZ(calc(var(--dz) * 1cqw)) rotateY(calc(var(--rot) * 1deg));
+    filter: brightness(calc(1 - var(--shade))); }
+  main#main-content.hb .hb-start span.hb-frame.hb-slice { position: absolute; top: 0; bottom: 0; width: 25cqw; left: calc(var(--pl, 0px) + 0.75px - var(--m) * 3.125cqw); box-shadow: none !important; }
+  main#main-content.hb .hb-start ul.hb-four > li:first-child span.hb-col:first-child { border-radius: 14px 0 0 14px; }
+  main#main-content.hb .hb-start ul.hb-four > li:last-child span.hb-col:last-child { border-radius: 0 14px 14px 0; }
 }
 
 /* Film edge print: small, muted amber, in the black band outside the sprocket holes. */
@@ -623,6 +636,25 @@ const useHeroRotation = (): HeroRot => {
   return { on, ready, paused, reduce, go: (i) => { setReady(true); setOn(((i % n) + n) % n); }, togglePause: () => setPaused((p) => !p) };
 };
 
+/* Dec 19, 2026 (David, test version): positions for the curved film strip. Each of the
+   N frames is cut into CURVE_SLICES vertical slices; slice g of the whole strip sits on a
+   cylinder whose arc length equals the strip width, spanning CURVE_DEG degrees. Values are
+   in units of 1cqw (1% of the strip's width) so they scale with the layout. */
+const CURVE_SLICES = 8;
+const CURVE_DEG = 64;
+const curveSlice = (frame: number, m: number, frames: number): React.CSSProperties => {
+  const total = frames * CURVE_SLICES;
+  const g = frame * CURVE_SLICES + m;
+  const span = (CURVE_DEG * Math.PI) / 180;
+  const r = 1 / span; // radius in strip widths
+  const phi = -span / 2 + ((g + 0.5) * span) / total;
+  const flatX = -0.5 + (g + 0.5) / total;
+  const dx = (r * Math.sin(phi) - flatX) * 100;
+  const dz = r * (Math.cos(phi) - 1) * 100;
+  const edge = frame === 0 && m === 0 ? { "--pl": "12px" } : frame === frames - 1 && m === CURVE_SLICES - 1 ? { "--pr": "12px" } : {};
+  return { "--m": m, "--dx": dx.toFixed(3), "--dz": dz.toFixed(3), "--rot": ((phi * 180) / Math.PI).toFixed(2), "--shade": (0.16 * (phi / (span / 2)) ** 2).toFixed(3), ...edge } as React.CSSProperties;
+};
+
 const HeroPictures = ({ rot, children }: { rot: HeroRot; children: React.ReactNode }) => {
   /* Remember which photo was showing before this one: it stays underneath while the new one fades in.
      Going back to the first photo (which always sits at the bottom), the last photo fades away instead. */
@@ -722,7 +754,9 @@ const RPPHomeV4 = () => {
               {TILES.map(({ key, href, img }, i) => (
                 <li key={key}>
                   <Link to={href} data-home-tile={key} className="hb-pic">
-                    <span className="hb-frame">
+                    <span className="hb-fwrap">
+                    {(() => { const frame = (slice?: number) => (
+                    <span key={slice ?? "real"} className={`hb-frame${slice === undefined ? "" : " hb-slice"}`}>
                     {i === 0 && <span className="hb-edge hb-edge-top hb-edge-left" aria-hidden="true">Real Property Planning</span>}
                     {i === TILES.length - 1 && <span className="hb-edge hb-edge-top hb-edge-right" aria-hidden="true">ISO 400</span>}
                     <span className="hb-edge hb-edge-num" aria-hidden="true">{FILM_NUMBERS[i]}</span>
@@ -730,12 +764,14 @@ const RPPHomeV4 = () => {
                       src={img[1]}
                       srcSet={`${img[0]} 420w, ${img[1]} 640w, ${img[2]} 1160w`}
                       sizes="(max-width: 999px) 46vw, 280px"
-                      alt={t(`funnel.tiles.${key}.imgAlt`)}
+                      alt={slice === undefined ? t(`funnel.tiles.${key}.imgAlt`) : ""}
                       width={1160}
                       height={793}
                       loading="eager"
                       decoding="async"
-                    /></span>
+                    /></span>);
+                    return <>{frame()}<span className="hb-slices" aria-hidden="true">{Array.from({ length: CURVE_SLICES }, (_, m) => <span key={m} className="hb-col" style={curveSlice(i, m, TILES.length)}>{frame(m)}</span>)}</span></>; })()}
+                    </span>
                     <span className="hb-row">
                       <span className="hb-name">{t(`funnel.tiles.${key}.title`)}</span>
                       <span className="hb-go" aria-hidden="true"><RppArrow size={29} /></span>
