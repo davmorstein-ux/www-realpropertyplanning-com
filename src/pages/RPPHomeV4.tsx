@@ -432,6 +432,17 @@ main#main-content.hb .hb-start a.hb-pic span.hb-row { padding-left: 6px !importa
      their extra black edge from a solid shadow instead. */
   main#main-content.hb .hb-start .hb-four > li:first-child span.hb-frame { border-radius: 14px 0 0 14px !important; box-shadow: -9px 0 0 0 #0f0f0f, 0 14px 24px -14px rgba(0,0,0,0.45); }
   main#main-content.hb .hb-start .hb-four > li:last-child span.hb-frame { border-radius: 0 14px 14px 0 !important; box-shadow: 9px 0 0 0 #0f0f0f, 0 14px 24px -14px rgba(0,0,0,0.45); }
+  /* Dec 19, 2026 (David, test version): the strip curves like film bent around a drum
+     that faces the viewer. The two middle frames face forward; the two end frames turn
+     away from their inner edge, so the outer ends recede and narrow in perspective.
+     Darker ends and a soft oval shadow underneath sell the depth. Laptops only. */
+  main#main-content.hb .hb-start ul.hb-four { perspective: 1500px; perspective-origin: 50% 40%; position: relative; }
+  main#main-content.hb .hb-start ul.hb-four > li, main#main-content.hb .hb-start ul.hb-four > li a.hb-pic { transform-style: preserve-3d; }
+  main#main-content.hb .hb-start ul.hb-four > li:first-child span.hb-frame { transform: rotateY(-19deg); transform-origin: 100% 50%; }
+  main#main-content.hb .hb-start ul.hb-four > li:last-child span.hb-frame { transform: rotateY(19deg); transform-origin: 0% 50%; }
+  main#main-content.hb .hb-start ul.hb-four > li:first-child span.hb-frame img,
+  main#main-content.hb .hb-start ul.hb-four > li:last-child span.hb-frame img { filter: brightness(0.9); }
+  main#main-content.hb .hb-start ul.hb-four::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: -26px; height: 34px; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at center, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.10) 45%, rgba(0,0,0,0) 72%); }
 }
 
 /* Film edge print: small, muted amber, in the black band outside the sprocket holes. */
