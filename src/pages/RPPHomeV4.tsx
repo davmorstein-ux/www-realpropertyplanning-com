@@ -171,8 +171,12 @@ main#main-content.hb div.hb-cap-wide { display: none; }
 main#main-content.hb div.hb-cap-narrow { width: min(480px, calc(100% - 40px)); margin: 6px auto 0; }
 main#main-content.hb p.hb-cap-label { margin: 0 0 12px !important; font-size: 16px !important; font-weight: 800 !important; line-height: 1 !important; letter-spacing: 0.12em; text-transform: uppercase; color: #8F1A2B !important; }
 main#main-content.hb div.hb-cap-stack { display: grid; }
-main#main-content.hb a.hb-cap-link { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 8px; text-decoration: none !important; opacity: 0; visibility: hidden; transition: opacity 1.3s ease, visibility 0s linear 1.3s; }
-main#main-content.hb a.hb-cap-link.hb-on { opacity: 1; visibility: visible; transition: opacity 1.5s ease 0.6s, visibility 0s; }
+/* Dec 19, 2026: the caption change now spans exactly the photo's 3s fade, starting and
+   ending with it: the old caption fades out over the first half, the new one in over
+   the second half (it used to finish about a second before the photo). They take turns
+   rather than overlapping, because two lines of text on top of each other blur. */
+main#main-content.hb a.hb-cap-link { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 8px; text-decoration: none !important; opacity: 0; visibility: hidden; transition: opacity 1.5s cubic-bezier(.4,0,1,1), visibility 0s linear 1.5s; }
+main#main-content.hb a.hb-cap-link.hb-on { opacity: 1; visibility: visible; transition: opacity 1.5s cubic-bezier(0,0,.6,1) 1.5s, visibility 0s linear 1.5s; }
 main#main-content.hb a.hb-cap-link span.hb-cap-q { font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 24px !important; font-weight: 700 !important; line-height: 1.2 !important; color: #1c1917 !important; letter-spacing: -0.015em; }
 main#main-content.hb a.hb-cap-link span.hb-cap-sub { display: inline-flex; align-items: center; gap: 6px; font-size: 18px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; }
 main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 24px; height: 24px; flex: none; transition: transform .2s ease; }
@@ -358,6 +362,9 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   /* Wide screens: the photo is absolute in the hero, so the slide box is too (static wrapper). */
   main#main-content.hb div.rpp-door-hero div.hb-rot { position: static; margin: 0; }
   main#main-content.hb div.rpp-door-hero picture.hb-slide { inset: 0 0 150px auto; z-index: 1; }
+  /* Dec 19, 2026 (David): the headline sits above the photo, so the period after
+     "continued" is never covered by the photo's edge when the two overlap. */
+  main#main-content.hb h1.hb-h1 { position: relative; z-index: 5; }
   /* Laptop (Dec 17, 2026, David): the caption sits under the photo, centred on it, no box. */
   main#main-content.hb div.hb-cap-narrow { position: absolute; right: 0; bottom: 22px; width: 58%; margin: 0; text-align: center; }
   main#main-content.hb div.hb-cap-narrow a.hb-cap-link { align-items: center; }
