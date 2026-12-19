@@ -151,12 +151,12 @@ main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-life { display: inline-bloc
    appears, then stays still. It keeps its tilt throughout. Skipped with reduced motion. */
 @keyframes hb-heartbeat {
   0%   { transform: rotate(-7deg) scale(1); }
-  14%  { transform: rotate(-7deg) scale(1.09); }
-  28%  { transform: rotate(-7deg) scale(1); }
-  42%  { transform: rotate(-7deg) scale(1.06); }
+  15%  { transform: rotate(-7deg) scale(1.15); }
+  30%  { transform: rotate(-7deg) scale(1); }
+  45%  { transform: rotate(-7deg) scale(1.1); }
   70%, 100% { transform: rotate(-7deg) scale(1); }
 }
-main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-life { animation: hb-heartbeat 1.5s cubic-bezier(.4,0,.6,1) 0.6s 1 both; }
+main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-life { animation: hb-heartbeat 1.8s cubic-bezier(.4,0,.6,1) 0.9s 1 both; }
 @media (prefers-reduced-motion: reduce) { main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-life { animation: none; } }
 main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-cont { font-size: inherit !important; font-weight: inherit !important; letter-spacing: inherit !important; line-height: inherit !important; color: #3d3d3d !important; }
 main#main-content.hb h1.hb-h1 span.hb-topics { display: block; margin: 40px 0 0; }
