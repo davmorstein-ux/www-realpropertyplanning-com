@@ -445,6 +445,9 @@ main#main-content.hb .hb-start a.hb-pic span.hb-row { padding-left: 6px !importa
   main#main-content.hb .hb-start span.hb-fwrap { position: relative; display: block; }
   main#main-content.hb .hb-start span.hb-fwrap > span.hb-frame:not(.hb-slice) { opacity: 0; }
   main#main-content.hb .hb-start span.hb-slices { display: block; position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+  /* The curve pulls the end photos' centres about half a percent inward; their captions follow. */
+  main#main-content.hb .hb-start ul.hb-four > li:first-child span.hb-row { transform: translateX(0.5cqw); }
+  main#main-content.hb .hb-start ul.hb-four > li:last-child span.hb-row { transform: translateX(-0.5cqw); }
   /* Each slice is a narrow window (span.hb-col) onto a full-size copy of the frame. */
   main#main-content.hb .hb-start span.hb-col { position: absolute; top: 0; bottom: 0; overflow: hidden;
     /* Slices overlap by about a pixel (0.75px each side) so no hairline seams show between them;
