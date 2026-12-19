@@ -33,6 +33,10 @@ import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
 import slideExecutor from "@/assets/hero/slide-executor-1600.webp"; /* iStock 2238131359 (licensed) */
 import slideProbate from "@/assets/hero/slide-probate-1600.webp"; /* iStock 2196693088 (licensed) */
 import slideInherited from "@/assets/hero/slide-inherited-1600.webp"; /* iStock 2152356157 (licensed), mirrored so the hand is on the right, white added below */
+/* Dec 18, 2026: phone-size copies, so a phone downloads an 800-pixel photo instead of the 1600-pixel laptop one. */
+import slideExecutorSm from "@/assets/hero/slide-executor-800.webp";
+import slideProbateSm from "@/assets/hero/slide-probate-800.webp";
+import slideInheritedSm from "@/assets/hero/slide-inherited-800.webp";
 
 /**
  * Homepage "B2" (Dec 10, 2026, David, from mock-ups modelled on the feel of
@@ -548,11 +552,11 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
    preload still finds it); the other three load after the page has, and are stacked
    on top of it in the same box. Every 5.5s with a 2.2s fade (David, Dec 17: shorter, slower fade); a pause button and dots; no auto-advance for
    reduced motion. Captions are close to the old guide titles, not verbatim. */
-const HERO_SLIDES: { caption: string; sub: string; href: string; img?: string; alt?: string; pos?: string }[] = [
+const HERO_SLIDES: { caption: string; sub: string; href: string; img?: string; imgSm?: string; alt?: string; pos?: string }[] = [
   { caption: "Mom or Dad needs more care?", sub: "Compare housing and care options", href: "/understanding-housing-care-options" },
-  { caption: "I’m the executor. Where do I start?", sub: "The executor’s 10-step checklist", href: "/resources/washington-executors-10-step-checklist", img: slideExecutor, alt: "A man in a green shirt reading a letter at his kitchen table, a laptop open beside him", pos: "38% 30%" },
-  { caption: "The house has to go through probate.", sub: "How a probate sale works", href: "/guides/how-probate-real-estate-works", img: slideProbate, alt: "A brick craftsman bungalow with a small Home for Sale sign in the front yard", pos: "18% 35%" },
-  { caption: "We inherited a house. What do we do?", sub: "Your options, step by step", href: "/guides/inherited-house-washington", img: slideInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it", pos: "60% 0%" },
+  { caption: "I’m the executor. Where do I start?", sub: "The executor’s 10-step checklist", href: "/resources/washington-executors-10-step-checklist", img: slideExecutor, imgSm: slideExecutorSm, alt: "A man in a green shirt reading a letter at his kitchen table, a laptop open beside him", pos: "38% 30%" },
+  { caption: "The house has to go through probate.", sub: "How a probate sale works", href: "/guides/how-probate-real-estate-works", img: slideProbate, imgSm: slideProbateSm, alt: "A brick craftsman bungalow with a small Home for Sale sign in the front yard", pos: "18% 35%" },
+  { caption: "We inherited a house. What do we do?", sub: "Your options, step by step", href: "/guides/inherited-house-washington", img: slideInherited, imgSm: slideInheritedSm, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it", pos: "60% 0%" },
 ];
 
 /* Dec 17, 2026 (David: the white caption card looked like a pop-up): the caption no
@@ -597,7 +601,7 @@ const HeroPictures = ({ rot, children }: { rot: HeroRot; children: React.ReactNo
     {children}
     {rot.ready && HERO_SLIDES.slice(1).map((sl, k) => (
       <picture key={sl.href} className={`hb-slide${cls(k + 1)}`} aria-hidden={k + 1 !== rot.on}>
-        <img className="rpp-door-img" src={sl.img} alt={sl.alt} decoding="async" style={sl.pos ? { objectPosition: sl.pos } : undefined} />
+        <img className="rpp-door-img" src={sl.img} srcSet={sl.imgSm ? `${sl.imgSm} 800w, ${sl.img} 1600w` : undefined} sizes="(max-width: 999px) 100vw, 58vw" alt={sl.alt} decoding="async" style={sl.pos ? { objectPosition: sl.pos } : undefined} />
       </picture>
     ))}
   </div>
