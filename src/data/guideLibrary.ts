@@ -224,8 +224,9 @@ export const GUIDE_LIBRARY: GuideGroup[] = [
 
 export const GUIDE_COUNT = GUIDE_LIBRARY.reduce((n, g) => n + g.pieces.length, 0);
 
-/** The homepage says "90+". This is the floor that claim depends on. */
-export const HOMEPAGE_GUIDE_CLAIM = 90;
+/** The homepage claim ("110+" with 114 guides): the count rounded down to the nearest 10,
+ *  so it grows on its own as guides are added (Dec 18, 2026; it had been fixed at 90). */
+export const HOMEPAGE_GUIDE_CLAIM = Math.floor(GUIDE_COUNT / 10) * 10;
 
 /** The same library as static HTML, for the build-time prerender that crawlers read. */
 export function guideLibraryHtml(esc: (s: string) => string): string {

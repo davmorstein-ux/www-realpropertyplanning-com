@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 
+import { markHelmetManaged } from "./src/lib/markHelmetManaged";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 
@@ -2960,7 +2961,10 @@ const applyMetadata = (
   const { title, description } = meta;
   const { injectSsg = true, ssr } = options;
   const canonical = route === "/" ? SITE_URL : `${SITE_URL}${route}`;
-  const robotsContent = meta.noIndex ? "noindex,follow" : "index,follow";
+  /* Same wording SEOHead uses, so the page HTML and the running site agree. */
+  const robotsContent = meta.noIndex
+    ? "noindex,follow,max-image-preview:large"
+    : "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1";
 
   let out = html;
   out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${title}</title>`);
@@ -3010,6 +3014,8 @@ const applyMetadata = (
       `  <link rel="preload" as="image" href="${meta.heroImage}" fetchpriority="high" />\n  </head>`
     );
   }
+
+  out = markHelmetManaged(out);
 
   if (injectSsg) {
     const ssgContent = buildSsgContent(meta, route);

@@ -187,10 +187,17 @@ export default function ArticlesCarousel({ showHeading = true }: { showHeading?:
             willChange: "transform",
           }}
         >
-          {TRACK.map((article, i) => (
+          {TRACK.map((article, i) => {
+            /* Dec 18, 2026: the track holds three copies so the loop looks endless.
+               Only the middle copy is offered to screen readers and the keyboard;
+               otherwise every article was announced, and tabbed through, three times. */
+            const copy = i < ARTICLES.length || i >= ARTICLES.length * 2;
+            return (
             <Link
               key={i}
               to={article.href}
+              aria-hidden={copy || undefined}
+              tabIndex={copy ? -1 : undefined}
               onMouseEnter={() => setHovered(i)}
               onMouseLeave={() => setHovered(null)}
               style={{
@@ -258,7 +265,8 @@ export default function ArticlesCarousel({ showHeading = true }: { showHeading?:
                 </span>
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
       </div>
       </div>

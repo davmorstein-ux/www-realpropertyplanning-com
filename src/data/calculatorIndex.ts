@@ -75,5 +75,6 @@ export const FAMILY_CALCULATOR_HREFS: string[] = CARE_CALCULATORS.map((c) => `/c
 
 export const CALCULATOR_COUNT = HOME_CALCULATORS.length + AFH_CALCULATORS.length + CARE_CALCULATORS.length + FAMILY_EXTRA_CALCULATORS.length;
 
-/** The homepage says "10+". This is the floor that claim depends on. */
-export const HOMEPAGE_CALCULATOR_CLAIM = 10;
+/** The homepage claim: the count rounded down to the nearest 5 ("10+" with 12), so it
+ *  grows on its own as calculators are added (Dec 18, 2026). */
+export const HOMEPAGE_CALCULATOR_CLAIM = Math.floor(CALCULATOR_COUNT / 5) * 5;
