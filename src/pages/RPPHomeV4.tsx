@@ -171,12 +171,11 @@ main#main-content.hb div.hb-cap-wide { display: none; }
 main#main-content.hb div.hb-cap-narrow { width: min(480px, calc(100% - 40px)); margin: 6px auto 0; }
 main#main-content.hb p.hb-cap-label { margin: 0 0 12px !important; font-size: 16px !important; font-weight: 800 !important; line-height: 1 !important; letter-spacing: 0.12em; text-transform: uppercase; color: #8F1A2B !important; }
 main#main-content.hb div.hb-cap-stack { display: grid; }
-/* Dec 19, 2026: the caption change now spans exactly the photo's 3s fade, starting and
-   ending with it: the old caption fades out over the first half, the new one in over
-   the second half (it used to finish about a second before the photo). They take turns
-   rather than overlapping, because two lines of text on top of each other blur. */
-main#main-content.hb a.hb-cap-link { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 8px; text-decoration: none !important; opacity: 0; visibility: hidden; transition: opacity 1.5s cubic-bezier(.4,0,1,1), visibility 0s linear 1.5s; }
-main#main-content.hb a.hb-cap-link.hb-on { opacity: 1; visibility: visible; transition: opacity 1.5s cubic-bezier(0,0,.6,1) 1.5s, visibility 0s linear 1.5s; }
+/* Dec 19, 2026 (David): each caption fades exactly like its photo: same 3s, same easing,
+   at the same moment. The new caption fades in while the old one fades out, just as the
+   new photo fades in over the old one. */
+main#main-content.hb a.hb-cap-link { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 8px; text-decoration: none !important; opacity: 0; visibility: hidden; transition: opacity 3s cubic-bezier(.4,0,.6,1), visibility 0s linear 3s; }
+main#main-content.hb a.hb-cap-link.hb-on { opacity: 1; visibility: visible; transition: opacity 3s cubic-bezier(.4,0,.6,1), visibility 0s; }
 main#main-content.hb a.hb-cap-link span.hb-cap-q { font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 24px !important; font-weight: 700 !important; line-height: 1.2 !important; color: #1c1917 !important; letter-spacing: -0.015em; }
 main#main-content.hb a.hb-cap-link span.hb-cap-sub { display: inline-flex; align-items: center; gap: 6px; font-size: 18px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; }
 main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 24px; height: 24px; flex: none; transition: transform .2s ease; }
