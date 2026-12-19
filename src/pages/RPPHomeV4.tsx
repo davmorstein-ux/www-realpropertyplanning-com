@@ -186,7 +186,10 @@ main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 24px; height: 24
 @media (hover: hover) { main#main-content.hb a.hb-cap-link:hover span.hb-cap-sub { text-decoration: underline; text-underline-offset: 4px; } main#main-content.hb a.hb-cap-link:hover span.hb-cap-sub svg { transform: translateX(3px); } }
 main#main-content.hb div.hb-cap-ctl { display: flex; align-items: center; gap: 0; margin-top: 10px; }
 main#main-content.hb button.hb-cap-dot { position: relative; width: 26px; height: 44px; padding: 0 !important; margin: 0; border: 0 !important; background: transparent !important; cursor: pointer; }
-main#main-content.hb button.hb-cap-dot.hb-cap-dot::before { content: ""; display: block !important; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #d6d3d1; transition: background .3s ease, transform .3s ease; }
+main#main-content.hb button.hb-cap-dot.hb-cap-dot::before { content: ""; display: block !important; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #d6d3d1; transition: background-color 3s cubic-bezier(.4,0,.6,1), transform 3s cubic-bezier(.4,0,.6,1); will-change: transform; }
+/* Dec 19, 2026 (David): the dots change with the same 3s fade as the photo and caption:
+   the old dot fades to grey and shrinks back while the new one fades to navy and grows,
+   instead of jumping across in a third of a second. */
 main#main-content.hb button.hb-cap-dot.hb-cap-dot::after { content: none !important; display: none !important; }
 main#main-content.hb button.hb-cap-dot.hb-on::before { background: #0D3A76; transform: scale(1.15); }
 main#main-content.hb button.hb-cap-dot:focus-visible { outline: 3px solid #8F1A2B; outline-offset: -8px; border-radius: 10px; }
