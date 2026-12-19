@@ -152,9 +152,14 @@ main#main-content.hb div.rpp-door-hero picture { position: relative; display: bl
 /* Hero slides (Dec 17, 2026): the pictures share one box; .hb-rot carries the margin. */
 main#main-content.hb div.rpp-door-hero div.hb-rot { position: relative; margin: 26px 0 0; }
 main#main-content.hb div.rpp-door-hero div.hb-rot picture { margin: 0; }
-main#main-content.hb div.rpp-door-hero picture.hb-slide { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity 3s cubic-bezier(.4,0,.6,1); }
+/* Dec 18, 2026: only two photos are ever showing: the one fading in (on top) and the one it covers.
+   Older ones drop out instantly while hidden, so going from the last photo back to the first
+   no longer uncovers the photo before it. */
+main#main-content.hb div.rpp-door-hero picture.hb-slide { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: none; }
 main#main-content.hb div.rpp-door-hero picture.hb-slide img.rpp-door-img { height: 100% !important; aspect-ratio: auto; }
-main#main-content.hb div.rpp-door-hero picture.hb-slide.hb-on { opacity: 1; }
+main#main-content.hb div.rpp-door-hero picture.hb-slide.hb-on { opacity: 1; z-index: 2; transition: opacity 3s cubic-bezier(.4,0,.6,1); }
+main#main-content.hb div.rpp-door-hero picture.hb-slide.hb-hold { opacity: 1; }
+main#main-content.hb div.rpp-door-hero picture.hb-slide.hb-out { opacity: 0; transition: opacity 3s cubic-bezier(.4,0,.6,1); }
 /* The field photo's sky is already near-white; other slides get a soft top fade so they don't start on a hard line. */
 main#main-content.hb div.rpp-door-hero div.hb-rot picture::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 14%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.6) 35%, rgba(255,255,255,0) 100%); }
 main#main-content.hb div.hb-cap { position: relative; z-index: 3; text-align: left; }
@@ -212,7 +217,7 @@ main#main-content.hb .hb-ask h2.rpp-ask-h { text-align: center !important; font-
 main#main-content.hb .hb-ask .rpp-ask-headrow p.rpp-ask-sub { text-align: center !important; font-size: 19px !important; line-height: 1.5 !important; color: #44403c !important; margin: 14px auto 0 !important; max-width: none !important; text-wrap: balance; }
 main#main-content.hb .hb-ask .rpp-ask-form { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 8px; border: 1.5px solid #78716c; border-radius: 28px; padding: 10px; background: #ffffff; }
 main#main-content.hb .hb-ask .rpp-ask-form:focus-within { border-color: var(--hb-navy); box-shadow: 0 0 0 3px rgba(13, 58, 118, 0.2); }
-main#main-content.hb .hb-ask textarea.rpp-ask-input { flex: none !important; width: 100% !important; height: 72px !important; min-height: 0 !important; padding: 10px 14px !important; font-size: 18px !important; line-height: 1.4 !important; border: 0 !important; outline: none !important; box-shadow: none !important; background: transparent !important; }
+main#main-content.hb .hb-ask textarea.rpp-ask-input { flex: none !important; width: 100% !important; height: 58px !important; min-height: 0 !important; padding: 7px 14px !important; font-size: 17px !important; line-height: 1.3 !important; border: 0 !important; outline: none !important; box-shadow: none !important; background: transparent !important; }
 main#main-content.hb .hb-ask textarea.rpp-ask-input::placeholder { color: #57534e; opacity: 1; }
 main#main-content.hb .hb-ask button.rpp-ask-send { display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 54px; padding: 10px 28px 10px 24px !important; border-radius: 999px !important; background: var(--hb-navy) !important; color: #ffffff !important; font-size: 18px !important; font-weight: 600 !important; }
 main#main-content.hb .hb-ask button.rpp-ask-send::before { content: ""; width: 17px; height: 17px; flex: none; background: #ffffff; clip-path: polygon(10.4% 46.7%, 89.6% 14.6%, 57.5% 93.7%, 48.3% 56.7%); }
@@ -270,6 +275,7 @@ main#main-content.hb span.hb-pointer svg { display: block; width: 30px; height: 
 main#main-content.hb .hb-nums a { display: flex !important; flex-direction: column; align-items: center; text-align: center; min-height: 44px; }
 main#main-content.hb .hb-nums span.hb-fig { display: flex; align-items: center; justify-content: center; height: 58px; font-size: 54px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: -0.04em !important; color: var(--hb-red) !important; }
 main#main-content.hb .hb-nums span.hb-fig svg { width: 52px; height: 52px; }
+main#main-content.hb .hb-nums span.hb-what span.hb-n, main#main-content.hb .hb-nums span.hb-what span.hb-n span.hb-count { font-weight: 700 !important; color: var(--hb-red) !important; }
 main#main-content.hb .hb-nums span.hb-what { margin-top: 8px; font-size: 18px !important; font-weight: 500 !important; line-height: 1.35 !important; color: #1c1917 !important; }
 
 /* AFH CLUB: its own audience, its own green. */
@@ -483,7 +489,8 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
       list.querySelectorAll(":scope > li").forEach((li, n) => li.classList.toggle("hb-here", n === i));
       const lr = list.getBoundingClientRect(), fr = f.getBoundingClientRect();
       const inner = f.querySelector("svg") ? f.querySelector("svg")!.getBoundingClientRect() : (() => { const r = document.createRange(); r.selectNodeContents(f); return r.getBoundingClientRect(); })();
-      el.style.transform = `translate(${Math.round(inner.right - lr.left - 6)}px, ${Math.round(fr.bottom - lr.top - 14)}px)`;
+      /* Dec 18, 2026: the tip rests on the icon's lower right, clear of the label below it. */
+      el.style.transform = `translate(${Math.round(inner.right - lr.left - 12)}px, ${Math.round(inner.bottom - lr.top - 24)}px)`;
     };
     el.style.transition = "none";
     place(0);
@@ -578,16 +585,24 @@ const useHeroRotation = (): HeroRot => {
   return { on, ready, paused, reduce, go: (i) => { setReady(true); setOn(((i % n) + n) % n); }, togglePause: () => setPaused((p) => !p) };
 };
 
-const HeroPictures = ({ rot, children }: { rot: HeroRot; children: React.ReactNode }) => (
+const HeroPictures = ({ rot, children }: { rot: HeroRot; children: React.ReactNode }) => {
+  /* Remember which photo was showing before this one: it stays underneath while the new one fades in.
+     Going back to the first photo (which always sits at the bottom), the last photo fades away instead. */
+  const last = useRef(rot.on);
+  const prev = useRef(-1);
+  if (last.current !== rot.on) { prev.current = last.current; last.current = rot.on; }
+  const cls = (i: number) => i === rot.on ? " hb-on" : i === prev.current ? (rot.on === 0 ? " hb-out" : " hb-hold") : "";
+  return (
   <div className="hb-rot">
     {children}
     {rot.ready && HERO_SLIDES.slice(1).map((sl, k) => (
-      <picture key={sl.href} className={`hb-slide${k + 1 <= rot.on ? " hb-on" : ""}`} aria-hidden={k + 1 !== rot.on}>
+      <picture key={sl.href} className={`hb-slide${cls(k + 1)}`} aria-hidden={k + 1 !== rot.on}>
         <img className="rpp-door-img" src={sl.img} alt={sl.alt} decoding="async" style={sl.pos ? { objectPosition: sl.pos } : undefined} />
       </picture>
     ))}
   </div>
-);
+  );
+};
 
 const HeroCaption = ({ rot, where }: { rot: HeroRot; where: "wide" | "narrow" }) => {
   const n = HERO_SLIDES.length;
@@ -734,8 +749,8 @@ const RPPHomeV4 = () => {
                 saying what they describe). Neutral voice, no "we". */}
             <h2 className="hb-h" id="hb-offers-h">What you&rsquo;ll find here.</h2>
             <ul className="hb-nums" aria-labelledby="hb-offers-h" ref={offersRef}>
-              <li><Link to="/guides-and-resources"><span className="hb-fig hb-num"><span className="hb-count" data-to={HOMEPAGE_GUIDE_CLAIM}>{HOMEPAGE_GUIDE_CLAIM}</span>+</span> <span className="hb-what">free guides</span></Link></li>
-              <li><Link to="/calculators"><span className="hb-fig hb-num"><span className="hb-count" data-to={HOMEPAGE_CALCULATOR_CLAIM}>{HOMEPAGE_CALCULATOR_CLAIM}</span>+</span> <span className="hb-what">calculators</span></Link></li>
+              <li><Link to="/guides-and-resources"><span className="hb-fig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></svg></span><span className="hb-what"><span className="hb-n"><span className="hb-count" data-to={HOMEPAGE_GUIDE_CLAIM}>{HOMEPAGE_GUIDE_CLAIM}</span>+</span> free guides</span></Link></li>
+              <li><Link to="/calculators"><span className="hb-fig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4.5" y="2.5" width="15" height="19" rx="2" /><path d="M8 6.5h8v3H8z" /><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5v1.5" strokeWidth="2.2" /></svg></span><span className="hb-what"><span className="hb-n"><span className="hb-count" data-to={HOMEPAGE_CALCULATOR_CLAIM}>{HOMEPAGE_CALCULATOR_CLAIM}</span>+</span> calculators</span></Link></li>
               <li>
                 <Link to="/newsletter">
                   <span className="hb-fig" aria-hidden="true">

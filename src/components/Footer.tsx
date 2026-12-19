@@ -36,7 +36,8 @@ footer.rpp-ftr-home button.rpp-ftr-fold svg { width: 20px; height: 20px; flex: n
   :is(footer.rpp-ftr-home, main#main-content.hb) .rpp-footer-news .rpp-news.rpp-news { padding: 32px 22px; }
   :is(footer.rpp-ftr-home, main#main-content.hb) .rpp-footer-news .rpp-news-heading.rpp-news-heading.rpp-news-heading { font-size: 30px !important; }
   :is(footer.rpp-ftr-home, main#main-content.hb) .rpp-news-submit.rpp-news-submit { width: 100%; }
-  footer.rpp-ftr-home .rpp-footer-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; }
+  footer.rpp-ftr-home .rpp-footer-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 0 !important; margin-bottom: 0 !important; }
+  footer.rpp-ftr-home .rpp-ftr-col:last-child { border-bottom: 0; }
   footer.rpp-ftr-home .rpp-ftr-col { border-bottom: 1px solid #e7e5e4; }
   footer.rpp-ftr-home .rpp-ftr-links { padding: 0 2px 18px; }
   footer.rpp-ftr-home .rpp-ftr-links a.rpp-footer-link.rpp-footer-link, footer.rpp-ftr-home .rpp-ftr-links a.rpp-footer-nap.rpp-footer-nap { font-size: 18px !important; padding: 10px 0 !important; }
@@ -154,7 +155,7 @@ const Footer = () => {
 
         .rpp-footer-grid {
           display: grid !important;
-          grid-template-columns: 2fr 2fr 1.5fr 1fr !important;
+          grid-template-columns: 1.75fr 1.3fr 1.5fr 1.35fr !important; /* Dec 18, 2026: wider About column, so its links stay on one line */
           gap: 2rem !important;
           margin-bottom: 2rem !important;
         }
@@ -447,8 +448,9 @@ const Footer = () => {
           </p>
           <p className="rpp-footer-disclaimer">
             Accessibility: <a href="mailto:info@realpropertyplanning.com">info@realpropertyplanning.com</a>
-            &nbsp;·&nbsp; © {new Date().getFullYear()} Real Property Planning
           </p>
+          {/* Dec 18, 2026: the copyright gets its own line so it never breaks between the symbol and the year. */}
+          <p className="rpp-footer-disclaimer">© {new Date().getFullYear()} Real Property Planning</p>
         </div>
       </div>
     </footer>
