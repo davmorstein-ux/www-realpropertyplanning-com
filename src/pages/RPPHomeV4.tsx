@@ -365,6 +365,9 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
     linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.93) 5%, rgba(255,255,255,0.72) 11%, rgba(255,255,255,0.4) 18%, rgba(255,255,255,0.14) 25%, rgba(255,255,255,0) 31%),
     linear-gradient(0deg, rgba(255,255,255,1.000) 0.0%, rgba(255,255,255,0.969) 3.0%, rgba(255,255,255,0.884) 6.0%, rgba(255,255,255,0.762) 9.0%, rgba(255,255,255,0.619) 12.0%, rgba(255,255,255,0.470) 15.0%, rgba(255,255,255,0.330) 18.0%, rgba(255,255,255,0.209) 21.0%, rgba(255,255,255,0.115) 24.0%, rgba(255,255,255,0.051) 27.0%, rgba(255,255,255,0.016) 30.0%, rgba(255,255,255,0.002) 33.0%, rgba(255,255,255,0.000) 36.0%); }
   main#main-content.hb div.rpp-door-hero img.rpp-door-img { width: 100% !important; height: 100% !important; aspect-ratio: auto; object-position: 60% 30%; }
+  /* Dec 19, 2026 (David): the first photo (father and son) is anchored to its top edge so
+     neither man's head is cropped. Only this photo; the other slides keep their framing. */
+  main#main-content.hb div.rpp-door-hero div.hb-rot > picture:not(.hb-slide) img.rpp-door-img { object-position: 60% 0; }
   /* Wide screens: the photo is absolute in the hero, so the slide box is too (static wrapper). */
   main#main-content.hb div.rpp-door-hero div.hb-rot { position: static; margin: 0; }
   main#main-content.hb div.rpp-door-hero picture.hb-slide { inset: 0 0 150px auto; z-index: 1; }
@@ -457,6 +460,7 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
   main#main-content.hb h1.hb-h1 span.hb-topic { padding: 3px 0; font-size: 23px !important; }
   main#main-content.hb div.rpp-door-hero div.hb-rot { margin-top: 12px; }
   main#main-content.hb div.rpp-door-hero img.rpp-door-img { aspect-ratio: 16 / 10; object-position: 50% 30%; }
+  main#main-content.hb div.rpp-door-hero div.hb-rot > picture:not(.hb-slide) img.rpp-door-img { object-position: 50% 0; }
   main#main-content.hb p.hb-cap-label { margin: 0 0 6px !important; font-size: 14px !important; }
   main#main-content.hb a.hb-cap-link { gap: 4px; }
   main#main-content.hb a.hb-cap-link span.hb-cap-q { font-size: 20px !important; }
