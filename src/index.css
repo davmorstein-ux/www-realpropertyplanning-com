@@ -3321,6 +3321,23 @@ main [style*="#cf7980"],
 main [style*="#cf7980"] {
   color: #1B3A6B !important;
 }
+
+/* 13b. Dec 18, 2026: rule 13 matches any element whose inline style mentions #1B3A6B,
+   so it also caught navy BUTTONS (background #1B3A6B) and turned their white text
+   navy: navy on navy, so the label vanished ("Get connected about an estate
+   property", "View All Reviews on Zillow"). A navy background always means light
+   text, so these come after rule 13 and win. Both spellings are listed because the
+   prerendered HTML writes "background:#1B3A6B" and the browser writes
+   "background: var(--rpp-accent, #1B3A6B)" for styles set while the page runs. */
+main [style*="background:#1B3A6B"],
+main [style*="background: #1B3A6B"],
+main [style*="background-color:#1B3A6B"],
+main [style*="background-color: #1B3A6B"],
+main [style*="background:var(--rpp-accent, #1B3A6B)"],
+main [style*="background: var(--rpp-accent, #1B3A6B)"],
+main [style*="background:var(--rpp-accent,#1B3A6B)"] {
+  color: #ffffff !important;
+}
 /* But keep gold readable on dark surfaces */
 [class*="bg-navy"] .text-gold,
 [class*="bg-primary"] .text-gold,
