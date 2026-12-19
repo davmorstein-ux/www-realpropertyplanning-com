@@ -176,6 +176,10 @@ main#main-content.hb div.hb-cap-stack { display: grid; }
    new photo fades in over the old one. */
 main#main-content.hb a.hb-cap-link { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 8px; text-decoration: none !important; opacity: 0; visibility: hidden; transition: opacity 3s cubic-bezier(.4,0,.6,1), visibility 0s linear 3s; }
 main#main-content.hb a.hb-cap-link.hb-on { opacity: 1; visibility: visible; transition: opacity 3s cubic-bezier(.4,0,.6,1), visibility 0s; }
+/* Dec 19, 2026 (David): Safari draws fading text on its own layer, then redraws it on the
+   page when the fade ends, a hair off: the caption seemed to jump as each photo finished.
+   Keeping every caption on its own layer the whole time means it is never redrawn. */
+main#main-content.hb a.hb-cap-link { will-change: opacity; -webkit-backface-visibility: hidden; backface-visibility: hidden; transform: translateZ(0); }
 main#main-content.hb a.hb-cap-link span.hb-cap-q { font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 24px !important; font-weight: 700 !important; line-height: 1.2 !important; color: #1c1917 !important; letter-spacing: -0.015em; }
 main#main-content.hb a.hb-cap-link span.hb-cap-sub { display: inline-flex; align-items: center; gap: 6px; font-size: 18px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; }
 main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 24px; height: 24px; flex: none; transition: transform .2s ease; }
