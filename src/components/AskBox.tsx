@@ -357,7 +357,7 @@ const CSS = `
 .rpp-ask .rpp-ask-try { grid-column: 1; grid-row: 1; font-size: 16px; font-weight: 700; color: #2b2825; }
 .rpp-ask button.rpp-ask-example { grid-column: 2; justify-self: start; max-width: 100%; }
 @media (max-width: 520px) { .rpp-ask button.rpp-ask-example.rpp-ask-example { border-radius: 16px; padding: 10px 14px; } .rpp-ask .rpp-ask-examples { grid-template-columns: minmax(0, 1fr); } .rpp-ask .rpp-ask-try, .rpp-ask button.rpp-ask-example { grid-column: 1; grid-row: auto; } }
-.rpp-ask button.rpp-ask-example { font-size: 15px; line-height: 1.3; text-align: left; padding: 8px 12px; border: 1px solid #d9d3c8; border-radius: 999px; background: #faf8f4; color: #1c1917; cursor: pointer; min-height: 40px; }
+.rpp-ask button.rpp-ask-example { font-size: 15px; line-height: 1.3; text-align: left; padding: 8px 12px; border: 1px solid #d6d3d1; border-radius: 999px; background: #ffffff; color: #1c1917; cursor: pointer; min-height: 40px; }
 @media (hover: hover) { .rpp-ask button.rpp-ask-example:hover { border-color: var(--ask); } }
 .rpp-ask .rpp-ask-result:focus { outline: none; }
 .rpp-ask .rpp-ask-ex-wrap { position: relative; display: block; }

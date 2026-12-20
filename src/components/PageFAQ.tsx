@@ -41,7 +41,7 @@ const PageFAQ = ({
   };
 
   return (
-    <section className="rpp-page-faq" style={{ padding: "4rem 0 5rem", background: "#faf8f4" }}>
+    <section className="rpp-page-faq" style={{ padding: "4rem 0 5rem", background: "#ffffff", borderTop: "1px solid #e7e5e4" }}>
       <Helmet>
         <script type="application/ld+json" data-page-faq-jsonld={id}>
           {JSON.stringify(faqJsonLd)}

@@ -91,7 +91,7 @@ html body main a.rpp-afh-lane-tile.rpp-afh-lane-tile:focus-visible { outline: 3p
 
   /* WHAT BRINGS YOU HERE (Oct 7, 2026). Doubled classes and !important because
      index.css forces margins and sizes on every section, h2, p and link. */
-  section.rpp-afh-choose.rpp-afh-choose { background: #f7f4ef; padding: 26px 20px 30px !important; border-bottom: 1px solid #e3ddd3; }
+  section.rpp-afh-choose.rpp-afh-choose { background: #ffffff; padding: 26px 20px 30px !important; border-bottom: 1px solid #e7e5e4; }
   .rpp-afh-choose .rpp-afh-choose-inner { max-width: 1000px; margin: 0 auto; }
   .rpp-afh-choose h2.rpp-afh-choose-heading.rpp-afh-choose-heading { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: clamp(24px, 3vw, 32px) !important; font-weight: 700 !important; line-height: 1.2 !important; color: #1c1917 !important; text-align: center; margin: 0 0 16px !important; }
   .rpp-afh-choose ul.rpp-afh-choose-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: 1fr; }
@@ -807,12 +807,12 @@ const AFHClub = () => {
         {/* Buyer path (Oct 8, 2026; Oct 7 outside audit: "add a Start Here: Buying
             Your First AFH pathway" — it existed only on the tools and buying pages,
             so a buyer landing here never saw it). Same component, same six steps. */}
-        <section className="rpp-afh-buypath" style={{ background: "#ffffff", padding: "36px 20px 40px", borderBottom: "1px solid #e3ddd3" }}>
+        <section className="rpp-afh-buypath" style={{ background: "#ffffff", padding: "36px 20px 40px", borderBottom: "1px solid #e7e5e4" }}>
           <AFHBuyerSteps title="Buying your first adult family home? Start here, in this order." />
         </section>
 
         {/* Ask a question (Oct 8, 2026). */}
-        <section style={{ background: "#f7f4ef", padding: "36px 20px 40px", borderBottom: "1px solid #e3ddd3" }}>
+        <section style={{ background: "#ffffff", padding: "36px 20px 40px", borderBottom: "1px solid #e7e5e4" }}>
           <AskBox
             title="Ask an AFH question"
             accent="#0a5648"
@@ -830,7 +830,7 @@ const AFHClub = () => {
 
         {/* Get the Real Plan app (Oct 18, 2026): the installable Home Screen
             app and its listing alerts. Hidden inside the installed app. */}
-        <section style={{ background: "#ffffff", padding: "32px 20px", borderBottom: "1px solid #e3ddd3" }}>
+        <section style={{ background: "#ffffff", padding: "32px 20px", borderBottom: "1px solid #e7e5e4" }}>
           <AFHGetApp />
         </section>
 
@@ -1030,8 +1030,8 @@ const AFHClub = () => {
                     gap: 26,
                     alignItems: "flex-start",
                     padding: "28px 0",
-                    borderTop: i === 0 ? "1px solid #dfc9cb" : "none",
-                    borderBottom: "1px solid #dfc9cb",
+                    borderTop: i === 0 ? "1px solid #e7e5e4" : "none",
+                    borderBottom: "1px solid #e7e5e4",
                   }}
                 >
                   <div
@@ -1120,8 +1120,8 @@ const AFHClub = () => {
               className="rpp-afh-disclosure"
               style={{
                 marginTop: 40,
-                background: "#f7f4ef",
-                border: "1px solid #dfc9cb",
+                background: "#ffffff",
+                border: "1px solid #e7e5e4",
                 borderLeft: "4px solid #084238",
                 borderRadius: 4,
                 padding: "26px 28px",
@@ -1251,7 +1251,7 @@ const AFHClub = () => {
                 to={c.href}
                 style={{
                   display: "inline-block",
-                  background: "#f7f4ef",
+                  background: "#ffffff",
                   color: "#1c1917",
                   fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif",
                   fontWeight: 600,
@@ -1259,7 +1259,7 @@ const AFHClub = () => {
                   padding: "8px 16px",
                   borderRadius: 20,
                   textDecoration: "none",
-                  border: "1px solid #dfc9cb",
+                  border: "1px solid #e7e5e4",
                 }}
               >
                 {c.name}, WA
@@ -1291,8 +1291,8 @@ const AFHClub = () => {
                   alignItems: "center",
                   gap: 24,
                   padding: "22px 0",
-                  borderBottom: "1px solid #dfc9cb",
-                  borderTop: i === 0 ? "1px solid #dfc9cb" : "none",
+                  borderBottom: "1px solid #e7e5e4",
+                  borderTop: i === 0 ? "1px solid #e7e5e4" : "none",
                   textDecoration: "none",
                   transition: "background 0.2s ease",
                 }}
@@ -1364,7 +1364,7 @@ const AFHClub = () => {
         </section>
 
         {/* What is an AFH */}
-        <section style={{ background: "#f7f4ef", padding: "80px 24px" }}>
+        <section style={{ background: "#ffffff", padding: "80px 24px" }}>
           <div style={{ maxWidth: 720, margin: "0 auto" }}>
             <p className="rpp-afh-eyebrow" style={{ margin: "0 0 16px" }}>
               {t("afhClubPage.whatIsAfh.eyebrow")}
