@@ -376,10 +376,15 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   /* Dec 19, 2026 (David): the headline sits above the photo, so the period after
      "continued" is never covered by the photo's edge when the two overlap. */
   main#main-content.hb h1.hb-h1 { position: relative; z-index: 5; }
-  /* Laptop (Dec 17, 2026, David): the caption sits under the photo, centred on it, no box. */
-  main#main-content.hb div.hb-cap-narrow { position: absolute; right: 0; bottom: 22px; width: 58%; margin: 0; text-align: center; }
-  main#main-content.hb div.hb-cap-narrow a.hb-cap-link { align-items: center; }
-  main#main-content.hb div.hb-cap-narrow div.hb-cap-ctl { justify-content: center; }
+  /* Laptop (Dec 19, 2026, David): the caption moves up and left, into the white space under the
+     topics, lined up with the headline column and level with the photo's bottom-left corner,
+     instead of in a band under the photo. The photo now runs to the bottom of the hero and the
+     hero is shorter. It sits on white, so it never covers anything in the photos. */
+  main#main-content.hb div.rpp-door-hero { min-height: clamp(580px, 44vw, 680px); }
+  main#main-content.hb div.rpp-door-hero picture, main#main-content.hb div.rpp-door-hero picture.hb-slide { bottom: 0; }
+  main#main-content.hb div.hb-cap-narrow { position: absolute; left: calc((100% - min(1180px, 100% - 40px)) / 2); right: auto; bottom: 40px; width: min(440px, 40%); margin: 0; text-align: left; }
+  main#main-content.hb div.hb-cap-narrow a.hb-cap-link { align-items: flex-start; }
+  main#main-content.hb div.hb-cap-narrow div.hb-cap-ctl { justify-content: flex-start; margin-left: -8px; }
 }
 /* Dec 15, 2026 (David): the bottom fade is longer and eased so the photo melts into
    the page instead of ending in a white band. */
