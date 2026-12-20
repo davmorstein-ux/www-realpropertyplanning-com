@@ -456,9 +456,27 @@ main#main-content.hb .hb-start a.hb-pic span.hb-row { padding-left: 6px !importa
     transform-origin: calc(var(--pl, 0px) + 0.75px + 1.5625cqw) 50%;
     transform: translateX(calc(var(--dx) * 1cqw)) translateZ(calc(var(--dz) * 1cqw)) rotateY(calc(var(--rot) * 1deg)) scaleX(var(--sx, 1));
     filter: brightness(calc(1 - var(--shade))); }
-  main#main-content.hb .hb-start span.hb-frame.hb-slice { position: absolute; top: 0; bottom: 0; width: 25cqw; left: calc(var(--pl, 0px) + 0.75px - var(--m) * 3.125cqw); box-shadow: none !important; }
-  main#main-content.hb .hb-start ul.hb-four > li:first-child span.hb-col:first-child { border-radius: 14px 0 0 14px; }
-  main#main-content.hb .hb-start ul.hb-four > li:last-child span.hb-col:last-child { border-radius: 0 14px 14px 0; }
+  main#main-content.hb .hb-start span.hb-frame.hb-slice { position: absolute; top: 0; bottom: 0; width: 25cqw; left: calc(var(--pl, 0px) + 0.75px - var(--mm) * 3.125cqw); box-shadow: none !important; }
+  main#main-content.hb .hb-start span.hb-col.hb-end-l, main#main-content.hb .hb-start span.hb-col.hb-xend-l { border-radius: 14px 0 0 14px; }
+  main#main-content.hb .hb-start span.hb-col.hb-end-r, main#main-content.hb .hb-start span.hb-col.hb-xend-r { border-radius: 0 14px 14px 0; }
+  main#main-content.hb .hb-start span.hb-xcol { display: none; }
+  main#main-content.hb .hb-start span.hb-xframe img { width: 100%; height: 100%; object-fit: cover; }
+}
+@media (min-width: 1360px) {
+  main#main-content.hb .hb-start span.hb-xcol { display: block; }
+  main#main-content.hb .hb-start span.hb-col.hb-end-l, main#main-content.hb .hb-start span.hb-col.hb-end-r { border-radius: 0; --pl: 0px !important; --pr: 0px !important; }
+  main#main-content.hb .hb-start span.hb-col:not(.hb-xcol) span.hb-frame.hb-slice { border-radius: 0 !important; }
+  main#main-content.hb .hb-start span.hb-col:not(.hb-xcol) span.hb-edge-top { display: none; }
+}
+/* Between 1360 and 1699px the extra frames run past the screen edge, so the strip fades
+   softly into white there, as if the film continues out of view. */
+@media (min-width: 1360px) and (max-width: 1699px) {
+  main#main-content.hb section.hb-start { position: relative; }
+  main#main-content.hb section.hb-start::before, main#main-content.hb section.hb-start::after { content: ""; position: absolute; top: 0; bottom: 0; width: 11vw; z-index: 4; pointer-events: none; }
+  main#main-content.hb section.hb-start::before { left: 0; background: linear-gradient(90deg, #fff 18%, rgba(255,255,255,0)); }
+  main#main-content.hb section.hb-start::after { right: 0; background: linear-gradient(270deg, #fff 18%, rgba(255,255,255,0)); }
+  main#main-content.hb .hb-start span.hb-col:not(.hb-xcol) span.hb-edge-top { display: block; }
+  main#main-content.hb .hb-start span.hb-xcol span.hb-edge-top { display: none; }
 }
 
 /* Film edge print: small, muted amber, in the black band outside the sprocket holes. */
@@ -649,23 +667,50 @@ const CURVE_DEG = 56;
    to make up for the curve's foreshortening, so the strip reaches out to the width of
    the captions under the end frames instead of ending short of them. */
 const CURVE_STRETCH = 0.35;
-const curveSlice = (frame: number, m: number, frames: number): React.CSSProperties => {
+const curveSlice = (frame: number, m: number, frames: number, local = m, end?: "l" | "r"): React.CSSProperties => {
   const total = frames * CURVE_SLICES;
-  const g = frame * CURVE_SLICES + m;
+  const g = frame * CURVE_SLICES + m; // may run past the four real frames (decorative end frames)
   const span = (CURVE_DEG * Math.PI) / 180;
-  const widen = (k: number) => 1 + CURVE_STRETCH * (((k + 0.5) / total) * 2 - 1) ** 2;
+  const widen = (k: number) => Math.min(1.6, 1 + CURVE_STRETCH * (((k + 0.5) / total) * 2 - 1) ** 2);
   let arc = 0;
-  for (let k = 0; k < g; k++) arc += widen(k) / total;
+  if (g >= 0) for (let k = 0; k < g; k++) arc += widen(k) / total;
+  else for (let k = g; k < 0; k++) arc -= widen(k) / total;
   arc += widen(g) / total / 2; // centre of this slice along the strip
   let length = 0;
   for (let k = 0; k < total; k++) length += widen(k) / total;
-  const r = length / span; // radius in strip widths
+  const r = length / span; // radius in strip widths (set by the four real frames)
   const phi = arc / r - span / 2;
   const flatX = -0.5 + (g + 0.5) / total;
   const dx = (r * Math.sin(phi) - flatX) * 100;
   const dz = r * (Math.cos(phi) - 1) * 100;
-  const edge = frame === 0 && m === 0 ? { "--pl": "12px" } : frame === frames - 1 && m === CURVE_SLICES - 1 ? { "--pr": "12px" } : {};
-  return { "--m": m, "--dx": dx.toFixed(3), "--dz": dz.toFixed(3), "--rot": ((phi * 180) / Math.PI).toFixed(2), "--sx": widen(g).toFixed(3), "--shade": (0.16 * (phi / (span / 2)) ** 2).toFixed(3), ...edge } as React.CSSProperties;
+  const edge = end === "l" ? { "--pl": "12px" } : end === "r" ? { "--pr": "12px" } : {};
+  return { "--m": m, "--mm": local, "--dx": dx.toFixed(3), "--dz": dz.toFixed(3), "--rot": ((phi * 180) / Math.PI).toFixed(2), "--sx": widen(g).toFixed(3), "--shade": Math.min(0.5, 0.16 * (phi / (span / 2)) ** 2).toFixed(3), ...edge } as React.CSSProperties;
+};
+
+/* Dec 19, 2026 (David, test version): one extra, decorative frame at each end of the curved
+   strip, continuing the roll round the drum. No caption, no link, hidden from screen readers,
+   and only on screens wide enough to show it (see the CSS). Placeholder photos for now. */
+const FILM_EXTRA = { l: { img: slideExecutorSm, num: "▸23A" }, r: { img: slideInheritedSm, num: "26" } } as const;
+const FilmExtra = ({ side, frames }: { side: "l" | "r"; frames: number }) => {
+  const x = FILM_EXTRA[side];
+  return (
+    <>
+      {Array.from({ length: CURVE_SLICES }, (_, n) => {
+        const m = side === "l" ? n - CURVE_SLICES : CURVE_SLICES + n; // position relative to its neighbouring real frame
+        const outer = side === "l" ? n === 0 : n === CURVE_SLICES - 1;
+        return (
+          <span key={`x${n}`} className={`hb-col hb-xcol${outer ? (side === "l" ? " hb-xend-l" : " hb-xend-r") : ""}`} style={curveSlice(side === "l" ? 0 : frames - 1, m, frames, n, outer ? side : undefined)}>
+            <span className="hb-frame hb-slice hb-xframe">
+              {side === "l" && <span className="hb-edge hb-edge-top hb-edge-left">Real Property Planning</span>}
+              {side === "r" && <span className="hb-edge hb-edge-top hb-edge-right">ISO 400</span>}
+              <span className="hb-edge hb-edge-num">{x.num}</span>
+              <img src={x.img} alt="" width={800} height={533} loading="lazy" decoding="async" />
+            </span>
+          </span>
+        );
+      })}
+    </>
+  );
 };
 
 const HeroPictures = ({ rot, children }: { rot: HeroRot; children: React.ReactNode }) => {
@@ -783,7 +828,8 @@ const RPPHomeV4 = () => {
                       loading="eager"
                       decoding="async"
                     /></span>);
-                    return <>{frame()}<span className="hb-slices" aria-hidden="true">{Array.from({ length: CURVE_SLICES }, (_, m) => <span key={m} className="hb-col" style={curveSlice(i, m, TILES.length)}>{frame(m)}</span>)}</span></>; })()}
+                    return <>{frame()}<span className="hb-slices" aria-hidden="true">{Array.from({ length: CURVE_SLICES }, (_, m) => <span key={m} className={`hb-col${i === 0 && m === 0 ? " hb-end-l" : ""}${i === TILES.length - 1 && m === CURVE_SLICES - 1 ? " hb-end-r" : ""}`} style={curveSlice(i, m, TILES.length, m, i === 0 && m === 0 ? "l" : i === TILES.length - 1 && m === CURVE_SLICES - 1 ? "r" : undefined)}>{frame(m)}</span>)}
+                    {(i === 0 || i === TILES.length - 1) && <FilmExtra side={i === 0 ? "l" : "r"} frames={TILES.length} />}</span></>; })()}
                     </span>
                     <span className="hb-row">
                       <span className="hb-name">{t(`funnel.tiles.${key}.title`)}</span>
