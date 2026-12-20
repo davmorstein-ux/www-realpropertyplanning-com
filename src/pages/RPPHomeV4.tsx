@@ -376,6 +376,11 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   /* Dec 19, 2026 (David): the headline sits above the photo, so the period after
      "continued" is never covered by the photo's edge when the two overlap. */
   main#main-content.hb h1.hb-h1 { position: relative; z-index: 5; }
+  /* Dec 19, 2026 (David): the showing carousel photo (z-index 2) was painting over the whole
+     headline block (also z-index 2, earlier in the page), cutting off that period again. The block
+     now sits above the photos; its empty area lets clicks through so the photos stay clickable. */
+  main#main-content.hb div.rpp-door-hero div.rpp-door-inner { z-index: 3; pointer-events: none; }
+  main#main-content.hb div.rpp-door-hero div.rpp-door-inner > * { pointer-events: auto; }
   /* Laptop (Dec 19, 2026, David): the caption sits centred under the photo again, as it first did,
      but raised about 70px into the photo's soft white bottom fade so it reads as the photo's label
      and the hero stays shorter than before. The photo keeps its earlier height. */
