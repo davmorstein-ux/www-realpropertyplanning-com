@@ -410,6 +410,10 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
     linear-gradient(0deg, #ffffff 0%, rgba(255,255,255,0.97) 4%, rgba(255,255,255,0.86) 9%, rgba(255,255,255,0.66) 15%, rgba(255,255,255,0.42) 22%, rgba(255,255,255,0.2) 30%, rgba(255,255,255,0.06) 38%, rgba(255,255,255,0) 44%) !important; }
   main#main-content.hb div.rpp-door-hero div.hb-rot picture::before { height: 18%; background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.75) 30%, rgba(255,255,255,0.3) 65%, rgba(255,255,255,0) 100%); }
   main#main-content.hb div.rpp-door-hero div.rpp-door-inner { padding: 0 0 250px !important; }
+  /* Dec 19, 2026 (David): the photo now ends 80px above the hero's bottom (it was 150px), so the
+     headline and topics move down to sit centred against the photo, instead of leaving a
+     large empty gap under "Probate". */
+  main#main-content.hb div.rpp-door-hero div.rpp-door-inner { padding: 0 0 80px !important; }
 }
 @media (max-width: 999px) {
   main#main-content.hb div.rpp-door-hero picture::after { background: linear-gradient(0deg, #ffffff 0%, rgba(255,255,255,0.9) 6%, rgba(255,255,255,0.6) 14%, rgba(255,255,255,0.28) 23%, rgba(255,255,255,0.08) 31%, rgba(255,255,255,0) 37%) !important; }
