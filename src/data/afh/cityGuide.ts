@@ -1,7 +1,8 @@
 /**
  * Local guide on each city's directory page, /afh-club/homes/<city>
  * (Oct 19, 2026): what care costs there, what the dementia designation means,
- * and links to the nearby cities in the same county.
+ * and links to the nearest cities by distance (Dec 20, 2026; was same county,
+ * most homes first, which sent Kirkland readers to Kent and Federal Way).
  *
  * Search Console (Sept 20 – Oct 17, 2026, Bothell page): the real searches
  * behind these pages were "adult family homes bothell", "care homes bothell"
@@ -20,6 +21,7 @@
 import { privatePayBandForPlace } from "../afhPrivatePayRanges";
 import { FEATURED_APPRAISER, SAME_PERSON } from "../featuredProfessionals";
 import { AFH_MEDICAID_RATES, medicaidRange, monthly, rateRegionForCounty } from "../afhMedicaidRates";
+import { CITY_COORDS } from "./cityCoords";
 
 /** A run of text, or a link. */
 export type Seg = string | { href: string; text: string };
@@ -60,6 +62,14 @@ const longDay = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 const of = (n: number, total: number, one: string, many: string) =>
   total > 1 && n === total ? `All ${total} ${many}` : n === 0 && total > 1 ? `None of the ${total} ${many}` : `${n} of the ${total} ${total === 1 ? one : many}`;
+
+const NEARBY_MILES = 30;
+/** Straight-line distance in miles between two [lat, lon] points. */
+const miles = ([la1, lo1]: [number, number], [la2, lo2]: [number, number]) => {
+  const r = Math.PI / 180;
+  const a = Math.sin(((la2 - la1) * r) / 2) ** 2 + Math.cos(la1 * r) * Math.cos(la2 * r) * Math.sin(((lo2 - lo1) * r) / 2) ** 2;
+  return 3958.8 * 2 * Math.asin(Math.sqrt(a));
+};
 
 export function cityGuide(c: CityGuideInput, index: CityIndexLike[]): CityGuide {
   const { city, county, facilityCount: total } = c;
@@ -103,10 +113,24 @@ export function cityGuide(c: CityGuideInput, index: CityIndexLike[]): CityGuide 
     ],
   ];
 
-  /* ---- Nearby cities: same county, most homes first ---- */
-  const nearby = index
-    .filter((x) => x.citySlug !== c.citySlug && (x.county === county || x.counties?.includes(county)))
-    .sort((a, b) => b.facilityCount - a.facilityCount)
+  /* ---- Nearby cities: nearest first (any county, within NEARBY_MILES); if
+     none are that close, same county with the most homes first ---- */
+  const here = CITY_COORDS[c.citySlug];
+  const others = index.filter((x) => x.citySlug !== c.citySlug);
+  const byDistance = here
+    ? others
+        .filter((x) => CITY_COORDS[x.citySlug])
+        .map((x) => ({ x, d: miles(here, CITY_COORDS[x.citySlug]) }))
+        .filter((o) => o.d <= NEARBY_MILES)
+        .sort((a, b) => a.d - b.d)
+        .map((o) => o.x)
+    : [];
+  const picked = byDistance.length
+    ? byDistance
+    : others
+        .filter((x) => x.county === county || x.counties?.includes(county))
+        .sort((a, b) => b.facilityCount - a.facilityCount);
+  const nearby = picked
     .slice(0, 8)
     .map((x) => ({ href: `/afh-club/homes/${x.citySlug}`, text: `${x.city} (${x.facilityCount})` }));
 

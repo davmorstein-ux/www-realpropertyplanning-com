@@ -214,7 +214,7 @@ const AFHListings = ({ view = "all" }: { view?: "all" | AFHListingType }) => {
                         display: "inline-block",
                       }}
                     />
-                    AFH Club · Active Listings
+                    AFH Club · Listings
                   </span>
                 </div>
 
@@ -391,7 +391,10 @@ const AFHListings = ({ view = "all" }: { view?: "all" | AFHListingType }) => {
               }}
             >
               {[
-                { label: "Active listings", value: String(shown.length) },
+                {
+                  label: status === "pending" ? "Pending" : status === "active" ? "Active" : "On the market",
+                  value: String(shown.length),
+                },
                 { label: "Locations", value: locationsLabel },
                 { label: "Price range", value: priceRangeLabel },
                 { label: "Cities covered", value: String(uniqueCities.length) },
