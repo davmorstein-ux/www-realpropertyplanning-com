@@ -37,6 +37,8 @@ import slideInherited from "@/assets/hero/slide-inherited-1600.webp"; /* iStock 
 import slideExecutorSm from "@/assets/hero/slide-executor-800.webp";
 import slideProbateSm from "@/assets/hero/slide-probate-800.webp";
 import slideInheritedSm from "@/assets/hero/slide-inherited-800.webp";
+import filmEndBaking from "@/assets/hero/film-end-baking-800.webp";
+import filmEndCouple from "@/assets/hero/film-end-couple-800.webp";
 
 /**
  * Homepage "B2" (Dec 10, 2026, David, from mock-ups modelled on the feel of
@@ -689,8 +691,9 @@ const curveSlice = (frame: number, m: number, frames: number, local = m, end?: "
 
 /* Dec 19, 2026 (David, test version): one extra, decorative frame at each end of the curved
    strip, continuing the roll round the drum. No caption, no link, hidden from screen readers,
-   and only on screens wide enough to show it (see the CSS). Placeholder photos for now. */
-const FILM_EXTRA = { l: { img: slideExecutorSm, num: "▸23A" }, r: { img: slideInheritedSm, num: "26" } } as const;
+   and only on screens wide enough to show it (see the CSS). Left: grandparents baking with the grandchildren;
+   right: a couple going over papers at the kitchen table (both licensed from iStock). */
+const FILM_EXTRA = { l: { img: filmEndBaking, num: "▸23A" }, r: { img: filmEndCouple, num: "26" } } as const;
 const FilmExtra = ({ side, frames }: { side: "l" | "r"; frames: number }) => {
   const x = FILM_EXTRA[side];
   return (
