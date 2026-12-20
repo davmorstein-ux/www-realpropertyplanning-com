@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import HelpedPrompt from "@/components/HelpedPrompt";
 import { isProbatePath } from "@/data/checklistPdf";
 
 import alcaLogo from "@/assets/senior-advocates-alca-partner-washington.webp";
@@ -110,6 +111,9 @@ const Footer = () => {
      (Oct 25, 2026), so a visitor never sees the offer twice. */
   const showNews = !["/newsletter", "/my-plan", "/family-home-planning"].includes(pathname.replace(/\/$/, ""));
   return (
+    <>
+    {/* "Did this help?" testimonial ask on family-side guides and calculators only (Dec 20, 2026). */}
+    <HelpedPrompt />
     <footer className={`rpp-ftr-home${isAFH ? " rpp-ftr-afh" : ""}`} data-nosnippet="true" style={{ backgroundColor: "#23211f", padding: "2.5rem 0 1.5rem" }}>
       <style dangerouslySetInnerHTML={{ __html: `
         .rpp-footer-news { margin: 0 auto 2.75rem; max-width: 760px; }
@@ -454,6 +458,7 @@ const Footer = () => {
         </div>
       </div>
     </footer>
+    </>
   );
 };
 

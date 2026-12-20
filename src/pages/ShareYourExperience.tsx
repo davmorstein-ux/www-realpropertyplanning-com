@@ -17,6 +17,21 @@ import { FEATURED_BROKER } from "@/data/featuredProfessionals";
 import RppArrow from "@/components/RppArrow";
 const TURNSTILE_SITE_KEY = "0x4AAAAAAD8Pv43WG0GFRJob";
 
+/* Dec 20, 2026: "Your situation" became a required list (was an optional free
+   text box) so testimonials can be sorted and labelled honestly: a past
+   brokerage client's words stay identifiable as a client review, and a
+   colleague's as a professional perspective with the relationship disclosed. */
+const SITUATION_OPTIONS = [
+  "Family member or caregiver",
+  "Executor or trustee",
+  "Planning ahead for myself",
+  "Website visitor",
+  "Past real estate or appraisal client",
+  "Real estate colleague",
+  "Professional (attorney, CPA, advisor, care manager)",
+  "Other",
+];
+
 const CREDIT_OPTIONS = [
   { value: "full-name", label: "My full name" },
   { value: "first-name", label: "First name only" },
@@ -107,6 +122,9 @@ const ShareYourExperience = () => {
     const testimonial = (formData.get("testimonial") as string) || "";
     const city = (formData.get("city") as string) || "Not provided";
     const relationship = (formData.get("relationship") as string) || "Not specified";
+    /* Set by the "Did this help?" line (src/components/HelpedPrompt.tsx). */
+    const fromPage = new URLSearchParams(window.location.search).get("from") || "";
+    const helpedBy = /^\/[\w\-/]{0,120}$/.test(fromPage) ? fromPage : "Not given";
     const creditLabel = CREDIT_OPTIONS.find((o) => o.value === credit)?.label || "Not specified";
 
     const message = [
@@ -116,7 +134,8 @@ const ShareYourExperience = () => {
       "TESTIMONIAL SUBMISSION",
       `Wants to be credited as: ${creditLabel}`,
       `City: ${city}`,
-      `Relationship: ${relationship}`,
+      `Situation: ${relationship}`,
+      `Page that helped: ${helpedBy}`,
       "Permission to publish: YES — confirmed via checkbox",
     ].join("\n");
 
@@ -270,8 +289,24 @@ const ShareYourExperience = () => {
                       <Input id="city" name="city" placeholder="e.g., Everett" />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="relationship">Your situation (optional)</Label>
-                      <Input id="relationship" name="relationship" placeholder="e.g., Executor, Family member" />
+                      <Label htmlFor="relationship">Your situation</Label>
+                      <select
+                        id="relationship"
+                        name="relationship"
+                        required
+                        aria-required="true"
+                        defaultValue=""
+                        className="flex h-12 w-full rounded-md border border-input bg-background px-3 text-base text-foreground"
+                      >
+                        <option value="" disabled>
+                          Choose one
+                        </option>
+                        {SITUATION_OPTIONS.map((o) => (
+                          <option key={o} value={o}>
+                            {o}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                   </div>
 
