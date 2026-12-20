@@ -13,9 +13,9 @@ import { HOMEPAGE_GUIDE_CLAIM } from "@/data/guideLibrary";
 import tileHelping from "@/assets/tiles/tile-helping-loved-one-v3.webp";
 import tileHelpingSm from "@/assets/tiles/tile-helping-loved-one-v3-640.webp";
 import tileHelpingXs from "@/assets/tiles/tile-helping-loved-one-v3-420.webp";
-import tileEstate from "@/assets/tiles/tile-handling-estate-v3.webp";
-import tileEstateSm from "@/assets/tiles/tile-handling-estate-v3-640.webp";
-import tileEstateXs from "@/assets/tiles/tile-handling-estate-v3-420.webp";
+import tileEstate from "@/assets/tiles/tile-handling-estate-v4.webp"; /* iStock 2068159149 (licensed Dec 19, 2026) */
+import tileEstateSm from "@/assets/tiles/tile-handling-estate-v4-640.webp";
+import tileEstateXs from "@/assets/tiles/tile-handling-estate-v4-420.webp";
 import tilePlanning from "@/assets/tiles/tile-planning-ahead-v4.webp";
 import tilePlanningSm from "@/assets/tiles/tile-planning-ahead-v4-640.webp";
 import tilePlanningXs from "@/assets/tiles/tile-planning-ahead-v4-420.webp";
