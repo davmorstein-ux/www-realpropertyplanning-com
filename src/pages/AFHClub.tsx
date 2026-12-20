@@ -284,7 +284,7 @@ html body main a.rpp-afh-lane-tile.rpp-afh-lane-tile:focus-visible { outline: 3p
         rgba(25, 42, 25, 0.25) 42%,
         rgba(25, 42, 25, 0) 52%
       ),
-      url("/afh-club-hero.webp");
+      url("/afh-club-hero-v2.webp");
     background-repeat: no-repeat;
     background-position: right center;
     background-size: auto 100%, cover;
@@ -418,31 +418,31 @@ html body main a.rpp-afh-lane-tile.rpp-afh-lane-tile:focus-visible { outline: 3p
   }
   @media (max-width: 860px) {
     .rpp-afh-hero {
-      /* Filename is afh-hero-phone.webp, NOT afh-club-hero-mobile.webp. The
-         older name accumulated copies numbered (1) through (5) in the repo
-         because the browser kept appending a number on download; a name it had
-         never seen uploads cleanly. Nothing else about the file changed.
-
-         The mobile file is a 1.75:1 crop centred on the front door, not a
-         slice of the wide desktop frame. The old crop was ~3.7:1, so at phone
-         proportions background-size cover scaled it up enormously and showed only the middle
-         of it — walkway and steps, no house.
-         Gradient clears sooner (72% rather than 100%) so the porch is not
-         sitting under a veil for its whole height. */
+      /* Phone (Dec 20, 2026): the photo is a BAND BELOW the wordmark, not a
+         layer under it. Text overlapping the photo meant the green had to
+         cover the roof and the rule ran across the porch. The file
+         (afh-hero-phone-v2.webp, 900x340, licensed iStock rambler with the
+         flag removed and the porch shadow lifted; master in the Dec 20 chat)
+         is shown full width at its own proportions: 340/900 = 37.78vw tall.
+         The green is solid down to where the photo starts, then fades into it
+         over 18px so the join is soft. Padding-bottom reserves exactly the
+         photo's height, so the text can never sit on the house. */
       background-image: linear-gradient(
           to bottom,
-          #192A19 0%,
-          #192A19 46%,
-          rgba(25, 42, 25, 0.45) 62%,
-          rgba(25, 42, 25, 0) 78%
+          #192A19 calc(100% - 37.78vw),
+          rgba(25, 42, 25, 0) calc(100% - 37.78vw + 18px)
         ),
-        url("/afh-hero-phone.webp");
+        url("/afh-hero-phone-v2.webp");
       background-position: bottom center;
-      background-size: auto 100%, cover;
-      /* Bottom padding shows the porch photo. 190px until Oct 7, 2026; 110px
-         now so the three "What brings you here?" choices reach the first
-         phone screen. The porch still shows beneath the wordmark. */
-      padding: 24px 20px 110px;
+      background-size: auto, 100% auto;
+      padding: 24px 20px calc(37.78vw + 16px);
+    }
+    /* Same id + doubled class as the rule above, which otherwise forces
+       padding-bottom to 44px at every width and would put the text on the
+       photo. */
+    #main-content > section.rpp-afh-hero.rpp-afh-hero {
+      padding-bottom: calc(37.78vw + 16px) !important;
+      min-height: 0 !important;
     }
     /* ── MOBILE LOCKUP ──────────────────────────────────────────────────
        All three elements — wordmark, subtitle line 2, and the rule — are
