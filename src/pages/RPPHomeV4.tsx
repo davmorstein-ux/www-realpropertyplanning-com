@@ -439,6 +439,13 @@ main#main-content.hb .hb-start a.hb-pic span.hb-frame img { border-radius: 5px !
 main#main-content.hb .hb-start .hb-four > li:nth-child(odd) span.hb-frame { border-radius: 12px 0 0 12px; box-shadow: -4px 0 0 0 #0f0f0f, 0 10px 18px -10px rgba(0,0,0,0.45); }
 main#main-content.hb .hb-start .hb-four > li:nth-child(even) span.hb-frame { border-radius: 0 12px 12px 0; box-shadow: 4px 0 0 0 #0f0f0f, 0 10px 18px -10px rgba(0,0,0,0.45); }
 main#main-content.hb .hb-start a.hb-pic span.hb-row { padding-left: 6px !important; padding-right: 6px !important; }
+/* Dec 20, 2026 (David, from a ChatGPT review): film-strip captions are navy, the
+   site's colour for "clickable"; with a mouse, hovering a frame brightens its photo
+   (rule below) and turns its caption garnet. Film strip only, not the guide cards. */
+main#main-content.hb .hb-start a.hb-pic span.hb-name { color: var(--hb-navy) !important; transition: color 0.2s ease; }
+@media (hover: hover) {
+  main#main-content.hb .hb-start a.hb-pic:hover span.hb-name { color: var(--hb-red) !important; }
+}
 @media (hover: hover) {
   main#main-content.hb .hb-start a.hb-pic span.hb-frame img { transition: filter 0.2s ease; }
   main#main-content.hb .hb-start a.hb-pic:hover span.hb-frame img { opacity: 1 !important; filter: brightness(1.08) saturate(1.05); }
