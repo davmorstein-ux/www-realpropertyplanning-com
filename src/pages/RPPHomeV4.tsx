@@ -451,10 +451,14 @@ main#main-content.hb .hb-start span.hb-kb { display: block; overflow: hidden; bo
 main#main-content.hb .hb-start span.hb-kb img { display: block; }
 main#main-content.hb section.hb-start.hb-kb-ready span.hb-kb img { transform: translate(var(--kx), var(--ky)) scale(1.09); transform-origin: 50% 50%; }
 main#main-content.hb section.hb-start.hb-kb-run span.hb-kb img { animation: hb-kb-drift 6s cubic-bezier(.25,.1,.25,1) var(--kd) both; }
-main#main-content.hb .hb-start .hb-four > li:nth-child(1) { --kx: 2.5%; --ky: 1.5%; --kd: 0s; }
-main#main-content.hb .hb-start .hb-four > li:nth-child(2) { --kx: -2.5%; --ky: 1%; --kd: .35s; }
-main#main-content.hb .hb-start .hb-four > li:nth-child(3) { --kx: 2%; --ky: -1.5%; --kd: .7s; }
-main#main-content.hb .hb-start .hb-four > li:nth-child(4) { --kx: -2%; --ky: -1%; --kd: 1.05s; }
+main#main-content.hb .hb-start .hb-four > li:nth-child(1) { --kx: 2.5%; --ky: 1.5%; --kd: .35s; }
+main#main-content.hb .hb-start .hb-four > li:nth-child(2) { --kx: -2.5%; --ky: 1%; --kd: .7s; }
+main#main-content.hb .hb-start .hb-four > li:nth-child(3) { --kx: 2%; --ky: -1.5%; --kd: 1.05s; }
+main#main-content.hb .hb-start .hb-four > li:nth-child(4) { --kx: -2%; --ky: -1%; --kd: 1.4s; }
+/* Dec 21, 2026 (David): the decorative end frames on laptops drift too, so the wave
+   runs left to right across all six: left end, the four photos, right end. */
+main#main-content.hb .hb-start .hb-four > li:first-child span.hb-xframe { --kx: -2%; --ky: 1%; --kd: 0s; }
+main#main-content.hb .hb-start .hb-four > li:last-child span.hb-xframe { --kx: 2%; --ky: -1%; --kd: 1.75s; }
 @keyframes hb-kb-drift { from { transform: translate(var(--kx), var(--ky)) scale(1.09); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   main#main-content.hb section.hb-start span.hb-kb img { transform: none !important; animation: none !important; }
@@ -776,7 +780,7 @@ const FilmExtra = ({ side, frames }: { side: "l" | "r"; frames: number }) => {
               {side === "l" && <span className="hb-edge hb-edge-top hb-edge-left">Real Property Planning</span>}
               {side === "r" && <span className="hb-edge hb-edge-top hb-edge-right">ISO 400</span>}
               <span className="hb-edge hb-edge-num">{x.num}</span>
-              <img src={x.img} alt="" width={800} height={533} loading="lazy" decoding="async" />
+              <span className="hb-kb"><img src={x.img} alt="" width={800} height={533} loading="lazy" decoding="async" /></span>
             </span>
           </span>
         );
