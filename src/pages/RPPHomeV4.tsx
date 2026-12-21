@@ -509,7 +509,16 @@ main#main-content.hb .hb-start a.hb-pic span.hb-name { color: var(--hb-navy) !im
     left: calc(var(--m) * 3.125cqw - var(--pl, 0px) - 0.75px); width: calc(3.125cqw + var(--pl, 0px) + var(--pr, 0px) + 1.5px);
     transform-origin: calc(var(--pl, 0px) + 0.75px + 1.5625cqw) 50%;
     transform: translateX(calc(var(--dx) * 1cqw)) translateZ(calc(var(--dz) * 1cqw)) rotateY(calc(var(--rot) * 1deg)) scaleX(var(--sx, 1));
-    filter: brightness(calc(1 - var(--shade))); }
+    /* Dec 21, 2026 (David): plus a soft specular highlight (--spec) that peaks where the
+       curve faces the viewer, as light catches glossy film, so the drum reads as solid. */
+    filter: brightness(calc(1 - var(--shade) + var(--spec, 0))); }
+  /* Dec 21, 2026 (David): a soft shadow on the page under each frame, darkest under the
+     middle two, so the strip seems to float just above the page. The frames overlap
+     their neighbours' shadows so it reads as one shadow under the whole strip. */
+  main#main-content.hb .hb-start span.hb-fwrap::after { content: ""; position: absolute; left: -9%; right: -9%; bottom: -16px; height: 24px; pointer-events: none; z-index: -1;
+    background: radial-gradient(50% 50% at 50% 40%, rgba(20,15,10,0.34), rgba(20,15,10,0.12) 55%, rgba(20,15,10,0) 100%); }
+  main#main-content.hb .hb-start ul.hb-four > li:first-child span.hb-fwrap::after,
+  main#main-content.hb .hb-start ul.hb-four > li:last-child span.hb-fwrap::after { opacity: 0.6; bottom: -12px; }
   main#main-content.hb .hb-start span.hb-frame.hb-slice { position: absolute; top: 0; bottom: 0; width: 25cqw; left: calc(var(--pl, 0px) + 0.75px - var(--mm) * 3.125cqw); box-shadow: none !important; }
   main#main-content.hb .hb-start span.hb-col.hb-end-l, main#main-content.hb .hb-start span.hb-col.hb-xend-l { border-radius: 14px 0 0 14px; }
   main#main-content.hb .hb-start span.hb-col.hb-end-r, main#main-content.hb .hb-start span.hb-col.hb-xend-r { border-radius: 0 14px 14px 0; }
@@ -780,7 +789,9 @@ const curveSlice = (frame: number, m: number, frames: number, local = m, end?: "
   const dx = (r * Math.sin(phi) - flatX) * 100;
   const dz = r * (Math.cos(phi) - 1) * 100;
   const edge = end === "l" ? { "--pl": "12px" } : end === "r" ? { "--pr": "12px" } : {};
-  return { "--m": m, "--mm": local, "--dx": dx.toFixed(3), "--dz": dz.toFixed(3), "--rot": ((phi * 180) / Math.PI).toFixed(2), "--sx": widen(g).toFixed(3), "--shade": Math.min(0.5, 0.16 * (phi / (span / 2)) ** 2).toFixed(3), ...edge } as React.CSSProperties;
+  /* Specular highlight: up to +8% brightness where the curve faces the viewer (phi = 0). */
+  const spec = 0.08 * Math.exp(-((phi / (span * 0.2)) ** 2));
+  return { "--spec": spec.toFixed(3), "--m": m, "--mm": local, "--dx": dx.toFixed(3), "--dz": dz.toFixed(3), "--rot": ((phi * 180) / Math.PI).toFixed(2), "--sx": widen(g).toFixed(3), "--shade": Math.min(0.5, 0.16 * (phi / (span / 2)) ** 2).toFixed(3), ...edge } as React.CSSProperties;
 };
 
 /* Dec 19, 2026 (David, test version): one extra, decorative frame at each end of the curved
