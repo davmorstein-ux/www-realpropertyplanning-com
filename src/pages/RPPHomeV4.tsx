@@ -450,7 +450,7 @@ main#main-content.hb .hb-start a.hb-pic span.hb-frame img { border-radius: 5px !
 main#main-content.hb .hb-start span.hb-kb { display: block; overflow: hidden; border-radius: 5px; line-height: 0; }
 main#main-content.hb .hb-start span.hb-kb img { display: block; }
 main#main-content.hb section.hb-start.hb-kb-ready span.hb-kb img { transform: translate(var(--kx), var(--ky)) scale(1.09); transform-origin: 50% 50%; }
-main#main-content.hb section.hb-start.hb-kb-run span.hb-kb img { animation: hb-kb-drift 6s cubic-bezier(.25,.1,.25,1) var(--kd) both; }
+main#main-content.hb section.hb-start.hb-kb-run span.hb-kb img { animation: hb-kb-drift var(--kt, 6s) cubic-bezier(.25,.1,.25,1) var(--kd) both; }
 main#main-content.hb .hb-start .hb-four > li:nth-child(1) { --kx: 2.5%; --ky: 1.5%; --kd: .35s; }
 main#main-content.hb .hb-start .hb-four > li:nth-child(2) { --kx: -2.5%; --ky: 1%; --kd: .7s; }
 main#main-content.hb .hb-start .hb-four > li:nth-child(3) { --kx: 2%; --ky: -1.5%; --kd: 1.05s; }
@@ -717,6 +717,26 @@ const useFilmDrift = () => {
     const sec = document.querySelector<HTMLElement>("main#main-content.hb section.hb-start");
     if (!sec || typeof IntersectionObserver === "undefined") return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    /* Dec 21, 2026 (David): each frame drifts on its own: a random start (0-2.6s),
+       direction and length (5-7.5s), picked fresh on every visit, instead of a fixed
+       left-to-right wave. The fixed values in the CSS are the fallback. All slices of
+       one frame get the same values so the curved copies stay in step. */
+    const rnd = (a: number, b: number) => a + Math.random() * (b - a);
+    const sign = () => (Math.random() < 0.5 ? -1 : 1);
+    const pick = (els: HTMLElement[]) => {
+      const v = {
+        "--kx": `${(sign() * rnd(1.2, 2.8)).toFixed(2)}%`,
+        "--ky": `${(sign() * rnd(0.6, 1.8)).toFixed(2)}%`,
+        "--kd": `${rnd(0, 2.6).toFixed(2)}s`,
+        "--kt": `${rnd(5, 7.5).toFixed(2)}s`,
+      };
+      els.forEach((el) => Object.entries(v).forEach(([k, val]) => el.style.setProperty(k, val)));
+    };
+    sec.querySelectorAll<HTMLElement>(".hb-four > li").forEach((li) => {
+      pick([li]);
+      const extras = Array.from(li.querySelectorAll<HTMLElement>("span.hb-xframe"));
+      if (extras.length) pick(extras);
+    });
     sec.classList.add("hb-kb-ready");
     const io = new IntersectionObserver(
       (es) => {
