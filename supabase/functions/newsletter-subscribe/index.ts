@@ -1,6 +1,6 @@
 // ---------------------------------------------------------------------------
-// REDEPLOY MARKER — 2026-11-19 (single opt-in + signup notice to info@)
-// Earlier markers: 2026-10-17, 2026-10-16, 2026-08-15
+// REDEPLOY MARKER — 2026-12-21 (third list: probate activity, professionals)
+// Earlier markers: 2026-11-19, 2026-10-17, 2026-10-16, 2026-08-15
 //
 // Edge functions deploy separately from the site: Supabase only redeploys a
 // function when the function file itself changes, so this marker is bumped
@@ -35,8 +35,22 @@ const GROUP_ID = "195718488033068791"; // family-side list (probate, inherited h
    then landed in the family group with an "afh" source tag, so they can be
    found with a filter on that field. */
 const AFH_GROUP_ID = "201626214767527128";
-const groupFor = (list: unknown): string =>
-  list === "afh" && AFH_GROUP_ID ? AFH_GROUP_ID : GROUP_ID;
+/* Dec 21, 2026: a third list for professionals (fiduciaries, estate sale
+   companies, attorneys, move managers) who want the monthly Snohomish County
+   probate activity numbers. Same whitelist rule: only these three names. */
+const PROS_GROUP_ID = "207498228368672618";
+type ListName = "family" | "afh" | "pros";
+const listOf = (list: unknown): ListName => (list === "afh" ? "afh" : list === "pros" ? "pros" : "family");
+const groupFor = (list: unknown): string => {
+  const l = listOf(list);
+  return l === "afh" ? AFH_GROUP_ID : l === "pros" ? PROS_GROUP_ID : GROUP_ID;
+};
+const LIST_LABEL: Record<ListName, string> = {
+  family: "Family (probate, inherited homes, senior moves)",
+  afh: "AFH Club",
+  pros: "Probate Activity (professionals)",
+};
+const LIST_SHORT: Record<ListName, string> = { family: "Family", afh: "AFH Club", pros: "Probate Activity" };
 
 /* Every response to a subscribe attempt is this, whatever actually happened:
    new subscriber, already on the list, bounced address, MailerLite outage.
@@ -60,14 +74,14 @@ const esc = (v: unknown) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
-async function notifySignup(address: string, sourceTag: string, isAfh: boolean, isNew: boolean) {
+async function notifySignup(address: string, sourceTag: string, list: ListName, isNew: boolean) {
   try {
     const resendKey = Deno.env.get("RESEND_API_KEY");
     if (!resendKey) {
       console.error("RESEND_API_KEY is not set; signup notice not sent");
       return;
     }
-    const listName = isAfh ? "AFH Club" : "Family (probate, inherited homes, senior moves)";
+    const listName = LIST_LABEL[list];
     const page = sourceTag.split("|").slice(1).join("|") || "unknown";
     const html = `
       <h2>${isNew ? "New newsletter subscriber" : "Newsletter signup from an existing contact"}</h2>
@@ -82,7 +96,7 @@ async function notifySignup(address: string, sourceTag: string, isAfh: boolean, 
       body: JSON.stringify({
         from: "Real Property Planning <contact@realpropertyplanning.com>",
         to: [NOTIFY_EMAIL],
-        subject: `${isNew ? "New subscriber" : "Signup (existing contact)"} — ${isAfh ? "AFH Club" : "Family"} newsletter`,
+        subject: `${isNew ? "New subscriber" : "Signup (existing contact)"} — ${LIST_SHORT[list]} newsletter`,
         html,
       }),
     });
@@ -177,7 +191,7 @@ serve(async (req) => {
     const clientIp = (req.headers.get("cf-connecting-ip") ||
       (req.headers.get("x-forwarded-for") || "").split(",")[0] || "").trim().slice(0, 64);
     const optedInAt = new Date().toISOString().replace("T", " ").slice(0, 19);
-    const sourceTag = `${list === "afh" ? "afh" : "family"}|${String(source || "unknown")}`.slice(0, 120);
+    const sourceTag = `${listOf(list)}|${String(source || "unknown")}`.slice(0, 120);
     const mlResponse = await fetch("https://connect.mailerlite.com/api/subscribers", {
       method: "POST",
       headers: {
@@ -211,7 +225,7 @@ serve(async (req) => {
        under the old double opt-in signing up again). A failure here is logged
        only: the person is already on the list, and the caller must get the
        same answer whatever happens. */
-    await notifySignup(address, sourceTag, list === "afh", mlResponse.status === 201);
+    await notifySignup(address, sourceTag, listOf(list), mlResponse.status === 201);
     return OK();
   } catch (err) {
     console.error("newsletter-subscribe failed:", err);

@@ -49,6 +49,7 @@ import { BEFORE_YOU_BUY, BYB_PRERENDER_SECTIONS, BYB_FAQS } from "./src/data/afh
 import { LANES as AFH_FINANCING_LANES } from "./src/data/afhLenders";
 import { countyResourcesPrerender } from "./src/data/countyOfficialResources";
 import { FLOW_PAGES, FLOW_CHART_TEXT, DEADLINES_PATH, flowPrerenderSections } from "./src/data/probateFlow";
+import { PROBATE_ACTIVITY_PATH, PROBATE_ACTIVITY_UPDATED, PROBATE_MONTHS, DAILY_WINDOW, SOURCES as PROBATE_ACTIVITY_SOURCES, ACTIVITY_TITLE, ACTIVITY_DESCRIPTION, ACTIVITY_FAQS, activitySummary, monthName as paMonth, longDate as paDate } from "./src/data/probateActivity";
 import { AFH_FLOW_PAGES, AFH_FLOW_CHART_TEXT, AFH_RULES_PATH, afhFlowPrerenderSections } from "./src/data/afhFlow";
 import { AFH_QUICK_LINKS, isAFHClubPath } from "./src/lib/afhQuickLinks";
 import { RULE_CHANGES, PENDING_RULES, OUTDATED_ADVICE } from "./src/data/afhRuleChanges";
@@ -818,6 +819,22 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
     sections: PROBATE_PILLAR_SECTIONS.filter((x) => !x.startsWith("Paths")),
     faq: PROBATE_FAQS.map((f) => ({ q: f.question, a: f.answer })),
     article: { datePublished: "2026-09-30", dateModified: "2026-10-01" },
+  },
+  [PROBATE_ACTIVITY_PATH]: {
+    title: `${ACTIVITY_TITLE} | Real Property Planning`,
+    description: ACTIVITY_DESCRIPTION,
+    h1: ACTIVITY_TITLE,
+    quickAnswerQ: "How many probate cases does Snohomish County open each month?",
+    quickAnswerA: activitySummary(),
+    intro: "A monthly count of new probate cases in Snohomish County Superior Court, Washington, from the state courts' caseload reports and the county clerk's daily new-case reports. Counts only: no names, case numbers or addresses. General information, not legal advice.",
+    sections: [
+      `New probate cases by month (Snohomish County): ${PROBATE_MONTHS.map((m) => `${paMonth(m.month)} ${m.snohomish ?? "not yet available"}`).join("; ")}.`,
+      `Latest 30 days of clerk reports (${paDate(DAILY_WINDOW.from)} to ${paDate(DAILY_WINDOW.to)}, ${DAILY_WINDOW.reports} business days): ${DAILY_WINDOW.groups.map((g) => `${g.label}: ${g.count}`).join("; ")}. ${DAILY_WINDOW.notShown} more probate-category cases were not shown in the public reports.`,
+      "What the numbers mean: property in a living trust, joint tenancy, a transfer on death deed or with a named beneficiary passes outside probate and is not counted; not every estate has a house; a will filed with the clerk is not a probate (RCW 11.20.010 requires delivering an original will within 30 days of learning of the death).",
+      `Sources: ${PROBATE_ACTIVITY_SOURCES.map((x) => `${x.label} (${x.href})`).join("; ")}.`,
+    ],
+    faq: ACTIVITY_FAQS.map((f) => ({ q: f.question, a: f.answer })),
+    article: { datePublished: "2026-12-21", dateModified: PROBATE_ACTIVITY_UPDATED },
   },
   "/probate-glossary": {
     title: "Washington State Probate & Estate Glossary: Terms Explained | Real Property Planning",

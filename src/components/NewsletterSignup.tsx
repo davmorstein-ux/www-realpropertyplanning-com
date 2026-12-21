@@ -53,7 +53,7 @@ const TURNSTILE_SITE_KEY = "0x4AAAAAAD8Pv43WG0GFRJob";
 type Variant = "general" | "probate" | "senior" | "footer" | "afh" | "afhFooter";
 
 /** Which MailerLite list a signup joins (Oct 16, 2026). The edge function maps this to a group from a fixed whitelist. */
-export type NewsletterList = "family" | "afh";
+export type NewsletterList = "family" | "afh" | "pros";
 
 /* Oct 25, 2026 (October audit, item 1): every family-side box now leads with
    the free 7-step checklist, a concrete reason to sign up today, and the AFH

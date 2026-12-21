@@ -222,6 +222,7 @@ const AFHGlossary = lazy(() => import("./pages/AFHGlossary"));
 const ProbatePillarGuide = lazy(() => import("./pages/ProbatePillarGuide"));
 const ProbateFlowPage = lazy(() => import("./pages/probate/ProbateFlowPage"));
 const ProbateDeadlines = lazy(() => import("./pages/probate/ProbateDeadlines"));
+const SnohomishProbateActivity = lazy(() => import("./pages/probate/SnohomishProbateActivity"));
 const ProbateGlossary = lazy(() => import("./pages/ProbateGlossary"));
 const AFHRuleChanges = lazy(() => import("./pages/AFHRuleChanges"));
 const AFHViolationHistory = lazy(() => import("./pages/AFHViolationHistory"));
@@ -351,6 +352,7 @@ export const AppRoutes = () => (
       <Route path="/washington-probate-guide/heir" element={<ProbateFlowPage slug="heir" />} />
       <Route path="/washington-probate-guide/selling-the-house" element={<ProbateFlowPage slug="selling-the-house" />} />
       <Route path="/washington-probate-guide/deadlines-and-key-rules" element={<ProbateDeadlines />} />
+      <Route path="/washington-probate-guide/snohomish-county-probate-activity" element={<SnohomishProbateActivity />} />
       <Route path="/probate-glossary" element={<ProbateGlossary />} />
       <Route path="/estate-probate-inherited-property" element={<EstateProbateInheritedProperty />} />
       <Route path="/estate-probate-inherited-property/first-steps" element={<EPIPFirstSteps />} />

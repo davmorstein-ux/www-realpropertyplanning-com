@@ -248,6 +248,7 @@ export const siteSearchIndex: SearchEntry[] = [
   { path: "/washington-probate-guide/heir", label: "Probate: Heir Steps" },
   { path: "/washington-probate-guide/selling-the-house", label: "Probate: Selling the House" },
   { path: "/washington-probate-guide/deadlines-and-key-rules", label: "Probate Deadlines & Key Rules" },
+  { path: "/washington-probate-guide/snohomish-county-probate-activity", label: "Snohomish County Probate Activity" },
   { path: "/guides/property-taxes-after-death-washington", label: "Property Taxes After a Death" },
   { path: "/guides/mortgage-after-death-washington", label: "The Mortgage After a Death" },
   { path: "/guides/executor-buy-or-sell-estate-house-to-family-washington", label: "Executor or Trustee Buying the House" },
