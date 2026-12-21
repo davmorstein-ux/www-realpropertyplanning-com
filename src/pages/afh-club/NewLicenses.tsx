@@ -14,7 +14,7 @@ import HeroBandTitle from "@/components/HeroBandTitle";
 import DisclaimerSection from "@/components/DisclaimerSection";
 import BackToAFHClub from "@/components/BackToAFHClub";
 import { MKT_CSS, Fig, Section, ReportSignup } from "@/components/afh/MarketReportParts";
-import { LATEST, LATEST_CHANGES as C, NEW_LICENSES_PATH, editionPath, editionTitle, homePath, longDate, type ChangedHome } from "@/data/afhMarketReport";
+import { LATEST, LATEST_CHANGES as C, NEW_LICENSES_PATH, editionPath, editionTitle, homePath, longDate, licensingArea, isStatewide, type ChangedHome } from "@/data/afhMarketReport";
 
 const URL = `https://realpropertyplanning.com${NEW_LICENSES_PATH}`;
 
@@ -39,7 +39,7 @@ const NewLicenses = () => {
       <style dangerouslySetInnerHTML={{ __html: MKT_CSS }} />
       <SEOHead
         title="Newly Licensed Adult Family Homes in Washington State | AFH Club"
-        description={`Adult family homes newly licensed by DSHS in ${C.counties.join(", ")} counties, ${period}, and homes that changed ownership, with links to each home's licensing record.`}
+        description={`Adult family homes newly licensed by DSHS in ${licensingArea(C.counties)}, ${period}, and homes that changed ownership, with links to each home's licensing record.`}
         canonical={URL}
       />
       <BreadcrumbSchema items={[{ name: "AFH Club", url: "/afh-club" }, { name: "Directory", url: "/afh-club/homes" }, { name: "Newly Licensed Homes", url: NEW_LICENSES_PATH }]} />
@@ -48,8 +48,9 @@ const NewLicenses = () => {
         <HeroBandTitle as="h1">Newly Licensed Adult Family Homes</HeroBandTitle>
         <Section>
           <p>
-            Homes that appeared in DSHS adult family home licensing records in {C.counties.join(", ")} counties between{" "}
-            {period}. The list is updated after each DSHS download; statewide lists begin with the next one.
+            Homes that appeared in DSHS adult family home licensing records in {licensingArea(C.counties)} between{" "}
+            {period}. The list is updated after each DSHS download
+            {isStatewide(C.counties) ? "." : "; statewide lists begin with the next one."}
           </p>
           <div className="mkt-figs">
             <Fig n={String(C.newHomes.length)} label="newly licensed homes" />
@@ -83,7 +84,7 @@ const NewLicenses = () => {
             ))}
           </ul>
           <p className="mkt-small" style={{ marginTop: 18 }}>
-            {C.closed.length} other licenses in these counties ended during the period. Closed homes are counted in the{" "}
+            {C.closed.length} other licenses ended during the period. Closed homes are counted in the{" "}
             <Link className="mkt-link" to={editionPath(LATEST)}>{editionTitle(LATEST)} market report</Link> but not listed here.
             Source: DSHS adult family home licensing records; general information. Confirm a home&apos;s current license on
             its directory page or with DSHS.

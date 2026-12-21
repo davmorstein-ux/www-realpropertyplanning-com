@@ -1,0 +1,406 @@
+{
+ "edition": "2026-12",
+ "published": "2026-12-21",
+ "dshs": {
+  "asOf": "2026-12-21",
+  "homes": 6344,
+  "beds": 36903,
+  "counties": 35,
+  "avgBeds": 5.82,
+  "shares": {
+   "medicaid": 94.4,
+   "dementia": 98.5,
+   "mentalHealth": 97.7,
+   "developmentalDisabilities": 60.7,
+   "ecs": 48.8,
+   "sbs": 26.8
+  },
+  "topCounties": [
+   {
+    "county": "King",
+    "slug": "king",
+    "homes": 1844,
+    "beds": 10781
+   },
+   {
+    "county": "Snohomish",
+    "slug": "snohomish",
+    "homes": 1210,
+    "beds": 7000
+   },
+   {
+    "county": "Pierce",
+    "slug": "pierce",
+    "homes": 1100,
+    "beds": 6437
+   },
+   {
+    "county": "Spokane",
+    "slug": "spokane",
+    "homes": 661,
+    "beds": 3801
+   },
+   {
+    "county": "Clark",
+    "slug": "clark",
+    "homes": 610,
+    "beds": 3569
+   },
+   {
+    "county": "Thurston",
+    "slug": "thurston",
+    "homes": 350,
+    "beds": 2028
+   },
+   {
+    "county": "Benton",
+    "slug": "benton",
+    "homes": 89,
+    "beds": 517
+   },
+   {
+    "county": "Kitsap",
+    "slug": "kitsap",
+    "homes": 74,
+    "beds": 422
+   }
+  ]
+ },
+ "licensing": {
+  "from": "2026-09-14",
+  "to": "2026-12-21",
+  "counties": [
+   "Adams",
+   "Asotin",
+   "Benton",
+   "Chelan",
+   "Clallam",
+   "Clark",
+   "Cowlitz",
+   "Douglas",
+   "Ferry",
+   "Franklin",
+   "Grant",
+   "Grays Harbor",
+   "Island",
+   "Jefferson",
+   "King",
+   "Kitsap",
+   "Kittitas",
+   "Klickitat",
+   "Lewis",
+   "Lincoln",
+   "Mason",
+   "Okanogan",
+   "Pacific",
+   "Pierce",
+   "San Juan",
+   "Skagit",
+   "Skamania",
+   "Snohomish",
+   "Spokane",
+   "Stevens",
+   "Thurston",
+   "Walla Walla",
+   "Whatcom",
+   "Whitman",
+   "Yakima"
+  ],
+  "newHomes": 297,
+  "ownershipChanges": 40,
+  "closed": 22,
+  "byCounty": [
+   {
+    "county": "Adams",
+    "newHomes": 1,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Asotin",
+    "newHomes": 0,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Benton",
+    "newHomes": 10,
+    "ownershipChanges": 1,
+    "closed": 0
+   },
+   {
+    "county": "Chelan",
+    "newHomes": 4,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Clallam",
+    "newHomes": 3,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Clark",
+    "newHomes": 47,
+    "ownershipChanges": 4,
+    "closed": 1
+   },
+   {
+    "county": "Cowlitz",
+    "newHomes": 7,
+    "ownershipChanges": 1,
+    "closed": 0
+   },
+   {
+    "county": "Douglas",
+    "newHomes": 2,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Ferry",
+    "newHomes": 0,
+    "ownershipChanges": 1,
+    "closed": 0
+   },
+   {
+    "county": "Franklin",
+    "newHomes": 4,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Grant",
+    "newHomes": 3,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Grays Harbor",
+    "newHomes": 2,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Island",
+    "newHomes": 0,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Jefferson",
+    "newHomes": 0,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "King",
+    "newHomes": 31,
+    "ownershipChanges": 16,
+    "closed": 6
+   },
+   {
+    "county": "Kitsap",
+    "newHomes": 3,
+    "ownershipChanges": 1,
+    "closed": 0
+   },
+   {
+    "county": "Kittitas",
+    "newHomes": 1,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Klickitat",
+    "newHomes": 1,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Lewis",
+    "newHomes": 4,
+    "ownershipChanges": 0,
+    "closed": 1
+   },
+   {
+    "county": "Lincoln",
+    "newHomes": 0,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Mason",
+    "newHomes": 0,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Okanogan",
+    "newHomes": 0,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Pacific",
+    "newHomes": 0,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Pierce",
+    "newHomes": 31,
+    "ownershipChanges": 7,
+    "closed": 6
+   },
+   {
+    "county": "San Juan",
+    "newHomes": 0,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Skagit",
+    "newHomes": 1,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Skamania",
+    "newHomes": 0,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Snohomish",
+    "newHomes": 33,
+    "ownershipChanges": 6,
+    "closed": 2
+   },
+   {
+    "county": "Spokane",
+    "newHomes": 58,
+    "ownershipChanges": 3,
+    "closed": 5
+   },
+   {
+    "county": "Stevens",
+    "newHomes": 0,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Thurston",
+    "newHomes": 39,
+    "ownershipChanges": 0,
+    "closed": 1
+   },
+   {
+    "county": "Walla Walla",
+    "newHomes": 1,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Whatcom",
+    "newHomes": 3,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Whitman",
+    "newHomes": 4,
+    "ownershipChanges": 0,
+    "closed": 0
+   },
+   {
+    "county": "Yakima",
+    "newHomes": 4,
+    "ownershipChanges": 0,
+    "closed": 0
+   }
+  ],
+  "changesFile": "2026-09-14_2026-12-21"
+ },
+ "sales": {
+  "asOf": "2026-12-21",
+  "since": "2025-12-21",
+  "onMarket": 35,
+  "pending": 9,
+  "onMarketCities": 27,
+  "sold": {
+   "count": 37,
+   "medianPrice": 870000,
+   "lowPrice": 440000,
+   "highPrice": 2800000,
+   "medianDaysOnMarket": 76,
+   "withDaysOnMarket": 35
+  },
+  "soldLicensed": {
+   "count": 24,
+   "medianPrice": 860000,
+   "lowPrice": 440000,
+   "highPrice": 2800000,
+   "medianDaysOnMarket": 83,
+   "withDaysOnMarket": 23
+  },
+  "soldOther": {
+   "count": 13,
+   "medianPrice": 949000,
+   "lowPrice": 489999,
+   "highPrice": 1500000,
+   "medianDaysOnMarket": 45,
+   "withDaysOnMarket": 12
+  },
+  "soldWithBusiness": 6,
+  "byQuarter": [
+   {
+    "quarter": "2025 Q4",
+    "count": 1
+   },
+   {
+    "quarter": "2026 Q1",
+    "count": 5
+   },
+   {
+    "quarter": "2026 Q2",
+    "count": 10
+   },
+   {
+    "quarter": "2026 Q3",
+    "count": 15
+   },
+   {
+    "quarter": "2026 Q4",
+    "count": 6
+   }
+  ],
+  "topCities": [
+   {
+    "city": "Kent",
+    "count": 6
+   },
+   {
+    "city": "Everett",
+    "count": 4
+   },
+   {
+    "city": "Bothell",
+    "count": 3
+   },
+   {
+    "city": "Federal Way",
+    "count": 3
+   },
+   {
+    "city": "Lynnwood",
+    "count": 3
+   },
+   {
+    "city": "Tacoma",
+    "count": 3
+   }
+  ]
+ }
+}

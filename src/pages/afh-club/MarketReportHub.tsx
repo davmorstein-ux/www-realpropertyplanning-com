@@ -11,7 +11,7 @@ import HeroBandTitle from "@/components/HeroBandTitle";
 import DisclaimerSection from "@/components/DisclaimerSection";
 import BackToAFHClub from "@/components/BackToAFHClub";
 import { MKT_CSS, Fig, Section, ReportSignup, RelatedLinks } from "@/components/afh/MarketReportParts";
-import { EDITIONS, LATEST, REPORT_HUB, editionPath, editionTitle, editionSummary, longDate, usd, num } from "@/data/afhMarketReport";
+import { EDITIONS, LATEST, REPORT_HUB, editionPath, editionTitle, editionSummary, longDate, usd, num, isStatewide } from "@/data/afhMarketReport";
 
 const URL = `https://realpropertyplanning.com${REPORT_HUB}`;
 
@@ -36,7 +36,7 @@ const MarketReportHub = () => (
         <h2 className="mkt-h2" style={{ marginTop: 22 }}>Latest: {editionTitle(LATEST)}</h2>
         <div className="mkt-figs">
           <Fig n={num(LATEST.dshs.homes)} label={`licensed homes (DSHS, ${longDate(LATEST.dshs.asOf)})`} />
-          <Fig n={String(LATEST.licensing.newHomes)} label="newly licensed in King, Pierce and Snohomish" />
+          <Fig n={String(LATEST.licensing.newHomes)} label={isStatewide(LATEST.licensing.counties) ? "newly licensed statewide" : "newly licensed in King, Pierce and Snohomish"} />
           <Fig n={String(LATEST.sales.sold.count)} label="AFH properties sold in 12 months" />
           <Fig n={usd(LATEST.sales.sold.medianPrice)} label="median sale price" />
         </div>

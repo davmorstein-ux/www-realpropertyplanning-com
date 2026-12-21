@@ -291,6 +291,7 @@ export const siteSearchIndex: SearchEntry[] = [
   { path: "/my-plan", label: "My Real Property Plan" },
   { path: "/senior-living/choosing-an-adult-family-home", label: "How to Choose an Adult Family Home in Washington State" },
   { path: "/afh-club/dos-and-donts-operating-adult-family-home", label: "The Dos and Don'ts of Operating a Washington State Adult Family Home" },
+  { path: "/afh-club/market-report/2026-12", label: "AFH Market Report: December 2026" },
   { path: "/afh-club/market-report/2026-10", label: "AFH Market Report: October 2026" },
   { path: "/afh-club/questions", label: "AFH Club Questions & Answers" },
   { path: "/afh-club/questions/buying", label: "Buying an Adult Family Home: Questions & Answers" },

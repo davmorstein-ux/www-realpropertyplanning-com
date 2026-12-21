@@ -34,7 +34,7 @@ import { FIFTY_FIVE, FP_PRERENDER_SECTIONS, FP_FAQS } from "./src/data/fiftyFive
 import { CARE_CALCULATORS, careTypeFor } from "./src/lib/careCalculators";
 import { SHORT_ANSWERS } from "./src/data/shortAnswers";
 import { EMBED_BASE } from "./src/lib/calculatorEmbed";
-import { EDITIONS as AFH_EDITIONS, LATEST as AFH_LATEST, LATEST_CHANGES as AFH_CHANGES, editionTitle, editionSummary, editionSections, editionPath, longDate as mktDate } from "./src/data/afhMarketReport";
+import { EDITIONS as AFH_EDITIONS, LATEST as AFH_LATEST, LATEST_CHANGES as AFH_CHANGES, editionTitle, editionSummary, editionSections, editionPath, licensingArea, longDate as mktDate } from "./src/data/afhMarketReport";
 import { MEDICAID_AND_THE_HOME, MTH_PRERENDER_SECTIONS, MTH_FAQS } from "./src/data/medicaidAndTheHome";
 import { MVM_SHORT, MVM_TITLE, MVM_PRERENDER_SECTIONS, MVM_FAQS, MVM_PUBLISHED, MVM_REVIEWED } from "./src/data/medicareVsMedicaid";
 import { CMH_SHORT, CMH_TITLE, CMH_PRERENDER_SECTIONS, CMH_FAQS, CMH_PUBLISHED, CMH_REVIEWED } from "./src/data/choosingMedicareHelp";
@@ -1359,9 +1359,9 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
   }])),
   "/afh-club/new-licenses": {
     title: "Newly Licensed Adult Family Homes in Washington State | AFH Club",
-    description: `Adult family homes newly licensed by DSHS in ${AFH_CHANGES.counties.join(", ")} counties, ${mktDate(AFH_CHANGES.from)} to ${mktDate(AFH_CHANGES.to)}, and homes that changed ownership, with links to each home's licensing record.`,
+    description: `Adult family homes newly licensed by DSHS in ${licensingArea(AFH_CHANGES.counties)}, ${mktDate(AFH_CHANGES.from)} to ${mktDate(AFH_CHANGES.to)}, and homes that changed ownership, with links to each home's licensing record.`,
     h1: "Newly Licensed Adult Family Homes",
-    intro: `Homes that appeared in DSHS adult family home licensing records in ${AFH_CHANGES.counties.join(", ")} counties between ${mktDate(AFH_CHANGES.from)} and ${mktDate(AFH_CHANGES.to)}: ${AFH_CHANGES.newHomes.length} newly licensed homes and ${AFH_CHANGES.ownershipChanges.length} new licenses at an address that had a different license (usually a change of ownership). ${AFH_CHANGES.closed.length} licenses ended. Updated after each DSHS download.`,
+    intro: `Homes that appeared in DSHS adult family home licensing records in ${licensingArea(AFH_CHANGES.counties)} between ${mktDate(AFH_CHANGES.from)} and ${mktDate(AFH_CHANGES.to)}: ${AFH_CHANGES.newHomes.length} newly licensed homes and ${AFH_CHANGES.ownershipChanges.length} new licenses at an address that had a different license (usually a change of ownership). ${AFH_CHANGES.closed.length} licenses ended. Updated after each DSHS download.`,
   },
   "/afh-club/caregivers": {
     title: "AFH Caregiver Board: Jobs and Caregivers in Washington State | AFH Club",

@@ -15,7 +15,7 @@ import NotFound from "@/pages/NotFound";
 import { articleAuthor, articlePublisher } from "@/lib/schema";
 import { MKT_CSS, Fig, Section, ReportSignup, RelatedLinks } from "@/components/afh/MarketReportParts";
 import {
-  EDITIONS, REPORT_HUB, NEW_LICENSES_PATH, editionPath, editionTitle, editionSummary, longDate, usd, num,
+  EDITIONS, REPORT_HUB, NEW_LICENSES_PATH, editionPath, editionTitle, editionSummary, longDate, usd, num, isStatewide, licensingArea,
 } from "@/data/afhMarketReport";
 
 const MarketReportEdition = () => {
@@ -97,8 +97,14 @@ const MarketReportEdition = () => {
         <Section id="licensing-changes">
           <h2 className="mkt-h2">New licenses, ownership changes and closures</h2>
           <p>
-            {l.counties.join(", ")} counties, {longDate(l.from)} to {longDate(l.to)}. These three counties hold about two
-            thirds of the state&apos;s homes; statewide comparisons begin with the next DSHS download.
+            {isStatewide(l.counties) ? (
+              <>Statewide: {licensingArea(l.counties)}, {longDate(l.from)} to {longDate(l.to)}. The table lists the counties with at least one change.</>
+            ) : (
+              <>
+                {l.counties.join(", ")} counties, {longDate(l.from)} to {longDate(l.to)}. These three counties hold about two
+                thirds of the state&apos;s homes; statewide comparisons begin with the next DSHS download.
+              </>
+            )}
           </p>
           <div className="mkt-figs">
             <Fig n={String(l.newHomes)} label="newly licensed homes" />
@@ -110,7 +116,7 @@ const MarketReportEdition = () => {
             <table className="mkt-table">
               <thead><tr><th scope="col">County</th><th scope="col" className="n">New</th><th scope="col" className="n">Ownership changes</th><th scope="col" className="n">Ended</th></tr></thead>
               <tbody>
-                {l.byCounty.map((c) => (
+                {l.byCounty.filter((c) => c.newHomes + c.ownershipChanges + c.closed > 0).sort((a, b) => b.newHomes - a.newHomes || a.county.localeCompare(b.county)).map((c) => (
                   <tr key={c.county}><td>{c.county}</td><td className="n">{c.newHomes}</td><td className="n">{c.ownershipChanges}</td><td className="n">{c.closed}</td></tr>
                 ))}
               </tbody>

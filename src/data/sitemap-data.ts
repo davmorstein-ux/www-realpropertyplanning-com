@@ -50,7 +50,11 @@ export const SITEMAP_PAGES: SitemapPage[] = [
   },
   {
     path: "/afh-club/market-report",
-    links: ["/afh-club/market-report/2026-10", "/afh-club/new-licenses", "/afh-club/homes", "/afh-club/listings", "/afh-club/sold", "/afh-club/washington-afh-data"],
+    links: ["/afh-club/market-report/2026-12", "/afh-club/market-report/2026-10", "/afh-club/new-licenses", "/afh-club/homes", "/afh-club/listings", "/afh-club/sold", "/afh-club/washington-afh-data"],
+  },
+  {
+    path: "/afh-club/market-report/2026-12",
+    links: ["/afh-club/market-report", "/afh-club/new-licenses", "/afh-club/sold", "/afh-club/listings", "/afh-club/homes"],
   },
   {
     path: "/afh-club/market-report/2026-10",
@@ -58,7 +62,7 @@ export const SITEMAP_PAGES: SitemapPage[] = [
   },
   {
     path: "/afh-club/new-licenses",
-    links: ["/afh-club/market-report/2026-10", "/afh-club/homes"],
+    links: ["/afh-club/market-report/2026-12", "/afh-club/homes"],
   },
   {
     path: "/afh-club/caregivers",
