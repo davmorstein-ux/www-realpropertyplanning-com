@@ -198,7 +198,7 @@ export const afhListings: AFHListing[] = [
     // licensed AFH like most others on this page. Confirm this fits before publishing.
     id: 14,
     marketStatus: "active",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     listingType: "realEstate",
     source: "nwmls",
     afhStatus: "opportunity",
@@ -223,7 +223,7 @@ export const afhListings: AFHListing[] = [
     // faintly visible above the front door in the photo. Worth a second look.
     id: 18,
     marketStatus: "active",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     listingType: "realEstate",
     source: "nwmls",
     afhStatus: "operating",
@@ -244,35 +244,9 @@ export const afhListings: AFHListing[] = [
     mlsNum: "2488822",
   },
   {
-    // NOTE: "Though the business is no longer active" per listing remarks —
-    // previously-licensed/WABO-ready, not a currently operating AFH like most
-    // others on this page. Confirm this fits before publishing.
-    id: 22,
-    marketStatus: "active",
-    lastVerified: "2026-12-01",
-    listingType: "realEstate",
-    source: "nwmls",
-    afhStatus: "former",
-    businessIncluded: "no",
-    address: "9100 189th Avenue Court E",
-    city: "Bonney Lake",
-    state: "WA",
-    beds: 5,
-    bathDisplay: "2.5",
-    bathDetail: "2 full · 1 half",
-    sqft: "3,232",
-    price: "$995,000",
-    photo: "/listing-photos/9100_189th_Ave_Ct_E_BonneyLake.webp",
-    broker: "Kevin J Williams",
-    brokerage: "Synergy Mergers & Acquisitions LLC",
-    listingContactPhone: "(425) 736-7768",
-    listingContactEmail: "kevin@synergy-am.com",
-    mlsNum: "2539328",
-  },
-  {
     id: 26,
     marketStatus: "active",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     listingType: "realEstate",
     source: "nwmls",
     afhStatus: "former",
@@ -284,7 +258,7 @@ export const afhListings: AFHListing[] = [
     bathDisplay: "1.75",
     bathDetail: "1 full · 1 three-quarter",
     sqft: "1,730",
-    price: "$700,000",
+    price: "$550,000",
     photo: "/listing-photos/243_E_61st_St_Tacoma.webp",
     broker: "Kevin Mugi",
     brokerage: "Lookup Realty",
@@ -295,7 +269,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 34,
     marketStatus: "sold",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-10-16",
     soldPrice: "$1,025,000",
     soldDate: "2026-10-16",
@@ -321,7 +295,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 35,
     marketStatus: "active",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     listingType: "realEstate",
     source: "nwmls",
     afhStatus: "opportunity",
@@ -370,7 +344,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 44,
     marketStatus: "active",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     listingType: "realEstate",
     source: "nwmls",
     afhStatus: "former",
@@ -670,7 +644,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 56,
     marketStatus: "sold",
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-07-20",
     listedDate: "2026-03-30",
     soldPrice: "$780,000",
@@ -922,7 +896,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 65,
     marketStatus: "sold",
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-08-11",
     listedDate: "2025-03-30",
     soldPrice: "$2,800,000",
@@ -950,7 +924,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 66,
     marketStatus: "sold",
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-08-28",
     listedDate: "2026-07-13",
     soldPrice: "$1,305,000",
@@ -978,7 +952,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 67,
     marketStatus: "sold",
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-08-03",
     listedDate: "2026-06-25",
     soldPrice: "$1,500,000",
@@ -1006,7 +980,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 68,
     marketStatus: "sold",
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-08-10",
     listedDate: "2026-04-16",
     soldPrice: "$1,750,000",
@@ -1034,7 +1008,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 69,
     marketStatus: "sold",
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-07-01",
     listedDate: "2026-06-02",
     soldPrice: "$850,000",
@@ -1062,7 +1036,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 70,
     marketStatus: "sold",
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-08-10",
     listedDate: "2026-07-01",
     soldPrice: "$949,000",
@@ -1146,7 +1120,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 73,
     marketStatus: "sold",
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-09-05",
     listedDate: "2025-12-05",
     soldPrice: "$1,550,000",
@@ -1202,7 +1176,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 75,
     marketStatus: "sold",
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-07-09",
     listedDate: "2026-04-22",
     soldPrice: "$820,000",
@@ -1286,7 +1260,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 78,
     marketStatus: "sold",
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-09-04",
     listedDate: "2026-06-25",
     soldPrice: "$722,000",
@@ -1372,7 +1346,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 82,
     marketStatus: "sold",
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-09-18",
     soldPrice: "$700,000",
     soldDate: "2026-09-18",
@@ -1400,7 +1374,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 83,
     marketStatus: "pending",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-08-28",
     listedDate: "2026-07-28",
     listingType: "realEstate",
@@ -1426,7 +1400,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 84,
     marketStatus: "sold",
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-09-27",
     soldPrice: "$800,000",
     soldDate: "2026-09-25",
@@ -1454,7 +1428,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 85,
     marketStatus: "pending",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-09-04",
     listedDate: "2026-08-24",
     listingType: "realEstate",
@@ -1480,7 +1454,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 86,
     marketStatus: "sold",
-    lastVerified: "2026-10-03",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-09-22",
     soldPrice: "$1,519,500",
     soldDate: "2026-09-14",
@@ -1508,7 +1482,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 87,
     marketStatus: "sold",
-    lastVerified: "2026-10-18",
+    lastVerified: "2026-12-21",
     soldPrice: "$1,973,000",
     soldDate: "2026-10-09",
     statusChanged: "2026-10-09",
@@ -1536,7 +1510,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 88,
     marketStatus: "sold",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-11-10",
     soldPrice: "$1,299,950",
     soldDate: "2026-11-10",
@@ -1563,7 +1537,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 89,
     marketStatus: "pending",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-11-03",
     listedDate: "2026-09-23",
     listingType: "realEstate",
@@ -1596,7 +1570,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 90,
     marketStatus: "active",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     listedDate: "2026-05-08",
     listingType: "realEstate",
     source: "nwmls",
@@ -1620,7 +1594,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 91,
     marketStatus: "active",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     listedDate: "2026-10-07",
     listingType: "realEstate",
     source: "nwmls",
@@ -1643,9 +1617,11 @@ export const afhListings: AFHListing[] = [
   },
   {
     id: 92,
-    marketStatus: "pending",
-    lastVerified: "2026-12-01",
-    statusChanged: "2026-11-17",
+    marketStatus: "sold",
+    lastVerified: "2026-12-21",
+    statusChanged: "2026-12-18",
+    soldPrice: "$885,000",
+    soldDate: "2026-12-18",
     listedDate: "2026-10-01",
     listingType: "realEstate",
     source: "nwmls",
@@ -1659,7 +1635,7 @@ export const afhListings: AFHListing[] = [
     bathDetail: "2.5 total",
     sqft: "1,880",
     price: "$949,950",
-    photo: "/listing-photos/4209_191st_St_SW_Lynnwood.webp",
+    photo: null,
     broker: "Mahlet Altaye",
     brokerage: "KW Greater Seattle",
     listingContactPhone: "(206) 371-4834",
@@ -1720,7 +1696,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 95,
     marketStatus: "active",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     listedDate: "2026-09-09",
     listingType: "realEstate",
     source: "nwmls",
@@ -1744,7 +1720,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 96,
     marketStatus: "active",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     listedDate: "2026-10-16",
     listingType: "realEstate",
     source: "nwmls",
@@ -1768,7 +1744,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 97,
     marketStatus: "sold",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     statusChanged: "2026-11-29",
     soldPrice: "$530,000",
     soldDate: "2026-11-13",
@@ -1797,7 +1773,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 98,
     marketStatus: "active",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     listedDate: "2026-10-08",
     listingType: "realEstate",
     source: "nwmls",
@@ -1821,7 +1797,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 101,
     marketStatus: "active",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     listedDate: "2026-10-02",
     listingType: "realEstate",
     source: "nwmls",
@@ -1845,7 +1821,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 102,
     marketStatus: "active",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     listedDate: "2026-09-16",
     listingType: "realEstate",
     source: "nwmls",
@@ -1869,7 +1845,7 @@ export const afhListings: AFHListing[] = [
   {
     id: 103,
     marketStatus: "active",
-    lastVerified: "2026-12-01",
+    lastVerified: "2026-12-21",
     listedDate: "2026-09-12",
     listingType: "realEstate",
     source: "nwmls",

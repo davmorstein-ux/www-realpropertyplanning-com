@@ -14,7 +14,7 @@
     },
     "contactName": "Stolen, Bryn J.",
     "phone": "(360) 310-0117",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "developmentalDisabilities"
@@ -24,8 +24,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756750",
@@ -42,7 +42,7 @@
     },
     "contactName": "Cornish, Monicah",
     "phone": "(206) 637-9643",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -50,13 +50,12 @@
       "developmentalDisabilities"
     ],
     "contracts": [
-      "hcsMeaningfulDay",
-      "ddaMeaningfulDay",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759179",
@@ -81,11 +80,12 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755075",
@@ -102,7 +102,7 @@
     },
     "contactName": "Cornish, Monicah",
     "phone": "(360) 249-3900",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -116,7 +116,59 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "752585",
+    "name": "Gulke Manor AFH LLC",
+    "displayName": "Gulke Manor AFH LLC",
+    "slug": "gulke-manor-afh-752585",
+    "address": {
+      "street": "218 Monte Brady Rd",
+      "city": "Montesano",
+      "citySlug": "montesano",
+      "state": "WA",
+      "zip": "98563",
+      "county": "Grays Harbor"
+    },
+    "contactName": "Gulke, Carleen J.",
+    "phone": "(360) 249-8060",
+    "regionUnit": "3G",
+    "licensedBeds": 4,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759503",
+    "name": "Montesano Premier Adult Family Home LLC",
+    "displayName": "Montesano Premier Adult Family Home LLC",
+    "slug": "montesano-premier-adult-family-home-759503",
+    "address": {
+      "street": "135 Bowe Dr",
+      "city": "Montesano",
+      "citySlug": "montesano",
+      "state": "WA",
+      "zip": "98563",
+      "county": "Grays Harbor"
+    },
+    "contactName": "Korir, Erick",
+    "phone": "(360) 964-4148",
+    "regionUnit": "3F",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756444",
@@ -133,7 +185,7 @@
     },
     "contactName": "Rager, Lisa L.",
     "phone": "(360) 249-8319",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -145,6 +197,6 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   }
 ]

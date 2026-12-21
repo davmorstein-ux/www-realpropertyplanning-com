@@ -26,7 +26,60 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "758218",
+    "name": "Caring at Cordell",
+    "displayName": "Caring at Cordell",
+    "slug": "caring-at-cordell-758218",
+    "address": {
+      "street": "2557 Cordell St",
+      "city": "Wenatchee",
+      "citySlug": "wenatchee",
+      "state": "WA",
+      "zip": "98801",
+      "county": "Chelan"
+    },
+    "contactName": "Wells, Jason",
+    "phone": "(509) 663-2916",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "753306",
+    "name": "Caring Cottage LLC",
+    "displayName": "Caring Cottage LLC",
+    "slug": "caring-cottage-753306",
+    "address": {
+      "street": "2023 Westhaven",
+      "city": "Wenatchee",
+      "citySlug": "wenatchee",
+      "state": "WA",
+      "zip": "98801",
+      "county": "Chelan"
+    },
+    "contactName": "Nemayian, Merryn B.",
+    "phone": "(509) 888-4950",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752727",
@@ -56,7 +109,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751981",
@@ -83,7 +136,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752600",
@@ -112,7 +165,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756255",
@@ -142,7 +195,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "321500",
@@ -169,7 +222,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757790",
@@ -199,7 +252,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755991",
@@ -231,7 +284,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754456",
@@ -262,7 +315,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "457200",
@@ -292,7 +345,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754907",
@@ -316,11 +369,12 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752431",
@@ -353,7 +407,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "750698",
@@ -381,6 +435,58 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "756960",
+    "name": "The Maple Lodge LLC",
+    "displayName": "The Maple Lodge LLC",
+    "slug": "the-maple-lodge-756960",
+    "address": {
+      "street": "1738 Maple St",
+      "city": "Wenatchee",
+      "citySlug": "wenatchee",
+      "state": "WA",
+      "zip": "98801",
+      "county": "Chelan"
+    },
+    "contactName": "Cook, Kellie A.",
+    "phone": "(509) 665-9494",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "752349",
+    "name": "TUSCANY COTTAGE",
+    "displayName": "Tuscany Cottage",
+    "slug": "tuscany-cottage-752349",
+    "address": {
+      "street": "2490 Golf Course Rd",
+      "city": "Malaga",
+      "citySlug": "malaga",
+      "state": "WA",
+      "zip": "98828",
+      "county": "Chelan"
+    },
+    "contactName": "Bigbull, Misty",
+    "phone": "(509) 888-2736",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   }
 ]

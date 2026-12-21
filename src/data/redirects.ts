@@ -359,6 +359,8 @@ export const REDIRECTS: SiteRedirect[] = [
   { from: "/afh-club/listings/tacoma-nwmls-2569461", to: "/afh-club/listings" },
   { from: "/afh-club/listings/des-moines-nwmls-2590294", to: "/afh-club/listings" },
   { from: "/afh-club/listings/edmonds-nwmls-2496559", to: "/afh-club/listings" },
+  /* AFH listings that expired or were cancelled (2026-12-21). Removed under NWMLS IDX rules. */
+  { from: "/afh-club/listings/bonney-lake-nwmls-2539328", to: "/afh-club/listings" },
 ];
 
 /** Where a path finally lands after redirects. Link to this, never to a retired

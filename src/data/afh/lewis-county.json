@@ -14,7 +14,7 @@
     },
     "contactName": "Jarju, Mariama",
     "phone": "(360) 807-4481",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -25,7 +25,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756061",
@@ -33,7 +33,7 @@
     "displayName": "1st Seniors Hope II Adult Family Home LLC",
     "slug": "1st-seniors-hope-ii-adult-family-home-756061",
     "address": {
-      "street": "52 Sw 12th St",
+      "street": "52 SW 12th St",
       "city": "Chehalis",
       "citySlug": "chehalis",
       "state": "WA",
@@ -42,7 +42,7 @@
     },
     "contactName": "Wesseh, Quianaca",
     "phone": "(360) 977-7859",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -58,7 +58,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759241",
@@ -75,7 +75,7 @@
     },
     "contactName": "Longnecker, Angela R.",
     "phone": "(360) 789-5773",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -86,7 +86,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756126",
@@ -103,7 +103,7 @@
     },
     "contactName": "Brown, Karen",
     "phone": "(360) 807-4195",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -118,7 +118,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758615",
@@ -135,7 +135,7 @@
     },
     "contactName": "Brown, Karen",
     "phone": "(360) 807-4582",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -148,7 +148,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758563",
@@ -156,7 +156,7 @@
     "displayName": "A Solace Place LLC",
     "slug": "a-solace-place-758563",
     "address": {
-      "street": "811 Nw Saint Helens Ave",
+      "street": "811 NW Saint Helens Ave",
       "city": "Chehalis",
       "citySlug": "chehalis",
       "state": "WA",
@@ -165,7 +165,7 @@
     },
     "contactName": "KANGNIDE, FOLAKE R.",
     "phone": "(360) 262-7708",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -177,7 +177,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757477",
@@ -194,7 +194,7 @@
     },
     "contactName": "Silameh Kassama, Fatou",
     "phone": "(360) 807-4421",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -207,7 +207,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756398",
@@ -224,7 +224,7 @@
     },
     "contactName": "Njoroge, Johnson",
     "phone": "(360) 807-4644",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -239,7 +239,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754579",
@@ -256,7 +256,7 @@
     },
     "contactName": "Njoroge, Johnson",
     "phone": "(360) 807-4237",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -271,7 +271,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755875",
@@ -286,22 +286,19 @@
       "zip": "98531",
       "county": "Lewis"
     },
-    "contactName": "Enyart, Larry",
+    "contactName": "Enyart, Larry E.",
     "phone": "(360) 736-2626",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
       "dementia",
       "developmentalDisabilities"
     ],
-    "contracts": [
-      "expandedCommunityServices",
-      "adultFamilyHome"
-    ],
-    "acceptsMedicaid": true,
+    "contracts": [],
+    "acceptsMedicaid": false,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756436",
@@ -318,7 +315,7 @@
     },
     "contactName": "Otura, George",
     "phone": "(360) 669-0806",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -334,7 +331,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758450",
@@ -351,7 +348,36 @@
     },
     "contactName": "Vasey, Kathryn",
     "phone": "(360) 200-3867",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759242",
+    "name": "Best Quality Care Home Chehalis LLC",
+    "displayName": "Best Quality Care Home Chehalis LLC",
+    "slug": "best-quality-care-home-chehalis-759242",
+    "address": {
+      "street": "354 Curtis Hill Rd",
+      "city": "Chehalis",
+      "citySlug": "chehalis",
+      "state": "WA",
+      "zip": "98532",
+      "county": "Lewis"
+    },
+    "contactName": "Thompson, Nicholas",
+    "phone": "(360) 688-9078",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -362,7 +388,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758677",
@@ -379,7 +405,7 @@
     },
     "contactName": "Kassama, Abdoulie",
     "phone": "(360) 807-4340",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -390,7 +416,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754087",
@@ -407,7 +433,7 @@
     },
     "contactName": "Corwin, Brenda",
     "phone": "(360) 262-9481",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -420,7 +446,37 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "751176",
+    "name": "Clark's Country Haven Adult Family Home",
+    "displayName": "Clark's Country Haven Adult Family Home",
+    "slug": "clarks-country-haven-adult-family-home-751176",
+    "address": {
+      "street": "1735 Winlock Vader Rd",
+      "city": "Winlock",
+      "citySlug": "winlock",
+      "state": "WA",
+      "zip": "98596",
+      "county": "Lewis"
+    },
+    "contactName": "Clark, Tina M.",
+    "phone": "(360) 295-0933",
+    "regionUnit": "3G",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758233",
@@ -437,7 +493,7 @@
     },
     "contactName": "Mfaume, Miriam H.",
     "phone": "(360) 807-4217",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -449,7 +505,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756401",
@@ -464,9 +520,9 @@
       "zip": "98531",
       "county": "Lewis"
     },
-    "contactName": "MATONYA, MAULID H.",
+    "contactName": "Matonya, Maulid H.",
     "phone": null,
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -481,7 +537,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753695",
@@ -498,7 +554,7 @@
     },
     "contactName": "Varick, Melissa M.",
     "phone": "(360) 669-0038",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -511,7 +567,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755194",
@@ -528,7 +584,7 @@
     },
     "contactName": "Mnyuku, Miriam",
     "phone": "(360) 736-2046",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -545,7 +601,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755925",
@@ -562,7 +618,7 @@
     },
     "contactName": "Mnyuku, Miriam",
     "phone": "(360) 669-0019",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -570,6 +626,7 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "wcfAfhSow",
       "specializedBehaviorSupport",
       "hcsMeaningfulDay",
       "expandedCommunityServices",
@@ -577,8 +634,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754065",
@@ -595,7 +652,7 @@
     },
     "contactName": "Kimani, Tabitha W.",
     "phone": "(253) 232-0685",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -611,7 +668,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754992",
@@ -628,7 +685,7 @@
     },
     "contactName": "Sudano, Mirranda",
     "phone": "(360) 388-5940",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -639,7 +696,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757459",
@@ -656,7 +713,7 @@
     },
     "contactName": "Osborne, Rose N.",
     "phone": "(360) 368-4009",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -672,7 +729,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759340",
+    "name": "GOLDEN SUNRISE AFH LLC",
+    "displayName": "Golden Sunrise AFH LLC",
+    "slug": "golden-sunrise-afh-759340",
+    "address": {
+      "street": "814 Eshom Rd",
+      "city": "Centralia",
+      "citySlug": "centralia",
+      "state": "WA",
+      "zip": "98531",
+      "county": "Lewis"
+    },
+    "contactName": "Gachuri, Margaret",
+    "phone": "(360) 807-4677",
+    "regionUnit": "3G",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758098",
@@ -680,7 +766,7 @@
     "displayName": "Gowanju Adult Family Home LLC",
     "slug": "gowanju-adult-family-home-758098",
     "address": {
-      "street": "85 Se 6th St",
+      "street": "85 SE 6th St",
       "city": "Chehalis",
       "citySlug": "chehalis",
       "state": "WA",
@@ -689,7 +775,7 @@
     },
     "contactName": "Njuguna, Gorret",
     "phone": "(360) 996-4254",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 5,
     "specialties": [
       "mentalHealth",
@@ -702,7 +788,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758581",
@@ -719,7 +805,7 @@
     },
     "contactName": "NYANDIA, PENINNAH",
     "phone": "(360) 557-3937",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -731,37 +817,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
-  },
-  {
-    "licenseNumber": "754621",
-    "name": "Lander House",
-    "displayName": "Lander House",
-    "slug": "lander-house-754621",
-    "address": {
-      "street": "607 Lander Dr",
-      "city": "Centralia",
-      "citySlug": "centralia",
-      "state": "WA",
-      "zip": "98531",
-      "county": "Lewis"
-    },
-    "contactName": "Varick, Melissa M.",
-    "phone": "(360) 736-8598",
-    "regionUnit": "3F",
-    "licensedBeds": 6,
-    "specialties": [
-      "mentalHealth",
-      "dementia"
-    ],
-    "contracts": [
-      "hcsMeaningfulDay",
-      "ddaMeaningfulDay",
-      "adultFamilyHome"
-    ],
-    "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754088",
@@ -778,7 +834,7 @@
     },
     "contactName": "Waruinge, Melvin N.",
     "phone": "(360) 669-0057",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -793,7 +849,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755784",
@@ -810,7 +866,7 @@
     },
     "contactName": "Kibwana, Sulmen",
     "phone": "(360) 736-1680",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -825,7 +881,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757969",
@@ -833,7 +889,7 @@
     "displayName": "Logan Manor AFH, LLC II",
     "slug": "logan-manor-afh-llc-ii-757969",
     "address": {
-      "street": "1750 Sw Armstrong Ct",
+      "street": "1750 SW Armstrong Ct",
       "city": "Chehalis",
       "citySlug": "chehalis",
       "state": "WA",
@@ -842,7 +898,7 @@
     },
     "contactName": "KIMUNGU, MARY N.",
     "phone": "(360) 557-8095",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -854,7 +910,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751270",
@@ -871,7 +927,7 @@
     },
     "contactName": "Shepherd, Janet L.",
     "phone": "(360) 815-1437",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -886,7 +942,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753630",
@@ -903,7 +959,7 @@
     },
     "contactName": "Shepherd, Janet L.",
     "phone": "(360) 982-4942",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -916,7 +972,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753866",
@@ -933,7 +989,7 @@
     },
     "contactName": "Garcia (Gabon), Shane",
     "phone": "(360) 496-0859",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -944,7 +1000,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756487",
@@ -961,7 +1017,7 @@
     },
     "contactName": "Garcia (Gabon), Shane",
     "phone": "(360) 496-0340",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -972,7 +1028,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757220",
@@ -989,7 +1045,7 @@
     },
     "contactName": "JULATON, HAZEL C.",
     "phone": "(360) 496-0333",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1000,7 +1056,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751188",
@@ -1017,7 +1073,7 @@
     },
     "contactName": "Unknown, Unknown",
     "phone": "(360) 520-0045",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "dementia"
@@ -1030,7 +1086,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757621",
@@ -1047,7 +1103,7 @@
     },
     "contactName": "MUCHEMI, MARY W.",
     "phone": "(360) 821-8003",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1061,7 +1117,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758900",
@@ -1078,7 +1134,7 @@
     },
     "contactName": "CHAGE, FETENECH L.",
     "phone": "(360) 262-9956",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1089,7 +1145,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758662",
@@ -1106,7 +1162,7 @@
     },
     "contactName": "MUCHEMI, MONICA",
     "phone": "(360) 771-4442",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1118,7 +1174,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756178",
@@ -1135,7 +1191,7 @@
     },
     "contactName": "Olsen (Njuguana), Rachael W.",
     "phone": "(360) 807-4380",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1150,7 +1206,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753308",
@@ -1167,7 +1223,7 @@
     },
     "contactName": "Potter, Amanda D.",
     "phone": "(360) 291-0551",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1175,14 +1231,12 @@
     ],
     "contracts": [
       "specializedBehaviorSupport",
-      "hcsMeaningfulDay",
       "expandedCommunityServices",
-      "ddaMeaningfulDay",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758622",
@@ -1199,7 +1253,7 @@
     },
     "contactName": "CHEPKORIR, EMILY",
     "phone": "(564) 999-7468",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 5,
     "specialties": [
       "mentalHealth",
@@ -1210,7 +1264,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755453",
@@ -1227,7 +1281,7 @@
     },
     "contactName": "MURAGE, ROBERT M.",
     "phone": "(360) 219-9973",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1242,7 +1296,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755483",
@@ -1259,7 +1313,7 @@
     },
     "contactName": "Elsner, Danae T.",
     "phone": "(360) 206-0861",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 8,
     "specialties": [
       "mentalHealth",
@@ -1272,7 +1326,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755957",
@@ -1289,7 +1343,7 @@
     },
     "contactName": "Elsner, Danae T.",
     "phone": "(360) 206-0861",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 8,
     "specialties": [
       "mentalHealth",
@@ -1302,7 +1356,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754409",
@@ -1310,7 +1364,7 @@
     "displayName": "Silver Acres LLC",
     "slug": "silver-acres-754409",
     "address": {
-      "street": "1266 Sw 22nd St",
+      "street": "1266 SW 22nd St",
       "city": "Chehalis",
       "citySlug": "chehalis",
       "state": "WA",
@@ -1319,7 +1373,7 @@
     },
     "contactName": "Elsner, Danae T.",
     "phone": "(360) 206-0861",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 8,
     "specialties": [
       "mentalHealth",
@@ -1331,8 +1385,37 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759505",
+    "name": "SOLID ROCK ADULT FAMILY HOME LLC",
+    "displayName": "Solid Rock Adult Family Home LLC",
+    "slug": "solid-rock-adult-family-home-759505",
+    "address": {
+      "street": "911 Rotary Ln",
+      "city": "Centralia",
+      "citySlug": "centralia",
+      "state": "WA",
+      "zip": "98531",
+      "county": "Lewis"
+    },
+    "contactName": "Henry, Lydiah W.",
+    "phone": "(360) 807-4719",
+    "regionUnit": "3G",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757816",
@@ -1349,7 +1432,7 @@
     },
     "contactName": "Halley, Everline",
     "phone": "(201) 800-5723",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1363,8 +1446,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759047",
@@ -1381,7 +1464,7 @@
     },
     "contactName": "Halley, Everline",
     "phone": "(360) 807-4282",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1395,7 +1478,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755985",
@@ -1412,7 +1495,7 @@
     },
     "contactName": "Halley, Everline",
     "phone": "(201) 800-5723",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1427,7 +1510,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756417",
@@ -1444,7 +1527,7 @@
     },
     "contactName": "Wanjema, Josephine",
     "phone": "(360) 262-0433",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1456,7 +1539,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758342",
@@ -1473,7 +1556,7 @@
     },
     "contactName": "Gakuru, Lucy N.",
     "phone": "(253) 457-2326",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1484,7 +1567,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759002",
@@ -1501,7 +1584,7 @@
     },
     "contactName": "Hinga, Winnie",
     "phone": "(360) 807-4032",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 5,
     "specialties": [
       "mentalHealth",
@@ -1513,6 +1596,6 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   }
 ]

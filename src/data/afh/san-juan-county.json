@@ -24,8 +24,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752235",
@@ -40,8 +40,8 @@
       "zip": "98245",
       "county": "San Juan"
     },
-    "contactName": "Tyree, Timothy",
-    "phone": "(360) 376-2463",
+    "contactName": "Tyree, Daphne A.",
+    "phone": "(360) 317-4575",
     "regionUnit": "2B",
     "licensedBeds": 3,
     "specialties": [
@@ -54,6 +54,6 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   }
 ]

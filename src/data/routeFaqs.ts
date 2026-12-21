@@ -18,7 +18,7 @@ export interface RouteFaq {
 
 export const ROUTE_FAQS: Record<string, RouteFaq[]> = {
   "/afh-club": [
-    { question: "How many adult family homes are there in Washington?", answer: "About 6,000: DSHS's locator listed 6,069 licensed homes in September 2026, concentrated in King, Snohomish, Pierce, Spokane, Clark, and Thurston counties. AFH Club's directory lists every one by city, in all 39 counties. About four in five are licensed for six residents, and most hold a DSHS Medicaid contract." },
+    { question: "How many adult family homes are there in Washington?", answer: "About 6,300: DSHS's locator listed 6,344 licensed homes in December 2026, concentrated in King, Snohomish, Pierce, Spokane, Clark, and Thurston counties. AFH Club's directory lists every one by city, in all 39 counties. About four in five are licensed for six residents, and most hold a DSHS Medicaid contract." },
     { question: "Can I buy an adult family home that is already operating?", answer: "Yes. The real estate transfers like any home sale, but the DSHS license does not \u2014 the buyer must qualify for a new license through the Change of Ownership (CHOW) process before operating. Specialty contracts also do not transfer." },
     { question: "Does AFH Club operate adult family homes?", answer: "No. Real Property Planning is an independent educational resource. It does not own, operate, or manage any adult family home. Brokerage and appraisal services are provided by " + HUB_FOUNDER_NAME + " through his own licensed practice, not by the site." },
   ],

@@ -1,65 +1,5 @@
 [
   {
-    "licenseNumber": "756493",
-    "name": "00001 Suzanne's South Hill Adult Family Home LLC",
-    "displayName": "Suzanne's South Hill Adult Family Home LLC",
-    "slug": "00001-suzannes-south-hill-adult-family-home-756493",
-    "address": {
-      "street": "3707 E 27th Ave",
-      "city": "Spokane",
-      "citySlug": "spokane",
-      "state": "WA",
-      "zip": "99223",
-      "county": "Spokane"
-    },
-    "contactName": "Hurst, Suzanne",
-    "phone": "(509) 270-9547",
-    "regionUnit": "1E",
-    "licensedBeds": 3,
-    "specialties": [
-      "mentalHealth",
-      "dementia",
-      "developmentalDisabilities"
-    ],
-    "contracts": [
-      "adultFamilyHome"
-    ],
-    "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
-  },
-  {
-    "licenseNumber": "755850",
-    "name": "# 001 Aspen Adult Family Home, LLC",
-    "displayName": "Aspen Adult Family Home, LLC",
-    "slug": "001-aspen-adult-family-home-755850",
-    "address": {
-      "street": "819 S Aspen St",
-      "city": "Airway Heights",
-      "citySlug": "airway-heights",
-      "state": "WA",
-      "zip": "99001",
-      "county": "Spokane"
-    },
-    "contactName": "Duval, Esther",
-    "phone": "(509) 290-5856",
-    "regionUnit": "1E",
-    "licensedBeds": 6,
-    "specialties": [
-      "mentalHealth",
-      "dementia",
-      "developmentalDisabilities"
-    ],
-    "contracts": [
-      "specializedBehaviorSupport",
-      "expandedCommunityServices",
-      "adultFamilyHome"
-    ],
-    "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
-  },
-  {
     "licenseNumber": "757886",
     "name": "#1 A Golden Heart Adult Family Home 2, LLC",
     "displayName": "1 A Golden Heart Adult Family Home 2, LLC",
@@ -88,7 +28,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754691",
@@ -118,7 +58,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757948",
@@ -148,7 +88,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757050",
@@ -177,7 +117,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755387",
@@ -208,7 +148,38 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759338",
+    "name": "1 ELSIE HAVEN ADULT FAMILY HOME LLC",
+    "displayName": "1 Elsie Haven Adult Family Home LLC",
+    "slug": "1-elsie-haven-adult-family-home-759338",
+    "address": {
+      "street": "6013 N Vista Ridge Ln",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99217",
+      "county": "Spokane"
+    },
+    "contactName": "GICHIA, MARGARET",
+    "phone": "(509) 960-8954",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "waCaresFundRespite",
+      "wcfAfhSow",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755466",
@@ -239,7 +210,33 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759510",
+    "name": "# 1 EMPOWERING ADULT FAMILY HOME 2 LLC",
+    "displayName": "1 Empowering Adult Family Home 2 LLC",
+    "slug": "1-empowering-adult-family-home-2-759510",
+    "address": {
+      "street": "2821 W Rosewood Ave",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99208",
+      "county": "Spokane"
+    },
+    "contactName": "Njunge, Leonard",
+    "phone": "(509) 720-1558",
+    "regionUnit": "1E",
+    "licensedBeds": 5,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754203",
@@ -270,7 +267,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756989",
@@ -301,7 +298,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758479",
@@ -326,11 +323,13 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756885",
@@ -361,7 +360,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756591",
@@ -392,7 +391,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758540",
@@ -417,11 +416,13 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759229",
@@ -450,7 +451,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757804",
@@ -480,8 +481,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756638",
@@ -512,7 +513,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758311",
@@ -543,7 +544,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758826",
@@ -574,7 +575,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759415",
+    "name": "A & M HAVEN ADULT FAMILY HOME LLC",
+    "displayName": "A & M Haven Adult Family Home LLC",
+    "slug": "a-and-m-haven-adult-family-home-759415",
+    "address": {
+      "street": "420 S Virginia Ln",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99216",
+      "county": "Spokane"
+    },
+    "contactName": "MORIASI, ISAIAH M.",
+    "phone": "(509) 816-3374",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757121",
@@ -606,7 +636,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754232",
@@ -639,7 +669,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754422",
@@ -674,7 +704,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756878",
@@ -707,40 +737,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
-  },
-  {
-    "licenseNumber": "755344",
-    "name": "A Blissful Haven AFH LLC",
-    "displayName": "A Blissful Haven AFH LLC",
-    "slug": "a-blissful-haven-afh-755344",
-    "address": {
-      "street": "5709 S Pittsburg St",
-      "city": "Spokane",
-      "citySlug": "spokane",
-      "state": "WA",
-      "zip": "99223",
-      "county": "Spokane"
-    },
-    "contactName": "Adewale, Olamide",
-    "phone": "(509) 445-4321",
-    "regionUnit": "1E",
-    "licensedBeds": 6,
-    "specialties": [
-      "mentalHealth",
-      "dementia",
-      "developmentalDisabilities"
-    ],
-    "contracts": [
-      "specializedBehaviorSupport",
-      "hcsMeaningfulDay",
-      "expandedCommunityServices",
-      "ddaMeaningfulDay",
-      "adultFamilyHome"
-    ],
-    "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758352",
@@ -776,7 +773,40 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "755344",
+    "name": "A Blissful Haven AFH LLC",
+    "displayName": "A Blissful Haven AFH LLC",
+    "slug": "a-blissful-haven-afh-755344",
+    "address": {
+      "street": "5709 S Pittsburg St",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99223",
+      "county": "Spokane"
+    },
+    "contactName": "Adewale, Olamide",
+    "phone": "(509) 445-4321",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "specializedBehaviorSupport",
+      "hcsMeaningfulDay",
+      "expandedCommunityServices",
+      "ddaMeaningfulDay",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757709",
@@ -807,7 +837,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755585",
@@ -839,7 +869,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756941",
@@ -871,7 +901,38 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759486",
+    "name": "A Fabulous Place AFH 2",
+    "displayName": "A Fabulous Place AFH 2",
+    "slug": "a-fabulous-place-afh-2-759486",
+    "address": {
+      "street": "4511 S Hogan St",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99223",
+      "county": "Spokane"
+    },
+    "contactName": "Kariuki, Ernest",
+    "phone": "(509) 919-4200",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753384",
@@ -902,7 +963,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756772",
@@ -932,7 +993,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756480",
@@ -965,7 +1026,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757906",
@@ -995,8 +1056,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754908",
@@ -1026,7 +1087,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757313",
@@ -1055,8 +1116,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755275",
@@ -1089,7 +1150,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758752",
@@ -1120,7 +1181,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753940",
@@ -1151,7 +1212,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755002",
@@ -1183,7 +1244,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758821",
@@ -1214,7 +1275,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755650",
@@ -1247,7 +1308,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758756",
@@ -1275,7 +1336,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753450",
@@ -1305,7 +1366,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756318",
@@ -1336,7 +1397,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757009",
@@ -1367,7 +1428,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758609",
@@ -1395,13 +1456,42 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
-    "licenseNumber": "752480",
-    "name": "AAA Crystal Rose Adult Family Home, Inc",
-    "displayName": "AAA Crystal Rose Adult Family Home, Inc",
-    "slug": "aaa-crystal-rose-adult-family-home-752480",
+    "licenseNumber": "759418",
+    "name": "A Spring of Hope AFH LLC",
+    "displayName": "A Spring of Hope AFH LLC",
+    "slug": "a-spring-of-hope-afh-759418",
+    "address": {
+      "street": "12809 W 3rd Ave",
+      "city": "Airway Heights",
+      "citySlug": "airway-heights",
+      "state": "WA",
+      "zip": "99001",
+      "county": "Spokane"
+    },
+    "contactName": "KIUNA, RACHEL",
+    "phone": "(509) 242-3865",
+    "regionUnit": "1E",
+    "licensedBeds": 5,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759508",
+    "name": "AAAA CRYSTAL ROSE COMFORT ADULT FAMILY HOME LLC",
+    "displayName": "AAAA Crystal Rose Comfort Adult Family Home LLC",
+    "slug": "aaaa-crystal-rose-comfort-adult-family-home-759508",
     "address": {
       "street": "4414 S Helena",
       "city": "Spokane",
@@ -1410,24 +1500,21 @@
       "zip": "99223",
       "county": "Spokane"
     },
-    "contactName": "Andrews, Steven C.",
-    "phone": "(509) 448-7200",
+    "contactName": "Laguerre, Roldine",
+    "phone": "(321) 986-7803",
     "regionUnit": "1E",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
-      "dementia"
+      "dementia",
+      "developmentalDisabilities"
     ],
     "contracts": [
-      "specializedBehaviorSupport",
-      "hcsMeaningfulDay",
-      "expandedCommunityServices",
-      "ddaMeaningfulDay",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757316",
@@ -1457,8 +1544,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758442",
@@ -1488,8 +1575,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757202",
@@ -1519,8 +1606,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757827",
@@ -1551,7 +1638,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753613",
@@ -1583,7 +1670,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754057",
@@ -1607,13 +1694,13 @@
       "dementia"
     ],
     "contracts": [
-      "hcsMeaningfulDay",
-      "ddaMeaningfulDay",
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755424",
@@ -1644,7 +1731,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759180",
@@ -1665,14 +1752,15 @@
     "licensedBeds": 5,
     "specialties": [
       "mentalHealth",
-      "dementia"
+      "dementia",
+      "developmentalDisabilities"
     ],
     "contracts": [
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758816",
@@ -1700,8 +1788,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758354",
@@ -1729,8 +1817,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755730",
@@ -1763,7 +1851,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758302",
@@ -1792,8 +1880,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758734",
@@ -1817,11 +1905,13 @@
       "dementia"
     ],
     "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755101",
@@ -1851,7 +1941,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752065",
@@ -1882,7 +1972,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755725",
@@ -1915,7 +2005,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753094",
@@ -1946,7 +2036,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758757",
@@ -1977,7 +2067,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759383",
+    "name": "Affluent Living 1 AFH LLC",
+    "displayName": "Affluent Living 1 AFH LLC",
+    "slug": "affluent-living-1-afh-759383",
+    "address": {
+      "street": "6210 S Freya St",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99223",
+      "county": "Spokane"
+    },
+    "contactName": "EICHORN, MICHAEL",
+    "phone": "(509) 505-4311",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756707",
@@ -2008,7 +2127,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756092",
@@ -2040,7 +2159,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758155",
@@ -2070,8 +2189,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755231",
@@ -2104,7 +2223,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757366",
@@ -2135,7 +2254,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757738",
@@ -2166,7 +2285,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755301",
@@ -2199,7 +2318,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756075",
@@ -2232,7 +2351,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758624",
@@ -2263,7 +2382,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756737",
@@ -2293,7 +2412,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755726",
@@ -2325,7 +2444,38 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759297",
+    "name": "AJ TOTAL CARE AFH LLC",
+    "displayName": "Aj Total Care AFH LLC",
+    "slug": "aj-total-care-afh-759297",
+    "address": {
+      "street": "12802 E Guthrie Dr",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99216",
+      "county": "Spokane"
+    },
+    "contactName": "Ajenifuja, Shakirudeen",
+    "phone": "(509) 828-3544",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755798",
@@ -2356,7 +2506,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754384",
@@ -2387,7 +2537,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757917",
@@ -2413,11 +2563,13 @@
     ],
     "contracts": [
       "wcfAfhSow",
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758179",
@@ -2447,7 +2599,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756490",
@@ -2477,7 +2629,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757268",
@@ -2508,7 +2660,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754661",
@@ -2538,7 +2690,34 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "756123",
+    "name": "All Home Care AFH LLC",
+    "displayName": "All Home Care AFH LLC",
+    "slug": "all-home-care-afh-756123",
+    "address": {
+      "street": "11323 E 12th Ave",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99206",
+      "county": "Spokane"
+    },
+    "contactName": "Kuneva, Tatyana I.",
+    "phone": "(509) 329-6217",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758959",
@@ -2569,13 +2748,13 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
-    "licenseNumber": "755476",
-    "name": "Allen Adult Care Home",
-    "displayName": "Allen Adult Care Home",
-    "slug": "allen-adult-care-home-755476",
+    "licenseNumber": "759479",
+    "name": "Allen Adult Family Home LLC",
+    "displayName": "Allen Adult Family Home LLC",
+    "slug": "allen-adult-family-home-759479",
     "address": {
       "street": "3511 N Elton Rd",
       "city": "Spokane Valley",
@@ -2584,22 +2763,21 @@
       "zip": "99212",
       "county": "Spokane"
     },
-    "contactName": "ALLEN, MICHAEL T.",
+    "contactName": "Maina, Martin",
     "phone": "(509) 927-6880",
     "regionUnit": "1E",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
-      "dementia"
+      "dementia",
+      "developmentalDisabilities"
     ],
     "contracts": [
-      "specializedBehaviorSupport",
-      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758928",
@@ -2627,7 +2805,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757395",
@@ -2658,8 +2836,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755008",
@@ -2692,7 +2870,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758951",
@@ -2721,7 +2899,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754035",
@@ -2752,7 +2930,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755582",
@@ -2782,7 +2960,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755693",
@@ -2815,7 +2993,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757802",
@@ -2846,7 +3024,37 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "755084",
+    "name": "Amani Place AFH",
+    "displayName": "Amani Place AFH",
+    "slug": "amani-place-afh-755084",
+    "address": {
+      "street": "311 S Mcdonald Rd",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99216",
+      "county": "Spokane"
+    },
+    "contactName": "Amusavi, Kelsey M.",
+    "phone": "(509) 515-3336",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756166",
@@ -2877,7 +3085,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754121",
@@ -2908,37 +3116,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
-  },
-  {
-    "licenseNumber": "755084",
-    "name": "Amani Place AFH",
-    "displayName": "Amani Place AFH",
-    "slug": "amani-place-afh-755084",
-    "address": {
-      "street": "311 S Mcdonald Rd",
-      "city": "Spokane Valley",
-      "citySlug": "spokane-valley",
-      "state": "WA",
-      "zip": "99216",
-      "county": "Spokane"
-    },
-    "contactName": "Amusavi, Kelsey M.",
-    "phone": "(509) 515-3336",
-    "regionUnit": "1E",
-    "licensedBeds": 6,
-    "specialties": [
-      "mentalHealth",
-      "dementia"
-    ],
-    "contracts": [
-      "specializedBehaviorSupport",
-      "expandedCommunityServices",
-      "adultFamilyHome"
-    ],
-    "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753275",
@@ -2968,7 +3146,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755422",
@@ -2999,7 +3177,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758234",
@@ -3029,8 +3207,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755195",
@@ -3064,7 +3242,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757393",
@@ -3095,8 +3273,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757001",
@@ -3127,7 +3305,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754766",
@@ -3160,7 +3338,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757915",
@@ -3190,7 +3368,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758081",
@@ -3221,7 +3399,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754611",
@@ -3252,7 +3430,38 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759378",
+    "name": "AMPLE CARE AFH LLC",
+    "displayName": "Ample Care AFH LLC",
+    "slug": "ample-care-afh-759378",
+    "address": {
+      "street": "7414 N Rye St",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99208",
+      "county": "Spokane"
+    },
+    "contactName": "Kimani, Peter",
+    "phone": "(509) 321-7171",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757212",
@@ -3283,7 +3492,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759182",
@@ -3311,7 +3520,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755761",
@@ -3343,7 +3552,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756448",
@@ -3376,7 +3585,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754576",
@@ -3407,7 +3616,38 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759375",
+    "name": "ANGEL GABRIEL 2 AFH LLC",
+    "displayName": "Angel Gabriel 2 AFH LLC",
+    "slug": "angel-gabriel-2-afh-759375",
+    "address": {
+      "street": "4414 S Altamont St",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99223",
+      "county": "Spokane"
+    },
+    "contactName": "BIWOTT, ELVIS K.",
+    "phone": "(425) 314-0207",
+    "regionUnit": "1E",
+    "licensedBeds": 5,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758722",
@@ -3437,7 +3677,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757953",
@@ -3467,8 +3707,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756604",
@@ -3496,7 +3736,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759079",
@@ -3524,7 +3764,34 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "604400",
+    "name": "ANGELS HOUSE ADULT FAMILY HOME",
+    "displayName": "Angels House Adult Family Home",
+    "slug": "angels-house-adult-family-home-604400",
+    "address": {
+      "street": "12721 E 12th Ave",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99216",
+      "county": "Spokane"
+    },
+    "contactName": "Harris, Angel L.",
+    "phone": "(509) 891-2492",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754022",
@@ -3557,7 +3824,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756118",
@@ -3588,7 +3855,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755293",
@@ -3621,7 +3888,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755055",
@@ -3652,7 +3919,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758324",
@@ -3677,11 +3944,13 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759173",
@@ -3710,7 +3979,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757383",
@@ -3741,7 +4010,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758314",
@@ -3756,7 +4025,7 @@
       "zip": "99027",
       "county": "Spokane"
     },
-    "contactName": "UNGUREANU, CHRISTINEL",
+    "contactName": "Ungureanu, Christinel",
     "phone": "(509) 514-3959",
     "regionUnit": "1E",
     "licensedBeds": 6,
@@ -3771,8 +4040,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758477",
@@ -3803,7 +4072,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756861",
@@ -3835,13 +4104,13 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
-    "licenseNumber": "588100",
-    "name": "Arbor Rose Adult Family Home, Inc.",
-    "displayName": "Arbor Rose Adult Family Home, Inc.",
-    "slug": "arbor-rose-adult-family-home-588100",
+    "licenseNumber": "759533",
+    "name": "ARBOR ROSE COMFORT ADULT FAMILY HOME LLC",
+    "displayName": "Arbor Rose Comfort Adult Family Home LLC",
+    "slug": "arbor-rose-comfort-adult-family-home-759533",
     "address": {
       "street": "2214 E 36th Ave",
       "city": "Spokane",
@@ -3850,22 +4119,19 @@
       "zip": "99203",
       "county": "Spokane"
     },
-    "contactName": "Andrews, Steven C.",
-    "phone": "(509) 448-7200",
+    "contactName": "Osias, Edine",
+    "phone": "(954) 856-6665",
     "regionUnit": "1E",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
-      "dementia"
+      "dementia",
+      "developmentalDisabilities"
     ],
-    "contracts": [
-      "specializedBehaviorSupport",
-      "expandedCommunityServices",
-      "adultFamilyHome"
-    ],
-    "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754532",
@@ -3895,7 +4161,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757671",
@@ -3925,8 +4191,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758802",
@@ -3956,8 +4222,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755611",
@@ -3990,7 +4256,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757278",
@@ -4015,6 +4281,8 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "waCaresFundRespite",
+      "wcfAfhSow",
       "specializedBehaviorSupport",
       "hcsMeaningfulDay",
       "expandedCommunityServices",
@@ -4022,8 +4290,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756149",
@@ -4053,7 +4321,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754692",
@@ -4086,7 +4354,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756283",
@@ -4118,7 +4386,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758443",
@@ -4146,7 +4414,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756091",
@@ -4179,7 +4447,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "173701",
@@ -4209,7 +4477,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "469600",
@@ -4238,7 +4506,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757309",
@@ -4265,8 +4533,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756549",
@@ -4297,7 +4565,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756586",
@@ -4328,7 +4596,67 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "755850",
+    "name": "# 001 Aspen Adult Family Home, LLC",
+    "displayName": "Aspen Adult Family Home, LLC",
+    "slug": "001-aspen-adult-family-home-755850",
+    "address": {
+      "street": "819 S Aspen St",
+      "city": "Airway Heights",
+      "citySlug": "airway-heights",
+      "state": "WA",
+      "zip": "99001",
+      "county": "Spokane"
+    },
+    "contactName": "Duval, Esther",
+    "phone": "(509) 290-5856",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759424",
+    "name": "Aster Garden LLC",
+    "displayName": "Aster Garden LLC",
+    "slug": "aster-garden-759424",
+    "address": {
+      "street": "2320 W Rockwell Ave",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99205",
+      "county": "Spokane"
+    },
+    "contactName": "Mari, Silvia",
+    "phone": "(509) 279-2058",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759045",
@@ -4357,7 +4685,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757566",
@@ -4388,7 +4716,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757003",
@@ -4418,7 +4746,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756289",
@@ -4449,7 +4777,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753904",
@@ -4480,7 +4808,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756054",
@@ -4510,7 +4838,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755920",
@@ -4542,7 +4870,32 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "756845",
+    "name": "At Home Now AFH LLC",
+    "displayName": "At Home Now AFH LLC",
+    "slug": "at-home-now-afh-756845",
+    "address": {
+      "street": "14224 E 30th Ct",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99037",
+      "county": "Spokane"
+    },
+    "contactName": "Stroh, Ryan",
+    "phone": "(509) 919-3139",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757028",
@@ -4572,7 +4925,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759023",
@@ -4603,7 +4956,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756826",
@@ -4636,7 +4989,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757379",
@@ -4666,8 +5019,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757326",
@@ -4697,8 +5050,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754972",
@@ -4729,7 +5082,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "139801",
@@ -4757,7 +5110,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758050",
@@ -4788,7 +5141,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757267",
@@ -4819,7 +5172,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759112",
@@ -4848,7 +5201,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756528",
@@ -4880,7 +5233,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757435",
@@ -4913,7 +5266,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758822",
@@ -4942,7 +5295,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759205",
@@ -4971,7 +5324,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757168",
@@ -5002,7 +5355,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755244",
@@ -5034,7 +5387,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757620",
@@ -5063,8 +5416,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756269",
@@ -5080,7 +5433,7 @@
       "county": "Spokane"
     },
     "contactName": "Kayioni, Denise L.",
-    "phone": "(509) 993-8764",
+    "phone": "(509) 863-9112",
     "regionUnit": "1E",
     "licensedBeds": 5,
     "specialties": [
@@ -5095,7 +5448,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754702",
@@ -5125,7 +5478,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758274",
@@ -5156,7 +5509,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757742",
@@ -5187,7 +5540,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755203",
@@ -5218,7 +5571,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757633",
@@ -5247,8 +5600,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757470",
@@ -5277,8 +5630,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758930",
@@ -5309,7 +5662,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756033",
@@ -5341,7 +5694,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755987",
@@ -5356,7 +5709,7 @@
       "zip": "99206",
       "county": "Spokane"
     },
-    "contactName": "Muhia, Jane N.",
+    "contactName": "Muhia, Jane",
     "phone": "(509) 598-5375",
     "regionUnit": "1E",
     "licensedBeds": 6,
@@ -5373,7 +5726,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755904",
@@ -5406,7 +5759,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757213",
@@ -5437,7 +5790,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757119",
@@ -5468,7 +5821,33 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759494",
+    "name": "Blessed Evermore Adult Family Home LLC",
+    "displayName": "Blessed Evermore Adult Family Home LLC",
+    "slug": "blessed-evermore-adult-family-home-759494",
+    "address": {
+      "street": "1905 S Calvin Rd",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99037",
+      "county": "Spokane"
+    },
+    "contactName": "Miayoukou Matondo, Eugide R.",
+    "phone": "(509) 808-2920",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "750895",
@@ -5501,7 +5880,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758944",
@@ -5531,7 +5910,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755943",
@@ -5563,7 +5942,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759274",
@@ -5594,7 +5973,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757192",
@@ -5622,8 +6001,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758180",
@@ -5654,7 +6033,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759313",
+    "name": "Blessing Angel Care Adult Family Home",
+    "displayName": "Blessing Angel Care Adult Family Home",
+    "slug": "blessing-angel-care-adult-family-home-759313",
+    "address": {
+      "street": "4119 W Crown Ave",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99205",
+      "county": "Spokane"
+    },
+    "contactName": "Masibo, Eric",
+    "phone": "(509) 608-0193",
+    "regionUnit": "1E",
+    "licensedBeds": 5,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755808",
@@ -5685,7 +6093,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756415",
@@ -5716,7 +6124,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759459",
+    "name": "Bodine AFH LLC",
+    "displayName": "Bodine AFH LLC",
+    "slug": "bodine-afh-759459",
+    "address": {
+      "street": "2707 N Lee St",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99207",
+      "county": "Spokane"
+    },
+    "contactName": "Bodine, Rosemarie",
+    "phone": "(509) 581-0700",
+    "regionUnit": "1E",
+    "licensedBeds": 3,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758931",
@@ -5745,7 +6182,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757541",
@@ -5776,7 +6213,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758938",
@@ -5804,7 +6241,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755123",
@@ -5834,7 +6271,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753741",
@@ -5865,7 +6302,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756619",
@@ -5896,7 +6333,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756689",
@@ -5927,7 +6364,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757473",
@@ -5957,8 +6394,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756409",
@@ -5988,7 +6425,34 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759519",
+    "name": "BrightNest Adult Family Home",
+    "displayName": "BrightNest Adult Family Home",
+    "slug": "brightnest-adult-family-home-759519",
+    "address": {
+      "street": "12660 N Mayfair Rd",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99218",
+      "county": "Spokane"
+    },
+    "contactName": "TWENEBOAH, AUGUSTINE",
+    "phone": "(509) 795-9740",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758755",
@@ -6016,7 +6480,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756328",
@@ -6049,7 +6513,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759397",
+    "name": "Brother's Adult Family Home LLC",
+    "displayName": "Brother's Adult Family Home LLC",
+    "slug": "brothers-adult-family-home-759397",
+    "address": {
+      "street": "5727 N Forest Blvd",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99205",
+      "county": "Spokane"
+    },
+    "contactName": "Mtombwe, Brother E.",
+    "phone": "(509) 934-0035",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755806",
@@ -6080,7 +6573,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753322",
@@ -6111,7 +6604,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757600",
@@ -6142,7 +6635,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "349000",
@@ -6170,7 +6663,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754962",
@@ -6202,7 +6695,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755980",
@@ -6233,7 +6726,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755000",
@@ -6264,7 +6757,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754857",
@@ -6295,7 +6788,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758353",
@@ -6326,7 +6819,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755614",
@@ -6359,25 +6852,25 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
-    "licenseNumber": "756967",
-    "name": "CARINGROVE ADULT FAMILY HOME",
-    "displayName": "Caringrove Adult Family Home",
-    "slug": "caringrove-adult-family-home-756967",
+    "licenseNumber": "759411",
+    "name": "Caringrove LLC",
+    "displayName": "Caringrove LLC",
+    "slug": "caringrove-759411",
     "address": {
-      "street": "5934 N Buffalo St",
-      "city": "Spokane",
-      "citySlug": "spokane",
+      "street": "15418 E 24th Ave",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
       "state": "WA",
-      "zip": "99205",
+      "zip": "99037",
       "county": "Spokane"
     },
     "contactName": "SAMBU, LINET C.",
     "phone": "(509) 866-6783",
     "regionUnit": "1E",
-    "licensedBeds": 5,
+    "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
       "dementia",
@@ -6390,7 +6883,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758444",
@@ -6418,7 +6911,34 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759520",
+    "name": "Cedar Care Afh LLC",
+    "displayName": "Cedar Care Afh LLC",
+    "slug": "cedar-care-afh-759520",
+    "address": {
+      "street": "10106 E Nora Ave",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99206",
+      "county": "Spokane"
+    },
+    "contactName": "Kamau, Caroline",
+    "phone": "(509) 862-4939",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757312",
@@ -6449,7 +6969,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756450",
@@ -6481,7 +7001,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757425",
@@ -6514,7 +7034,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758977",
@@ -6543,7 +7063,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757708",
@@ -6573,8 +7093,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758830",
@@ -6604,7 +7124,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756036",
@@ -6635,7 +7155,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756912",
@@ -6666,7 +7186,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758829",
@@ -6695,7 +7215,33 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "673100",
+    "name": "CLASSY RETREAT ADULT FAMILY HOMES INC",
+    "displayName": "Classy Retreat Adult Family Homes Inc",
+    "slug": "classy-retreat-adult-family-homes-673100",
+    "address": {
+      "street": "4505 S Helena St",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99223",
+      "county": "Spokane"
+    },
+    "contactName": "Bunker, Tanya K.",
+    "phone": "(509) 448-0623",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756865",
@@ -6719,13 +7265,15 @@
       "dementia"
     ],
     "contracts": [
+      "waCaresFundRespite",
+      "wcfAfhSow",
       "hcsMeaningfulDay",
       "ddaMeaningfulDay",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753867",
@@ -6753,7 +7301,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "255201",
@@ -6771,7 +7319,7 @@
     "contactName": "Romsakorn, Gampanat",
     "phone": "(509) 534-6616",
     "regionUnit": "1E",
-    "licensedBeds": 6,
+    "licensedBeds": 2,
     "specialties": [
       "mentalHealth",
       "dementia",
@@ -6783,7 +7331,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758249",
@@ -6813,8 +7361,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754539",
@@ -6844,7 +7392,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753978",
@@ -6876,7 +7424,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753791",
@@ -6909,7 +7457,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758544",
@@ -6939,8 +7487,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755913",
@@ -6971,7 +7519,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759381",
+    "name": "Cool Springs AFH 2",
+    "displayName": "Cool Springs AFH 2",
+    "slug": "cool-springs-afh-2-759381",
+    "address": {
+      "street": "14420 E Broadway Ave",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99216",
+      "county": "Spokane"
+    },
+    "contactName": "Njunge, Teresa N.",
+    "phone": "(509) 340-3939",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758926",
@@ -6999,7 +7576,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "630100",
@@ -7030,7 +7607,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752324",
@@ -7063,7 +7640,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754549",
@@ -7093,7 +7670,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758832",
@@ -7108,7 +7685,7 @@
       "zip": "99203",
       "county": "Spokane"
     },
-    "contactName": "AGADA, NNENNA",
+    "contactName": "Ghebreab, Daniel",
     "phone": "(509) 960-7744",
     "regionUnit": "1E",
     "licensedBeds": 6,
@@ -7122,7 +7699,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757493",
@@ -7137,7 +7714,7 @@
       "zip": "99218",
       "county": "Spokane"
     },
-    "contactName": "Hinckley, Catherine",
+    "contactName": "Hinckley, Catherine A.",
     "phone": "(509) 443-5150",
     "regionUnit": "1E",
     "licensedBeds": 5,
@@ -7155,7 +7732,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758049",
@@ -7186,7 +7763,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755978",
@@ -7216,7 +7793,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755563",
@@ -7247,7 +7824,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755423",
@@ -7277,7 +7854,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "448000",
@@ -7306,7 +7883,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756093",
@@ -7336,7 +7913,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757801",
@@ -7366,16 +7943,16 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
-    "licenseNumber": "756423",
+    "licenseNumber": "759376",
     "name": "Devoted Care Adult Family Home LLC",
     "displayName": "Devoted Care Adult Family Home LLC",
-    "slug": "devoted-care-adult-family-home-756423",
+    "slug": "devoted-care-adult-family-home-759376",
     "address": {
-      "street": "7115 N Greenwood Pl",
+      "street": "13215 N Washington Ct",
       "city": "Spokane",
       "citySlug": "spokane",
       "state": "WA",
@@ -7383,7 +7960,7 @@
       "county": "Spokane"
     },
     "contactName": "Kabui, Samuel",
-    "phone": "(253) 326-6967",
+    "phone": "(509) 868-1182",
     "regionUnit": "1E",
     "licensedBeds": 6,
     "specialties": [
@@ -7395,8 +7972,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756003",
@@ -7411,7 +7988,7 @@
       "zip": "99216",
       "county": "Spokane"
     },
-    "contactName": "Yionti, Dinah",
+    "contactName": "Ntaoiti, Dinah N.",
     "phone": "(509) 368-9099",
     "regionUnit": "1E",
     "licensedBeds": 6,
@@ -7426,7 +8003,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759216",
@@ -7455,7 +8032,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759177",
@@ -7485,7 +8062,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756577",
@@ -7515,7 +8092,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757800",
@@ -7546,7 +8123,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758837",
@@ -7575,7 +8152,38 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "758184",
+    "name": "Dove Trail AFH LLC",
+    "displayName": "Dove Trail AFH LLC",
+    "slug": "dove-trail-afh-758184",
+    "address": {
+      "street": "10309 N Sundance Dr",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99208",
+      "county": "Spokane"
+    },
+    "contactName": "Koros, Emily C.",
+    "phone": "(509) 816-1634",
+    "regionUnit": "1E",
+    "licensedBeds": 5,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [
+      "wcfAfhSow",
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754590",
@@ -7608,7 +8216,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756151",
@@ -7639,7 +8247,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758432",
@@ -7669,8 +8277,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756119",
@@ -7700,7 +8308,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758112",
@@ -7725,11 +8333,13 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "waCaresFundRespite",
+      "wcfAfhSow",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758963",
@@ -7744,7 +8354,7 @@
       "zip": "99203",
       "county": "Spokane"
     },
-    "contactName": "Gichure, Stephen Kiragu",
+    "contactName": "Gichure, Stephen",
     "phone": "(509) 934-1417",
     "regionUnit": "1E",
     "licensedBeds": 6,
@@ -7760,7 +8370,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755147",
@@ -7775,7 +8385,7 @@
       "zip": "99223",
       "county": "Spokane"
     },
-    "contactName": "Gichure, Stephen Kiragu",
+    "contactName": "Gichure, Stephen",
     "phone": "(509) 868-0006",
     "regionUnit": "1E",
     "licensedBeds": 6,
@@ -7793,7 +8403,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758940",
@@ -7822,7 +8432,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758670",
@@ -7851,7 +8461,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755637",
@@ -7882,7 +8492,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753602",
@@ -7913,7 +8523,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756082",
@@ -7945,7 +8555,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754918",
@@ -7979,7 +8589,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757482",
@@ -8011,8 +8621,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759012",
@@ -8041,7 +8651,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754566",
@@ -8072,7 +8682,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757484",
@@ -8103,7 +8713,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757980",
@@ -8133,7 +8743,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756090",
@@ -8165,7 +8775,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757681",
@@ -8195,8 +8805,34 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759453",
+    "name": "Envolvement Homecare LLC",
+    "displayName": "Envolvement Homecare LLC",
+    "slug": "envolvement-homecare-759453",
+    "address": {
+      "street": "7808 E Broadway Ave",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99212",
+      "county": "Spokane"
+    },
+    "contactName": "Mungualinipa, Semi",
+    "phone": "(509) 862-6963",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756555",
@@ -8227,7 +8863,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757365",
@@ -8257,8 +8893,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756089",
@@ -8273,7 +8909,7 @@
       "zip": "99216",
       "county": "Spokane"
     },
-    "contactName": "Selelo, Serah",
+    "contactName": "OGOM, DAMARIS E.",
     "phone": "(509) 315-5530",
     "regionUnit": "1E",
     "licensedBeds": 6,
@@ -8288,7 +8924,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758699",
@@ -8317,7 +8953,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757175",
@@ -8350,7 +8986,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758927",
@@ -8379,7 +9015,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754909",
@@ -8412,7 +9048,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757186",
@@ -8427,7 +9063,7 @@
       "zip": "99037",
       "county": "Spokane"
     },
-    "contactName": "Kamoye, Irene",
+    "contactName": "Kamoye, Irene I.",
     "phone": "(509) 339-9070",
     "regionUnit": "1E",
     "licensedBeds": 6,
@@ -8445,7 +9081,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755994",
@@ -8480,7 +9116,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758174",
@@ -8508,7 +9144,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752551",
@@ -8536,7 +9172,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755804",
@@ -8569,7 +9205,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756530",
@@ -8600,7 +9236,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758498",
@@ -8618,7 +9254,7 @@
     "contactName": "Mathai, Wangeci",
     "phone": "(509) 980-8125",
     "regionUnit": "1E",
-    "licensedBeds": 5,
+    "licensedBeds": 4,
     "specialties": [
       "mentalHealth",
       "dementia"
@@ -8628,7 +9264,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758592",
@@ -8658,8 +9294,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755656",
@@ -8680,7 +9316,8 @@
     "licensedBeds": 5,
     "specialties": [
       "mentalHealth",
-      "dementia"
+      "dementia",
+      "developmentalDisabilities"
     ],
     "contracts": [
       "specializedBehaviorSupport",
@@ -8691,7 +9328,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752435",
@@ -8720,7 +9357,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757415",
@@ -8751,7 +9388,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753225",
@@ -8781,7 +9418,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758614",
@@ -8806,11 +9443,13 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757039",
@@ -8841,7 +9480,38 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "755772",
+    "name": "Geonash 2 Adult Family Home LLC",
+    "displayName": "Geonash 2 Adult Family Home LLC",
+    "slug": "geonash-2-adult-family-home-755772",
+    "address": {
+      "street": "1112 S Walnut Rd",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99206",
+      "county": "Spokane"
+    },
+    "contactName": "Mwangi, Florence",
+    "phone": "(509) 315-9558",
+    "regionUnit": "1E",
+    "licensedBeds": 5,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752941",
@@ -8874,7 +9544,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758111",
@@ -8904,7 +9574,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756702",
@@ -8936,7 +9606,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757269",
@@ -8967,7 +9637,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755848",
@@ -8998,7 +9668,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758085",
@@ -9029,7 +9699,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755799",
@@ -9062,7 +9732,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755853",
@@ -9093,7 +9763,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753622",
@@ -9118,14 +9788,12 @@
     ],
     "contracts": [
       "specializedBehaviorSupport",
-      "hcsMeaningfulDay",
       "expandedCommunityServices",
-      "ddaMeaningfulDay",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758008",
@@ -9156,7 +9824,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755276",
@@ -9183,12 +9851,11 @@
     "contracts": [
       "specializedBehaviorSupport",
       "expandedCommunityServices",
-      "ddaMeaningfulDay",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754469",
@@ -9220,7 +9887,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752707",
@@ -9253,7 +9920,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758939",
@@ -9284,7 +9951,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753962",
@@ -9316,7 +9983,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753949",
@@ -9349,7 +10016,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755294",
@@ -9380,7 +10047,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759318",
+    "name": "Golden Crown Care AFH LLC",
+    "displayName": "Golden Crown Care AFH LLC",
+    "slug": "golden-crown-care-afh-759318",
+    "address": {
+      "street": "14216 E Crown Ave",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99216",
+      "county": "Spokane"
+    },
+    "contactName": "Kabaiku, Eunice",
+    "phone": "(502) 762-8447",
+    "regionUnit": "1E",
+    "licensedBeds": 5,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757670",
@@ -9408,8 +10104,118 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759295",
+    "name": "Golden Grace LLC",
+    "displayName": "Golden Grace LLC",
+    "slug": "golden-grace-759295",
+    "address": {
+      "street": "7519 N Wall St",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99208",
+      "county": "Spokane"
+    },
+    "contactName": "Azatassou, Ulrich",
+    "phone": "(509) 808-2868",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759312",
+    "name": "Golden Heritage Adult Family Home LLC",
+    "displayName": "Golden Heritage Adult Family Home LLC",
+    "slug": "golden-heritage-adult-family-home-759312",
+    "address": {
+      "street": "5117 N Del Rey Dr",
+      "city": "Otis Orchards",
+      "citySlug": "otis-orchards",
+      "state": "WA",
+      "zip": "99027",
+      "county": "Spokane"
+    },
+    "contactName": "Kalu, Anna",
+    "phone": "(509) 847-4037",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "754543",
+    "name": "Golden Horizon AFH",
+    "displayName": "Golden Horizon AFH",
+    "slug": "golden-horizon-afh-754543",
+    "address": {
+      "street": "9606 N Ridgecrest Dr",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99208",
+      "county": "Spokane"
+    },
+    "contactName": "Jacot, Lidiana",
+    "phone": "(509) 315-9104",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759462",
+    "name": "Golden Sunset AFH",
+    "displayName": "Golden Sunset AFH",
+    "slug": "golden-sunset-afh-759462",
+    "address": {
+      "street": "12704 E Alki Ave",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99216",
+      "county": "Spokane"
+    },
+    "contactName": "Jacot, Lidiana",
+    "phone": "(509) 934-1172",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755551",
@@ -9440,7 +10246,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759439",
+    "name": "GOLDENRISE HOUSE LLC",
+    "displayName": "Goldenrise House LLC",
+    "slug": "goldenrise-house-759439",
+    "address": {
+      "street": "7116 N Hamilton St",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99208",
+      "county": "Spokane"
+    },
+    "contactName": "TOE, STEPHANE M.",
+    "phone": "(425) 244-3385",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752245",
@@ -9473,7 +10308,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755727",
@@ -9506,7 +10341,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757535",
@@ -9521,7 +10356,7 @@
       "zip": "99208",
       "county": "Spokane"
     },
-    "contactName": "Mburu, Catherine",
+    "contactName": "MWANTHI, DANIEL",
     "phone": "(509) 340-9187",
     "regionUnit": "1E",
     "licensedBeds": 6,
@@ -9537,7 +10372,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759440",
+    "name": "Grace Serenity LLC",
+    "displayName": "Grace Serenity LLC",
+    "slug": "grace-serenity-759440",
+    "address": {
+      "street": "615 S Pineview Dr",
+      "city": "Medical Lake",
+      "citySlug": "medical-lake",
+      "state": "WA",
+      "zip": "99022",
+      "county": "Spokane"
+    },
+    "contactName": "MUTHEE, EMMA",
+    "phone": "(509) 825-1021",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754528",
@@ -9570,7 +10434,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757536",
@@ -9600,8 +10464,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757463",
@@ -9622,7 +10486,8 @@
     "licensedBeds": 5,
     "specialties": [
       "mentalHealth",
-      "dementia"
+      "dementia",
+      "developmentalDisabilities"
     ],
     "contracts": [
       "specializedBehaviorSupport",
@@ -9631,7 +10496,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758613",
@@ -9656,11 +10521,13 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754326",
@@ -9693,7 +10560,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756290",
@@ -9726,7 +10593,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757933",
@@ -9757,7 +10624,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756574",
@@ -9789,7 +10656,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759016",
@@ -9818,7 +10685,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759159",
@@ -9833,7 +10700,7 @@
       "zip": "99021",
       "county": "Spokane"
     },
-    "contactName": "KIMONE, GEORGE M.",
+    "contactName": "Mwangi-Kimone, Krystal",
     "phone": "(509) 808-2683",
     "regionUnit": "1E",
     "licensedBeds": 6,
@@ -9849,7 +10716,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756841",
@@ -9881,7 +10748,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757721",
@@ -9910,8 +10777,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "449700",
@@ -9940,7 +10807,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756752",
@@ -9970,7 +10837,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "750505",
@@ -10003,7 +10870,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755935",
@@ -10036,7 +10903,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758116",
@@ -10067,7 +10934,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755754",
@@ -10099,7 +10966,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754486",
@@ -10114,7 +10981,7 @@
       "zip": "99206",
       "county": "Spokane"
     },
-    "contactName": "YOUNG, KIMBERLEY A.",
+    "contactName": "Ntaoti, Hannah",
     "phone": "(509) 321-7494",
     "regionUnit": "1E",
     "licensedBeds": 6,
@@ -10131,7 +10998,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754094",
@@ -10162,7 +11029,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "223400",
@@ -10191,7 +11058,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758433",
@@ -10219,8 +11086,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759192",
@@ -10248,7 +11115,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757756",
@@ -10275,8 +11142,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756642",
@@ -10307,39 +11174,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
-  },
-  {
-    "licenseNumber": "755199",
-    "name": "Hearts and Beyond Adult Family Home LLC",
-    "displayName": "Hearts and Beyond Adult Family Home LLC",
-    "slug": "hearts-and-beyond-adult-family-home-755199",
-    "address": {
-      "street": "6310 E 4th Ave",
-      "city": "Spokane Valley",
-      "citySlug": "spokane-valley",
-      "state": "WA",
-      "zip": "99212",
-      "county": "Spokane"
-    },
-    "contactName": "Williams, Caroline M.",
-    "phone": "(509) 279-2188",
-    "regionUnit": "1E",
-    "licensedBeds": 6,
-    "specialties": [
-      "mentalHealth",
-      "dementia",
-      "developmentalDisabilities"
-    ],
-    "contracts": [
-      "specializedBehaviorSupport",
-      "expandedCommunityServices",
-      "ddaMeaningfulDay",
-      "adultFamilyHome"
-    ],
-    "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758042",
@@ -10370,7 +11205,38 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "755199",
+    "name": "Hearts and Beyond Adult Family Home LLC",
+    "displayName": "Hearts and Beyond Adult Family Home LLC",
+    "slug": "hearts-and-beyond-adult-family-home-755199",
+    "address": {
+      "street": "6310 E 4th Ave",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99212",
+      "county": "Spokane"
+    },
+    "contactName": "Williams, Caroline M.",
+    "phone": "(509) 279-2188",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756824",
@@ -10401,7 +11267,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757214",
@@ -10429,7 +11295,35 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759296",
+    "name": "Heaven's Hands On 4th",
+    "displayName": "Heaven's Hands On 4th",
+    "slug": "heavens-hands-on-4th-759296",
+    "address": {
+      "street": "15809 E 4th Ave",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99037",
+      "county": "Spokane"
+    },
+    "contactName": "Flack, Aaron B.",
+    "phone": "(509) 863-2244",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757274",
@@ -10460,7 +11354,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753433",
@@ -10491,7 +11385,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756709",
@@ -10524,7 +11418,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755153",
@@ -10557,7 +11451,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756077",
@@ -10590,7 +11484,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756839",
@@ -10622,7 +11516,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758731",
@@ -10650,7 +11544,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757744",
@@ -10681,8 +11575,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758141",
@@ -10710,8 +11604,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759052",
@@ -10739,7 +11633,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "183200",
@@ -10767,7 +11661,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758279",
@@ -10792,11 +11686,13 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754911",
@@ -10827,7 +11723,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757926",
@@ -10858,7 +11754,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753326",
@@ -10891,7 +11787,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756233",
@@ -10923,7 +11819,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759024",
@@ -10954,23 +11850,23 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
-    "licenseNumber": "759244",
-    "name": "House of Hope Adult Family Home",
-    "displayName": "House of Hope Adult Family Home",
-    "slug": "house-of-hope-adult-family-home-759244",
+    "licenseNumber": "759389",
+    "name": "House of Hope",
+    "displayName": "House of Hope",
+    "slug": "house-of-hope-759389",
     "address": {
-      "street": "10423 N Iroquois Dr",
+      "street": "10423 N Iroquois Ct",
       "city": "Spokane",
       "citySlug": "spokane",
       "state": "WA",
       "zip": "99208",
       "county": "Spokane"
     },
-    "contactName": "Njoroge, Ephraim",
-    "phone": "(509) 504-2007",
+    "contactName": "Alexander, Alice W.",
+    "phone": "(509) 613-0863",
     "regionUnit": "1E",
     "licensedBeds": 6,
     "specialties": [
@@ -10979,40 +11875,40 @@
       "developmentalDisabilities"
     ],
     "contracts": [
-      "specializedBehaviorSupport",
-      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
-    "licenseNumber": "70200",
-    "name": "HOWARD AFH",
-    "displayName": "Howard AFH",
-    "slug": "howard-afh-70200",
+    "licenseNumber": "759394",
+    "name": "House of Hope AFH 2",
+    "displayName": "House of Hope AFH 2",
+    "slug": "house-of-hope-afh-2-759394",
     "address": {
-      "street": "1607 S Pierce Rd",
-      "city": "Spokane Valley",
-      "citySlug": "spokane-valley",
+      "street": "10509 N Woodridge Ct",
+      "city": "Spokane",
+      "citySlug": "spokane",
       "state": "WA",
-      "zip": "99206",
+      "zip": "99208",
       "county": "Spokane"
     },
-    "contactName": "Howard, Bret G.",
-    "phone": "(509) 922-7850",
+    "contactName": "Waringa, Alice A.",
+    "phone": "(509) 862-4999",
     "regionUnit": "1E",
     "licensedBeds": 6,
     "specialties": [
+      "mentalHealth",
+      "dementia",
       "developmentalDisabilities"
     ],
     "contracts": [
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755590",
@@ -11044,7 +11940,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758275",
@@ -11075,7 +11971,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756652",
@@ -11108,7 +12004,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756257",
@@ -11139,7 +12035,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757657",
@@ -11168,8 +12064,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758264",
@@ -11194,11 +12090,46 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "754536",
+    "name": "In Loving Care Adult Family Home",
+    "displayName": "In Loving Care Adult Family Home",
+    "slug": "in-loving-care-adult-family-home-754536",
+    "address": {
+      "street": "2215 S Sunrise Rd",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99206",
+      "county": "Spokane"
+    },
+    "contactName": "Walters, Chi M.",
+    "phone": "(509) 926-4138",
+    "regionUnit": "1E",
+    "licensedBeds": 8,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "waCaresFundRespite",
+      "wcfAfhSow",
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757451",
@@ -11231,7 +12162,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755281",
@@ -11265,7 +12196,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757890",
@@ -11296,7 +12227,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755098",
@@ -11328,7 +12259,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754938",
@@ -11361,7 +12292,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755979",
@@ -11391,7 +12322,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757173",
@@ -11423,7 +12354,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759224",
@@ -11451,7 +12382,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759263",
@@ -11480,7 +12411,35 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759311",
+    "name": "Joecare Adult Family Home",
+    "displayName": "Joecare Adult Family Home",
+    "slug": "joecare-adult-family-home-759311",
+    "address": {
+      "street": "3305 E Cleveland Ave",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99217",
+      "county": "Spokane"
+    },
+    "contactName": "ALEMAYEHU, JOSEPH A.",
+    "phone": "(509) 859-7769",
+    "regionUnit": "1E",
+    "licensedBeds": 4,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755947",
@@ -11512,7 +12471,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753829",
@@ -11542,7 +12501,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754468",
@@ -11573,7 +12532,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755732",
@@ -11603,7 +12562,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755457",
@@ -11634,7 +12593,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759200",
@@ -11663,7 +12622,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756224",
@@ -11698,7 +12657,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754979",
@@ -11729,7 +12688,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757487",
@@ -11758,8 +12717,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "508500",
@@ -11790,7 +12749,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758989",
@@ -11818,7 +12777,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758937",
@@ -11836,7 +12795,7 @@
     "contactName": "Kamanda, James",
     "phone": "(302) 345-2597",
     "regionUnit": "1E",
-    "licensedBeds": 4,
+    "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
       "dementia"
@@ -11846,7 +12805,35 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759434",
+    "name": "Kalispell Kathy Golf Adult Family Home",
+    "displayName": "Kalispell Kathy Golf Adult Family Home",
+    "slug": "kalispell-kathy-golf-adult-family-home-759434",
+    "address": {
+      "street": "11516 N Kathy Dr",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99218",
+      "county": "Spokane"
+    },
+    "contactName": "Bureto, Mercy",
+    "phone": "(240) 889-2834",
+    "regionUnit": "1E",
+    "licensedBeds": 5,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759111",
@@ -11875,7 +12862,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752055",
@@ -11903,7 +12890,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757740",
@@ -11934,7 +12921,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754643",
@@ -11966,7 +12953,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757464",
@@ -11997,7 +12984,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756628",
@@ -12027,7 +13014,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758031",
@@ -12056,7 +13043,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758083",
@@ -12080,11 +13067,13 @@
       "dementia"
     ],
     "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756499",
@@ -12115,7 +13104,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758356",
@@ -12143,8 +13132,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756672",
@@ -12176,7 +13165,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753078",
@@ -12207,7 +13196,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755643",
@@ -12222,7 +13211,7 @@
       "zip": "99019",
       "county": "Spokane"
     },
-    "contactName": "Ngari, Christine",
+    "contactName": "Ngari, Christine W.",
     "phone": "(862) 264-8488",
     "regionUnit": "1E",
     "licensedBeds": 6,
@@ -12237,7 +13226,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756161",
@@ -12268,7 +13257,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753355",
@@ -12300,7 +13289,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754393",
@@ -12332,7 +13321,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757481",
@@ -12357,12 +13346,13 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "wcfAfhSow",
       "ddaMeaningfulDay",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752366",
@@ -12395,7 +13385,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "753396",
+    "name": "Living Well AFH LLC",
+    "displayName": "Living Well AFH LLC",
+    "slug": "living-well-afh-753396",
+    "address": {
+      "street": "12907 E 9th Ave",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99216",
+      "county": "Spokane"
+    },
+    "contactName": "Muthamia, Mary N.",
+    "phone": "(509) 808-2068",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751616",
@@ -12424,7 +13443,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758009",
@@ -12457,7 +13476,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756684",
@@ -12487,7 +13506,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758753",
@@ -12515,7 +13534,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "688800",
@@ -12545,7 +13564,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758682",
@@ -12575,8 +13594,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758318",
@@ -12606,8 +13625,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754858",
@@ -12638,7 +13657,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754780",
@@ -12668,7 +13687,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756476",
@@ -12699,7 +13718,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752865",
@@ -12729,7 +13748,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757450",
@@ -12760,7 +13779,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757819",
@@ -12788,7 +13807,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754036",
@@ -12820,7 +13839,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756632",
@@ -12851,7 +13870,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756988",
@@ -12882,7 +13901,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "686300",
@@ -12913,8 +13932,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757601",
@@ -12945,7 +13964,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756726",
@@ -12960,7 +13979,7 @@
       "zip": "99216",
       "county": "Spokane"
     },
-    "contactName": "Sadera, Anthony K.",
+    "contactName": "Kamuyu, Pauline",
     "phone": "(509) 473-9255",
     "regionUnit": "1E",
     "licensedBeds": 6,
@@ -12976,7 +13995,34 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759502",
+    "name": "Mayfair Adult Family Home LLC",
+    "displayName": "Mayfair Adult Family Home LLC",
+    "slug": "mayfair-adult-family-home-759502",
+    "address": {
+      "street": "12658 N Mayfair Rd",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99218",
+      "county": "Spokane"
+    },
+    "contactName": "Nkiwane, Sukholuhle",
+    "phone": "(509) 960-7008",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756964",
@@ -12997,7 +14043,8 @@
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
-      "dementia"
+      "dementia",
+      "developmentalDisabilities"
     ],
     "contracts": [
       "specializedBehaviorSupport",
@@ -13006,7 +14053,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759327",
+    "name": "MERCY DIVINE ADULT FAMILY HOME",
+    "displayName": "Mercy Divine Adult Family Home",
+    "slug": "mercy-divine-adult-family-home-759327",
+    "address": {
+      "street": "3235 W Rosewood Ave",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99208",
+      "county": "Spokane"
+    },
+    "contactName": "OLUBAJO, OLABISI (RACHAEL)",
+    "phone": "(509) 608-9664",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755592",
@@ -13037,7 +14113,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752037",
@@ -13052,7 +14128,7 @@
       "zip": "99223",
       "county": "Spokane"
     },
-    "contactName": "MUHIA, DANIEL",
+    "contactName": "Muhia, Daniel",
     "phone": "(509) 290-6514",
     "regionUnit": "1E",
     "licensedBeds": 6,
@@ -13068,7 +14144,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758703",
@@ -13099,7 +14175,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759217",
@@ -13120,14 +14196,16 @@
     "licensedBeds": 5,
     "specialties": [
       "mentalHealth",
-      "dementia"
+      "dementia",
+      "developmentalDisabilities"
     ],
     "contracts": [
+      "privateDutyNursing",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758038",
@@ -13157,8 +14235,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755154",
@@ -13185,12 +14263,11 @@
     "contracts": [
       "specializedBehaviorSupport",
       "expandedCommunityServices",
-      "ddaMeaningfulDay",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758100",
@@ -13221,7 +14298,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757466",
@@ -13252,7 +14329,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754151",
@@ -13283,7 +14360,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756827",
@@ -13314,7 +14391,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756253",
@@ -13346,7 +14423,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756338",
@@ -13377,7 +14454,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759101",
@@ -13392,7 +14469,7 @@
       "zip": "99208",
       "county": "Spokane"
     },
-    "contactName": "TURASHA, JANE N.",
+    "contactName": "Turasha, Jane N.",
     "phone": "(509) 241-3191",
     "regionUnit": "1E",
     "licensedBeds": 6,
@@ -13405,7 +14482,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755237",
@@ -13438,7 +14515,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758521",
@@ -13467,7 +14544,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758323",
@@ -13498,7 +14575,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751970",
@@ -13529,7 +14606,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758729",
@@ -13558,7 +14635,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758010",
@@ -13589,7 +14666,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759230",
@@ -13617,7 +14694,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759107",
@@ -13646,39 +14723,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
-  },
-  {
-    "licenseNumber": "753847",
-    "name": "New Hope Outreach",
-    "displayName": "New Hope Outreach",
-    "slug": "new-hope-outreach-753847",
-    "address": {
-      "street": "717 So Stevens St",
-      "city": "Deer Park",
-      "citySlug": "deer-park",
-      "state": "WA",
-      "zip": "99006",
-      "county": "Spokane"
-    },
-    "contactName": "Mach, Barbara M.",
-    "phone": "(509) 276-5113",
-    "regionUnit": "1E",
-    "licensedBeds": 6,
-    "specialties": [
-      "mentalHealth",
-      "dementia",
-      "developmentalDisabilities"
-    ],
-    "contracts": [
-      "hcsMeaningfulDay",
-      "expandedCommunityServices",
-      "ddaMeaningfulDay",
-      "adultFamilyHome"
-    ],
-    "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752129",
@@ -13711,7 +14756,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757388",
@@ -13743,7 +14788,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756758",
@@ -13772,7 +14817,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754285",
@@ -13805,7 +14850,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758698",
@@ -13836,7 +14881,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758169",
@@ -13866,8 +14911,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758765",
@@ -13895,7 +14940,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759189",
@@ -13924,7 +14969,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758385",
@@ -13949,11 +14994,13 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758452",
@@ -13984,7 +15031,34 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "755794",
+    "name": "Osprey at Carnahan AFH",
+    "displayName": "Osprey at Carnahan AFH",
+    "slug": "osprey-at-carnahan-afh-755794",
+    "address": {
+      "street": "2921 N Carnahan St",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99217",
+      "county": "Spokane"
+    },
+    "contactName": "Prey, Kristin",
+    "phone": "(509) 290-6647",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758270",
@@ -14008,13 +15082,14 @@
       "dementia"
     ],
     "contracts": [
+      "wcfAfhSow",
       "specializedBehaviorSupport",
       "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755926",
@@ -14047,7 +15122,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757817",
@@ -14080,7 +15155,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758075",
@@ -14109,7 +15184,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754981",
@@ -14140,7 +15215,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756719",
@@ -14173,7 +15248,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757684",
@@ -14201,7 +15276,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756248",
@@ -14232,7 +15307,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753426",
@@ -14263,7 +15338,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757527",
@@ -14295,8 +15370,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757310",
@@ -14326,7 +15401,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755071",
@@ -14359,7 +15434,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757895",
@@ -14392,7 +15467,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755274",
@@ -14423,7 +15498,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758686",
@@ -14454,7 +15529,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755753",
@@ -14485,7 +15560,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758819",
@@ -14503,7 +15578,7 @@
     "contactName": "MUCHIRA, CECILIA W.",
     "phone": "(509) 816-3863",
     "regionUnit": "1E",
-    "licensedBeds": 5,
+    "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
       "dementia",
@@ -14516,7 +15591,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753066",
@@ -14548,7 +15623,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "157300",
@@ -14577,7 +15652,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757385",
@@ -14608,7 +15683,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753048",
@@ -14637,7 +15712,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758269",
@@ -14662,6 +15737,8 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "waCaresFundRespite",
+      "wcfAfhSow",
       "specializedBehaviorSupport",
       "hcsMeaningfulDay",
       "expandedCommunityServices",
@@ -14669,8 +15746,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756859",
@@ -14703,7 +15780,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755816",
@@ -14734,7 +15811,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754525",
@@ -14765,7 +15842,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753381",
@@ -14796,7 +15873,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758555",
@@ -14824,7 +15901,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757523",
@@ -14854,8 +15931,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757002",
@@ -14886,7 +15963,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758448",
@@ -14915,7 +15992,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752561",
@@ -14945,7 +16022,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754664",
@@ -14975,7 +16052,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755482",
@@ -15007,7 +16084,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758782",
@@ -15036,7 +16113,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753335",
@@ -15066,7 +16143,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753607",
@@ -15096,7 +16173,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754179",
@@ -15126,7 +16203,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755549",
@@ -15156,7 +16233,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751878",
@@ -15186,7 +16263,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "173502",
@@ -15216,7 +16293,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759363",
+    "name": "RAVEN GRACE ADULT FAMILY HOME LLC",
+    "displayName": "Raven Grace Adult Family Home LLC",
+    "slug": "raven-grace-adult-family-home-759363",
+    "address": {
+      "street": "9619 E Princeton Ave",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99206",
+      "county": "Spokane"
+    },
+    "contactName": "GITHAIGA, LUCY N.",
+    "phone": "(509) 816-1954",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757124",
@@ -15244,7 +16350,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759113",
@@ -15272,8 +16378,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757521",
@@ -15289,35 +16395,7 @@
       "county": "Spokane"
     },
     "contactName": "Matunda, Naomi K.",
-    "phone": "(509) 743-6737",
-    "regionUnit": "1E",
-    "licensedBeds": 6,
-    "specialties": [
-      "dementia",
-      "developmentalDisabilities"
-    ],
-    "contracts": [
-      "adultFamilyHome"
-    ],
-    "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
-  },
-  {
-    "licenseNumber": "758801",
-    "name": "Resident Centered Care AFH LLC",
-    "displayName": "Resident Centered Care AFH LLC",
-    "slug": "resident-centered-care-afh-758801",
-    "address": {
-      "street": "1515 N Mamer Rd",
-      "city": "Spokane Valley",
-      "citySlug": "spokane-valley",
-      "state": "WA",
-      "zip": "99216",
-      "county": "Spokane"
-    },
-    "contactName": "Admasu, Girma G.",
-    "phone": "(206) 422-9913",
+    "phone": "(509) 934-1985",
     "regionUnit": "1E",
     "licensedBeds": 6,
     "specialties": [
@@ -15331,8 +16409,39 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "757375",
+    "name": "RESIDENT CENTERED CARE AFH LLC",
+    "displayName": "Resident Centered Care AFH LLC",
+    "slug": "resident-centered-care-afh-757375",
+    "address": {
+      "street": "1511 N Mamer Rd",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99216",
+      "county": "Spokane"
+    },
+    "contactName": "Admasu, Girma G.",
+    "phone": "(509) 703-7286",
+    "regionUnit": "1E",
+    "licensedBeds": 4,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754998",
@@ -15363,15 +16472,15 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
-    "licenseNumber": "757375",
-    "name": "RESIDENT CENTERED CARE AFH LLC",
+    "licenseNumber": "758801",
+    "name": "Resident Centered Care AFH LLC",
     "displayName": "Resident Centered Care AFH LLC",
-    "slug": "resident-centered-care-afh-757375",
+    "slug": "resident-centered-care-afh-758801",
     "address": {
-      "street": "1511 N Mamer Rd",
+      "street": "1515 N Mamer Rd",
       "city": "Spokane Valley",
       "citySlug": "spokane-valley",
       "state": "WA",
@@ -15379,9 +16488,9 @@
       "county": "Spokane"
     },
     "contactName": "Admasu, Girma G.",
-    "phone": "(509) 703-7286",
+    "phone": "(206) 422-9913",
     "regionUnit": "1E",
-    "licensedBeds": 4,
+    "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
       "dementia",
@@ -15394,7 +16503,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755295",
@@ -15421,8 +16530,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758542",
@@ -15447,11 +16556,13 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754375",
@@ -15480,8 +16591,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758090",
@@ -15511,8 +16622,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756529",
@@ -15544,7 +16655,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756152",
@@ -15578,7 +16689,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757127",
@@ -15611,7 +16722,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756688",
@@ -15632,7 +16743,8 @@
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
-      "dementia"
+      "dementia",
+      "developmentalDisabilities"
     ],
     "contracts": [
       "specializedBehaviorSupport",
@@ -15641,7 +16753,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753347",
@@ -15671,7 +16783,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758606",
@@ -15704,7 +16816,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755591",
@@ -15737,7 +16849,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755976",
@@ -15768,7 +16880,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759156",
@@ -15796,8 +16908,35 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "754615",
+    "name": "Safari Adult Family Home 2 LLC",
+    "displayName": "Safari Adult Family Home 2 LLC",
+    "slug": "safari-adult-family-home-2-754615",
+    "address": {
+      "street": "17416 E Montgomery Ave",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99016",
+      "county": "Spokane"
+    },
+    "contactName": "Richardson, Serah M.",
+    "phone": "(509) 315-4749",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756405",
@@ -15828,7 +16967,34 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759524",
+    "name": "SAFINA HOMECARE 2 LLC",
+    "displayName": "Safina Homecare 2 LLC",
+    "slug": "safina-homecare-2-759524",
+    "address": {
+      "street": "13519 E 27th Ave",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99216",
+      "county": "Spokane"
+    },
+    "contactName": "MAINA, LUCY M.",
+    "phone": "(253) 325-7493",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757344",
@@ -15859,7 +17025,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754095",
@@ -15890,7 +17056,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756343",
@@ -15922,7 +17088,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757452",
@@ -15952,8 +17118,34 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759541",
+    "name": "Scenic View Care Center LLC",
+    "displayName": "Scenic View Care Center LLC",
+    "slug": "scenic-view-care-center-759541",
+    "address": {
+      "street": "2306 S Scenic Blvd",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99224",
+      "county": "Spokane"
+    },
+    "contactName": "Isang, Ermadona",
+    "phone": "(509) 919-4809",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758011",
@@ -15985,7 +17177,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756298",
@@ -16017,7 +17209,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754865",
@@ -16048,7 +17240,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755124",
@@ -16078,7 +17270,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757314",
@@ -16108,7 +17300,33 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "755046",
+    "name": "Serenity Gardens Adult Family Home LLC",
+    "displayName": "Serenity Gardens Adult Family Home LLC",
+    "slug": "serenity-gardens-adult-family-home-755046",
+    "address": {
+      "street": "8712 N Benton Dr",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99218",
+      "county": "Spokane"
+    },
+    "contactName": "Schleifer, Lilian",
+    "phone": "(509) 315-4420",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756727",
@@ -16140,7 +17358,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757971",
@@ -16169,7 +17387,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "557400",
@@ -16200,7 +17418,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756618",
@@ -16231,7 +17449,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757478",
@@ -16262,7 +17480,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759080",
@@ -16287,11 +17505,13 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756692",
@@ -16323,7 +17543,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754357",
@@ -16354,7 +17574,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757610",
@@ -16385,7 +17605,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756710",
@@ -16417,7 +17637,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758273",
@@ -16447,8 +17667,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756410",
@@ -16481,7 +17701,34 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759538",
+    "name": "SHINE ON HUMANITY ADULT FAMILY HOME LLC",
+    "displayName": "Shine on Humanity Adult Family Home LLC",
+    "slug": "shine-on-humanity-adult-family-home-759538",
+    "address": {
+      "street": "2405 S Dishman Mica Rd",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99206",
+      "county": "Spokane"
+    },
+    "contactName": "Kimani, Sofia",
+    "phone": "(509) 241-3443",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754898",
@@ -16513,7 +17760,38 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759380",
+    "name": "Silverleaf Adult Family Home LLC",
+    "displayName": "Silverleaf Adult Family Home LLC",
+    "slug": "silverleaf-adult-family-home-759380",
+    "address": {
+      "street": "3920 S Ridgeview Dr",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99206",
+      "county": "Spokane"
+    },
+    "contactName": "Selelo, Serah",
+    "phone": "(571) 464-4827",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758057",
@@ -16541,7 +17819,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752365",
@@ -16574,7 +17852,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756808",
@@ -16604,7 +17882,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758451",
@@ -16635,7 +17913,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756105",
@@ -16667,7 +17945,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755554",
@@ -16700,7 +17978,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756160",
@@ -16733,7 +18011,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757821",
@@ -16764,7 +18042,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752874",
@@ -16795,7 +18073,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755677",
@@ -16828,7 +18106,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756599",
@@ -16858,7 +18136,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754474",
@@ -16889,7 +18167,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755469",
@@ -16920,7 +18198,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758595",
@@ -16951,7 +18229,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758632",
@@ -16976,11 +18254,13 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756984",
@@ -17013,7 +18293,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757526",
@@ -17045,8 +18325,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756968",
@@ -17079,7 +18359,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753334",
@@ -17112,7 +18392,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754213",
@@ -17145,7 +18425,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755811",
@@ -17178,7 +18458,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "750707",
@@ -17208,7 +18488,34 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "752312",
+    "name": "SUNSHINE ADULT FAMILY HOME #1 LLC",
+    "displayName": "Sunshine Adult Family Home #1 LLC",
+    "slug": "sunshine-adult-family-home-1-752312",
+    "address": {
+      "street": "917 S Raymond Rd",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99206",
+      "county": "Spokane"
+    },
+    "contactName": "Dikes, Nathan C.",
+    "phone": "(509) 242-3798",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753124",
@@ -17237,7 +18544,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752730",
@@ -17266,7 +18573,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753107",
@@ -17295,7 +18602,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "217501",
@@ -17324,7 +18631,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756288",
@@ -17355,7 +18662,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "756493",
+    "name": "00001 Suzanne's South Hill Adult Family Home LLC",
+    "displayName": "Suzanne's South Hill Adult Family Home LLC",
+    "slug": "00001-suzannes-south-hill-adult-family-home-756493",
+    "address": {
+      "street": "3707 E 27th Ave",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99223",
+      "county": "Spokane"
+    },
+    "contactName": "Hurst, Suzanne",
+    "phone": "(509) 270-9547",
+    "regionUnit": "1E",
+    "licensedBeds": 3,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759022",
@@ -17380,12 +18716,15 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "waCaresFundRespite",
+      "wcfPrivateDutyNursing",
+      "wcfAfhSow",
       "privateDutyNursing",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758495",
@@ -17414,7 +18753,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757270",
@@ -17430,7 +18769,7 @@
       "county": "Spokane"
     },
     "contactName": "KIARIE, DAVID E.",
-    "phone": "(509) 992-9094",
+    "phone": "(509) 703-7635",
     "regionUnit": "1E",
     "licensedBeds": 6,
     "specialties": [
@@ -17444,8 +18783,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758262",
@@ -17476,7 +18815,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "364500",
@@ -17508,7 +18847,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757984",
@@ -17539,7 +18878,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756536",
@@ -17568,7 +18907,33 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "489600",
+    "name": "TERRI CARE",
+    "displayName": "Terri Care",
+    "slug": "terri-care-489600",
+    "address": {
+      "street": "13308 E Guthrie Dr",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99216",
+      "county": "Spokane"
+    },
+    "contactName": "Saldivar, Terri K.",
+    "phone": "(509) 892-5751",
+    "regionUnit": "1E",
+    "licensedBeds": 2,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751265",
@@ -17599,7 +18964,35 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759343",
+    "name": "The Fountain Home LLC",
+    "displayName": "The Fountain Home LLC",
+    "slug": "the-fountain-home-759343",
+    "address": {
+      "street": "4525 E 22nd Ct",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99223",
+      "county": "Spokane"
+    },
+    "contactName": "Bataminya, Basema",
+    "phone": "(509) 241-3261",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755305",
@@ -17631,7 +19024,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757140",
@@ -17647,7 +19040,7 @@
       "county": "Spokane"
     },
     "contactName": "Rusler, Matthew A.",
-    "phone": "(509) 789-0912",
+    "phone": "(509) 844-4174",
     "regionUnit": "1E",
     "licensedBeds": 6,
     "specialties": [
@@ -17661,7 +19054,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756612",
@@ -17692,7 +19085,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759119",
@@ -17707,7 +19100,7 @@
       "zip": "99216",
       "county": "Spokane"
     },
-    "contactName": "Hentges, Julia P.",
+    "contactName": "Hentges, Julia",
     "phone": "(509) 798-8115",
     "regionUnit": "1E",
     "licensedBeds": 6,
@@ -17721,7 +19114,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757447",
@@ -17751,7 +19144,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755569",
@@ -17782,7 +19175,66 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "758176",
+    "name": "THRIVE CARE AFH LLC",
+    "displayName": "Thrive Care AFH LLC",
+    "slug": "thrive-care-afh-758176",
+    "address": {
+      "street": "333 W Hoerner Ave",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99218",
+      "county": "Spokane"
+    },
+    "contactName": "Kairu, Eunice",
+    "phone": "(509) 477-9660",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "waCaresFundRespite",
+      "wcfAfhSow"
+    ],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759416",
+    "name": "Timeless Care AFH",
+    "displayName": "Timeless Care AFH",
+    "slug": "timeless-care-afh-759416",
+    "address": {
+      "street": "6820 E 10th Ave",
+      "city": "Spokane Valley",
+      "citySlug": "spokane-valley",
+      "state": "WA",
+      "zip": "99212",
+      "county": "Spokane"
+    },
+    "contactName": "Letlole-Jegede, Bontle",
+    "phone": "(402) 206-4643",
+    "regionUnit": "1E",
+    "licensedBeds": 5,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755890",
@@ -17813,7 +19265,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758997",
@@ -17842,7 +19294,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "617400",
@@ -17871,7 +19323,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755096",
@@ -17901,7 +19353,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755610",
@@ -17932,7 +19384,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758751",
@@ -17960,8 +19412,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758330",
@@ -17988,11 +19440,13 @@
     "contracts": [
       "waCaresFundRespite",
       "wcfAfhSow",
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758683",
@@ -18022,7 +19476,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755884",
@@ -18052,7 +19506,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754534",
@@ -18082,7 +19536,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757514",
@@ -18097,7 +19551,7 @@
       "zip": "99208",
       "county": "Spokane"
     },
-    "contactName": "GIKANGA, PAUL K.",
+    "contactName": "Gikanga, Paul K.",
     "phone": "(509) 295-7713",
     "regionUnit": "1E",
     "licensedBeds": 6,
@@ -18112,8 +19566,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757468",
@@ -18142,8 +19596,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758435",
@@ -18172,7 +19626,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757695",
@@ -18202,8 +19656,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757713",
@@ -18234,8 +19688,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757542",
@@ -18264,8 +19718,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753448",
@@ -18296,7 +19750,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758942",
@@ -18325,7 +19779,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757488",
@@ -18355,8 +19809,36 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759085",
+    "name": "Wellen Lane AFH",
+    "displayName": "Wellen Lane AFH",
+    "slug": "wellen-lane-afh-759085",
+    "address": {
+      "street": "10102 N Wellen Ln",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99218",
+      "county": "Spokane"
+    },
+    "contactName": "Adams, Peter",
+    "phone": "(509) 418-2748",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758248",
@@ -18387,7 +19869,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758813",
@@ -18416,7 +19898,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "404501",
@@ -18446,7 +19928,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759054",
@@ -18477,7 +19959,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756899",
@@ -18510,7 +19992,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "750616",
@@ -18540,7 +20022,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756452",
@@ -18572,7 +20054,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758156",
@@ -18605,7 +20087,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757902",
@@ -18634,7 +20116,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754595",
@@ -18666,7 +20148,65 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759523",
+    "name": "YOU BELONG HERE ADULT FAMILY HOME LLC",
+    "displayName": "You Belong Here Adult Family Home LLC",
+    "slug": "you-belong-here-adult-family-home-759523",
+    "address": {
+      "street": "6416 W Sundance Dr",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99208",
+      "county": "Spokane"
+    },
+    "contactName": "Howell, Fridah",
+    "phone": "(509) 816-1160",
+    "regionUnit": "1E",
+    "licensedBeds": 5,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759350",
+    "name": "Zanni Family Care",
+    "displayName": "Zanni Family Care",
+    "slug": "zanni-family-care-759350",
+    "address": {
+      "street": "7231 N Drumheller St",
+      "city": "Spokane",
+      "citySlug": "spokane",
+      "state": "WA",
+      "zip": "99208",
+      "county": "Spokane"
+    },
+    "contactName": "Maiyo, Colleta J.",
+    "phone": "(509) 279-2088",
+    "regionUnit": "1E",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756649",
@@ -18699,7 +20239,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756685",
@@ -18730,6 +20270,6 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   }
 ]

@@ -14,7 +14,7 @@
     },
     "contactName": "DESSIE, ASRES H.",
     "phone": "(206) 488-5574",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -25,7 +25,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755449",
@@ -42,7 +42,7 @@
     },
     "contactName": "DESSIE, ASRES H.",
     "phone": "(360) 575-9356",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -53,7 +53,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751778",
@@ -70,7 +70,7 @@
     },
     "contactName": "Burgoyne, Amanda",
     "phone": "(360) 703-3404",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "dementia"
@@ -84,7 +84,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758235",
@@ -101,7 +101,7 @@
     },
     "contactName": "NJUGUNA, ALEXANDER M.",
     "phone": "(206) 294-0457",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -114,7 +114,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759344",
+    "name": "AANGELS HEART 3 AFH LLC",
+    "displayName": "Aangels Heart 3 AFH LLC",
+    "slug": "aangels-heart-3-afh-759344",
+    "address": {
+      "street": "3432 Ocean Beach Hwy",
+      "city": "Longview",
+      "citySlug": "longview",
+      "state": "WA",
+      "zip": "98632",
+      "county": "Cowlitz"
+    },
+    "contactName": "Githinji, Mary R.",
+    "phone": "(360) 232-8584",
+    "regionUnit": "3G",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755433",
@@ -131,7 +160,7 @@
     },
     "contactName": "Githinji, Mary R.",
     "phone": "(360) 998-2851",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -146,7 +175,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759314",
+    "name": "Abundant Haven AFH LLC",
+    "displayName": "Abundant Haven AFH LLC",
+    "slug": "abundant-haven-afh-759314",
+    "address": {
+      "street": "2437 50th Ave",
+      "city": "Longview",
+      "citySlug": "longview",
+      "state": "WA",
+      "zip": "98632",
+      "county": "Cowlitz"
+    },
+    "contactName": "MWAURA, EUNICE N.",
+    "phone": "(360) 560-5845",
+    "regionUnit": "3G",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "750379",
@@ -163,7 +221,7 @@
     },
     "contactName": "Trewhella, Kevin C.",
     "phone": "(360) 841-8134",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 5,
     "specialties": [
       "mentalHealth",
@@ -178,7 +236,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759245",
@@ -195,7 +253,7 @@
     },
     "contactName": "NGONGOI, MARY W.",
     "phone": "(360) 232-8428",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -207,7 +265,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753934",
@@ -224,7 +282,7 @@
     },
     "contactName": "HUMMEL, JENNIFER L.",
     "phone": "(360) 749-1091",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -235,7 +293,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759202",
@@ -252,7 +310,7 @@
     },
     "contactName": "Wanjema, Bildad",
     "phone": "(360) 232-8260",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -263,7 +321,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757796",
@@ -280,7 +338,7 @@
     },
     "contactName": "Kabucho, Willie N.",
     "phone": "(206) 606-3580",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -288,12 +346,12 @@
       "developmentalDisabilities"
     ],
     "contracts": [
-      "ddaMeaningfulDay",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759166",
@@ -310,7 +368,7 @@
     },
     "contactName": "Mbugua, Margaret W.",
     "phone": "(360) 261-7419",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -322,7 +380,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759064",
@@ -339,7 +397,7 @@
     },
     "contactName": "Karanja, Lilian",
     "phone": "(360) 703-3470",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -351,7 +409,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757778",
@@ -368,7 +426,7 @@
     },
     "contactName": "Karanja, Lilian",
     "phone": "(253) 325-7745",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -382,7 +440,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757122",
@@ -399,7 +457,7 @@
     },
     "contactName": "Stinnett, Kareem",
     "phone": "(850) 339-8809",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -410,7 +468,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757225",
@@ -427,7 +485,7 @@
     },
     "contactName": "Stinnett, Kareem",
     "phone": "(360) 578-0279",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -439,7 +497,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754031",
@@ -456,7 +514,7 @@
     },
     "contactName": "Gabales, Liza F.",
     "phone": "(360) 562-1741",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -469,7 +527,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758326",
@@ -486,7 +544,7 @@
     },
     "contactName": "Nakanjako, Dorothy N.",
     "phone": "(360) 703-3568",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -500,7 +558,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758329",
@@ -517,7 +575,7 @@
     },
     "contactName": "Wubie, Tadla A.",
     "phone": "(360) 644-7162",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -529,7 +587,33 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759515",
+    "name": "Devine Favor AFH LLC",
+    "displayName": "Devine Favor AFH LLC",
+    "slug": "devine-favor-afh-759515",
+    "address": {
+      "street": "1433 Travis St",
+      "city": "Kelso",
+      "citySlug": "kelso",
+      "state": "WA",
+      "zip": "98626",
+      "county": "Cowlitz"
+    },
+    "contactName": "Muchai, Grace W.",
+    "phone": "(360) 916-4655",
+    "regionUnit": "3F",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753911",
@@ -546,7 +630,7 @@
     },
     "contactName": "Waweru, Serah W.",
     "phone": "(360) 425-2055",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -561,7 +645,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759290",
+    "name": "Gardenia Lane AFH",
+    "displayName": "Gardenia Lane AFH",
+    "slug": "gardenia-lane-afh-759290",
+    "address": {
+      "street": "3937 Gardenia St",
+      "city": "Longview",
+      "citySlug": "longview",
+      "state": "WA",
+      "zip": "98632",
+      "county": "Cowlitz"
+    },
+    "contactName": "KAMAU, PAUL W.",
+    "phone": "(360) 703-3924",
+    "regionUnit": "3G",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755822",
@@ -578,7 +691,7 @@
     },
     "contactName": "Chekol, Zelalem",
     "phone": "(360) 575-9357",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -591,7 +704,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759499",
+    "name": "Grace Villa Compassion Adult Family Home LLC",
+    "displayName": "Grace Villa Compassion Adult Family Home LLC",
+    "slug": "grace-villa-compassion-adult-family-home-759499",
+    "address": {
+      "street": "106 Villa Rd",
+      "city": "Kelso",
+      "citySlug": "kelso",
+      "state": "WA",
+      "zip": "98626",
+      "county": "Cowlitz"
+    },
+    "contactName": "Wairimu, Charles",
+    "phone": "(978) 876-6859",
+    "regionUnit": "3F",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757577",
@@ -608,7 +750,7 @@
     },
     "contactName": "Mwangi, Lucy",
     "phone": "(360) 425-3054",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -622,7 +764,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752346",
@@ -639,7 +781,7 @@
     },
     "contactName": "Stenson, Kimberly L.",
     "phone": "(360) 225-9611",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -654,7 +796,33 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "753805",
+    "name": "Holly Care Homes",
+    "displayName": "Holly Care Homes",
+    "slug": "holly-care-homes-753805",
+    "address": {
+      "street": "205 Pelican Dr",
+      "city": "Kelso",
+      "citySlug": "kelso",
+      "state": "WA",
+      "zip": "98626",
+      "county": "Cowlitz"
+    },
+    "contactName": "Holly, Kristy L.",
+    "phone": "(360) 353-5717",
+    "regionUnit": "3G",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757200",
@@ -671,7 +839,7 @@
     },
     "contactName": "Tang, James Y.",
     "phone": "(360) 673-1777",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -685,7 +853,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757355",
@@ -702,7 +870,7 @@
     },
     "contactName": "Lachine, Barbara",
     "phone": "(360) 353-3690",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -713,7 +881,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756985",
@@ -730,7 +898,7 @@
     },
     "contactName": "Awungshi, Damaris",
     "phone": "(602) 781-3559",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -742,7 +910,35 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759352",
+    "name": "Longview Care Adult Family Home LLC",
+    "displayName": "Longview Care Adult Family Home LLC",
+    "slug": "longview-care-adult-family-home-759352",
+    "address": {
+      "street": "2507 Redwood Ave",
+      "city": "Longview",
+      "citySlug": "longview",
+      "state": "WA",
+      "zip": "98632",
+      "county": "Cowlitz"
+    },
+    "contactName": "Mezemer, Tesfaye",
+    "phone": "(206) 422-5541",
+    "regionUnit": "3F",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757588",
@@ -759,7 +955,7 @@
     },
     "contactName": "Benson, Loise W.",
     "phone": "(360) 261-7424",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -771,7 +967,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752954",
@@ -788,7 +984,7 @@
     },
     "contactName": "Gloor, Brenda L.",
     "phone": "(360) 414-9133",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 4,
     "specialties": [
       "mentalHealth"
@@ -800,7 +996,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758092",
@@ -817,7 +1013,7 @@
     },
     "contactName": "Peregrino, Corazon",
     "phone": "(564) 227-9535",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 4,
     "specialties": [
       "mentalHealth",
@@ -828,7 +1024,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "750286",
@@ -845,7 +1041,7 @@
     },
     "contactName": "Zimmerman, Heidi R.",
     "phone": "(360) 578-9252",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 5,
     "specialties": [
       "mentalHealth",
@@ -856,7 +1052,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753305",
@@ -873,7 +1069,7 @@
     },
     "contactName": "Estacio, Annaliza",
     "phone": "(360) 578-1918",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -886,7 +1082,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756771",
@@ -903,7 +1099,7 @@
     },
     "contactName": "Smith, CECILIA A.",
     "phone": "(564) 217-4085",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -915,7 +1111,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "398604",
@@ -932,7 +1128,7 @@
     },
     "contactName": "Freiburger, Sarah M.",
     "phone": "(360) 575-9347",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -944,7 +1140,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "750225",
@@ -961,7 +1157,7 @@
     },
     "contactName": "Freiburger, Sarah M.",
     "phone": "(360) 423-1284",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -973,7 +1169,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758952",
@@ -990,7 +1186,7 @@
     },
     "contactName": "Levin, Jeremy A.",
     "phone": "(541) 610-6656",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1002,7 +1198,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757941",
@@ -1017,9 +1213,9 @@
       "zip": "98632",
       "county": "Cowlitz"
     },
-    "contactName": "Yohannes, Yerusalem G.",
+    "contactName": "Yohannes, Yerusalem",
     "phone": "(206) 476-2809",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1031,7 +1227,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758709",
@@ -1059,7 +1255,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754491",
@@ -1076,7 +1272,7 @@
     },
     "contactName": "Tilton, Joenena",
     "phone": "(360) 266-7054",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1089,8 +1285,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756745",
@@ -1107,7 +1303,7 @@
     },
     "contactName": "Tu, Chuan C.",
     "phone": "(564) 777-2024",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1119,7 +1315,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758715",
@@ -1136,7 +1332,7 @@
     },
     "contactName": "MIHAI-LAZAR, ELENA C.",
     "phone": "(360) 433-0366",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1147,7 +1343,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "179102",
@@ -1164,7 +1360,7 @@
     },
     "contactName": "Derum, Vickie L.",
     "phone": "(360) 423-5080",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -1177,13 +1373,13 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
-    "licenseNumber": "750742",
-    "name": "Zoe Adult Family Home",
-    "displayName": "Zoe Adult Family Home",
-    "slug": "zoe-adult-family-home-750742",
+    "licenseNumber": "759467",
+    "name": "Woodland Adult Family Home",
+    "displayName": "Woodland Adult Family Home",
+    "slug": "woodland-adult-family-home-759467",
     "address": {
       "street": "2091 Spruce Ave",
       "city": "Woodland",
@@ -1194,19 +1390,17 @@
     },
     "contactName": "Schiopu, Alina C.",
     "phone": "(360) 225-1639",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
       "dementia"
     ],
     "contracts": [
-      "hcsMeaningfulDay",
-      "ddaMeaningfulDay",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   }
 ]

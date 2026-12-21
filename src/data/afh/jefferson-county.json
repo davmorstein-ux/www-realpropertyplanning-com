@@ -14,7 +14,7 @@
     },
     "contactName": "Bell, Traci A.",
     "phone": "(360) 344-2190",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "developmentalDisabilities"
@@ -27,7 +27,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753487",
@@ -44,7 +44,7 @@
     },
     "contactName": "Maxaner, Madonna R.",
     "phone": "(360) 993-2610",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -60,6 +60,6 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   }
 ]

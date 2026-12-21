@@ -22,13 +22,11 @@
       "developmentalDisabilities"
     ],
     "contracts": [
-      "hcsMeaningfulDay",
-      "ddaMeaningfulDay",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753303",
@@ -36,7 +34,7 @@
     "displayName": "All Care Adult Family Home LLC",
     "slug": "all-care-adult-family-home-753303",
     "address": {
-      "street": "3571 Perry Ave Ne",
+      "street": "3571 Perry Ave NE",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -59,7 +57,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752425",
@@ -67,7 +65,7 @@
     "displayName": "Alpha Care Adult Family Home Care LLC",
     "slug": "alpha-care-adult-family-home-care-752425",
     "address": {
-      "street": "8388 Hickory St Ne",
+      "street": "8388 Hickory St NE",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -88,7 +86,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751463",
@@ -96,7 +94,7 @@
     "displayName": "Alpine Adult Family Home Inc",
     "slug": "alpine-adult-family-home-751463",
     "address": {
-      "street": "6272 Se Alpine Rd",
+      "street": "6272 SE Alpine Rd",
       "city": "Olalla",
       "citySlug": "olalla",
       "state": "WA",
@@ -118,7 +116,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756259",
@@ -149,7 +147,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758778",
@@ -177,7 +175,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758910",
@@ -206,7 +204,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759195",
@@ -214,7 +212,7 @@
     "displayName": "Bethel Court AFH LLC",
     "slug": "bethel-court-afh-759195",
     "address": {
-      "street": "4667 Se Bakken Ct",
+      "street": "4667 SE Bakken Ct",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -235,7 +233,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757041",
@@ -243,7 +241,7 @@
     "displayName": "Bethel Place AFH LLC",
     "slug": "bethel-place-afh-757041",
     "address": {
-      "street": "5465 Kinross Rd Sw",
+      "street": "5465 Kinross Rd SW",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -265,7 +263,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753014",
@@ -297,7 +295,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755380",
@@ -305,7 +303,7 @@
     "displayName": "Brownsville AFH LLC",
     "slug": "brownsville-afh-755380",
     "address": {
-      "street": "5946 Gleneagle Ave Sw",
+      "street": "5946 Gleneagle Ave SW",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -329,7 +327,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758171",
@@ -337,7 +335,7 @@
     "displayName": "Careplus AFH",
     "slug": "careplus-afh-758171",
     "address": {
-      "street": "1572 Nw Duesenberg Ct",
+      "street": "1572 NW Duesenberg Ct",
       "city": "Silverdale",
       "citySlug": "silverdale",
       "state": "WA",
@@ -358,7 +356,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758358",
@@ -366,7 +364,7 @@
     "displayName": "Caring Gracious Adult Family Home 2 LLC",
     "slug": "caring-gracious-adult-family-home-2-758358",
     "address": {
-      "street": "2460 Mitchell Rd Se",
+      "street": "2460 Mitchell Rd SE",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -386,7 +384,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "750795",
@@ -394,7 +392,7 @@
     "displayName": "Caring Place AFH LLC",
     "slug": "caring-place-afh-750795",
     "address": {
-      "street": "559 Ne Conifer Dr",
+      "street": "559 NE Conifer Dr",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -418,7 +416,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752928",
@@ -426,7 +424,7 @@
     "displayName": "Casa Blanca AFH 2 LLC",
     "slug": "casa-blanca-afh-2-752928",
     "address": {
-      "street": "2132 Ne Sylvan Way",
+      "street": "2132 NE Sylvan Way",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -448,7 +446,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758191",
@@ -456,7 +454,7 @@
     "displayName": "Castle Daily Living LLC",
     "slug": "castle-daily-living-758191",
     "address": {
-      "street": "2018 Se Juniper Ct",
+      "street": "2018 SE Juniper Ct",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -479,12 +477,12 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757735",
     "name": "cedar ark manor AFH",
-    "displayName": "Cedar ark manor AFH",
+    "displayName": "cedar ark manor AFH",
     "slug": "cedar-ark-manor-afh-757735",
     "address": {
       "street": "1415 Baker Heights Loop",
@@ -508,7 +506,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757604",
@@ -516,7 +514,7 @@
     "displayName": "Colbert Way AFH",
     "slug": "colbert-way-afh-757604",
     "address": {
-      "street": "4158 Sw Colbert Way",
+      "street": "4158 SW Colbert Way",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -538,7 +536,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759183",
@@ -546,7 +544,7 @@
     "displayName": "Comfort Haven Adult Family Home",
     "slug": "comfort-haven-adult-family-home-759183",
     "address": {
-      "street": "6511 Ne Rest Pl",
+      "street": "6511 NE Rest Pl",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -567,7 +565,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759445",
+    "name": "Consonus Care Homes",
+    "displayName": "Consonus Care Homes",
+    "slug": "consonus-care-homes-759445",
+    "address": {
+      "street": "6559 Gleneagle Ave SW",
+      "city": "Port Orchard",
+      "citySlug": "port-orchard",
+      "state": "WA",
+      "zip": "98367",
+      "county": "Kitsap"
+    },
+    "contactName": "Ndungu, Annie G.",
+    "phone": "(253) 293-1829",
+    "regionUnit": "3A",
+    "licensedBeds": 5,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "489500",
@@ -575,7 +602,7 @@
     "displayName": "Country Manor AFH",
     "slug": "country-manor-afh-489500",
     "address": {
-      "street": "14030 Cozy Cove Pl Nw",
+      "street": "14030 Cozy Cove Pl NW",
       "city": "Silverdale",
       "citySlug": "silverdale",
       "state": "WA",
@@ -598,7 +625,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759140",
@@ -627,7 +654,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758124",
@@ -635,7 +662,7 @@
     "displayName": "Eben Grace Adult Family Home LLC",
     "slug": "eben-grace-adult-family-home-758124",
     "address": {
-      "street": "3580 Westminster Dr Se",
+      "street": "3580 Westminster Dr SE",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -657,7 +684,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758625",
@@ -665,7 +692,7 @@
     "displayName": "Eden Groove AFH",
     "slug": "eden-groove-afh-758625",
     "address": {
-      "street": "2477 Sw Siskin Cir",
+      "street": "2477 SW Siskin Cir",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -681,11 +708,12 @@
       "dementia"
     ],
     "contracts": [
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758436",
@@ -693,7 +721,7 @@
     "displayName": "Elim AFH",
     "slug": "elim-afh-758436",
     "address": {
-      "street": "8557 Covina Loop Ne",
+      "street": "8557 Covina Loop NE",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -710,7 +738,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755830",
@@ -718,7 +746,7 @@
     "displayName": "Essence Adult Family Home LLC",
     "slug": "essence-adult-family-home-755830",
     "address": {
-      "street": "6876 Troy Ln Ne",
+      "street": "6876 Troy Ln NE",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -735,13 +763,11 @@
       "developmentalDisabilities"
     ],
     "contracts": [
-      "hcsMeaningfulDay",
-      "ddaMeaningfulDay",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "722000",
@@ -749,7 +775,7 @@
     "displayName": "Evergreen Adult Family Home",
     "slug": "evergreen-adult-family-home-722000",
     "address": {
-      "street": "3044 Ne John Carlson Rd",
+      "street": "3044 NE John Carlson Rd",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -773,7 +799,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "489801",
@@ -781,7 +807,7 @@
     "displayName": "Family First",
     "slug": "family-first-489801",
     "address": {
-      "street": "4553 Se Burley Olalla Rd",
+      "street": "4553 SE Burley Olalla Rd",
       "city": "Olalla",
       "citySlug": "olalla",
       "state": "WA",
@@ -803,7 +829,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751509",
@@ -811,7 +837,7 @@
     "displayName": "Foster Meadows AFH LLC",
     "slug": "foster-meadows-afh-751509",
     "address": {
-      "street": "8587 Covina Loop Ne",
+      "street": "8587 Covina Loop NE",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -830,7 +856,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "677200",
@@ -838,7 +864,7 @@
     "displayName": "Franzen Family Adult Home Care",
     "slug": "franzen-family-adult-home-care-677200",
     "address": {
-      "street": "1009 Nw Calypso Circle",
+      "street": "1009 NW Calypso Circle",
       "city": "Silverdale",
       "citySlug": "silverdale",
       "state": "WA",
@@ -855,13 +881,11 @@
       "developmentalDisabilities"
     ],
     "contracts": [
-      "specializedBehaviorSupport",
-      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752322",
@@ -869,7 +893,7 @@
     "displayName": "Gentle Family Home LLC",
     "slug": "gentle-family-home-752322",
     "address": {
-      "street": "4638 Chanting Circle Sw",
+      "street": "4638 Chanting Circle SW",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -892,7 +916,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753597",
@@ -900,7 +924,7 @@
     "displayName": "Gentle Family Home LLC 2",
     "slug": "gentle-family-home-llc-2-753597",
     "address": {
-      "street": "2271 Mitchell Rd Se",
+      "street": "2271 Mitchell Rd SE",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -923,7 +947,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757150",
@@ -931,7 +955,7 @@
     "displayName": "Gentle Loving Care LLC",
     "slug": "gentle-loving-care-757150",
     "address": {
-      "street": "2637 Se Chasewood Ct",
+      "street": "2637 SE Chasewood Ct",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -950,8 +974,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758339",
@@ -982,7 +1006,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755896",
@@ -1013,7 +1037,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751235",
@@ -1021,7 +1045,7 @@
     "displayName": "Horseshoe Lake Adult Family Home LLC",
     "slug": "horseshoe-lake-adult-family-home-751235",
     "address": {
-      "street": "14615 Forest Glen Rd Sw",
+      "street": "14615 Forest Glen Rd SW",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -1045,7 +1069,34 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759469",
+    "name": "Iverson Adult Family Home",
+    "displayName": "Iverson Adult Family Home",
+    "slug": "iverson-adult-family-home-759469",
+    "address": {
+      "street": "19137 Karl Pl NE",
+      "city": "Poulsbo",
+      "citySlug": "poulsbo",
+      "state": "WA",
+      "zip": "98370",
+      "county": "Kitsap"
+    },
+    "contactName": "ASKEW, KATRINA",
+    "phone": "(360) 930-8595",
+    "regionUnit": "3A",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757193",
@@ -1053,7 +1104,7 @@
     "displayName": "JJ's Adult Family Home 2 LLC",
     "slug": "jjs-adult-family-home-2-757193",
     "address": {
-      "street": "2686 Sw Siskin Circle",
+      "street": "2686 SW Siskin Circle",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -1071,7 +1122,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "750928",
@@ -1079,7 +1130,7 @@
     "displayName": "JJ's Adult Family Home LLC",
     "slug": "jjs-adult-family-home-750928",
     "address": {
-      "street": "1939 Se Karli Way",
+      "street": "1939 SE Karli Way",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -1103,7 +1154,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756565",
@@ -1111,7 +1162,7 @@
     "displayName": "Karen Adult Family Home",
     "slug": "karen-adult-family-home-756565",
     "address": {
-      "street": "2302 Madrona Dr Se",
+      "street": "2302 Madrona Dr SE",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -1134,8 +1185,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756095",
@@ -1143,7 +1194,7 @@
     "displayName": "King's Palace Adult Family Home",
     "slug": "kings-palace-adult-family-home-756095",
     "address": {
-      "street": "3363 Garland Ln Ne",
+      "street": "3363 Garland Ln NE",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -1165,7 +1216,32 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759367",
+    "name": "Kitsap Adult Family Home LLC",
+    "displayName": "Kitsap Adult Family Home LLC",
+    "slug": "kitsap-adult-family-home-759367",
+    "address": {
+      "street": "3475 Westminster Dr SE",
+      "city": "Port Orchard",
+      "citySlug": "port-orchard",
+      "state": "WA",
+      "zip": "98366",
+      "county": "Kitsap"
+    },
+    "contactName": "KC, Pitambar",
+    "phone": "(360) 443-2214",
+    "regionUnit": "3A",
+    "licensedBeds": 6,
+    "specialties": [],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758458",
@@ -1173,7 +1249,7 @@
     "displayName": "Lakeside Haven Adult Family Home LLC",
     "slug": "lakeside-haven-adult-family-home-758458",
     "address": {
-      "street": "6401 Seaglass Ave Se",
+      "street": "6401 Seaglass Ave SE",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -1193,7 +1269,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751419",
@@ -1221,7 +1297,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758895",
@@ -1229,7 +1305,7 @@
     "displayName": "Light of Life AFH LLC",
     "slug": "light-of-life-afh-758895",
     "address": {
-      "street": "3348 Se Cedar Ct",
+      "street": "3348 SE Cedar Ct",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -1239,7 +1315,7 @@
     "contactName": "Karanja, Mary W.",
     "phone": "(360) 443-2165",
     "regionUnit": "3A",
-    "licensedBeds": 5,
+    "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
       "dementia",
@@ -1250,7 +1326,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757109",
@@ -1258,7 +1334,7 @@
     "displayName": "LincolnView LLC",
     "slug": "lincolnview-757109",
     "address": {
-      "street": "2132 Lincoln Ave Se",
+      "street": "2132 Lincoln Ave SE",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -1280,7 +1356,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757387",
@@ -1288,7 +1364,7 @@
     "displayName": "Living Best AFH LLC",
     "slug": "living-best-afh-757387",
     "address": {
-      "street": "2311 Evergreen Ave Se",
+      "street": "2311 Evergreen Ave SE",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -1310,7 +1386,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754601",
@@ -1318,7 +1394,7 @@
     "displayName": "Loving Sisters Adult Family Home",
     "slug": "loving-sisters-adult-family-home-754601",
     "address": {
-      "street": "779 Nw Firglade Dr",
+      "street": "779 NW Firglade Dr",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -1340,7 +1416,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758976",
@@ -1348,7 +1424,7 @@
     "displayName": "Maple Ridge Adult Family Home LLC",
     "slug": "maple-ridge-adult-family-home-758976",
     "address": {
-      "street": "4480 Sail Ln Sw",
+      "street": "4480 Sail Ln SW",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -1368,7 +1444,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759256",
@@ -1398,7 +1474,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755448",
@@ -1429,7 +1505,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752200",
@@ -1437,7 +1513,7 @@
     "displayName": "Oakmont Manor Adult Family Home",
     "slug": "oakmont-manor-adult-family-home-752200",
     "address": {
-      "street": "384 Oakmont Way Nw",
+      "street": "384 Oakmont Way NW",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -1458,7 +1534,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757510",
@@ -1466,7 +1542,7 @@
     "displayName": "Oakwood House AFH LLC",
     "slug": "oakwood-house-afh-757510",
     "address": {
-      "street": "240 Nw Wildwood Lane",
+      "street": "240 NW Wildwood Lane",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -1488,7 +1564,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757277",
@@ -1496,7 +1572,7 @@
     "displayName": "Parkwood AFH",
     "slug": "parkwood-afh-757277",
     "address": {
-      "street": "2783 Pine Tree Dr Se",
+      "street": "2783 Pine Tree Dr SE",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -1523,7 +1599,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "573401",
@@ -1531,7 +1607,7 @@
     "displayName": "Peace and Love Adult Family Home",
     "slug": "peace-and-love-adult-family-home-573401",
     "address": {
-      "street": "4821 Ridgemont Dr Ne",
+      "street": "4821 Ridgemont Dr NE",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -1553,7 +1629,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "750665",
@@ -1561,7 +1637,7 @@
     "displayName": "Peace and Love AFH 2",
     "slug": "peace-and-love-afh-2-750665",
     "address": {
-      "street": "6984 Bridle Vale Blvd Nw",
+      "street": "6984 Bridle Vale Blvd NW",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -1583,7 +1659,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755654",
@@ -1591,7 +1667,7 @@
     "displayName": "Peace and Love AFH 3",
     "slug": "peace-and-love-afh-3-755654",
     "address": {
-      "street": "1695 Nw Marmot Ct",
+      "street": "1695 NW Marmot Ct",
       "city": "Silverdale",
       "citySlug": "silverdale",
       "state": "WA",
@@ -1615,7 +1691,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758265",
@@ -1623,7 +1699,7 @@
     "displayName": "Peace of Paradise, LLC",
     "slug": "peace-of-paradise-758265",
     "address": {
-      "street": "495 Ne Conifer Drive",
+      "street": "495 NE Conifer Drive",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -1640,11 +1716,12 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753692",
@@ -1652,7 +1729,7 @@
     "displayName": "Periquet Adult Family Home LLC",
     "slug": "periquet-adult-family-home-753692",
     "address": {
-      "street": "7419 Se Sedgwick Rd",
+      "street": "7419 SE Sedgwick Rd",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -1676,36 +1753,34 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
-    "licenseNumber": "758873",
-    "name": "PORT ORCHARD AFH LLC",
-    "displayName": "Port Orchard AFH LLC",
-    "slug": "port-orchard-afh-758873",
+    "licenseNumber": "759496",
+    "name": "Pine Place AFH LLC",
+    "displayName": "Pine Place AFH LLC",
+    "slug": "pine-place-afh-759496",
     "address": {
-      "street": "3475 Westminster Dr Se",
-      "city": "Port Orchard",
-      "citySlug": "port-orchard",
+      "street": "5722 Pine Rd NE",
+      "city": "Bremerton",
+      "citySlug": "bremerton",
       "state": "WA",
-      "zip": "98366",
+      "zip": "98311",
       "county": "Kitsap"
     },
-    "contactName": "Dangal, Sushma P.",
-    "phone": "(360) 443-2214",
+    "contactName": "KARIUKI, ALEX",
+    "phone": "(360) 728-2778",
     "regionUnit": "3A",
-    "licensedBeds": 6,
+    "licensedBeds": 5,
     "specialties": [
       "mentalHealth",
       "dementia",
       "developmentalDisabilities"
     ],
-    "contracts": [
-      "adultFamilyHome"
-    ],
-    "acceptsMedicaid": true,
+    "contracts": [],
+    "acceptsMedicaid": false,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754427",
@@ -1713,7 +1788,7 @@
     "displayName": "Prime Care Adult Family Home, LLC",
     "slug": "prime-care-adult-family-home-754427",
     "address": {
-      "street": "7187 Bridle Vale Blvd Nw",
+      "street": "7187 Bridle Vale Blvd NW",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -1737,7 +1812,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755127",
@@ -1745,7 +1820,7 @@
     "displayName": "Ridgemont AFH LLC",
     "slug": "ridgemont-afh-755127",
     "address": {
-      "street": "4405 Landis Ct Sw",
+      "street": "4405 Landis Ct SW",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -1767,7 +1842,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755807",
@@ -1775,7 +1850,7 @@
     "displayName": "Rocar Human Services",
     "slug": "rocar-human-services-755807",
     "address": {
-      "street": "4096 Ne Breakwater Ct",
+      "street": "4096 NE Breakwater Ct",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -1792,6 +1867,8 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "waCaresFundRespite",
+      "wcfAfhSow",
       "hcsMeaningfulDay",
       "expandedCommunityServices",
       "ddaMeaningfulDay",
@@ -1799,7 +1876,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "663300",
@@ -1807,7 +1884,7 @@
     "displayName": "Rolling Hills Adult Family Home",
     "slug": "rolling-hills-adult-family-home-663300",
     "address": {
-      "street": "2742 Ne Athens Way",
+      "street": "2742 NE Athens Way",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -1831,7 +1908,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "750551",
@@ -1839,7 +1916,7 @@
     "displayName": "Sacred Heart Adult Family Home",
     "slug": "sacred-heart-adult-family-home-750551",
     "address": {
-      "street": "2711 Mckinley Pl Se",
+      "street": "2711 Mckinley Pl SE",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -1857,12 +1934,13 @@
     ],
     "contracts": [
       "hcsMeaningfulDay",
+      "expandedCommunityServices",
       "ddaMeaningfulDay",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757014",
@@ -1870,7 +1948,7 @@
     "displayName": "Serenity Place Adult Family Home",
     "slug": "serenity-place-adult-family-home-757014",
     "address": {
-      "street": "8874 Central Valley Road Ne",
+      "street": "8874 Central Valley Road NE",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -1893,7 +1971,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757040",
@@ -1901,7 +1979,7 @@
     "displayName": "Southridge AFH LLC",
     "slug": "southridge-afh-757040",
     "address": {
-      "street": "2170 Sw Grebe Way",
+      "street": "2170 SW Grebe Way",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -1923,7 +2001,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759062",
@@ -1952,7 +2030,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751181",
@@ -1960,7 +2038,7 @@
     "displayName": "The Elkins House I",
     "slug": "the-elkins-house-i-751181",
     "address": {
-      "street": "2359 Se Lund Ave",
+      "street": "2359 SE Lund Ave",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -1982,7 +2060,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754043",
@@ -1990,7 +2068,7 @@
     "displayName": "The Lund House Adult Family Home",
     "slug": "the-lund-house-adult-family-home-754043",
     "address": {
-      "street": "2361 Se Lund Ave",
+      "street": "2361 SE Lund Ave",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -2011,7 +2089,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "750038",
@@ -2019,7 +2097,7 @@
     "displayName": "The Moore the Merrier Inc",
     "slug": "the-moore-the-merrier-750038",
     "address": {
-      "street": "8004 Newberry Pl Nw",
+      "street": "8004 Newberry Pl NW",
       "city": "Bremerton",
       "citySlug": "bremerton",
       "state": "WA",
@@ -2040,7 +2118,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759040",
@@ -2048,7 +2126,7 @@
     "displayName": "Top Choice Health Services LLC",
     "slug": "top-choice-health-services-759040",
     "address": {
-      "street": "2763 Grand Fir Pl Se",
+      "street": "2763 Grand Fir Pl SE",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -2069,7 +2147,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758574",
@@ -2077,7 +2155,7 @@
     "displayName": "Tyrell 2 AFH",
     "slug": "tyrell-2-afh-758574",
     "address": {
-      "street": "1948 Madrona Dr Se",
+      "street": "1948 Madrona Dr SE",
       "city": "Port Orchard",
       "citySlug": "port-orchard",
       "state": "WA",
@@ -2100,7 +2178,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754914",
@@ -2132,6 +2210,6 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   }
 ]

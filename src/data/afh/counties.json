@@ -2,274 +2,274 @@
   {
     "county": "Adams",
     "slug": "adams",
-    "facilityCount": 5,
-    "totalBeds": 30,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 6,
+    "totalBeds": 36,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Asotin",
     "slug": "asotin",
     "facilityCount": 13,
     "totalBeds": 74,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Benton",
     "slug": "benton",
-    "facilityCount": 79,
-    "totalBeds": 458,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 89,
+    "totalBeds": 517,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Chelan",
     "slug": "chelan",
-    "facilityCount": 13,
-    "totalBeds": 69,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 17,
+    "totalBeds": 93,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Clallam",
     "slug": "clallam",
-    "facilityCount": 4,
-    "totalBeds": 24,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 7,
+    "totalBeds": 41,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Clark",
     "slug": "clark",
-    "facilityCount": 564,
-    "totalBeds": 3288,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 610,
+    "totalBeds": 3569,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Columbia",
     "slug": "columbia",
     "facilityCount": 0,
     "totalBeds": 0,
-    "retrievedAt": "2026-09-14"
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Cowlitz",
     "slug": "cowlitz",
-    "facilityCount": 41,
-    "totalBeds": 240,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 48,
+    "totalBeds": 282,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Douglas",
     "slug": "douglas",
-    "facilityCount": 3,
-    "totalBeds": 18,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 5,
+    "totalBeds": 29,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Ferry",
     "slug": "ferry",
     "facilityCount": 1,
     "totalBeds": 6,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Franklin",
     "slug": "franklin",
-    "facilityCount": 26,
-    "totalBeds": 155,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 30,
+    "totalBeds": 177,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Garfield",
     "slug": "garfield",
     "facilityCount": 0,
     "totalBeds": 0,
-    "retrievedAt": "2026-09-14"
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Grant",
     "slug": "grant",
-    "facilityCount": 25,
-    "totalBeds": 137,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 28,
+    "totalBeds": 154,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Grays Harbor",
     "slug": "grays-harbor",
-    "facilityCount": 5,
-    "totalBeds": 30,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 7,
+    "totalBeds": 40,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Island",
     "slug": "island",
     "facilityCount": 8,
     "totalBeds": 44,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Jefferson",
     "slug": "jefferson",
     "facilityCount": 2,
     "totalBeds": 12,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "King",
     "slug": "king",
-    "facilityCount": 1819,
-    "totalBeds": 10637,
-    "retrievedAt": "2026-09-14"
+    "facilityCount": 1844,
+    "totalBeds": 10781,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Kitsap",
     "slug": "kitsap",
-    "facilityCount": 71,
-    "totalBeds": 405,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 74,
+    "totalBeds": 422,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Kittitas",
     "slug": "kittitas",
-    "facilityCount": 2,
-    "totalBeds": 12,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 3,
+    "totalBeds": 18,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Klickitat",
     "slug": "klickitat",
-    "facilityCount": 5,
-    "totalBeds": 28,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 6,
+    "totalBeds": 30,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Lewis",
     "slug": "lewis",
-    "facilityCount": 50,
-    "totalBeds": 303,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 53,
+    "totalBeds": 321,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Lincoln",
     "slug": "lincoln",
     "facilityCount": 3,
     "totalBeds": 18,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Mason",
     "slug": "mason",
     "facilityCount": 6,
     "totalBeds": 28,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Okanogan",
     "slug": "okanogan",
     "facilityCount": 9,
     "totalBeds": 62,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Pacific",
     "slug": "pacific",
     "facilityCount": 1,
     "totalBeds": 8,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Pend Oreille",
     "slug": "pend-oreille",
     "facilityCount": 0,
     "totalBeds": 0,
-    "retrievedAt": "2026-09-14"
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Pierce",
     "slug": "pierce",
-    "facilityCount": 1075,
-    "totalBeds": 6294,
-    "retrievedAt": "2026-09-14"
+    "facilityCount": 1100,
+    "totalBeds": 6437,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "San Juan",
     "slug": "san-juan",
     "facilityCount": 2,
     "totalBeds": 11,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Skagit",
     "slug": "skagit",
-    "facilityCount": 27,
-    "totalBeds": 156,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 28,
+    "totalBeds": 162,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Skamania",
     "slug": "skamania",
     "facilityCount": 1,
     "totalBeds": 6,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Snohomish",
     "slug": "snohomish",
-    "facilityCount": 1179,
-    "totalBeds": 6826,
-    "retrievedAt": "2026-09-14"
+    "facilityCount": 1210,
+    "totalBeds": 7000,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Spokane",
     "slug": "spokane",
-    "facilityCount": 608,
-    "totalBeds": 3501,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 661,
+    "totalBeds": 3801,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Stevens",
     "slug": "stevens",
     "facilityCount": 2,
     "totalBeds": 12,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Thurston",
     "slug": "thurston",
-    "facilityCount": 312,
-    "totalBeds": 1799,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 350,
+    "totalBeds": 2028,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Wahkiakum",
     "slug": "wahkiakum",
     "facilityCount": 0,
     "totalBeds": 0,
-    "retrievedAt": "2026-09-14"
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Walla Walla",
     "slug": "walla-walla",
-    "facilityCount": 5,
-    "totalBeds": 20,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 6,
+    "totalBeds": 24,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Whatcom",
     "slug": "whatcom",
-    "facilityCount": 25,
-    "totalBeds": 139,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 28,
+    "totalBeds": 157,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Whitman",
     "slug": "whitman",
-    "facilityCount": 43,
-    "totalBeds": 250,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 47,
+    "totalBeds": 271,
+    "retrievedAt": "2026-12-21"
   },
   {
     "county": "Yakima",
     "slug": "yakima",
-    "facilityCount": 35,
-    "totalBeds": 206,
-    "retrievedAt": "2026-09-13"
+    "facilityCount": 39,
+    "totalBeds": 232,
+    "retrievedAt": "2026-12-21"
   }
 ]

@@ -5,7 +5,7 @@
     "displayName": "Adult Family Center LLC",
     "slug": "adult-family-center-756106",
     "address": {
-      "street": "4391 Road 7.4 Ne",
+      "street": "4391 Road 7.4 NE",
       "city": "Moses Lake",
       "citySlug": "moses-lake",
       "state": "WA",
@@ -25,7 +25,32 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759105",
+    "name": "Betty's House LLC",
+    "displayName": "Betty's House LLC",
+    "slug": "bettys-house-759105",
+    "address": {
+      "street": "6376 Road 1.8 NE",
+      "city": "Moses Lake",
+      "citySlug": "moses-lake",
+      "state": "WA",
+      "zip": "98837",
+      "county": "Grant"
+    },
+    "contactName": "Kissler, Brandy K.",
+    "phone": "(509) 350-9734",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751637",
@@ -33,7 +58,7 @@
     "displayName": "Blue Goose Care Center",
     "slug": "blue-goose-care-center-751637",
     "address": {
-      "street": "7340 Blue Goose Rd Ne",
+      "street": "7340 Blue Goose Rd NE",
       "city": "Moses Lake",
       "citySlug": "moses-lake",
       "state": "WA",
@@ -56,7 +81,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753956",
@@ -64,7 +89,7 @@
     "displayName": "Blue Goose Care Center 2",
     "slug": "blue-goose-care-center-2-753956",
     "address": {
-      "street": "3781 Thayer Rd Ne",
+      "street": "3781 Thayer Rd NE",
       "city": "Moses Lake",
       "citySlug": "moses-lake",
       "state": "WA",
@@ -87,7 +112,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755912",
@@ -95,7 +120,7 @@
     "displayName": "Blue Goose Care Center 3, LLC",
     "slug": "blue-goose-care-center-3-755912",
     "address": {
-      "street": "7529 Rainier Rd Ne",
+      "street": "7529 Rainier Rd NE",
       "city": "Moses Lake",
       "citySlug": "moses-lake",
       "state": "WA",
@@ -120,7 +145,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756759",
@@ -138,7 +163,7 @@
     "contactName": "Polunets, Valentina Y.",
     "phone": "(509) 761-4931",
     "regionUnit": "1C",
-    "licensedBeds": 5,
+    "licensedBeds": 4,
     "specialties": [
       "mentalHealth",
       "dementia"
@@ -148,7 +173,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "750085",
@@ -156,7 +181,7 @@
     "displayName": "Crystal Springs AFH",
     "slug": "crystal-springs-afh-750085",
     "address": {
-      "street": "5131 Crystal Springs Pl Ne",
+      "street": "5131 Crystal Springs Pl NE",
       "city": "Moses Lake",
       "citySlug": "moses-lake",
       "state": "WA",
@@ -178,7 +203,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751819",
@@ -186,7 +211,7 @@
     "displayName": "Crystal Springs AFH II",
     "slug": "crystal-springs-afh-ii-751819",
     "address": {
-      "street": "5108 Crystal Springs Pl Ne",
+      "street": "5108 Crystal Springs Pl NE",
       "city": "Moses Lake",
       "citySlug": "moses-lake",
       "state": "WA",
@@ -208,7 +233,33 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "752094",
+    "name": "FAITH LARKIN HOME CARE",
+    "displayName": "Faith Larkin Home Care",
+    "slug": "faith-larkin-home-care-752094",
+    "address": {
+      "street": "1608 W Bemis St",
+      "city": "Moses Lake",
+      "citySlug": "moses-lake",
+      "state": "WA",
+      "zip": "98837",
+      "county": "Grant"
+    },
+    "contactName": "Valencia, Amanda J.",
+    "phone": "(509) 350-5964",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757653",
@@ -236,7 +287,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756404",
@@ -244,7 +295,7 @@
     "displayName": "Helping Hands In Home Care LLC",
     "slug": "helping-hands-in-home-care-756404",
     "address": {
-      "street": "7451 Road E.7 Ne",
+      "street": "7451 Road E.7 NE",
       "city": "Moses Lake",
       "citySlug": "moses-lake",
       "state": "WA",
@@ -266,7 +317,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752790",
@@ -274,7 +325,7 @@
     "displayName": "Lakeshore West Residential Care, PLLC",
     "slug": "lakeshore-west-residential-care-pllc-752790",
     "address": {
-      "street": "8026 Road 2.4 Ne",
+      "street": "8026 Road 2.4 NE",
       "city": "Moses Lake",
       "citySlug": "moses-lake",
       "state": "WA",
@@ -299,7 +350,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752838",
@@ -329,7 +380,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752816",
@@ -337,7 +388,7 @@
     "displayName": "Life Is Good AFH, Inc",
     "slug": "life-is-good-afh-752816",
     "address": {
-      "street": "7582 Mcbeth Ln Ne",
+      "street": "7582 Mcbeth Ln NE",
       "city": "Moses Lake",
       "citySlug": "moses-lake",
       "state": "WA",
@@ -358,7 +409,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752053",
@@ -366,7 +417,7 @@
     "displayName": "Love and Care Adult Home",
     "slug": "love-and-care-adult-home-752053",
     "address": {
-      "street": "384 Young Rd Ne",
+      "street": "384 Young Rd NE",
       "city": "Moses Lake",
       "citySlug": "moses-lake",
       "state": "WA",
@@ -381,12 +432,10 @@
       "mentalHealth",
       "dementia"
     ],
-    "contracts": [
-      "adultFamilyHome"
-    ],
-    "acceptsMedicaid": true,
+    "contracts": [],
+    "acceptsMedicaid": false,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757785",
@@ -394,7 +443,7 @@
     "displayName": "May Valley Adult Family Home",
     "slug": "may-valley-adult-family-home-757785",
     "address": {
-      "street": "5816 Road 4.4 Ne",
+      "street": "5816 Road 4.4 NE",
       "city": "Moses Lake",
       "citySlug": "moses-lake",
       "state": "WA",
@@ -414,7 +463,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "750283",
@@ -444,7 +493,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758470",
@@ -452,7 +501,7 @@
     "displayName": "Parkway Adult Family Homecare II",
     "slug": "parkway-adult-family-homecare-ii-758470",
     "address": {
-      "street": "1106 9th Ave Ne",
+      "street": "1106 9th Ave NE",
       "city": "Ephrata",
       "citySlug": "ephrata",
       "state": "WA",
@@ -474,7 +523,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755835",
@@ -482,7 +531,7 @@
     "displayName": "Parkway Adult Family Homecare LLC",
     "slug": "parkway-adult-family-homecare-755835",
     "address": {
-      "street": "330 10th Ave Sw",
+      "street": "330 10th Ave SW",
       "city": "Ephrata",
       "citySlug": "ephrata",
       "state": "WA",
@@ -507,7 +556,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755109",
@@ -515,7 +564,7 @@
     "displayName": "Peaceful Meadows Adult Family Home",
     "slug": "peaceful-meadows-adult-family-home-755109",
     "address": {
-      "street": "8306 Teal Road Ne",
+      "street": "8306 Teal Road NE",
       "city": "Moses Lake",
       "citySlug": "moses-lake",
       "state": "WA",
@@ -539,7 +588,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757465",
@@ -570,7 +619,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753598",
@@ -599,7 +648,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758896",
@@ -607,7 +656,7 @@
     "displayName": "Quincy Adult Family Homes LLC",
     "slug": "quincy-adult-family-homes-758896",
     "address": {
-      "street": "734 J St Ne",
+      "street": "734 J St NE",
       "city": "Quincy",
       "citySlug": "quincy",
       "state": "WA",
@@ -627,7 +676,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "22402",
@@ -635,7 +684,7 @@
     "displayName": "Saige Cottage",
     "slug": "saige-cottage-22402",
     "address": {
-      "street": "116 C St Sw",
+      "street": "116 C St SW",
       "city": "Quincy",
       "citySlug": "quincy",
       "state": "WA",
@@ -656,7 +705,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752797",
@@ -664,7 +713,7 @@
     "displayName": "Smith Adult Family Home Inc",
     "slug": "smith-adult-family-home-752797",
     "address": {
-      "street": "9451 Benjamin Way Se",
+      "street": "9451 Benjamin Way SE",
       "city": "Moses Lake",
       "citySlug": "moses-lake",
       "state": "WA",
@@ -688,7 +737,34 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "751498",
+    "name": "THE HOUSE OF SERENITY",
+    "displayName": "The House of Serenity",
+    "slug": "the-house-of-serenity-751498",
+    "address": {
+      "street": "4416 W Peninsula Dr",
+      "city": "Moses Lake",
+      "citySlug": "moses-lake",
+      "state": "WA",
+      "zip": "98837",
+      "county": "Grant"
+    },
+    "contactName": "FULLER, KRISTI J.",
+    "phone": "(509) 855-7711",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752428",
@@ -721,7 +797,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751743",
@@ -729,7 +805,7 @@
     "displayName": "Valley Road Residential Care",
     "slug": "valley-road-residential-care-751743",
     "address": {
-      "street": "3072 Valley Road Ne",
+      "street": "3072 Valley Road NE",
       "city": "Moses Lake",
       "citySlug": "moses-lake",
       "state": "WA",
@@ -752,6 +828,6 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   }
 ]

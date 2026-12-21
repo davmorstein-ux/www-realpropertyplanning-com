@@ -549,10 +549,12 @@ export const ARTICLE_RECORDS: Record<string, ArticleRecordEntry> = {
   },
   "/afh-club/washington-afh-data": {
     published: "2026-09-28",
-    reviewed: "2026-09-28",
-    changes: [],
+    reviewed: "2026-12-21",
+    changes: [
+      { date: "2026-12-21", text: "All figures refreshed from a new DSHS download of all 39 counties (December 21, 2026): 6,344 licensed homes and 36,903 beds, up from 6,069 homes and 35,306 beds in September." },
+    ],
     sources: [
-      { label: "DSHS Adult Family Home Locator (all 39 counties, retrieved September 13-14, 2026)", href: "https://fortress.wa.gov/dshs/adsaapps/lookup/AFHAdvLookup.aspx" },
+      { label: "DSHS Adult Family Home Locator (all 39 counties, retrieved December 21, 2026)", href: "https://fortress.wa.gov/dshs/adsaapps/lookup/AFHAdvLookup.aspx" },
       { label: "WAC 388-76-10031: seven- and eight-bed capacity requires 24 months of licensed operation", href: WAC("388-76-10031") },
       { label: "Research and Data Methodology (how the records are cleaned and counted)", href: "https://realpropertyplanning.com/research-methodology" },
     ],

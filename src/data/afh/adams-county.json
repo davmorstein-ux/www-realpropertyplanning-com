@@ -1,5 +1,32 @@
 [
   {
+    "licenseNumber": "103302",
+    "name": "LA COUNTRY CARE",
+    "displayName": "La Country Care",
+    "slug": "la-country-care-103302",
+    "address": {
+      "street": "2073 W Bench Rd",
+      "city": "Othello",
+      "citySlug": "othello",
+      "state": "WA",
+      "zip": "99344",
+      "county": "Adams"
+    },
+    "contactName": "Quezada, Guadalupe A.",
+    "phone": "(509) 488-9756",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
     "licenseNumber": "754222",
     "name": "Othello Senior Care LLC",
     "displayName": "Othello Senior Care LLC",
@@ -30,7 +57,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753550",
@@ -61,7 +88,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756697",
@@ -92,7 +119,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "378700",
@@ -123,7 +150,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751171",
@@ -153,6 +180,6 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   }
 ]

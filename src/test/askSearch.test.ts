@@ -11,7 +11,7 @@ const page = (path: string, title: string, faq: [string, string][], area: "rpp" 
 
 const PAGES: Page[] = [
   page("/afh-club/costs-fees", "AFH Costs & Fees", [["What is the DSHS licensing fee for an adult family home?", "$450 per licensed bed per year."]], "afh"),
-  page("/afh-club/washington-afh-data", "Washington AFH data", [["How many licensed adult family homes are there in Washington?", "6,069 homes with 35,306 licensed beds."]], "afh"),
+  page("/afh-club/washington-afh-data", "Washington AFH data", [["How many licensed adult family homes are there in Washington?", "6,344 homes with 36,903 licensed beds."]], "afh"),
   page("/long-term-care/medicaid-and-the-family-home", "Medicaid and the Family Home", [
     ["Will Medicaid take my parent's house in Washington?", "Not while your parent is alive and qualifies."],
     ["Can my parent give me the house to protect it from Medicaid?", "Usually not without a penalty."],

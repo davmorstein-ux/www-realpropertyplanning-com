@@ -146,8 +146,8 @@ const AboutTheHub = () => {
            it could fall below 90. Calculators: no longer hand-counted. The
            figure comes from src/data/calculatorIndex.ts (six cost-of-care
            calculators plus the AFH tools), and a test fails if the real total
-           drops below the "10+" shown here. 6,069 licensed homes in the DSHS data
-           across all 39 counties (Sept 2026). "Over 6,000" is deliberate —
+           drops below the "10+" shown here. 6,344 licensed homes in the DSHS data
+           across all 39 counties (Dec 21, 2026; 6,069 in Sept 2026). "Over 6,000" is deliberate —
            the directory is a snapshot and homes open and close, so a precise
            figure would go stale. Re-check before changing any of these.
 

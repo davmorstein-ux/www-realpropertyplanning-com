@@ -1,9 +1,9 @@
 [
   {
-    "licenseNumber": "752822",
-    "name": "MJ's AFH LLC",
-    "displayName": "MJ's AFH LLC",
-    "slug": "mjs-afh-752822",
+    "licenseNumber": "759468",
+    "name": "Sages And Sun Adult Family Home",
+    "displayName": "Sages And Sun Adult Family Home",
+    "slug": "sages-and-sun-adult-family-home-759468",
     "address": {
       "street": "779 S Adams St",
       "city": "Republic",
@@ -12,22 +12,19 @@
       "zip": "99166",
       "county": "Ferry"
     },
-    "contactName": "Olsen, Mari J.",
+    "contactName": "Bell, Patricia A.",
     "phone": "(509) 775-2344",
     "regionUnit": "1E",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
-      "dementia",
-      "developmentalDisabilities"
+      "dementia"
     ],
     "contracts": [
-      "specializedBehaviorSupport",
-      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   }
 ]

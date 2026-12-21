@@ -27,7 +27,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "519000",
@@ -35,7 +35,7 @@
     "displayName": "Dore Haven",
     "slug": "dore-haven-519000",
     "address": {
-      "street": "1310 2nd St Se",
+      "street": "1310 2nd St SE",
       "city": "East Wenatchee",
       "citySlug": "east-wenatchee",
       "state": "WA",
@@ -58,7 +58,59 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759330",
+    "name": "Maryhill Cottage LLC",
+    "displayName": "Maryhill Cottage LLC",
+    "slug": "maryhill-cottage-759330",
+    "address": {
+      "street": "2273 S Mystical Loop",
+      "city": "East Wenatchee",
+      "citySlug": "east-wenatchee",
+      "state": "WA",
+      "zip": "98802",
+      "county": "Douglas"
+    },
+    "contactName": "Stern, Terrence M.",
+    "phone": "(509) 888-1946",
+    "regionUnit": "1C",
+    "licensedBeds": 5,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759317",
+    "name": "Peach Haven Adult Family Home",
+    "displayName": "Peach Haven Adult Family Home",
+    "slug": "peach-haven-adult-family-home-759317",
+    "address": {
+      "street": "1985 Peach Haven Ct",
+      "city": "East Wenatchee",
+      "citySlug": "east-wenatchee",
+      "state": "WA",
+      "zip": "98802",
+      "county": "Douglas"
+    },
+    "contactName": "Stern, Nellius",
+    "phone": "(509) 888-1118",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754995",
@@ -66,7 +118,7 @@
     "displayName": "Seniors Delight AFH Oasis LLC",
     "slug": "seniors-delight-afh-oasis-754995",
     "address": {
-      "street": "2125 8th St Ne",
+      "street": "2125 8th St NE",
       "city": "East Wenatchee",
       "citySlug": "east-wenatchee",
       "state": "WA",
@@ -91,6 +143,6 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   }
 ]

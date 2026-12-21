@@ -5,7 +5,7 @@
     "displayName": "A Country Home",
     "slug": "a-country-home-645700",
     "address": {
-      "street": "212305 E 355 Pr Se Haney Rd",
+      "street": "212305 E 355 Pr SE Haney Rd",
       "city": "Kennewick",
       "citySlug": "kennewick",
       "state": "WA",
@@ -26,7 +26,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757597",
@@ -54,7 +54,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751414",
@@ -69,10 +69,10 @@
       "zip": "99336",
       "county": "Benton"
     },
-    "contactName": "STOVER, CINDY A.",
+    "contactName": "Stover, Cindy A.",
     "phone": "(509) 585-4187",
     "regionUnit": "1C",
-    "licensedBeds": 5,
+    "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
       "dementia",
@@ -85,7 +85,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757594",
@@ -117,7 +117,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757940",
@@ -148,7 +148,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757985",
@@ -178,7 +178,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "720500",
@@ -209,7 +209,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755951",
@@ -237,7 +237,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754587",
@@ -268,7 +268,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757083",
@@ -301,7 +301,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758671",
@@ -328,8 +328,37 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759356",
+    "name": "AFH at Tiger Ln",
+    "displayName": "AFH at Tiger Ln",
+    "slug": "afh-at-tiger-ln-759356",
+    "address": {
+      "street": "2441 Tiger Ln",
+      "city": "Richland",
+      "citySlug": "richland",
+      "state": "WA",
+      "zip": "99352",
+      "county": "Benton"
+    },
+    "contactName": "Hussein, Mohamed N.",
+    "phone": "(509) 420-9232",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751026",
@@ -359,7 +388,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758796",
@@ -388,7 +417,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757286",
@@ -413,6 +442,8 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "waCaresFundRespite",
+      "wcfAfhSow",
       "specializedBehaviorSupport",
       "expandedCommunityServices",
       "ddaMeaningfulDay",
@@ -420,7 +451,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755382",
@@ -448,7 +479,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757878",
@@ -476,7 +507,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "227401",
@@ -506,7 +537,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752706",
@@ -534,7 +565,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753051",
@@ -563,7 +594,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "95903",
@@ -593,7 +624,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754747",
@@ -623,7 +654,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757406",
@@ -653,7 +684,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758643",
@@ -681,7 +712,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757432",
@@ -711,7 +742,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757811",
@@ -740,7 +771,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756235",
@@ -770,7 +801,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757553",
@@ -801,7 +832,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757222",
@@ -831,7 +862,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759100",
@@ -859,7 +890,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757446",
@@ -874,7 +905,7 @@
       "zip": "99320",
       "county": "Benton"
     },
-    "contactName": "Rodriguez, Desiray",
+    "contactName": "Koleber, Abigail",
     "phone": "(509) 497-1031",
     "regionUnit": "1C",
     "licensedBeds": 6,
@@ -889,7 +920,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758649",
@@ -916,7 +947,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752806",
@@ -945,7 +976,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758250",
@@ -976,7 +1007,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754833",
@@ -1004,7 +1035,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "750866",
@@ -1031,7 +1062,82 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "750902",
+    "name": "FLEUR DE LIS II",
+    "displayName": "Fleur De Lis II",
+    "slug": "fleur-de-lis-ii-750902",
+    "address": {
+      "street": "3207 S Fisher Court",
+      "city": "Kennewick",
+      "citySlug": "kennewick",
+      "state": "WA",
+      "zip": "99337",
+      "county": "Benton"
+    },
+    "contactName": "Lang Jones, Debra L.",
+    "phone": "(509) 582-6200",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "751427",
+    "name": "FLEUR DE LIS III",
+    "displayName": "Fleur De Lis III",
+    "slug": "fleur-de-lis-iii-751427",
+    "address": {
+      "street": "3117 S Fisher Ct #B",
+      "city": "Kennewick",
+      "citySlug": "kennewick",
+      "state": "WA",
+      "zip": "99337",
+      "county": "Benton"
+    },
+    "contactName": "Patton-Morris, Paige E.",
+    "phone": "(509) 582-6200",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "751449",
+    "name": "FLEUR DE LIS IV",
+    "displayName": "Fleur De Lis IV",
+    "slug": "fleur-de-lis-iv-751449",
+    "address": {
+      "street": "3117 S Fisher Ct #B",
+      "city": "Kennewick",
+      "citySlug": "kennewick",
+      "state": "WA",
+      "zip": "99337",
+      "county": "Benton"
+    },
+    "contactName": "Lang Jones, Debra L.",
+    "phone": "(509) 582-6200",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753268",
@@ -1046,7 +1152,7 @@
       "zip": "99336",
       "county": "Benton"
     },
-    "contactName": "Usher (Masterson), Jena",
+    "contactName": "Masterson, Jena L.",
     "phone": "(509) 420-9899",
     "regionUnit": "1C",
     "licensedBeds": 6,
@@ -1061,7 +1167,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753316",
@@ -1092,7 +1198,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753389",
@@ -1122,7 +1228,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757832",
@@ -1150,7 +1256,35 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759481",
+    "name": "Harmony House",
+    "displayName": "Harmony House",
+    "slug": "harmony-house-759481",
+    "address": {
+      "street": "2614 W Deschutes Ave",
+      "city": "Kennewick",
+      "citySlug": "kennewick",
+      "state": "WA",
+      "zip": "99336",
+      "county": "Benton"
+    },
+    "contactName": "Dallas, Toni R.",
+    "phone": "(509) 734-8569",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759261",
@@ -1179,7 +1313,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757082",
@@ -1207,7 +1341,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758964",
@@ -1235,7 +1369,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755296",
@@ -1264,7 +1398,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757626",
@@ -1295,37 +1429,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
-  },
-  {
-    "licenseNumber": "755304",
-    "name": "Legacy",
-    "displayName": "Legacy",
-    "slug": "legacy-755304",
-    "address": {
-      "street": "2614 W Deschutes Ave",
-      "city": "Kennewick",
-      "citySlug": "kennewick",
-      "state": "WA",
-      "zip": "99336",
-      "county": "Benton"
-    },
-    "contactName": "Perez, Erica",
-    "phone": "(509) 627-7745",
-    "regionUnit": "1C",
-    "licensedBeds": 6,
-    "specialties": [
-      "mentalHealth",
-      "dementia"
-    ],
-    "contracts": [
-      "specializedBehaviorSupport",
-      "expandedCommunityServices",
-      "adultFamilyHome"
-    ],
-    "acceptsMedicaid": true,
-    "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755872",
@@ -1353,7 +1457,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752898",
@@ -1384,7 +1488,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754673",
@@ -1414,7 +1518,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759099",
+    "name": "Love and Laughter",
+    "displayName": "Love and Laughter",
+    "slug": "love-and-laughter-759099",
+    "address": {
+      "street": "2428 S Quillan Pl",
+      "city": "Kennewick",
+      "citySlug": "kennewick",
+      "state": "WA",
+      "zip": "99338",
+      "county": "Benton"
+    },
+    "contactName": "Badillo, Jahaira",
+    "phone": "(509) 221-1133",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758620",
@@ -1438,11 +1571,13 @@
       "dementia"
     ],
     "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754119",
@@ -1472,7 +1607,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759260",
+    "name": "NorthLakeDr AFH LLC",
+    "displayName": "NorthLakeDr AFH LLC",
+    "slug": "northlakedr-afh-759260",
+    "address": {
+      "street": "4484 Northlake Dr",
+      "city": "West Richland",
+      "citySlug": "west-richland",
+      "state": "WA",
+      "zip": "99353",
+      "county": "Benton"
+    },
+    "contactName": "KAMAU, BRIAN M.",
+    "phone": "(509) 371-9378",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758212",
@@ -1502,7 +1666,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757595",
@@ -1533,7 +1697,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755644",
@@ -1566,7 +1730,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756434",
@@ -1598,7 +1762,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757567",
@@ -1629,7 +1793,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751825",
@@ -1647,7 +1811,7 @@
     "contactName": "McCune, Deniece",
     "phone": "(509) 420-4243",
     "regionUnit": "1C",
-    "licensedBeds": 8,
+    "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
       "dementia",
@@ -1659,7 +1823,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758767",
@@ -1687,8 +1851,36 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759353",
+    "name": "Reliance Adult Family Home LLC",
+    "displayName": "Reliance Adult Family Home LLC",
+    "slug": "reliance-adult-family-home-759353",
+    "address": {
+      "street": "2590 Sunray Ave",
+      "city": "Richland",
+      "citySlug": "richland",
+      "state": "WA",
+      "zip": "99352",
+      "county": "Benton"
+    },
+    "contactName": "Kiharangwa, Rose",
+    "phone": "(509) 221-1284",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757989",
@@ -1717,7 +1909,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757820",
@@ -1748,7 +1940,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759136",
@@ -1779,7 +1971,33 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759489",
+    "name": "Rose Health Adult Family Home LLC",
+    "displayName": "Rose Health Adult Family Home LLC",
+    "slug": "rose-health-adult-family-home-759489",
+    "address": {
+      "street": "6482 W 30th Pl",
+      "city": "Kennewick",
+      "citySlug": "kennewick",
+      "state": "WA",
+      "zip": "99338",
+      "county": "Benton"
+    },
+    "contactName": "Rotimi, Adesewa E.",
+    "phone": "(509) 221-8976",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "523900",
@@ -1808,7 +2026,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757236",
@@ -1839,7 +2057,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759458",
+    "name": "South Kent AFH LLC",
+    "displayName": "South Kent AFH LLC",
+    "slug": "south-kent-afh-759458",
+    "address": {
+      "street": "2609 S Kent St",
+      "city": "Kennewick",
+      "citySlug": "kennewick",
+      "state": "WA",
+      "zip": "99337",
+      "county": "Benton"
+    },
+    "contactName": "LOSENGEI, FRANCIS J.",
+    "phone": "(509) 581-0700",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758797",
@@ -1868,7 +2115,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757885",
@@ -1898,7 +2145,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758361",
@@ -1926,7 +2173,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757167",
@@ -1953,7 +2200,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758415",
@@ -1980,7 +2227,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752829",
@@ -1988,7 +2235,7 @@
     "displayName": "Sweet Meadows Adult Family Home",
     "slug": "sweet-meadows-adult-family-home-752829",
     "address": {
-      "street": "101103 E Sidibe Pr Se",
+      "street": "101103 E Sidibe Pr SE",
       "city": "Kennewick",
       "citySlug": "kennewick",
       "state": "WA",
@@ -2012,7 +2259,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758723",
@@ -2040,7 +2287,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752426",
@@ -2055,7 +2302,7 @@
       "zip": "99336",
       "county": "Benton"
     },
-    "contactName": "Mclain, Tryna M.",
+    "contactName": "Mclain, Tryna",
     "phone": "(509) 987-1778",
     "regionUnit": "1C",
     "licensedBeds": 6,
@@ -2070,7 +2317,33 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "758503",
+    "name": "The Chateau",
+    "displayName": "The Chateau",
+    "slug": "the-chateau-758503",
+    "address": {
+      "street": "3822 King Dr",
+      "city": "West Richland",
+      "citySlug": "west-richland",
+      "state": "WA",
+      "zip": "99353",
+      "county": "Benton"
+    },
+    "contactName": "Gibb, Dwight B.",
+    "phone": "(509) 371-9269",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754127",
@@ -2098,7 +2371,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758798",
@@ -2127,7 +2400,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759102",
@@ -2155,7 +2428,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755051",
@@ -2186,7 +2459,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757408",
@@ -2214,7 +2487,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756025",
@@ -2242,7 +2515,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757814",
@@ -2270,7 +2543,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751937",
@@ -2299,7 +2572,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757064",
@@ -2332,6 +2605,6 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   }
 ]

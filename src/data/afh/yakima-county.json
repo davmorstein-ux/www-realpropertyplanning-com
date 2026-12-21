@@ -21,13 +21,15 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "specializedBehaviorSupport",
       "hcsMeaningfulDay",
+      "expandedCommunityServices",
       "ddaMeaningfulDay",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "621201",
@@ -42,8 +44,8 @@
       "zip": "98903",
       "county": "Yakima"
     },
-    "contactName": "Miller, Diep",
-    "phone": "(509) 225-9084",
+    "contactName": "Dawson, Sonya J.",
+    "phone": "(509) 317-2094",
     "regionUnit": "1C",
     "licensedBeds": 6,
     "specialties": [
@@ -56,7 +58,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "621301",
@@ -71,8 +73,8 @@
       "zip": "98903",
       "county": "Yakima"
     },
-    "contactName": "Miller, Diep",
-    "phone": "(509) 225-9084",
+    "contactName": "Dawson, Sonya J.",
+    "phone": "(509) 317-2094",
     "regionUnit": "1C",
     "licensedBeds": 6,
     "specialties": [
@@ -85,7 +87,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "621402",
@@ -100,8 +102,8 @@
       "zip": "98903",
       "county": "Yakima"
     },
-    "contactName": "Miller, Diep",
-    "phone": "(509) 225-9084",
+    "contactName": "Allen, James A.",
+    "phone": "(509) 317-2094",
     "regionUnit": "1C",
     "licensedBeds": 6,
     "specialties": [
@@ -114,7 +116,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758359",
@@ -142,7 +144,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756668",
@@ -174,7 +176,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751620",
@@ -203,7 +205,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "29800",
@@ -230,7 +232,89 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "754503",
+    "name": "Ellen House AFH LLC",
+    "displayName": "Ellen House AFH LLC",
+    "slug": "ellen-house-afh-754503",
+    "address": {
+      "street": "616 S 30th Ave",
+      "city": "Yakima",
+      "citySlug": "yakima",
+      "state": "WA",
+      "zip": "98902",
+      "county": "Yakima"
+    },
+    "contactName": "Hester, Jenna L.",
+    "phone": "(509) 895-7149",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "756546",
+    "name": "Fieldstone Adult Family Home Yakima",
+    "displayName": "Fieldstone Adult Family Home Yakima",
+    "slug": "fieldstone-adult-family-home-yakima-756546",
+    "address": {
+      "street": "4206 Englewood Ave",
+      "city": "Yakima",
+      "citySlug": "yakima",
+      "state": "WA",
+      "zip": "98908",
+      "county": "Yakima"
+    },
+    "contactName": "Wasilewski, Taylor J.",
+    "phone": "(509) 571-1465",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "753395",
+    "name": "Gods Loving Home AFH",
+    "displayName": "Gods Loving Home AFH",
+    "slug": "gods-loving-home-afh-753395",
+    "address": {
+      "street": "2201 S 67th Ave",
+      "city": "Yakima",
+      "citySlug": "yakima",
+      "state": "WA",
+      "zip": "98903",
+      "county": "Yakima"
+    },
+    "contactName": "Rojas, Brenda L.",
+    "phone": "(509) 952-4348",
+    "regionUnit": "1C",
+    "licensedBeds": 8,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "389901",
@@ -260,7 +344,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "643600",
@@ -289,7 +373,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "570100",
@@ -319,7 +403,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757630",
@@ -349,7 +433,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "438300",
@@ -378,7 +462,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "444300",
@@ -407,7 +491,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751619",
@@ -437,7 +521,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755868",
@@ -466,7 +550,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759374",
+    "name": "Lolly Angel House DBA Mana Haven",
+    "displayName": "Lolly Angel House DBA Mana Haven",
+    "slug": "lolly-angel-house-dba-mana-haven-759374",
+    "address": {
+      "street": "14929 Cottonwood Canyon Rd",
+      "city": "Yakima",
+      "citySlug": "yakima",
+      "state": "WA",
+      "zip": "98908",
+      "county": "Yakima"
+    },
+    "contactName": "Martinez, Amber D.",
+    "phone": "(509) 317-2029",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [
+      "expandedCommunityServices",
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754461",
@@ -495,7 +608,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756868",
@@ -524,7 +637,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751882",
@@ -555,7 +668,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757611",
@@ -585,7 +698,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "158701",
@@ -617,7 +730,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "208501",
@@ -649,7 +762,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "602700",
@@ -678,7 +791,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "707300",
@@ -707,7 +820,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757392",
@@ -738,7 +851,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "444600",
@@ -768,7 +881,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "444400",
@@ -797,7 +910,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "444500",
@@ -826,7 +939,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "240700",
@@ -855,7 +968,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751735",
@@ -886,7 +999,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756842",
@@ -913,7 +1026,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757075",
@@ -943,7 +1056,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752148",
@@ -973,7 +1086,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756711",
@@ -1002,7 +1115,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "724700",
@@ -1029,6 +1142,6 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   }
 ]

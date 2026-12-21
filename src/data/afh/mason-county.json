@@ -14,7 +14,7 @@
     },
     "contactName": "KINYANJUI, ANTHONY W.",
     "phone": "(360) 868-2096",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -26,7 +26,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751117",
@@ -43,7 +43,7 @@
     },
     "contactName": "Carlstrom, Tera L.",
     "phone": "(360) 432-2199",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -58,7 +58,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758869",
@@ -75,7 +75,7 @@
     },
     "contactName": "Leshinka, Claret M.",
     "phone": "(253) 363-3551",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -87,7 +87,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "566300",
@@ -95,7 +95,7 @@
     "displayName": "Four Seasons AFH",
     "slug": "four-seasons-afh-566300",
     "address": {
-      "street": "1420 Se Cole Rd",
+      "street": "1420 SE Cole Rd",
       "city": "Shelton",
       "citySlug": "shelton",
       "state": "WA",
@@ -104,7 +104,7 @@
     },
     "contactName": "Kaufman, Teresa S.",
     "phone": "(360) 427-4003",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 6,
     "specialties": [
       "mentalHealth",
@@ -116,7 +116,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "699400",
@@ -133,7 +133,7 @@
     },
     "contactName": "Areopagita, Francisco",
     "phone": "(360) 868-2030",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 2,
     "specialties": [
       "mentalHealth",
@@ -145,7 +145,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752007",
@@ -162,7 +162,7 @@
     },
     "contactName": "Gunter, Donald C.",
     "phone": "(360) 275-6640",
-    "regionUnit": "3F",
+    "regionUnit": "3G",
     "licensedBeds": 2,
     "specialties": [
       "mentalHealth",
@@ -174,6 +174,6 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   }
 ]

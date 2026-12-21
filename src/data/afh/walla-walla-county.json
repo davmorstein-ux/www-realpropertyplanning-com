@@ -26,7 +26,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "310601",
@@ -56,7 +56,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "750565",
@@ -84,7 +84,32 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "115500",
+    "name": "MONTGOMERY AFH",
+    "displayName": "Montgomery AFH",
+    "slug": "montgomery-afh-115500",
+    "address": {
+      "street": "46 Roland Ct",
+      "city": "Walla Walla",
+      "citySlug": "walla-walla",
+      "state": "WA",
+      "zip": "99362",
+      "county": "Walla Walla"
+    },
+    "contactName": "Montgomery, Lorelie A.",
+    "phone": "(509) 525-1996",
+    "regionUnit": "1C",
+    "licensedBeds": 4,
+    "specialties": [
+      "dementia"
+    ],
+    "contracts": [],
+    "acceptsMedicaid": false,
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "751699",
@@ -92,7 +117,7 @@
     "displayName": "Sunny Side Inn AFH",
     "slug": "sunny-side-inn-afh-751699",
     "address": {
-      "street": "327 Se Highland Park Dr",
+      "street": "327 SE Highland Park Dr",
       "city": "College Place",
       "citySlug": "college-place",
       "state": "WA",
@@ -114,7 +139,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753410",
@@ -142,6 +167,6 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   }
 ]

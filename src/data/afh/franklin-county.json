@@ -26,7 +26,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758508",
@@ -50,11 +50,13 @@
       "dementia"
     ],
     "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758364",
@@ -83,7 +85,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754961",
@@ -114,7 +116,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752356",
@@ -144,7 +146,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759484",
+    "name": "DELIGHTFUL HOUSE AFH LLC",
+    "displayName": "Delightful House AFH LLC",
+    "slug": "delightful-house-afh-759484",
+    "address": {
+      "street": "10506 Silverbright Dr",
+      "city": "Pasco",
+      "citySlug": "pasco",
+      "state": "WA",
+      "zip": "99301",
+      "county": "Franklin"
+    },
+    "contactName": "Juma, Rose N.",
+    "phone": "(509) 316-4071",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752089",
@@ -175,7 +206,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755911",
@@ -207,7 +238,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752493",
@@ -222,7 +253,7 @@
       "zip": "99301",
       "county": "Franklin"
     },
-    "contactName": "Usher (Masterson), Jena",
+    "contactName": "Masterson, Jena L.",
     "phone": "(509) 547-4423",
     "regionUnit": "1C",
     "licensedBeds": 7,
@@ -237,7 +268,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752703",
@@ -252,7 +283,7 @@
       "zip": "99301",
       "county": "Franklin"
     },
-    "contactName": "Usher (Masterson), Jena",
+    "contactName": "Masterson, Jena L.",
     "phone": "(509) 543-9440",
     "regionUnit": "1C",
     "licensedBeds": 7,
@@ -267,7 +298,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752695",
@@ -282,7 +313,7 @@
       "zip": "99301",
       "county": "Franklin"
     },
-    "contactName": "Usher (Masterson), Jena",
+    "contactName": "Masterson, Jena L.",
     "phone": "(509) 543-7040",
     "regionUnit": "1C",
     "licensedBeds": 7,
@@ -297,7 +328,35 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759349",
+    "name": "GOLDEN CREEK AFH LLC",
+    "displayName": "Golden Creek AFH LLC",
+    "slug": "golden-creek-afh-759349",
+    "address": {
+      "street": "6705 Sockeye Ln",
+      "city": "Pasco",
+      "citySlug": "pasco",
+      "state": "WA",
+      "zip": "99301",
+      "county": "Franklin"
+    },
+    "contactName": "Njenga, Dickson",
+    "phone": "(509) 579-1538",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759172",
@@ -325,7 +384,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "754325",
@@ -355,7 +414,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759130",
@@ -384,7 +443,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "753677",
@@ -415,7 +474,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755698",
@@ -445,7 +504,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758823",
@@ -470,13 +529,14 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "wcfAfhSow",
       "specializedBehaviorSupport",
       "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "752990",
@@ -509,7 +569,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758208",
@@ -540,7 +600,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "756897",
@@ -574,7 +634,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759199",
@@ -606,7 +666,36 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759337",
+    "name": "PEACE OF MIND OF PASCO ADULT FAMILY HOME",
+    "displayName": "Peace of Mind of Pasco Adult Family Home",
+    "slug": "peace-of-mind-of-pasco-adult-family-home-759337",
+    "address": {
+      "street": "9612 W Court St",
+      "city": "Pasco",
+      "citySlug": "pasco",
+      "state": "WA",
+      "zip": "99301",
+      "county": "Franklin"
+    },
+    "contactName": "Welsh, Patrick G.",
+    "phone": "(509) 380-0164",
+    "regionUnit": "1C",
+    "licensedBeds": 4,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759020",
@@ -635,7 +724,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "757787",
@@ -667,7 +756,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755638",
@@ -700,7 +789,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759131",
@@ -729,7 +818,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758340",
@@ -761,7 +850,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758243",
@@ -786,10 +875,41 @@
       "developmentalDisabilities"
     ],
     "contracts": [
+      "specializedBehaviorSupport",
+      "expandedCommunityServices",
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
+  },
+  {
+    "licenseNumber": "759306",
+    "name": "Your Safe Haven",
+    "displayName": "Your Safe Haven",
+    "slug": "your-safe-haven-759306",
+    "address": {
+      "street": "4606 Bermuda Dunes Dr",
+      "city": "Pasco",
+      "citySlug": "pasco",
+      "state": "WA",
+      "zip": "99301",
+      "county": "Franklin"
+    },
+    "contactName": "Lynch, Michelle K.",
+    "phone": "(509) 713-4404",
+    "regionUnit": "1C",
+    "licensedBeds": 6,
+    "specialties": [
+      "mentalHealth",
+      "dementia",
+      "developmentalDisabilities"
+    ],
+    "contracts": [
+      "adultFamilyHome"
+    ],
+    "acceptsMedicaid": true,
+    "hasReports": false,
+    "retrievedAt": "2026-12-21"
   }
 ]

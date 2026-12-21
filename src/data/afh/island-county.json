@@ -27,7 +27,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758405",
@@ -35,7 +35,7 @@
     "displayName": "Anthea Andrea AFH, LLC",
     "slug": "anthea-andrea-afh-758405",
     "address": {
-      "street": "450 Ne Harvest Dr",
+      "street": "450 NE Harvest Dr",
       "city": "Oak Harbor",
       "citySlug": "oak-harbor",
       "state": "WA",
@@ -55,7 +55,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755490",
@@ -82,8 +82,8 @@
       "adultFamilyHome"
     ],
     "acceptsMedicaid": true,
-    "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "hasReports": true,
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "758668",
@@ -111,7 +111,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "759070",
@@ -140,7 +140,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": false,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "699700",
@@ -172,7 +172,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "755858",
@@ -180,7 +180,7 @@
     "displayName": "Platinum Care 365",
     "slug": "platinum-care-365-755858",
     "address": {
-      "street": "1685 Sw 10th Ave",
+      "street": "1685 SW 10th Ave",
       "city": "Oak Harbor",
       "citySlug": "oak-harbor",
       "state": "WA",
@@ -200,7 +200,7 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   },
   {
     "licenseNumber": "667900",
@@ -208,7 +208,7 @@
     "displayName": "Sylvias Adult Home",
     "slug": "sylvias-adult-home-667900",
     "address": {
-      "street": "707 Ne Gould St",
+      "street": "707 NE Gould St",
       "city": "Coupeville",
       "citySlug": "coupeville",
       "state": "WA",
@@ -230,6 +230,6 @@
     ],
     "acceptsMedicaid": true,
     "hasReports": true,
-    "retrievedAt": "2026-09-13"
+    "retrievedAt": "2026-12-21"
   }
 ]
