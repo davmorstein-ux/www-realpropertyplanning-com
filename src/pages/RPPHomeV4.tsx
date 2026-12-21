@@ -440,6 +440,25 @@ main#main-content.hb .hb-start span.hb-frame::before, main#main-content.hb .hb-s
 main#main-content.hb .hb-start span.hb-frame::before { top: 7px; }
 main#main-content.hb .hb-start span.hb-frame::after { bottom: 7px; }
 main#main-content.hb .hb-start a.hb-pic span.hb-frame img { border-radius: 5px !important; }
+/* Dec 21, 2026 (David chose option 2 of two): a slow "Ken Burns" drift, played ONCE as
+   the strip scrolls into view (phones too, unlike a hover effect), then the photos rest
+   at their normal framing. Each photo starts slightly zoomed and off-centre and settles
+   over 6s, one after another. span.hb-kb clips the zoom inside the frame. The curved
+   laptop strip's slices each hold a full copy of the photo, so the same rule moves them
+   all in step. Classes are added by script only, and never when the visitor asked for
+   reduced motion, so without the script the photos simply sit still. */
+main#main-content.hb .hb-start span.hb-kb { display: block; overflow: hidden; border-radius: 5px; line-height: 0; }
+main#main-content.hb .hb-start span.hb-kb img { display: block; }
+main#main-content.hb section.hb-start.hb-kb-ready span.hb-kb img { transform: translate(var(--kx), var(--ky)) scale(1.09); transform-origin: 50% 50%; }
+main#main-content.hb section.hb-start.hb-kb-run span.hb-kb img { animation: hb-kb-drift 6s cubic-bezier(.25,.1,.25,1) var(--kd) both; }
+main#main-content.hb .hb-start .hb-four > li:nth-child(1) { --kx: 2.5%; --ky: 1.5%; --kd: 0s; }
+main#main-content.hb .hb-start .hb-four > li:nth-child(2) { --kx: -2.5%; --ky: 1%; --kd: .35s; }
+main#main-content.hb .hb-start .hb-four > li:nth-child(3) { --kx: 2%; --ky: -1.5%; --kd: .7s; }
+main#main-content.hb .hb-start .hb-four > li:nth-child(4) { --kx: -2%; --ky: -1%; --kd: 1.05s; }
+@keyframes hb-kb-drift { from { transform: translate(var(--kx), var(--ky)) scale(1.09); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  main#main-content.hb section.hb-start span.hb-kb img { transform: none !important; animation: none !important; }
+}
 main#main-content.hb .hb-start .hb-four > li:nth-child(odd) span.hb-frame { border-radius: 12px 0 0 12px; box-shadow: -4px 0 0 0 #161311, 0 10px 18px -10px rgba(0,0,0,0.45); }
 main#main-content.hb .hb-start .hb-four > li:nth-child(even) span.hb-frame { border-radius: 0 12px 12px 0; box-shadow: 4px 0 0 0 #161311, 0 10px 18px -10px rgba(0,0,0,0.45); }
 main#main-content.hb .hb-start a.hb-pic span.hb-row { padding-left: 6px !important; padding-right: 6px !important; }
@@ -688,6 +707,27 @@ const useHeroRotation = (): HeroRot => {
   return { on, ready, paused, reduce, go: (i) => { setReady(true); setOn(((i % n) + n) % n); }, togglePause: () => setPaused((p) => !p) };
 };
 
+/* Dec 21, 2026: starts the film strip's one-time drift when the strip is on screen. */
+const useFilmDrift = () => {
+  useEffect(() => {
+    const sec = document.querySelector<HTMLElement>("main#main-content.hb section.hb-start");
+    if (!sec || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    sec.classList.add("hb-kb-ready");
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          sec.classList.add("hb-kb-run");
+          io.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(sec);
+    return () => io.disconnect();
+  }, []);
+};
+
 /* Dec 19, 2026 (David, test version): positions for the curved film strip. Each of the
    N frames is cut into CURVE_SLICES vertical slices; slice g of the whole strip sits on a
    cylinder whose arc length equals the strip width, spanning CURVE_DEG degrees. Values are
@@ -795,6 +835,7 @@ const HeroCaption = ({ rot, where }: { rot: HeroRot; where: "wide" | "narrow" })
 
 const RPPHomeV4 = () => {
   const rot = useHeroRotation();
+  useFilmDrift();
   const { t } = useTranslation();
   const offersRef = useRef<HTMLUListElement>(null);
   /* Dec 15, 2026 (David): no comma drawn after the script "Life" (it looked
@@ -852,6 +893,7 @@ const RPPHomeV4 = () => {
                     {i === 0 && <span className="hb-edge hb-edge-top hb-edge-left" aria-hidden="true">Real Property Planning</span>}
                     {i === TILES.length - 1 && <span className="hb-edge hb-edge-top hb-edge-right" aria-hidden="true">ISO 400</span>}
                     <span className="hb-edge hb-edge-num" aria-hidden="true">{FILM_NUMBERS[i]}</span>
+                    <span className="hb-kb">
                     <img
                       src={img[1]}
                       srcSet={`${img[0]} 420w, ${img[1]} 640w, ${img[2]} 1160w`}
@@ -861,7 +903,7 @@ const RPPHomeV4 = () => {
                       height={793}
                       loading="eager"
                       decoding="async"
-                    /></span>);
+                    /></span></span>);
                     return <>{frame()}<span className="hb-slices" aria-hidden="true">{Array.from({ length: CURVE_SLICES }, (_, m) => <span key={m} className={`hb-col${i === 0 && m === 0 ? " hb-end-l" : ""}${i === TILES.length - 1 && m === CURVE_SLICES - 1 ? " hb-end-r" : ""}`} style={curveSlice(i, m, TILES.length, m, i === 0 && m === 0 ? "l" : i === TILES.length - 1 && m === CURVE_SLICES - 1 ? "r" : undefined)}>{frame(m)}</span>)}
                     {(i === 0 || i === TILES.length - 1) && <FilmExtra side={i === 0 ? "l" : "r"} frames={TILES.length} />}</span></>; })()}
                     </span>
