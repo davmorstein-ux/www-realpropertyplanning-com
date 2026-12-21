@@ -442,14 +442,14 @@ main#main-content.hb .hb-start span.hb-frame::after { bottom: 7px; }
 main#main-content.hb .hb-start a.hb-pic span.hb-frame img { border-radius: 5px !important; }
 /* Dec 21, 2026 (David chose option 2 of two): a slow "Ken Burns" drift, played ONCE as
    the strip scrolls into view (phones too, unlike a hover effect), then the photos rest
-   at their normal framing. Each photo starts slightly zoomed and off-centre and settles
+   at their normal framing. Each photo starts zoomed in (1.18x, David asked for more than the first 1.09x) and off-centre and settles
    over 6s, one after another. span.hb-kb clips the zoom inside the frame. The curved
    laptop strip's slices each hold a full copy of the photo, so the same rule moves them
    all in step. Classes are added by script only, and never when the visitor asked for
    reduced motion, so without the script the photos simply sit still. */
 main#main-content.hb .hb-start span.hb-kb { display: block; overflow: hidden; border-radius: 5px; line-height: 0; }
 main#main-content.hb .hb-start span.hb-kb img { display: block; }
-main#main-content.hb section.hb-start.hb-kb-ready span.hb-kb img { transform: translate(var(--kx), var(--ky)) scale(1.09); transform-origin: 50% 50%; }
+main#main-content.hb section.hb-start.hb-kb-ready span.hb-kb img { transform: translate(var(--kx), var(--ky)) scale(1.18); transform-origin: 50% 50%; }
 main#main-content.hb section.hb-start.hb-kb-run span.hb-kb img { animation: hb-kb-drift var(--kt, 14s) cubic-bezier(.45,.05,.55,.95) var(--kd) both; }
 main#main-content.hb .hb-start .hb-four > li:nth-child(1) { --kx: 2.5%; --ky: 1.5%; --kd: .35s; }
 main#main-content.hb .hb-start .hb-four > li:nth-child(2) { --kx: -2.5%; --ky: 1%; --kd: .7s; }
@@ -459,7 +459,7 @@ main#main-content.hb .hb-start .hb-four > li:nth-child(4) { --kx: -2%; --ky: -1%
    runs left to right across all six: left end, the four photos, right end. */
 main#main-content.hb .hb-start .hb-four > li:first-child span.hb-xframe { --kx: -2%; --ky: 1%; --kd: 0s; }
 main#main-content.hb .hb-start .hb-four > li:last-child span.hb-xframe { --kx: 2%; --ky: -1%; --kd: 1.75s; }
-@keyframes hb-kb-drift { from { transform: translate(var(--kx), var(--ky)) scale(1.09); } to { transform: none; } }
+@keyframes hb-kb-drift { from { transform: translate(var(--kx), var(--ky)) scale(1.18); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   main#main-content.hb section.hb-start span.hb-kb img { transform: none !important; animation: none !important; }
 }
@@ -726,8 +726,8 @@ const useFilmDrift = () => {
     const sign = () => (Math.random() < 0.5 ? -1 : 1);
     const pick = (els: HTMLElement[]) => {
       const v = {
-        "--kx": `${(sign() * rnd(1.2, 2.8)).toFixed(2)}%`,
-        "--ky": `${(sign() * rnd(0.6, 1.8)).toFixed(2)}%`,
+        "--kx": `${(sign() * rnd(2, 4)).toFixed(2)}%`,
+        "--ky": `${(sign() * rnd(1, 2.5)).toFixed(2)}%`,
         "--kd": `${rnd(0, 3.5).toFixed(2)}s`,
         "--kt": `${rnd(12, 17).toFixed(2)}s`,
       };
