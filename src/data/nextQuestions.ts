@@ -254,6 +254,7 @@ const Q = {
   },
   tacoma: { title: "Handling an estate in Tacoma?", description: "Probate and estate real estate in Tacoma and Pierce County.", href: "/tacoma-probate-estate-real-estate", image: { src: "/q-tacoma-v1.webp", w: 440, h: 297 } },
   bellevue: { title: "Handling an estate in Bellevue?", description: "Probate and estate real estate in Bellevue and the Eastside.", href: "/bellevue-probate-estate-real-estate", image: { src: "/q-bellevue-v1.webp", w: 440, h: 440 } },
+  snoActivity: { title: "How many probate cases does Snohomish County open each month?", description: "Monthly new probate cases in Snohomish County Superior Court, and the latest 30 days by type of case.", href: "/washington-probate-guide/snohomish-county-probate-activity" },
 } satisfies Record<string, NextQuestion>;
 
 const AFH_OPENING = [Q.afhStart, Q.afhLicense, Q.afhCosts, Q.afhTraining, Q.afhInspection, Q.afhFinance, Q.afhPayment];
@@ -319,6 +320,7 @@ export const NEXT_QUESTIONS: Record<string, NextQuestion[]> = {
   /* County pages → their city estate pages (previously reachable only from the sitemap) */
   "/pierce-county": [Q.tacoma],
   "/king-county": [Q.bellevue],
+  "/snohomish-county": [Q.snoActivity, Q.authority, Q.deadlines],
 
   /* AFH ownership: the opening guides link to each other and onward */
   "/afh-club/getting-started": AFH_OPENING,

@@ -256,6 +256,10 @@ export default function ProbateDeadlines() {
             Bar Association (wsba.org).
           </p>
         </div>
+        <p className="prp-small prp-narrow" style={{ marginTop: 16 }}>
+          How many probate cases are filed each month:{" "}
+          <Link className="prp-link" to="/washington-probate-guide/snohomish-county-probate-activity">Snohomish County probate activity</Link>, updated monthly.
+        </p>
         <div className="prp-nextrow" style={{ marginTop: 22 }}>
           <BackLink to={FLOW_BASE} label="the flow chart" />
           <Link className="prp-next" to="/probate-glossary">Glossary of terms <RppArrow /></Link>
