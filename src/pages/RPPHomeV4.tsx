@@ -431,13 +431,17 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
    Captions stay under each frame, outside the black. */
 main#main-content.hb .hb-start .hb-four { column-gap: 0 !important; row-gap: 30px !important; }
 main#main-content.hb .hb-start span.hb-slices { display: none; }
-main#main-content.hb .hb-start span.hb-frame { position: relative; display: block; background: #0f0f0f; padding: 20px 4px; box-shadow: 0 10px 18px -10px rgba(0,0,0,0.45); --hb-holes: 5; }
+/* Dec 20, 2026 (David, test version, from a Google suggestion): warm charcoal-brown
+   film base (#161311, was neutral #0f0f0f) with a faint glossy sheen: lighter at the
+   top edge, deepest at the bottom. The curved laptop strip's slices are copies of this
+   frame, so they pick it up too. The side extensions below use the same base colour. */
+main#main-content.hb .hb-start span.hb-frame { position: relative; display: block; background: linear-gradient(180deg, #2a241f 0%, #1b1714 18%, #161311 45%, #161311 72%, #0e0b09 100%); padding: 20px 4px; box-shadow: 0 10px 18px -10px rgba(0,0,0,0.45); --hb-holes: 5; }
 main#main-content.hb .hb-start span.hb-frame::before, main#main-content.hb .hb-start span.hb-frame::after { content: ""; position: absolute; left: 0; right: 0; height: 7px; background: linear-gradient(90deg, transparent 0 24%, #f4f2ee 24% 76%, transparent 76%) 0 0 / calc(100% / var(--hb-holes)) 100% repeat-x; border-radius: 1px; }
 main#main-content.hb .hb-start span.hb-frame::before { top: 7px; }
 main#main-content.hb .hb-start span.hb-frame::after { bottom: 7px; }
 main#main-content.hb .hb-start a.hb-pic span.hb-frame img { border-radius: 5px !important; }
-main#main-content.hb .hb-start .hb-four > li:nth-child(odd) span.hb-frame { border-radius: 12px 0 0 12px; box-shadow: -4px 0 0 0 #0f0f0f, 0 10px 18px -10px rgba(0,0,0,0.45); }
-main#main-content.hb .hb-start .hb-four > li:nth-child(even) span.hb-frame { border-radius: 0 12px 12px 0; box-shadow: 4px 0 0 0 #0f0f0f, 0 10px 18px -10px rgba(0,0,0,0.45); }
+main#main-content.hb .hb-start .hb-four > li:nth-child(odd) span.hb-frame { border-radius: 12px 0 0 12px; box-shadow: -4px 0 0 0 #161311, 0 10px 18px -10px rgba(0,0,0,0.45); }
+main#main-content.hb .hb-start .hb-four > li:nth-child(even) span.hb-frame { border-radius: 0 12px 12px 0; box-shadow: 4px 0 0 0 #161311, 0 10px 18px -10px rgba(0,0,0,0.45); }
 main#main-content.hb .hb-start a.hb-pic span.hb-row { padding-left: 6px !important; padding-right: 6px !important; }
 /* Dec 20, 2026 (David, from a ChatGPT review): film-strip captions are navy, the
    site's colour for "clickable"; with a mouse, hovering a frame brightens its photo
@@ -458,8 +462,8 @@ main#main-content.hb .hb-start a.hb-pic span.hb-name { color: var(--hb-navy) !im
   main#main-content.hb .hb-start .hb-four > li span.hb-frame { border-radius: 0 !important; padding-left: 7px !important; padding-right: 7px !important; }
   /* Same padding on every frame so all four photos are the same height; the ends get
      their extra black edge from a solid shadow instead. */
-  main#main-content.hb .hb-start .hb-four > li:first-child span.hb-frame { border-radius: 14px 0 0 14px !important; box-shadow: -9px 0 0 0 #0f0f0f, 0 14px 24px -14px rgba(0,0,0,0.45); }
-  main#main-content.hb .hb-start .hb-four > li:last-child span.hb-frame { border-radius: 0 14px 14px 0 !important; box-shadow: 9px 0 0 0 #0f0f0f, 0 14px 24px -14px rgba(0,0,0,0.45); }
+  main#main-content.hb .hb-start .hb-four > li:first-child span.hb-frame { border-radius: 14px 0 0 14px !important; box-shadow: -9px 0 0 0 #161311, 0 14px 24px -14px rgba(0,0,0,0.45); }
+  main#main-content.hb .hb-start .hb-four > li:last-child span.hb-frame { border-radius: 0 14px 14px 0 !important; box-shadow: 9px 0 0 0 #161311, 0 14px 24px -14px rgba(0,0,0,0.45); }
   /* Dec 19, 2026 (David, test version): the strip curves smoothly, like film wrapped
      around a drum that faces the viewer. Each frame is drawn as 8 thin vertical slices
      (32 across the strip), and each slice stands on the same imaginary cylinder, so the
