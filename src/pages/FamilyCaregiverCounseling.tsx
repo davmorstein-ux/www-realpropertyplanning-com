@@ -7,6 +7,7 @@ import DisclaimerSection from "@/components/DisclaimerSection";
 import BackToProfessionalsButton from "@/components/BackToProfessionalsButton";
 import HeroBandTitle from "@/components/HeroBandTitle";
 import ProviderContact from "@/components/ProviderContact";
+import ProviderHoverPanel from "@/components/ProviderHoverPanel";
 import CTASection from "@/components/CTASection";
 import RppArrow from "@/components/RppArrow";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -27,6 +28,7 @@ interface Provider {
   company: string;
   photo?: string;
   logo?: string;
+  bio?: string;
   href: string;
   specialty: string;
   phone?: string;
@@ -40,6 +42,8 @@ const providers: Provider[] = [
     company: "Lemon Tree Counseling and Therapy · Seattle",
     photo: mercedesPhoto,
     logo: lemonTreeLogo,
+    /* Draft from her website's About page (Dec 21, 2026), sent to her for review. */
+    bio: "Mercedes Cuevas, MA, LMHC, is the founder of Lemon Tree Counseling and Therapy in Seattle. She works with children, youth and adults, including individuals and families at every stage of life, and with aging parents and their adult children facing care decisions.\n\nShe is trained in Dialectical Behavior Therapy (DBT), cognitive behavioral therapy, including trauma-focused CBT, and person-centered therapy, and also draws on motivational interviewing, emotion-focused family therapy and acceptance and commitment therapy. Her work includes anxiety, trauma, behavioral change and relationship counseling, as well as parenting coaching.\n\nShe sees clients in person and online, accepts several insurance plans, and offers a sliding scale.",
     href: "https://www.lemontreecounselingwa.net/",
     phone: "(425) 610-7406",
     email: "Mercedesc@lemontreecounselingwa.com",
@@ -97,14 +101,27 @@ const FamilyCaregiverCounseling = () => (
                   <div className="tile-white__inner h-full">
                     <div className="tile-white__face h-full">
                       <div className="flex h-full flex-col items-center text-center p-6">
-                        {p.photo ? (
-                          <img src={p.photo} alt={`Photo of ${p.name}`} className="w-28 h-28 rounded-full object-cover border-2 border-border shadow-sm mb-4" loading="lazy" decoding="async" />
-                        ) : (
-                          <div aria-hidden="true" className="w-28 h-28 rounded-full border-2 border-border mb-4" style={{ background: "#e7e5e4" }} />
-                        )}
-                        <h2 className="font-serif text-xl text-navy font-semibold leading-snug mb-1">{p.name}</h2>
-                        <p className="text-foreground text-sm mb-1">{p.title}</p>
-                        <p className="text-foreground text-sm font-semibold mb-3">{p.company}</p>
+                        <ProviderHoverPanel
+                          name={p.name}
+                          title={p.title}
+                          company={p.company}
+                          photo={p.photo}
+                          photoAlt={`Photo of ${p.name}`}
+                          logo={p.logo}
+                          logoAlt="Lemon Tree Counseling logo"
+                          bio={p.bio}
+                          specialty={p.specialty}
+                          style={{ display: "flex", flexDirection: "column", alignItems: "center" }}
+                        >
+                          {p.photo ? (
+                            <img src={p.photo} alt={`Photo of ${p.name}`} className="w-28 h-28 rounded-full object-cover border-2 border-border shadow-sm mb-4" loading="lazy" decoding="async" />
+                          ) : (
+                            <div aria-hidden="true" className="w-28 h-28 rounded-full border-2 border-border mb-4" style={{ background: "#e7e5e4" }} />
+                          )}
+                          <h2 className="font-serif text-xl text-navy font-semibold leading-snug mb-1">{p.name}</h2>
+                          <p className="text-foreground text-sm mb-1">{p.title}</p>
+                          <p className="text-foreground text-sm font-semibold mb-3">{p.company}</p>
+                        </ProviderHoverPanel>
                         <ProviderContact phone={p.phone} email={p.email} providerName={p.name} providerCompany={p.company} />
                         {p.logo && (
                           <img src={p.logo} alt="Lemon Tree Counseling logo" className="h-auto max-h-36 w-auto max-w-full object-contain mb-4" loading="lazy" decoding="async" />
