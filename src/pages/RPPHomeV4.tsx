@@ -857,8 +857,9 @@ const HeroPictures = ({ rot, children }: { rot: HeroRot; children: React.ReactNo
 const HeroCaption = ({ rot, where }: { rot: HeroRot; where: "wide" | "narrow" }) => {
   const n = HERO_SLIDES.length;
   return (
-    <div className={`hb-cap hb-cap-${where}`} role="group" aria-roledescription="carousel" aria-label="Popular guides">
-      <p className="hb-cap-label">Popular guide</p>
+    <div className={`hb-cap hb-cap-${where}`} role="group" aria-roledescription="carousel" aria-label="Guides">
+      {/* Dec 21, 2026 (David): the "Popular guide" label was removed to clean up the hero; the
+          question and the navy arrow already read as a link, and "popular" was an unsupported claim. */}
       <div className="hb-cap-stack" aria-live={rot.paused ? "polite" : "off"}>
         {HERO_SLIDES.map((sl, i) => (
           <Link key={sl.href} to={sl.href} className={`hb-cap-link${i === rot.on ? " hb-on" : ""}`} tabIndex={i === rot.on ? 0 : -1} aria-hidden={i !== rot.on}>
