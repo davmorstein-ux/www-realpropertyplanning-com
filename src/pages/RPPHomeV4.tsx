@@ -194,11 +194,14 @@ main#main-content.hb button.hb-cap-dot { position: relative; display: flex !impo
    generated content inside an empty <button>. Do not move it back to ::before. */
 main#main-content.hb button.hb-cap-dot.hb-cap-dot::before,
 main#main-content.hb button.hb-cap-dot.hb-cap-dot::after { content: none !important; display: none !important; }
-main#main-content.hb span.hb-cap-pip { display: block; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #d6d3d1; transition: background-color 3s cubic-bezier(.4,0,.6,1), transform 3s cubic-bezier(.4,0,.6,1); }
+/* Dec 21, 2026 (David, iPhone: "take a look at the dots"): the current dot grew by scale(1.15), which
+   Safari draws as a soft, slightly blurred circle with a faint ring. It now grows by its real size
+   (9px to 11px), so every dot is a crisp circle, centred in the same 26 x 44 tap area. */
+main#main-content.hb span.hb-cap-pip { display: block; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #d6d3d1; transition: background-color 3s cubic-bezier(.4,0,.6,1), width 3s cubic-bezier(.4,0,.6,1), height 3s cubic-bezier(.4,0,.6,1); }
 /* Dec 19, 2026 (David): the dots change with the same 3s fade as the photo and caption:
    the old dot fades to grey and shrinks back while the new one fades to navy and grows,
    instead of jumping across in a third of a second. */
-main#main-content.hb button.hb-cap-dot.hb-on span.hb-cap-pip { background: #0D3A76; transform: scale(1.15); }
+main#main-content.hb button.hb-cap-dot.hb-on span.hb-cap-pip { background: #0D3A76; width: 11px; height: 11px; }
 main#main-content.hb button.hb-cap-dot:focus-visible { outline: 3px solid #8F1A2B; outline-offset: -8px; border-radius: 10px; }
 main#main-content.hb button.hb-cap-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 44px; padding: 0 !important; margin: 0; border: 0 !important; background: transparent !important; color: #57534e !important; cursor: pointer; border-radius: 8px; }
 main#main-content.hb button.hb-cap-btn.hb-cap-btn svg { width: 18px !important; height: 18px !important; min-width: 18px; flex: none; }
@@ -459,7 +462,18 @@ main#main-content.hb .hb-start .hb-four > li:nth-child(4) { --kx: -2%; --ky: -1%
    runs left to right across all six: left end, the four photos, right end. */
 main#main-content.hb .hb-start .hb-four > li:first-child span.hb-xframe { --kx: -2%; --ky: 1%; --kd: 0s; }
 main#main-content.hb .hb-start .hb-four > li:last-child span.hb-xframe { --kx: 2%; --ky: -1%; --kd: 1.75s; }
-@keyframes hb-kb-drift { from { transform: translate(var(--kx), var(--ky)) scale(1.18); } to { transform: none; } }
+/* Dec 21, 2026 (David, iPhone: "a tiny jump as the images move" and the strip "not straight",
+   one frame sitting a pixel or two lower than its neighbour while the photos drift). Safari moved
+   each frame onto its own layer only while its photo was animating, at a slightly different pixel
+   position, and dropped it again when the drift ended (transform: none), so frames shifted and then
+   snapped back. Now the drift ends at an explicit identity transform, and on phones and tablets each
+   frame and its photo box stay on their own layers the whole time, so nothing moves but the photo. */
+@keyframes hb-kb-drift { from { transform: translate(var(--kx), var(--ky)) scale(1.18); } to { transform: translate(0, 0) scale(1); } }
+@media (max-width: 999px) {
+  main#main-content.hb .hb-start span.hb-frame { transform: translateZ(0); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  main#main-content.hb .hb-start span.hb-kb { transform: translateZ(0); -webkit-mask-image: -webkit-radial-gradient(white, black); }
+  main#main-content.hb .hb-start span.hb-kb img { will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+}
 @media (prefers-reduced-motion: reduce) {
   main#main-content.hb section.hb-start span.hb-kb img { transform: none !important; animation: none !important; }
 }
