@@ -28,6 +28,7 @@ import jeffMcGinnisPhoto from "@/assets/providers/real-estate-lenders-jeff-mcgin
 import hansWestermarkPhoto from "@/assets/providers/real-estate-lenders-hans-westermark-washington.webp";
 import heidiPhoto from "@/assets/heidi-bolton-medicare-advisor-spears-agency.webp";
 import jrGillespiePhoto from "@/assets/jr-gillespie-medicare-advisor-allstar-financial.webp";
+import mercedesCuevasPhoto from "@/assets/providers/mercedes-cuevas-lmhc-lemon-tree-counseling.webp";
 import anthonyUpchurchPhoto from "@/assets/providers/anthony-upchurch-legal-plans-legalshield.webp";
 
 const jennipherPhoto = jennipherPhotoAsset;
@@ -366,6 +367,7 @@ const groupsAsWritten: CategoryGroup[] = [
         role: "Licensed Mental Health Counselor",
         company: "Lemon Tree Counseling and Therapy",
         specialty: "Counseling for aging parents and their adult children: individual, couples and family therapy, in person and online.",
+        photo: mercedesCuevasPhoto,
         href: "/family-caregiver-counseling",
       },
     ],

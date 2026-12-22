@@ -10,6 +10,8 @@ import ProviderContact from "@/components/ProviderContact";
 import CTASection from "@/components/CTASection";
 import RppArrow from "@/components/RppArrow";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import mercedesPhoto from "@/assets/providers/mercedes-cuevas-lmhc-lemon-tree-counseling.webp";
+import lemonTreeLogo from "@/assets/providers/lemon-tree-counseling-logo.webp";
 import { FAMILY_COUNSELING_FAQS, FAMILY_COUNSELING_INTRO, DOH_LICENSE_SEARCH } from "@/data/familyCounseling";
 
 /**
@@ -24,6 +26,7 @@ interface Provider {
   title: string;
   company: string;
   photo?: string;
+  logo?: string;
   href: string;
   specialty: string;
   phone?: string;
@@ -35,6 +38,8 @@ const providers: Provider[] = [
     name: "Mercedes Cuevas, MA, LMHC",
     title: "Licensed Mental Health Counselor",
     company: "Lemon Tree Counseling and Therapy · Seattle",
+    photo: mercedesPhoto,
+    logo: lemonTreeLogo,
     href: "https://www.lemontreecounselingwa.net/",
     phone: "(425) 610-7406",
     email: "Mercedesc@lemontreecounselingwa.com",
@@ -101,6 +106,9 @@ const FamilyCaregiverCounseling = () => (
                         <p className="text-foreground text-sm mb-1">{p.title}</p>
                         <p className="text-foreground text-sm font-semibold mb-3">{p.company}</p>
                         <ProviderContact phone={p.phone} email={p.email} providerName={p.name} providerCompany={p.company} />
+                        {p.logo && (
+                          <img src={p.logo} alt="Lemon Tree Counseling logo" className="h-auto max-h-36 w-auto max-w-full object-contain mb-4" loading="lazy" decoding="async" />
+                        )}
                         <p className="text-muted-foreground text-sm italic mb-5">{p.specialty}</p>
                         <span className="gold-cta mt-auto">
                           Learn More
