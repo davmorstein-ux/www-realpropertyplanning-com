@@ -139,6 +139,7 @@ export const RPP_SITE_MAP: SiteMapSection[] = dedupe([
         label: "More professionals",
         links: [
           { title: "Aging Life Care Managers", href: "/aging-life-care-managers" },
+          { title: "Family & Caregiver Counseling", href: "/family-caregiver-counseling" },
           { title: "Medicare Providers", href: "/medicare-providers" },
           { title: "Title & Escrow Services", href: "/title-and-escrow" },
           { title: "Featured Senior Move Managers", href: "/featured-senior-move-managers" },

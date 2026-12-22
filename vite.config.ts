@@ -48,6 +48,7 @@ import { JOURNEYS, QUESTIONS_PATH, journeyPath, libraryFaq, libraryFor, ALL_LIBR
 import { BEFORE_YOU_BUY, BYB_PRERENDER_SECTIONS, BYB_FAQS } from "./src/data/afhBeforeYouBuy";
 import { LANES as AFH_FINANCING_LANES } from "./src/data/afhLenders";
 import { countyResourcesPrerender } from "./src/data/countyOfficialResources";
+import { FAMILY_COUNSELING_INTRO, FAMILY_COUNSELING_FAQS, DOH_LICENSE_SEARCH } from "./src/data/familyCounseling";
 import { FLOW_PAGES, FLOW_CHART_TEXT, DEADLINES_PATH, flowPrerenderSections } from "./src/data/probateFlow";
 import { PROBATE_ACTIVITY_PATH, PROBATE_ACTIVITY_UPDATED, PROBATE_MONTHS, DAILY_WINDOW, SOURCES as PROBATE_ACTIVITY_SOURCES, ACTIVITY_TITLE, ACTIVITY_DESCRIPTION, ACTIVITY_FAQS, activitySummary, monthName as paMonth, longDate as paDate } from "./src/data/probateActivity";
 import { AFH_FLOW_PAGES, AFH_FLOW_CHART_TEXT, AFH_RULES_PATH, afhFlowPrerenderSections } from "./src/data/afhFlow";
@@ -1841,6 +1842,17 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
     sections: MVM_PRERENDER_SECTIONS,
     faq: MVM_FAQS,
     article: { datePublished: MVM_PUBLISHED, dateModified: MVM_REVIEWED },
+  },
+  "/family-caregiver-counseling": {
+    title: "Family & Caregiver Counseling in Washington State | Real Property Planning",
+    description: "Independent licensed therapists in Washington who help adult children and aging parents with the guilt, grief, cost worries and family conflict that come with care decisions. How counseling can help and how to check a license.",
+    h1: "Family & Caregiver Counseling",
+    intro: `${FAMILY_COUNSELING_INTRO} If you or someone you love is in crisis, call or text 988 (Suicide & Crisis Lifeline), any time; for an emergency, call 911.`,
+    sections: [
+      "Listed: Mercedes Cuevas, MA, LMHC, Lemon Tree Counseling and Therapy, Seattle. Works with aging parents and their adult children; individual, couples and family therapy, in person and online. Listed professionals are independent; visitors contact and hire them directly.",
+      `Check any counselor's Washington license with the Department of Health provider credential search: ${DOH_LICENSE_SEARCH}`,
+    ],
+    faq: FAMILY_COUNSELING_FAQS.map((f) => ({ q: f.q, a: f.a })),
   },
   "/medicare-providers": {
     title: "Medicare Providers in Washington State | Real Property Planning",

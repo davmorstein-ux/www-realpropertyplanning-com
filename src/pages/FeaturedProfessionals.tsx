@@ -16,7 +16,7 @@ const FeaturedProfessionals = () => (
   <>
     <SEOHead
       title="Featured Professionals | Real Property Planning"
-      description="Meet the professionals in Real Property Planning's network — real estate, appraisal, aging life care management, senior move management, estate liquidation, senior living advisors, elder law, family law, legal plans and identity protection, financial planning, mortgage lending, Medicare guidance, and CPAs serving Washington State families."
+      description="Meet the professionals in Real Property Planning's network — real estate, appraisal, aging life care management, senior move management, estate liquidation, senior living advisors, elder law, family law, family and caregiver counseling, legal plans and identity protection, financial planning, mortgage lending, Medicare guidance, and CPAs serving Washington State families."
       canonical="https://realpropertyplanning.com/featured-professionals"
     />
     <BreadcrumbSchema

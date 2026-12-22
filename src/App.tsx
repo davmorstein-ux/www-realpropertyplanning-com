@@ -222,6 +222,7 @@ const AFHGlossary = lazy(() => import("./pages/AFHGlossary"));
 const ProbatePillarGuide = lazy(() => import("./pages/ProbatePillarGuide"));
 const ProbateFlowPage = lazy(() => import("./pages/probate/ProbateFlowPage"));
 const ProbateDeadlines = lazy(() => import("./pages/probate/ProbateDeadlines"));
+const FamilyCaregiverCounseling = lazy(() => import("./pages/FamilyCaregiverCounseling"));
 const SnohomishProbateActivity = lazy(() => import("./pages/probate/SnohomishProbateActivity"));
 const ProbateGlossary = lazy(() => import("./pages/ProbateGlossary"));
 const AFHRuleChanges = lazy(() => import("./pages/AFHRuleChanges"));
@@ -439,6 +440,7 @@ export const AppRoutes = () => (
       <Route path="/afh-club/bookkeeping-services" element={<BookkeepingServices />} />
       <Route path="/afh-club/water-mold-fire-cleanup" element={<WaterMoldFireCleanup />} />
       <Route path="/medicare-providers" element={<MedicareProviders />} />
+      <Route path="/family-caregiver-counseling" element={<FamilyCaregiverCounseling />} />
       <Route path="/legal-plans-identity-protection" element={<LegalPlansIdentityProtection />} />
       <Route path="/title-and-escrow" element={<TitleAndEscrow />} />
 

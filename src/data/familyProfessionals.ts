@@ -60,6 +60,7 @@ export type ProfessionalCategoryKey =
   | "seniorLiving"
   | "elderLaw"
   | "familyLaw"
+  | "familyCounseling"
   | "legalPlans"
   | "financialPlanning"
   | "trustServices"
@@ -351,6 +352,21 @@ const groupsAsWritten: CategoryGroup[] = [
         specialty: "Medicare guidance for individuals, families, and small businesses across the Puget Sound region.",
         photo: jrGillespiePhoto,
         href: "/medicare-providers",
+      },
+    ],
+  },
+  {
+    /* Dec 21, 2026 (David): therapists who help aging parents and their adult
+       children with guilt, cost worries, grief and feeling overwhelmed. */
+    key: "familyCounseling",
+    category: "Family & Caregiver Counseling",
+    professionals: [
+      {
+        name: "Mercedes Cuevas, MA, LMHC",
+        role: "Licensed Mental Health Counselor",
+        company: "Lemon Tree Counseling and Therapy",
+        specialty: "Counseling for aging parents and their adult children: individual, couples and family therapy, in person and online.",
+        href: "/family-caregiver-counseling",
       },
     ],
   },

@@ -31,14 +31,14 @@ export const TOPIC_PROFESSIONALS: Record<string, ProfessionalCategoryKey[]> = {
   [`${AP}/living-independently/long-term-financial-prep`]: ["financialPlanning", "elderLaw", "medicare"],
   // Needs help at home
   [`${AP}/needs-help-at-home/in-home-care`]: ["careManagers", "medicare"],
-  [`${AP}/needs-help-at-home/family-coordination`]: ["careManagers"],
+  [`${AP}/needs-help-at-home/family-coordination`]: ["careManagers", "familyCounseling"],
   [`${AP}/needs-help-at-home/safety-modifications`]: ["careManagers"],
-  [`${AP}/needs-help-at-home/respite-options`]: ["careManagers"],
+  [`${AP}/needs-help-at-home/respite-options`]: ["careManagers", "familyCounseling"],
   // Exploring care options
   [`${AP}/exploring-care-options/types-of-housing`]: ["seniorLiving", "careManagers"],
   [`${AP}/exploring-care-options/comparing-costs`]: ["seniorLiving", "financialPlanning"],
   [`${AP}/exploring-care-options/eligibility`]: ["elderLaw", "seniorLiving"],
-  [`${AP}/exploring-care-options/having-the-conversation`]: ["careManagers", "seniorLiving"],
+  [`${AP}/exploring-care-options/having-the-conversation`]: ["careManagers", "seniorLiving", "familyCounseling"],
   // Health crisis
   [`${AP}/health-crisis/hospital-discharge`]: ["careManagers", "seniorLiving"],
   [`${AP}/health-crisis/urgent-housing`]: ["seniorLiving", "careManagers"],
@@ -52,7 +52,7 @@ export const TOPIC_PROFESSIONALS: Record<string, ProfessionalCategoryKey[]> = {
 
   // Planning Before a Crisis
   [`${PL}/why-planning-early`]: ["elderLaw", "financialPlanning"],
-  [`${PL}/conversations-to-have`]: ["careManagers"],
+  [`${PL}/conversations-to-have`]: ["careManagers", "familyCounseling"],
   [`${PL}/legal-documents`]: ["elderLaw", "legalPlans"],
   /* Oct 29, 2026 (David): no mortgage lenders here; the page tells readers to ask a CPA about the taxes. */
   [`${PL}/property-questions`]: ["realEstate", "cpas"],
