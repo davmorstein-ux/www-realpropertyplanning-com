@@ -58,7 +58,8 @@ const FRAMES: Frame[] = [
 
 const N = FRAMES.length;
 const START = 2; // the middle frame on first view ("I'm planning ahead", with the other original three around it)
-const HOLD_MS = 2600; // the middle frame stays still this long (David, Dec 22: 4s felt long)
+/* The middle frame stays still this long (Dec 22, 2026: 4s felt long). */
+const HOLD_MS = 2600;
 const SLIDE_MS = 1000; // one frame's slide
 /* Each frame is a flat panel on a drum; ALPHA is the angle between neighbouring frames.
    With radius W / (2 tan(ALPHA/2)) the frames' edges touch, so the strip reads as one roll. */
@@ -88,11 +89,12 @@ const drum = (d: number): React.CSSProperties => {
 };
 
 const CSS = `
-.fc-root { position: relative; margin: 0 auto; max-width: 1240px; overflow: hidden; overflow: clip; overflow-clip-margin: 24px; }
+.fc-root { position: relative; margin: 0 auto; max-width: 1240px; overflow: hidden; overflow: clip; overflow-clip-margin: 24px; container-type: inline-size; }
 /* The strip is a drum: frames are flat panels around a cylinder that turns. Each frame's
    place on the drum comes from its distance from the middle (--d), worked out in JS. */
-.fc-view { position: relative; container-type: inline-size; --vis: 4.3; --fw: calc(100cqw / var(--vis));
-  height: calc((var(--fw) - 8px) * 2 / 3 + 72px + 150px); perspective: calc(var(--fw) * 4.2); perspective-origin: 50% 40%; }
+/* The width units (cqw) measure .fc-root, so the strip and its own height agree. */
+.fc-view { position: relative; --vis: 4.3; --fw: calc(100cqw / var(--vis));
+  height: calc((var(--fw) - 8px) * 2 / 3 + 72px + 142px); perspective: calc(var(--fw) * 4.2); perspective-origin: 50% 40%; }
 @media (max-width: 999px) { .fc-view { --vis: 3; } }
 @media (max-width: 699px) { .fc-view { --vis: 1.7; height: calc((var(--fw) - 8px) * 2 / 3 + 72px + 128px); } .fc-caps { left: -20px; right: -20px; } }
 .fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }

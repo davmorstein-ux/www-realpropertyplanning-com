@@ -197,6 +197,9 @@ main#main-content.hb div.rpp-door-hero img.rpp-door-img { display: block !import
 /* FOUR CHOICES, and the guides below: photo, then title. No box. */
 main#main-content.hb section.hb-start { padding: 60px 0 50px !important; }
 main#main-content.hb section.hb-start h2.hb-h { text-align: center !important; font-size: clamp(23px, 6.9vw, 34px) !important; letter-spacing: -0.035em !important; margin: 0 0 32px !important; }
+/* Dec 22, 2026 (David): a line under the question. */
+main#main-content.hb section.hb-start h2.hb-h { margin-bottom: 8px !important; }
+main#main-content.hb section.hb-start p.hb-sub { display: block; width: 100%; max-width: none !important; text-align: center !important; margin: 0 auto 18px !important; font-size: 18px !important; font-weight: 500 !important; line-height: 1.35 !important; color: #57534e !important; }
 main#main-content.hb .hb-four { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 16px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
 main#main-content.hb .hb-four > li { margin: 0 !important; padding: 0 !important; list-style: none !important; }
 main#main-content.hb a.hb-pic { display: block !important; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; height: 100%; }
@@ -318,7 +321,7 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   main#main-content.hb div.rpp-door-hero div.hb-rot { margin-top: 34px; }
   main#main-content.hb div.rpp-door-hero img.rpp-door-img { aspect-ratio: 155 / 100; object-position: 50% 0; }
   main#main-content.hb section.hb-start { padding: 28px 0 60px !important; }
-  main#main-content.hb section.hb-start h2.hb-h { font-size: 38px !important; margin-bottom: 24px !important; }
+  main#main-content.hb section.hb-start h2.hb-h { font-size: 38px !important; margin-bottom: 10px !important; }
   main#main-content.hb section.hb-offers h2.hb-h { font-size: 38px !important; margin-bottom: 24px !important; }
   main#main-content.hb .hb-four { gap: 44px 20px !important; }
   main#main-content.hb a.hb-pic img { border-radius: 24px !important; }
@@ -818,9 +821,17 @@ const RPPHomeV4 = () => {
         <section id="rpp-start-here" className="hb-band hb-start">
           <div className="hb-wrap">
             <h2 className="hb-h">{t("funnel.heading")}</h2>
+            <p className="hb-sub">Select the topic that best fits your situation.</p>
             {/* Dec 22, 2026 (David): the four-frame curved strip became a rotating strip of ten
                 topics (src/components/home/FilmCarousel.tsx). */}
             <FilmCarousel />
+          </div>
+        </section>
+
+        {/* Dec 22, 2026 (David): the family-home checklist moved up, right under the film strip. */}
+        <section className="hb-band hb-news">
+          <div className="hb-wrap">
+            <HomeChecklistSignup />
           </div>
         </section>
 
@@ -887,11 +898,6 @@ const RPPHomeV4 = () => {
           </div>
         </section>
 
-        <section className="hb-band hb-news">
-          <div className="hb-wrap">
-            <HomeChecklistSignup />
-          </div>
-        </section>
 
         <section className="hb-band">
           <div className="hb-wrap">

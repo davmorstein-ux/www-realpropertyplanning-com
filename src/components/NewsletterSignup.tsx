@@ -65,7 +65,7 @@ const CHECKLIST_LINE = "the 7-step checklist for Washington families: who can si
 /* Dec 17, 2026 (David: "big decisions" was too vague for someone skimming): the
    family-checklist boxes say what it is in a small label above the headline, and
    the headline names whose house it is. The label is what the PDF's own title says. */
-const FAMILY_EYEBROW = "The family home · Free 7-step checklist";
+const FAMILY_EYEBROW = "Free 7-step checklist · Planning for the family home";
 const FAMILY_HEADING = "Planning for Mom and Dad's house? Start here.";
 
 /* Each half of the label stays on one line, so a narrow box breaks it at the dot

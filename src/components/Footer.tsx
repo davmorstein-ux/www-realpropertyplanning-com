@@ -60,9 +60,10 @@ export const HomeChecklistSignup = () => (
       source="footer:/"
       checklist
       copy={{
-        eyebrow: "The family home · Free 7-step checklist",
+        eyebrow: "Free 7-step checklist · Planning for the family home",
         heading: "Planning for Mom and Dad's house? Start here.",
-        body: "Who can sign, how the home is owned, and when to sell. Plus an occasional newsletter.",
+        /* Dec 22, 2026 (David: the old line was too vague). Names the checklist's seven steps. */
+        body: "Seven steps to talk through with your parents before a move or an illness: what they want, how the home is owned, the papers, who can sign, the money, how the house can pass, and a one-page summary. Plus an occasional newsletter.",
         cta: "Send me the checklist",
       }}
     />
