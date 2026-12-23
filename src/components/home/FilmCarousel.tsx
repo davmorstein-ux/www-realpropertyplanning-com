@@ -141,7 +141,7 @@ const CSS = `
 /* The strip is a drum: frames are flat panels around a cylinder that turns. Each frame's
    place on the drum comes from its distance from the middle (--d), worked out in JS. */
 /* The width units (cqw) measure .fc-root, so the strip and its own height agree. */
-.fc-view { position: relative; --vis: 4.3; --fw: calc(100cqw / var(--vis)); --ft: calc(var(--fw) * .1);
+.fc-view { position: relative; --vis: 4.3; --fw: calc(100cqw / var(--vis)); --hole-h: clamp(11px, calc(var(--fw) * 0.074), 19px); --ft: calc(var(--fw) * .1);
   height: calc(var(--ft) + (var(--fw) - 8px) * 2 / 3 + 72px + 22px); perspective: calc(var(--fw) * 4.2);
   /* Eye a little above the strip, so the back of the roll peeks over the front. */
   perspective-origin: 50% calc(var(--ft) - var(--fw) * .13); }
@@ -181,19 +181,23 @@ ${(["in", "lin", "out"] as const).map((m) => `.fc-sp-${m} .fc-sl { transition-du
   background: linear-gradient(180deg, #2a241f, #141110 30%, #141110 70%, #0b0908); }
 /* The back's sprocket holes slide as the strip turns, the opposite way on screen to the
    front, so front and back read as one loop (Dec 22, 2026). --sh is the turn count. */
-.fc-bk::before, .fc-bk::after { content: ""; position: absolute; left: 0; right: 0; height: 7px;
-  background: linear-gradient(90deg, transparent 0 24%, #b9b3aa 24% 76%, transparent 76%) repeat-x;
-  background-size: calc(var(--fw) / 5) 100%; background-position: calc(var(--fw) * var(--sh) - var(--fw) / ${SLICES} * var(--n)) 0;
+.fc-bk::before, .fc-bk::after { content: ""; position: absolute; left: 0; right: 0; height: var(--hole-h);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect x='29' y='0' width='42' height='100' rx='9' ry='7' fill='%23a9a39a'/%3E%3C/svg%3E") repeat-x;
+  background-size: calc(var(--fw) / 8) 100%; background-position: calc(var(--fw) * var(--sh) - var(--fw) / ${SLICES} * var(--n)) 0;
   transition: background-position ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1); }
-.fc-bk::before { top: 10px; } .fc-bk::after { bottom: 25px; }
+.fc-bk::before { top: calc((34px - var(--hole-h)) / 2); } .fc-bk::after { bottom: calc(38px - 6px - var(--hole-h)); }
 .fc-bk > i { position: absolute; inset: 0; background: rgba(0,0,0,var(--bs)); }
 .fc-item.fc-gone { pointer-events: none; }
-.fc-frame { position: relative; display: block; padding: 28px 4px 44px; background: linear-gradient(180deg, #2a241f 0%, #1b1714 18%, #161311 45%, #161311 72%, #0e0b09 100%);
+/* 35mm film, after the owner's photo of real negatives (Dec 23, 2026): eight rounded,
+   upright perforations per frame (each about 2 wide by 3 tall, as on real stock), and edge
+   print in film-orange: the frame number and a "RPP 100" stock mark. */
+.fc-frame { position: relative; display: block; padding: 34px 4px 38px; background: linear-gradient(180deg, #2a241f 0%, #1b1714 18%, #161311 45%, #161311 72%, #0e0b09 100%);
 }
-.fc-frame::before, .fc-frame::after { content: ""; position: absolute; left: 0; right: 0; height: 7px; border-radius: 1px;
-  background: linear-gradient(90deg, transparent 0 24%, #f4f2ee 24% 76%, transparent 76%) 0 0 / 20% 100% repeat-x; }
-.fc-frame::before { top: 10px; } .fc-frame::after { bottom: 25px; }
-.fc-num { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 700 10px/1 'DM Sans', 'DM Sans Fallback', sans-serif; letter-spacing: .18em; color: #b0905a; z-index: 1; }
+.fc-frame::before, .fc-frame::after { content: ""; position: absolute; left: 0; right: 0; height: var(--hole-h);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect x='29' y='0' width='42' height='100' rx='9' ry='7' fill='%23f4f2ee'/%3E%3C/svg%3E") 0 0 / 12.5% 100% repeat-x; }
+.fc-frame::before { top: calc((34px - var(--hole-h)) / 2); } .fc-frame::after { bottom: calc(38px - 6px - var(--hole-h)); }
+.fc-num { position: absolute; left: 7%; right: 7%; bottom: 3px; display: flex; justify-content: space-between; align-items: baseline; font: 700 9px/1 'DM Sans', 'DM Sans Fallback', sans-serif; letter-spacing: .12em; color: #E0822E; z-index: 1; }
+.fc-num b { font-weight: 800; font-size: 11px; letter-spacing: .08em; }
 .fc-photo { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 5px; background: #f7f4ef; }
 .fc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .fc-ph { display: flex; height: 100%; align-items: center; justify-content: center; color: #8F1A2B; }
@@ -451,7 +455,7 @@ export default function FilmCarousel() {
                             <span className="fc-ph"><Home strokeWidth={1.4} /></span>
                           )}
                         </span>
-                        <span className="fc-num">{24 + k}{k % 2 ? "A" : ""}</span>
+                        <span className="fc-num"><b>{24 + k}</b><span>RPP 100</span><b>▷{24 + k}A</b></span>
                       </span>
                     </span>
                   ))}
