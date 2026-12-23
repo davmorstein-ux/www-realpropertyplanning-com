@@ -17,6 +17,8 @@ import standField from "@/assets/hero/hero-field-1200.webp";
 import standBaking from "@/assets/hero/film-end-baking-800.webp";
 import standPapers from "@/assets/hero/film-end-couple-800.webp";
 import standAdvisor from "@/assets/tiles/tile-find-professionals-v4-640.webp";
+import tileMortgage from "@/assets/tiles/tile-behind-on-mortgage-v1.webp";
+import tileMortgageSm from "@/assets/tiles/tile-behind-on-mortgage-v1-640.webp";
 
 /**
  * "What brings you here today?" film strip, rotating (Dec 22, 2026, David, after
@@ -53,7 +55,7 @@ const FRAMES: Frame[] = [
   { key: "moreCare", title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", href: "/understanding-housing-care-options", img: standBaking, alt: "Grandparents laughing while baking with a grandchild" },
   { key: "payForCare", title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
   { key: "sellParentsHome", title: "Selling a parent’s home", line: "Using the house to pay for senior living.", href: "/sell-house-fund-senior-living", img: standAdvisor, alt: "An advisor talking with an older couple in their living room" },
-  { key: "mortgage", title: "Behind on the mortgage", line: "Options and deadlines when foreclosure is close.", href: "/facing-foreclosure", alt: "" },
+  { key: "mortgage", title: "Behind on the mortgage", line: "Options and deadlines when foreclosure is close.", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
 ];
 
 const N = FRAMES.length;
