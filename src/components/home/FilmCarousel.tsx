@@ -146,17 +146,15 @@ const CSS = `
 .fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
 .fc-item, .fc-back { position: absolute; top: var(--ft); left: 50%; width: var(--fw); height: calc((var(--fw) - 8px) * 2 / 3 + 72px); margin: 0 0 0 calc(var(--fw) / -2) !important; padding: 0 !important; list-style: none;
   transform-style: preserve-3d; transform: scale(1); transform-origin: calc(50% + var(--fw) * var(--ox)) 50% calc(var(--fw) * var(--oz));
-  --dim: .16; transition: transform .35s ease, opacity ${SLIDE_MS}ms ease, --dim .35s ease; opacity: var(--op); }
+  --dim: .22; transition: transform .35s ease, opacity ${SLIDE_MS}ms ease, --dim .35s ease; opacity: var(--op); }
 /* The lit frame: the one the mouse is over, otherwise the middle one. It grows and
    brightens; the others stay a little dimmer (Dec 22, 2026). */
-/* Only the photo grows, not the film it sits on, so no gaps open between frames
-   (Dec 22, 2026). Each slice holds its part of the photo; all grow from the frame's centre. */
+/* The lit frame only brightens; nothing grows, so no lines or gaps show at its edges
+   (Dec 22, 2026). The others stay a little dimmer. */
 .fc-item.fc-lit { --dim: 0; }
-.fc-photo { transition: transform .35s ease; transform-origin: 50% 50%; }
-.fc-item.fc-lit .fc-photo { transform: scale(1.06); }
-.fc-item.fc-lit.fc-on .fc-photo { transition-delay: ${SLIDE_MS - 150}ms; }
-/* Chosen: once it reaches the middle its photo pulses, then its page opens. */
-@keyframes fc-pulse { 0% { transform: scale(1.06); } 45% { transform: scale(1.14); } 100% { transform: scale(1.08); } }
+.fc-item.fc-lit.fc-on { transition-delay: ${SLIDE_MS - 150}ms; }
+/* Chosen: once it reaches the middle its photo flashes brighter, then its page opens. */
+@keyframes fc-pulse { 0% { filter: brightness(1); } 40% { filter: brightness(1.28); } 100% { filter: brightness(1.06); } }
 .fc-going .fc-item.fc-on .fc-photo { animation: fc-pulse .6s ease-out both; }
 .fc-going .fc-item.fc-on { --dim: 0; }
 a.fc-link { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
