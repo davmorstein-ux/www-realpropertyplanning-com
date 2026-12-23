@@ -24,7 +24,8 @@ import standAdvisor from "@/assets/tiles/tile-find-professionals-v4-640.webp";
  * on a loop. Laptops show five, phones show the middle frame with part of each
  * neighbour. Every few seconds the strip slides one frame to the left and stops; the
  * middle frame grows slightly and its caption becomes one short sentence and
- * "Learn more". Arrows and swipe move it by hand. It stops turning for good once the
+ * "Learn more". Arrows and swipe move it by hand: each arrow moves the strip the way it
+ * points (David, Dec 22: right arrow = strip moves right), and a swipe moves it with the finger. It stops turning for good once the
  * visitor uses an arrow, swipes or presses pause, pauses while hovered or focused, and
  * never turns for visitors who asked their device for reduced motion.
  *
@@ -236,12 +237,12 @@ export default function FilmCarousel() {
         </ul>
       </div>
       <div className="fc-ctl">
-        <button type="button" className="fc-arrow fc-prev" aria-label="Previous topic" onClick={() => manual(-1)}><RppArrow size={26} /></button>
+        <button type="button" className="fc-arrow fc-prev" aria-label="Move the strip left" onClick={() => manual(1)}><RppArrow size={26} /></button>
         <button type="button" className="fc-pause" onClick={() => setStopped((s) => !s)} aria-label={stopped ? "Start the topics turning" : "Stop the topics turning"}>
           {stopped ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
           {stopped ? "Play" : "Pause"}
         </button>
-        <button type="button" className="fc-arrow fc-next" aria-label="Next topic" onClick={() => manual(1)}><RppArrow size={26} /></button>
+        <button type="button" className="fc-arrow fc-next" aria-label="Move the strip right" onClick={() => manual(-1)}><RppArrow size={26} /></button>
       </div>
       <p className="sr-only" aria-live="polite">{stopped ? `${FRAMES[active].title}: ${FRAMES[active].line}` : ""}</p>
     </div>
