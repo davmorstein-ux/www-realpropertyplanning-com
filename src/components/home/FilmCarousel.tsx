@@ -211,7 +211,7 @@ a.fc-hit { position: absolute; top: 0; height: 100%; left: calc(50% + var(--fw) 
 .fc-capwrap { grid-area: c; display: grid; }
 a.fc-cap { grid-area: 1 / 1; display: block; text-align: center; text-decoration: none !important; text-wrap: balance; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
 a.fc-cap.fc-show { opacity: 1; visibility: visible; transition: opacity .35s ease; }
-a.fc-cap.fc-show.fc-wait { transition-delay: ${SLIDE_MS - 200}ms; }
+a.fc-cap.fc-show.fc-wait { transition-delay: ${Math.round(SLIDE_MS * 0.45)}ms; }
 .fc-title { display: block; font-size: 21px !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.01em; color: #0D3A76 !important; }
 /* Larger, bolder and darker for easy reading, and kept narrow so it never crowds the topic lists (Dec 22, 2026). */
 .fc-line { display: block; max-width: 320px; margin: 6px auto 0; font-size: 18px !important; font-weight: 600 !important; line-height: 1.4 !important; color: #1c1917 !important; }
@@ -259,6 +259,9 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 1px;
 @media (max-width: 699px) {
   .fc-ctl { align-items: center; gap: 18px; }
   .fc-arrow { position: static; width: 44px; height: 44px; }
+  /* Phones: arrows and Pause sit right under the strip, above the caption and topics (Dec 22, 2026). */
+  .fc-root { display: flex; flex-direction: column; }
+  .fc-view { order: 1; } .fc-ctl { order: 2; margin: 0 0 10px; } .fc-under { order: 3; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fc-item, .fc-sl, a.fc-cap { transition: none !important; animation: none !important; }
@@ -481,7 +484,7 @@ export default function FilmCarousel() {
         </ul>
           <div className="fc-capwrap">
             {FRAMES.map((f, k) => {
-              const show = k === litK && !(settle && hov == null);
+              const show = k === litK;
               return (
                 <Link
                   key={f.key}
