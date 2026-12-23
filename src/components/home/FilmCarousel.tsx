@@ -63,7 +63,13 @@ const HOLD_MS = 4200;
 /* The first turn comes sooner, so visitors see at once that the strip moves. */
 const FIRST_MS = 1800;
 const SLIDE_MS = 1000; // one frame's slide
-const STEP_GAP = 380; // between frames when the strip turns several at once
+/* Turning several frames at once: one smooth run at a steady speed of one frame per STEP_GAP,
+   speeding up over the first frame and slowing down over the last (Dec 22, 2026: stepping
+   frame by frame looked jumpy). The first and last frames take twice as long, with curves
+   whose speed where they meet the steady part matches it. */
+const STEP_GAP = 300;
+const SPIN_CURVE = { in: "cubic-bezier(.5,0,.75,.5)", lin: "linear", out: "cubic-bezier(.25,.5,.5,1)" } as const;
+const SPIN_MS = { in: 2 * STEP_GAP, lin: STEP_GAP, out: 2 * STEP_GAP } as const;
 /* Each frame is a flat panel on a drum; ALPHA is the angle between neighbouring frames.
    With radius W / (2 tan(ALPHA/2)) the frames' edges touch, so the strip reads as one roll. */
 const ALPHA = (21 * Math.PI) / 180;
@@ -147,6 +153,8 @@ const CSS = `
 @keyframes fc-pulse { 0%, 50%, 100% { filter: brightness(1); } 22%, 72% { filter: brightness(1.3); } }
 .fc-going .fc-item.fc-on .fc-photo { animation: fc-pulse .9s ease-in-out both; }
 .fc-going .fc-item.fc-on { --dim: 0; }
+${(["in", "lin", "out"] as const).map((m) => `.fc-sp-${m} .fc-sl { transition-duration: ${SPIN_MS[m]}ms !important; transition-timing-function: ${SPIN_CURVE[m]} !important; }
+.fc-sp-${m} .fc-bk::before, .fc-sp-${m} .fc-bk::after { transition-duration: ${SPIN_MS[m]}ms !important; transition-timing-function: ${SPIN_CURVE[m]} !important; }`).join("\n")}
 .fc-link { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
 /* Each slice sits on the drum by turning round its axis (move to the axis, turn, move out to
    the rim), so while the strip turns every slice travels along the circle and the film never
@@ -301,14 +309,23 @@ export default function FilmCarousel() {
   /* A move of several frames goes one frame at a time in quick succession, so frames that
      wrap round the loop do it out of sight behind the drum (Dec 22, 2026). */
   const spinT = useRef<number[]>([]);
+  const [spinMode, setSpinMode] = useState<keyof typeof SPIN_MS | null>(null);
   const spin = (d: number) => {
     spinT.current.forEach((t) => window.clearTimeout(t));
     spinT.current = [];
+    const n = Math.abs(d);
+    if (n === 0) return;
     const dir = Math.sign(d);
-    for (let n = 0; n < Math.abs(d); n++) {
-      spinT.current.push(window.setTimeout(() => setI((x) => x + dir), n * STEP_GAP));
+    if (n === 1) { setSpinMode(null); setI((x) => x + dir); return; }
+    let at = 0;
+    for (let k = 0; k < n; k++) {
+      const mode = k === 0 ? "in" : k === n - 1 ? "out" : "lin";
+      spinT.current.push(window.setTimeout(() => { setSpinMode(mode); setI((x) => x + dir); }, at));
+      at += SPIN_MS[mode];
     }
+    spinT.current.push(window.setTimeout(() => setSpinMode(null), at + 50));
   };
+
   useEffect(() => () => spinT.current.forEach((t) => window.clearTimeout(t)), []);
   const navigate = useNavigate();
   const [going, setGoing] = useState(false);
@@ -376,7 +393,7 @@ export default function FilmCarousel() {
   return (
     <div
       ref={root}
-      className={`fc-root${going ? " fc-going" : ""}`}
+      className={`fc-root${going ? " fc-going" : ""}${spinMode ? ` fc-sp-${spinMode}` : ""}`}
       role="region"
       aria-roledescription="carousel"
       aria-label="Topics"
