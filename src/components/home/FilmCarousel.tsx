@@ -97,16 +97,26 @@ const capBox = (d: number) => {
 const slice = (d: number, m: number): React.CSSProperties => {
   const phi = (d + (m + 0.5) / SLICES - 0.5) * ALPHA;
   const q = phi / ALPHA;
+  /* Shade at each edge of the slice, so the darkening runs smoothly across the strip
+     instead of in bands (Dec 22, 2026: vertical lines appeared while it turned). */
+  const shade = (x: number) => Math.min(0.62, 0.1 * x * x).toFixed(3);
+  const half = 0.5 / SLICES;
   return {
     "--tx": (R * Math.sin(phi)).toFixed(4),
     "--tz": (R * (Math.cos(phi) - 1)).toFixed(4),
     "--ry": `${((phi * 180) / Math.PI).toFixed(2)}deg`,
-    "--br": (1 + 0.05 * Math.exp(-q * q * 2) - Math.min(0.58, 0.11 * q * q)).toFixed(3),
+    "--a0": shade(q - half),
+    "--a1": shade(q + half),
+    /* Slices turned nearly edge-on would show as a thin dark line: hide them. */
+    "--so": Math.abs(q) > 2.75 ? 0 : 1,
     "--m": m,
   } as React.CSSProperties;
 };
 
 const CSS = `
+@property --a0 { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --a1 { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --dim { syntax: "<number>"; inherits: true; initial-value: 0; }
 .fc-root { position: relative; margin: 0 auto; max-width: 1240px; overflow: hidden; overflow: clip; overflow-clip-margin: 24px; container-type: inline-size; }
 /* The strip is a drum: frames are flat panels around a cylinder that turns. Each frame's
    place on the drum comes from its distance from the middle (--d), worked out in JS. */
@@ -117,15 +127,22 @@ const CSS = `
 @media (max-width: 699px) { .fc-view { --vis: 1.7; height: calc((var(--fw) - 8px) * 2 / 3 + 72px + 152px); } .fc-caps { left: -20px; right: -20px; } }
 .fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
 .fc-item { position: absolute; top: 18px; left: 50%; width: var(--fw); height: calc((var(--fw) - 8px) * 2 / 3 + 72px); margin: 0 0 0 calc(var(--fw) / -2) !important; padding: 0 !important; list-style: none;
-  transform-style: preserve-3d; transform: scale(1); transition: transform .35s ease, opacity ${SLIDE_MS}ms ease; opacity: var(--op); }
-.fc-item.fc-on { transform: scale(1.06); transition-delay: ${SLIDE_MS - 150}ms; }
-/* Chosen: the middle frame grows a little more just before its page opens. */
-.fc-going .fc-item.fc-on { transform: scale(1.12); }
+  transform-style: preserve-3d; transform: scale(1); transform-origin: calc(50% + var(--fw) * var(--ox)) 50% calc(var(--fw) * var(--oz));
+  --dim: .16; transition: transform .35s ease, opacity ${SLIDE_MS}ms ease, --dim .35s ease; opacity: var(--op); }
+/* The lit frame: the one the mouse is over, otherwise the middle one. It grows and
+   brightens; the others stay a little dimmer (Dec 22, 2026). */
+.fc-item.fc-lit { transform: scale(1.06); --dim: 0; }
+.fc-item.fc-lit.fc-on { transition-delay: ${SLIDE_MS - 150}ms; }
+/* Chosen: once it reaches the middle it pulses, then its page opens. */
+@keyframes fc-pulse { 0% { transform: scale(1.06); } 45% { transform: scale(1.15); } 100% { transform: scale(1.09); } }
+.fc-going .fc-item.fc-on { animation: fc-pulse .6s ease-out both; --dim: 0; }
 a.fc-link { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
-.fc-sl { position: absolute; top: 0; height: 100%; left: calc(50% - var(--fw) / ${SLICES} / 2); width: calc(var(--fw) / ${SLICES} + 2px); overflow: hidden;
+.fc-sl { position: absolute; top: 0; height: 100%; left: calc(50% - var(--fw) / ${SLICES} / 2 - 1px); width: calc(var(--fw) / ${SLICES} + 3px); overflow: hidden; background: #161311;
   transform: translate3d(calc(var(--fw) * var(--tx)), 0, calc(var(--fw) * var(--tz))) rotateY(var(--ry));
-  transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1), filter ${SLIDE_MS}ms ease; filter: brightness(var(--br)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.fc-sl > .fc-frame { position: absolute; top: 0; left: calc(var(--fw) / ${SLICES} * var(--m) * -1); width: var(--fw); height: 100%; box-sizing: border-box; }
+  opacity: var(--so); transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1), --a0 ${SLIDE_MS}ms ease, --a1 ${SLIDE_MS}ms ease, opacity ${SLIDE_MS / 2}ms ease; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.fc-sl::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,calc(var(--a0) + var(--dim))) 1px, rgba(0,0,0,calc(var(--a1) + var(--dim))) calc(100% - 1px)); }
+.fc-sl > .fc-frame { position: absolute; top: 0; left: calc(var(--fw) / ${SLICES} * var(--m) * -1 + 1px); width: var(--fw); height: 100%; box-sizing: border-box; }
 .fc-item::before { content: none !important; }
 .fc-item.fc-gone { pointer-events: none; }
 .fc-frame { position: relative; display: block; padding: 28px 4px 44px; background: linear-gradient(180deg, #2a241f 0%, #1b1714 18%, #161311 45%, #161311 72%, #0e0b09 100%);
@@ -154,7 +171,7 @@ a.fc-cap.fc-gone { pointer-events: none; }
 a.fc-cap.fc-on .fc-title { opacity: 0; }
 a.fc-cap.fc-on .fc-more { opacity: 1; transition-delay: ${SLIDE_MS - 100}ms; }
 a.fc-cap:not(.fc-on) .fc-more { visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
-@media (hover: hover) { a.fc-cap:hover .fc-title { color: #8F1A2B !important; } }
+a.fc-cap.fc-lit .fc-title { color: #8F1A2B !important; }
 a.fc-cap:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; border-radius: 6px; }
 /* A soft shadow under the drum so it floats, as the old strip did. */
 .fc-view::after { content: ""; position: absolute; left: 8%; right: 8%; top: calc(18px + (var(--fw) - 8px) * 2 / 3 + 72px - 6px); height: 26px; pointer-events: none;
@@ -175,7 +192,7 @@ a.fc-cap:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; border
   .fc-arrow { position: static; width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fc-item, .fc-sl, .fc-title, .fc-more, a.fc-cap { transition: none !important; }
+  .fc-item, .fc-sl, .fc-title, .fc-more, a.fc-cap { transition: none !important; animation: none !important; }
 }
 `;
 
@@ -229,17 +246,24 @@ export default function FilmCarousel() {
      and with reduced motion the page opens at once. */
   const navigate = useNavigate();
   const [going, setGoing] = useState(false);
+  const [chosen, setChosen] = useState(false);
+  const [hov, setHov] = useState<number | null>(null); // frame under the mouse
+  const enter = (e: React.PointerEvent, k: number) => { if (e.pointerType === "mouse") setHov(k); };
+  const leave = (e: React.PointerEvent, k: number) => { if (e.pointerType === "mouse") setHov((h) => (h === k ? null : h)); };
   const choose = (e: React.MouseEvent, k: number, href: string) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    if (going) return;
+    if (chosen) return;
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (reduce) { navigate(href); return; }
     const d = dist(k);
     setStopped(true);
-    setGoing(true);
+    setChosen(true);
+    setHov(null);
     if (d !== 0) setI((x) => x + d);
-    window.setTimeout(() => navigate(href), (d === 0 ? 0 : SLIDE_MS + 250) + 450);
+    const arrive = d === 0 ? 0 : SLIDE_MS + 100;
+    window.setTimeout(() => setGoing(true), arrive); // pulse once it sits in the middle
+    window.setTimeout(() => navigate(href), arrive + 700);
   };
   const onTouchStart = (e: React.TouchEvent) => { touchX.current = e.touches[0].clientX; setHold(true); };
   const onTouchEnd = (e: React.TouchEvent) => {
@@ -274,9 +298,11 @@ export default function FilmCarousel() {
             const d = dist(k);
             const on = d === 0;
             const gone = Math.abs(d) >= 3;
+            const lit = chosen ? on : hov == null ? on : hov === k;
+            const th = d * ALPHA;
             return (
-              <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${gone ? " fc-gone" : ""}`} style={{ "--op": Math.abs(d) >= 3.5 ? 0 : 1 } as React.CSSProperties}>
-                <Link to={f.href} className="fc-link" tabIndex={-1} aria-hidden="true" onClick={(e) => choose(e, k, f.href)}>
+              <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${lit ? " fc-lit" : ""}${gone ? " fc-gone" : ""}`} style={{ "--op": Math.abs(d) >= 3.5 ? 0 : 1, "--ox": (R * Math.sin(th)).toFixed(4), "--oz": (R * (Math.cos(th) - 1)).toFixed(4) } as React.CSSProperties}>
+                <Link to={f.href} className="fc-link" tabIndex={-1} aria-hidden="true" onClick={(e) => choose(e, k, f.href)} onPointerEnter={(e) => enter(e, k)} onPointerLeave={(e) => leave(e, k)}>
                   {Array.from({ length: SLICES }, (_, m) => (
                     <span key={m} className="fc-sl" style={slice(d, m)}>
                       <span className="fc-frame">
@@ -310,11 +336,13 @@ export default function FilmCarousel() {
                 key={f.key}
                 to={f.href}
                 data-home-tile={f.key}
-                className={`fc-cap${on ? " fc-on" : ""}${gone ? " fc-gone" : ""}`}
+                className={`fc-cap${on ? " fc-on" : ""}${!on && hov === k && !chosen ? " fc-lit" : ""}${gone ? " fc-gone" : ""}`}
                 tabIndex={gone ? -1 : undefined}
                 aria-label={`${f.title}. ${f.line}`}
                 style={{ "--cl": box.left.toFixed(4), "--cw": box.width.toFixed(4), "--cs": Math.max(0.82, Math.min(1, p.s)).toFixed(3), "--cop": gone ? 0 : 1 } as React.CSSProperties}
                 onClick={(e) => choose(e, k, f.href)}
+                onPointerEnter={(e) => enter(e, k)}
+                onPointerLeave={(e) => leave(e, k)}
               >
                 <span className="fc-title">{f.title}</span>
                 <span className="fc-more">
