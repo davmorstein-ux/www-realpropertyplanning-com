@@ -219,30 +219,33 @@ a.fc-cap.fc-show.fc-wait { transition-delay: ${Math.round(SLIDE_MS * 0.45)}ms; }
 .fc-go { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 16px !important; font-weight: 700 !important; color: #0D3A76 !important; }
 @media (hover: hover) { a.fc-cap:hover .fc-title { color: #8F1A2B !important; } }
 a.fc-cap:focus-visible, a.fc-hit:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; border-radius: 6px; }
-.fc-list { margin: 0 !important; padding: 0 !important; list-style: none; }
+/* Dec 23, 2026 polish (owner: the topics "look not as good as they should"): each topic is
+   a rounded pill of the same width in two tidy columns, the one in the middle of the strip
+   filled navy; the caption sits in a white panel with a garnet top edge, the same height as
+   the lists, so the three columns line up as one block. */
+.fc-list { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 330px; margin: 0 !important; padding: 0 !important; list-style: none; }
 .fc-list.fc-l { grid-area: l; justify-self: end; } .fc-list.fc-r { grid-area: r; justify-self: start; }
 .fc-list li { margin: 0 !important; padding: 0 !important; list-style: none; }
 .fc-list li::before { content: none !important; }
-button.fc-topic { display: flex; align-items: center; gap: 9px; width: 100%; padding: 6px 4px !important; border: 0 !important; background: transparent !important; text-align: left; cursor: pointer;
-  font-size: 18px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; border-radius: 6px; }
-button.fc-topic::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #d6d3d1; transition: background .3s ease; }
-.fc-l button.fc-topic { flex-direction: row-reverse; text-align: right; }
-button.fc-topic.fc-now { color: #8F1A2B !important; }
-button.fc-topic.fc-now::before { background: #8F1A2B; }
-@media (hover: hover) { button.fc-topic:hover { color: #8F1A2B !important; } }
-button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 1px; }
+button.fc-topic { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 18px !important; border: 1px solid #ddd6cb !important; border-radius: 999px; background: #ffffff !important; text-align: left; cursor: pointer;
+  font-size: 18px !important; font-weight: 600 !important; line-height: 1.25 !important; color: #0D3A76 !important; box-shadow: 0 1px 2px rgba(28,25,23,.06);
+  transition: background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease; }
+button.fc-topic::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #cfc8bc; transition: background .25s ease; }
+button.fc-topic.fc-now { background: #0D3A76 !important; border-color: #0D3A76 !important; color: #ffffff !important; box-shadow: 0 6px 14px -6px rgba(13,58,118,.55); }
+button.fc-topic.fc-now::before { background: #E3A35B; }
+@media (hover: hover) { button.fc-topic:not(.fc-now):hover { border-color: #8F1A2B !important; color: #8F1A2B !important; } button.fc-topic:not(.fc-now):hover::before { background: #8F1A2B; } }
+button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
+.fc-capwrap { align-self: stretch; background: #ffffff; border: 1px solid #e7e2d8; border-top: 4px solid #8F1A2B; border-radius: 16px; padding: 22px 22px 18px; box-shadow: 0 10px 24px -16px rgba(28,25,23,.35); align-content: center; }
 @media (max-width: 699px) {
-  .fc-under { grid-template-columns: 1fr 1fr; grid-template-areas: none; gap: 0 14px; padding: 0; }
-  .fc-capwrap { margin-bottom: 14px; }
-  /* Phones: the two lists share rows, so each left topic lines up with the right one beside
-     it and both columns end together (Dec 22, 2026). */
-  .fc-capwrap { grid-row: 1; grid-column: 1 / -1; }
+  .fc-under { grid-template-columns: 1fr 1fr; grid-template-areas: none; gap: 8px 8px; padding: 0; }
+  /* Phones: the caption panel first, then the two lists sharing rows, so each left topic
+     lines up with the right one beside it and both columns end together (Dec 22, 2026). */
+  .fc-capwrap { grid-row: 1; grid-column: 1 / -1; margin-bottom: 8px; padding: 18px 16px 14px; }
   .fc-list.fc-l, .fc-list.fc-r { display: contents; }
   .fc-l li { grid-column: 1; } .fc-r li { grid-column: 2; }
   ${[1, 2, 3, 4, 5].map((n) => `.fc-list li:nth-child(${n}) { grid-row: ${n + 1}; }`).join(" ")}
-  .fc-list li { display: flex !important; align-items: center; align-self: stretch !important; border-bottom: 1px solid #eeeceb; }
-  .fc-l button.fc-topic { flex-direction: row; text-align: left; }
-  button.fc-topic { font-size: 16px !important; padding: 7px 2px !important; }
+  .fc-list li { display: flex !important; align-self: stretch !important; }
+  button.fc-topic { min-height: 52px; height: 100%; padding: 6px 12px !important; border-radius: 14px; font-size: 15.5px !important; gap: 8px; }
 }
 
 /* A soft shadow under the drum so it floats, as the old strip did. */
