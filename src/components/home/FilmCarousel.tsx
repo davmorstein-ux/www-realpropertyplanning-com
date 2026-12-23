@@ -58,8 +58,10 @@ const FRAMES: Frame[] = [
 
 const N = FRAMES.length;
 const START = 2; // the middle frame on first view ("I'm planning ahead", with the other original three around it)
-/* The middle frame stays still this long (Dec 22, 2026: 4s felt long). */
-const HOLD_MS = 2600;
+/* The middle frame stays still this long, time to read its caption (Dec 22, 2026). */
+const HOLD_MS = 4200;
+/* The first turn comes sooner, so visitors see at once that the strip moves. */
+const FIRST_MS = 1800;
 const SLIDE_MS = 1000; // one frame's slide
 const STEP_GAP = 380; // between frames when the strip turns several at once
 /* Each frame is a flat panel on a drum; ALPHA is the angle between neighbouring frames.
@@ -142,8 +144,8 @@ const CSS = `
 .fc-item.fc-lit { --dim: 0; }
 .fc-item.fc-lit.fc-on { transition-delay: ${SLIDE_MS - 150}ms; }
 /* Chosen: once it reaches the middle its photo flashes brighter, then its page opens. */
-@keyframes fc-pulse { 0% { filter: brightness(1); } 40% { filter: brightness(1.28); } 100% { filter: brightness(1.06); } }
-.fc-going .fc-item.fc-on .fc-photo { animation: fc-pulse .6s ease-out both; }
+@keyframes fc-pulse { 0%, 50%, 100% { filter: brightness(1); } 22%, 72% { filter: brightness(1.3); } }
+.fc-going .fc-item.fc-on .fc-photo { animation: fc-pulse .9s ease-in-out both; }
 .fc-going .fc-item.fc-on { --dim: 0; }
 .fc-link { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
 /* Each slice sits on the drum by turning round its axis (move to the axis, turn, move out to
@@ -206,7 +208,7 @@ a.fc-cap:focus-visible, a.fc-hit:focus-visible { outline: 3px solid #8F1A2B; out
 .fc-list li { margin: 0 !important; padding: 0 !important; list-style: none; }
 .fc-list li::before { content: none !important; }
 button.fc-topic { display: flex; align-items: center; gap: 9px; width: 100%; padding: 6px 4px !important; border: 0 !important; background: transparent !important; text-align: left; cursor: pointer;
-  font-size: 16px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; border-radius: 6px; }
+  font-size: 18px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; border-radius: 6px; }
 button.fc-topic::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #d6d3d1; transition: background .3s ease; }
 .fc-l button.fc-topic { flex-direction: row-reverse; text-align: right; }
 button.fc-topic.fc-now { color: #8F1A2B !important; }
@@ -217,7 +219,7 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 1px;
   .fc-under { grid-template-columns: 1fr 1fr; grid-template-areas: "c c" "l r"; gap: 14px 10px; padding: 0; }
   .fc-list.fc-l, .fc-list.fc-r { justify-self: stretch; }
   .fc-l button.fc-topic { flex-direction: row; text-align: left; }
-  button.fc-topic { font-size: 15px !important; padding: 7px 2px !important; }
+  button.fc-topic { font-size: 16px !important; padding: 7px 2px !important; }
 }
 
 /* A soft shadow under the drum so it floats, as the old strip did. */
@@ -278,10 +280,12 @@ export default function FilmCarousel() {
 
   /* Auto-advance. The middle photo shrinks back first, then the strip turns (Dec 22, 2026). */
   const [settle, setSettle] = useState(false);
+  const first = useRef(true);
   useEffect(() => {
     if (stopped || hold || !inView) return;
-    const t = setTimeout(() => setSettle(true), HOLD_MS + SLIDE_MS - 380);
-    const u = setTimeout(() => { setSettle(false); step(1); }, HOLD_MS + SLIDE_MS);
+    const wait = first.current ? FIRST_MS : HOLD_MS + SLIDE_MS;
+    const t = setTimeout(() => setSettle(true), wait - 380);
+    const u = setTimeout(() => { first.current = false; setSettle(false); step(1); }, wait);
     return () => { clearTimeout(t); clearTimeout(u); setSettle(false); };
   }, [i, stopped, hold, inView, step]);
 
@@ -310,23 +314,33 @@ export default function FilmCarousel() {
   const [going, setGoing] = useState(false);
   const [chosen, setChosen] = useState(false);
   const [hov, setHov] = useState<number | null>(null); // frame under the mouse
-  const enter = (e: React.PointerEvent, k: number) => { if (e.pointerType === "mouse") setHov(k); };
+  /* After a frame is turned to the middle, another frame slides under the resting mouse;
+     hover is ignored until the mouse really moves, so the chosen topic's caption stays. */
+  const hovLock = useRef<{ x: number; y: number } | null>(null);
+  const lockHover = (e?: { clientX: number; clientY: number }) => { hovLock.current = { x: e?.clientX ?? -1, y: e?.clientY ?? -1 }; };
+  const onMove = (e: React.PointerEvent) => {
+    const l = hovLock.current;
+    if (l && Math.hypot(e.clientX - l.x, e.clientY - l.y) > 6) hovLock.current = null;
+  };
+  const enter = (e: React.PointerEvent, k: number) => { if (e.pointerType === "mouse" && !hovLock.current) setHov(k); };
   const leave = (e: React.PointerEvent, k: number) => { if (e.pointerType === "mouse") setHov((h) => (h === k ? null : h)); };
+  /* A click on a photo or caption that is not in the middle turns it to the middle, so the
+     visitor can read its caption. A click on the middle one pulses its photo twice, then
+     opens its page (Dec 22, 2026). Ctrl/Cmd-click and middle-click still open a new tab. */
   const choose = (e: React.MouseEvent, k: number, href: string) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if (chosen) return;
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) { navigate(href); return; }
     const d = dist(k);
     setStopped(true);
-    setChosen(true);
     setHov(null);
-    spin(d);
-    const arrive = d === 0 ? 0 : (Math.abs(d) - 1) * STEP_GAP + SLIDE_MS + 100;
-    window.setTimeout(() => setGoing(true), arrive); // pulse once it sits in the middle
-    window.setTimeout(() => navigate(href), arrive + 700);
+    if (d !== 0) { lockHover(e); spin(d); return; }
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { navigate(href); return; }
+    setChosen(true);
+    setGoing(true);
+    window.setTimeout(() => navigate(href), 950);
   };
+
   const onTouchStart = (e: React.TouchEvent) => { touchX.current = e.touches[0].clientX; setHold(true); };
   const onTouchEnd = (e: React.TouchEvent) => {
     const x0 = touchX.current;
@@ -367,6 +381,7 @@ export default function FilmCarousel() {
       aria-roledescription="carousel"
       aria-label="Topics"
       onMouseEnter={() => setHold(true)}
+      onPointerMove={onMove}
       onMouseLeave={() => setHold(false)}
       onFocus={() => setHold(true)}
       onBlur={() => setHold(false)}
