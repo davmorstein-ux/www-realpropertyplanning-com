@@ -125,6 +125,10 @@ const BACK = Array.from({ length: Math.ceil((2 * Math.PI - 2 * SIL) / BACK_STEP)
   } as React.CSSProperties;
 });
 
+/* Keep hyphenated words ("long-term", "in-home") on one line. */
+const noBreak = (t: string) =>
+  t.split(/(\S+-\S+)/).map((part, n) => (n % 2 ? <span key={n} className="fc-nb">{part}</span> : part));
+
 const CSS = `
 @property --a0 { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --a1 { syntax: "<number>"; inherits: false; initial-value: 0; }
@@ -201,13 +205,15 @@ a.fc-hit { position: absolute; top: 0; height: 100%; left: calc(50% + var(--fw) 
 /* Under the strip: five topics on the left, the middle topic's caption in the centre, five
    on the right (Dec 22, 2026). Choosing a topic turns the strip until it is in the middle;
    the caption then links to its page. */
-.fc-under { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px) minmax(0, 1fr); grid-template-areas: "l c r"; align-items: start; gap: 0 22px; margin-top: 4px; padding: 0 8px; }
+.fc-under { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px) minmax(0, 1fr); grid-template-areas: "l c r"; align-items: start; gap: 0 44px; margin-top: 4px; padding: 0 8px; }
 .fc-capwrap { grid-area: c; display: grid; }
 a.fc-cap { grid-area: 1 / 1; display: block; text-align: center; text-decoration: none !important; text-wrap: balance; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
 a.fc-cap.fc-show { opacity: 1; visibility: visible; transition: opacity .35s ease; }
 a.fc-cap.fc-show.fc-wait { transition-delay: ${SLIDE_MS - 200}ms; }
 .fc-title { display: block; font-size: 21px !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.01em; color: #0D3A76 !important; }
-.fc-line { display: block; margin-top: 4px; font-size: 16px !important; font-weight: 500 !important; line-height: 1.35 !important; color: #44403c !important; }
+/* Larger, bolder and darker for easy reading, and kept narrow so it never crowds the topic lists (Dec 22, 2026). */
+.fc-line { display: block; max-width: 320px; margin: 6px auto 0; font-size: 18px !important; font-weight: 600 !important; line-height: 1.4 !important; color: #1c1917 !important; }
+.fc-line .fc-nb { white-space: nowrap; font: inherit !important; color: inherit !important; }
 .fc-go { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 16px !important; font-weight: 700 !important; color: #0D3A76 !important; }
 @media (hover: hover) { a.fc-cap:hover .fc-title { color: #8F1A2B !important; } }
 a.fc-cap:focus-visible, a.fc-hit:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; border-radius: 6px; }
@@ -478,7 +484,7 @@ export default function FilmCarousel() {
                   onClick={(e) => choose(e, k, f.href)}
                 >
                   <span className="fc-title">{f.title}</span>
-                  <span className="fc-line">{f.line}</span>
+                  <span className="fc-line">{noBreak(f.line)}</span>
                   <span className="fc-go">Learn more <RppArrow size={24} /></span>
                 </Link>
               );
