@@ -12,11 +12,13 @@ import tilePro from "@/assets/tiles/tile-find-professionals-v5.webp";
 import tileProSm from "@/assets/tiles/tile-find-professionals-v5-640.webp";
 /* Stand-in photos for the six new frames (Dec 22, 2026), until David buys photos for them.
    None of these is used in the hero carousel (his Dec 19 rule). */
-import standEstateOld from "@/assets/tiles/tile-handling-estate-v3-640.webp";
-import standField from "@/assets/hero/hero-field-1200.webp";
-import standBaking from "@/assets/hero/film-end-baking-800.webp";
 import standPapers from "@/assets/hero/film-end-couple-800.webp";
-import standAdvisor from "@/assets/tiles/tile-find-professionals-v4-640.webp";
+/* Dec 23, 2026 (owner): four frames now use the hero's licensed iStock photos, cropped
+   3:2, so each picture matches its topic. */
+import frameExecutor from "@/assets/hero/frame-executor-960.webp";
+import frameInherited from "@/assets/hero/frame-inherited-960.webp";
+import frameCare from "@/assets/hero/frame-care-960.webp";
+import frameSelling from "@/assets/hero/frame-probate-960.webp";
 import tileMortgage from "@/assets/tiles/tile-behind-on-mortgage-v1.webp";
 import tileMortgageSm from "@/assets/tiles/tile-behind-on-mortgage-v1-640.webp";
 
@@ -50,11 +52,11 @@ const FRAMES: Frame[] = [
   { key: "handlingEstate", title: "I’m handling an estate", line: "What to do first after a loved one dies.", href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
   { key: "planAhead", title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
   { key: "needProfessional", title: "I need a professional", line: "Independent professionals families contact directly.", href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
-  { key: "executor", title: "I’m the executor", line: "A 10-step checklist for Washington executors.", href: "/resources/washington-executors-10-step-checklist", img: standEstateOld, alt: "Two people looking through a family photo album over tea" },
-  { key: "inherited", title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", href: "/guides/inherited-house-washington", img: standField, alt: "A father, mother and adult daughter standing together in a field", pos: "50% 30%" },
-  { key: "moreCare", title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", href: "/understanding-housing-care-options", img: standBaking, alt: "Grandparents laughing while baking with a grandchild" },
+  { key: "executor", title: "I’m the executor", line: "A 10-step checklist for Washington executors.", href: "/resources/washington-executors-10-step-checklist", img: frameExecutor, alt: "A man at his kitchen table reading a letter, a laptop open beside him" },
+  { key: "inherited", title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
+  { key: "moreCare", title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
   { key: "payForCare", title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
-  { key: "sellParentsHome", title: "Selling a parent’s home", line: "Using the house to pay for senior living.", href: "/sell-house-fund-senior-living", img: standAdvisor, alt: "An advisor talking with an older couple in their living room" },
+  { key: "sellParentsHome", title: "Selling a parent’s home", line: "Using the house to pay for senior living.", href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
   { key: "mortgage", title: "Behind on the mortgage", line: "Options and deadlines when foreclosure is close.", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
 ];
 
