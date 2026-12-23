@@ -11,6 +11,7 @@ import CTASection from "@/components/CTASection";
 import DisclaimerSection from "@/components/DisclaimerSection";
 import { useTranslation } from "react-i18next";
 import AFHGetApp from "@/components/AFHGetApp";
+import AFHNewsletterBand from "@/components/AFHNewsletterBand";
 import { FEATURED_BROKER, brokerageAttribution, appraisalAttribution } from "@/data/featuredProfessionals";
 
 import RppArrow from "@/components/RppArrow";
@@ -827,6 +828,10 @@ const AFHClub = () => {
             </Link>
           </div>
         </section>
+
+        {/* AFH Club newsletter band (Dec 23, 2026, owner wanted an exciting call to
+            subscribe here, above the app note). */}
+        <AFHNewsletterBand />
 
         {/* Get the Real Plan app (Oct 18, 2026): the installable Home Screen
             app and its listing alerts. Hidden inside the installed app. */}
