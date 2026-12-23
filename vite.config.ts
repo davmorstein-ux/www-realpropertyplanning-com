@@ -153,7 +153,7 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
     description:
       "A free educational hub for Washington State (WA) families: plain-language guides and calculators for probate, inherited property, adult family homes, and senior moves, plus a path to the right licensed professional. Call (206) 900-3015.",
     /* Dec 10, 2026 (David): matches the homepage h1 (RPPHomeV4: slogan, state, three topics). Dec 15: "guidance on". */
-    h1: "Life, continued. Washington State guidance on Estate planning, Senior housing and Probate",
+    h1: "Life, continued. Free guidance for families with aging parents, on decisions about property, estates and care. Washington State: Estate planning, Senior housing and Probate",
     /* Must match the image RPPHomeV3 actually renders. This still pointed at
        the retired /hero-v2.webp after the 2026 artwork swap, so every page
        load preloaded 243 KB of an image the homepage no longer displays —

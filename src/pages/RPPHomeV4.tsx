@@ -7,21 +7,10 @@ import SEOHead from "@/components/SEOHead";
 import AskBox from "@/components/AskBox";
 import HomeTileIntro from "@/components/HomeTileIntro";
 import RppArrow from "@/components/RppArrow";
+import FilmCarousel from "@/components/home/FilmCarousel";
 import { ArrowRight, Calculator, ClipboardCheck, HandHeart, KeyRound, Scale, Stethoscope } from "lucide-react";
 import { HOMEPAGE_CALCULATOR_CLAIM } from "@/data/calculatorIndex";
 import { HOMEPAGE_GUIDE_CLAIM } from "@/data/guideLibrary";
-import tileHelping from "@/assets/tiles/tile-helping-loved-one-v3.webp";
-import tileHelpingSm from "@/assets/tiles/tile-helping-loved-one-v3-640.webp";
-import tileHelpingXs from "@/assets/tiles/tile-helping-loved-one-v3-420.webp";
-import tileEstate from "@/assets/tiles/tile-handling-estate-v4.webp"; /* iStock 2068159149 (licensed Dec 19, 2026) */
-import tileEstateSm from "@/assets/tiles/tile-handling-estate-v4-640.webp";
-import tileEstateXs from "@/assets/tiles/tile-handling-estate-v4-420.webp";
-import tilePlanning from "@/assets/tiles/tile-planning-ahead-v4.webp";
-import tilePlanningSm from "@/assets/tiles/tile-planning-ahead-v4-640.webp";
-import tilePlanningXs from "@/assets/tiles/tile-planning-ahead-v4-420.webp";
-import tilePro from "@/assets/tiles/tile-find-professionals-v5.webp";
-import tileProSm from "@/assets/tiles/tile-find-professionals-v5-640.webp";
-import tileProXs from "@/assets/tiles/tile-find-professionals-v5-420.webp";
 import field1200 from "@/assets/hero/hero-care-1200.webp"; /* iStock 1684211965 (licensed Dec 17, 2026) */
 import field1800 from "@/assets/hero/hero-care-1800.webp"; /* iStock 1684211965 (licensed Dec 17, 2026) */
 import field2400 from "@/assets/hero/hero-care-2400.webp"; /* iStock 1684211965 (licensed Dec 17, 2026) */
@@ -37,8 +26,6 @@ import slideInherited from "@/assets/hero/slide-inherited-1600.webp"; /* iStock 
 import slideExecutorSm from "@/assets/hero/slide-executor-800.webp";
 import slideProbateSm from "@/assets/hero/slide-probate-800.webp";
 import slideInheritedSm from "@/assets/hero/slide-inherited-800.webp";
-import filmEndBaking from "@/assets/hero/film-end-baking-800.webp";
-import filmEndCouple from "@/assets/hero/film-end-couple-800.webp";
 
 /**
  * Homepage "B2" (Dec 10, 2026, David, from mock-ups modelled on the feel of
@@ -92,14 +79,6 @@ import filmEndCouple from "@/assets/hero/film-end-couple-800.webp";
  */
 
 /* Edge print under each film frame (Dec 17, 2026, David wanted the film's markings back, small). */
-const FILM_NUMBERS = ["24", "▸24A", "25", "▸25A"];
-
-const TILES = [
-  { key: "helpingParent", href: "/helping-an-aging-parent", img: [tileHelpingXs, tileHelpingSm, tileHelping] },
-  { key: "handlingEstate", href: "/estate-probate-inherited-property", img: [tileEstateXs, tileEstateSm, tileEstate] },
-  { key: "planAhead", href: "/planning-before-a-crisis", img: [tilePlanningXs, tilePlanningSm, tilePlanning] },
-  { key: "needProfessional", href: "/building-your-professional-team", img: [tileProXs, tileProSm, tilePro] },
-] as const;
 
 /* Dec 15, 2026 (David): garnet line art instead of the AI-generated object photos
    (outside feedback: they looked AI-made, and the Medicare/Medicaid picture showed
@@ -150,7 +129,10 @@ main#main-content.hb h1.hb-h1 { margin: 0 !important; padding: 0 !important; tex
 main#main-content.hb h1.hb-h1 span.hb-slogan { display: block; white-space: nowrap; font-size: clamp(36px, 10.6vw, 52px) !important; font-weight: 700 !important; line-height: 1.1 !important; letter-spacing: -0.045em !important; color: #3d3d3d !important; margin: 0; padding: 0.12em 0 0 0.17em; }
 main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-life { display: inline-block; font-family: 'Kaushan Life', 'Kaushan Script', 'DM Sans', 'DM Sans Fallback', cursive !important; font-size: 1.62em !important; font-weight: 400 !important; letter-spacing: 0 !important; line-height: 1 !important; color: var(--hb-red) !important; margin-right: 0.04em; transform: rotate(-7deg); transform-origin: left bottom; }
 main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-cont { font-size: inherit !important; font-weight: inherit !important; letter-spacing: inherit !important; line-height: inherit !important; color: #3d3d3d !important; }
-main#main-content.hb h1.hb-h1 span.hb-topics { display: block; margin: 40px 0 0; }
+/* Dec 22, 2026 (David, from real users' feedback: say what the site is right after the slogan).
+   His wording; "guidance", never "help". */
+main#main-content.hb h1.hb-h1 span.hb-tagline { display: block; max-width: 30em; margin: 18px 0 0 0.2em; white-space: normal; font-size: clamp(17px, 4.6vw, 21px) !important; font-weight: 600 !important; line-height: 1.38 !important; letter-spacing: -0.01em !important; color: #3d3d3d !important; }
+main#main-content.hb h1.hb-h1 span.hb-topics { display: block; margin: 28px 0 0; }
 main#main-content.hb h1.hb-h1 span.hb-lead { display: inline-block; text-transform: uppercase; font-size: 15px !important; font-weight: 700 !important; line-height: 1.3 !important; letter-spacing: 0.16em !important; color: #3d3d3d !important; padding: 0 0 10px; margin: 0 0 12px; border-bottom: 1px solid #1c1917; white-space: nowrap; }
 main#main-content.hb h1.hb-h1 span.hb-topic { display: block; position: relative; padding: 7px 0; white-space: nowrap; font-size: clamp(22px, 6.4vw, 27px) !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; color: #3d3d3d !important; }
 main#main-content.hb h1.hb-h1 span.hb-sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
@@ -720,106 +702,8 @@ const useHeroRotation = (): HeroRot => {
   return { on, ready, paused, reduce, go: (i) => { setReady(true); setOn(((i % n) + n) % n); }, togglePause: () => setPaused((p) => !p) };
 };
 
-/* Dec 21, 2026: starts the film strip's one-time drift when the strip is on screen. */
-const useFilmDrift = () => {
-  useEffect(() => {
-    const sec = document.querySelector<HTMLElement>("main#main-content.hb section.hb-start");
-    if (!sec || typeof IntersectionObserver === "undefined") return;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    /* Dec 21, 2026 (David): each frame drifts on its own: a random start (0-3.5s),
-       direction and length (12-17s, David found 5-7.5s too short; eased in
-       and out so the movement is spread evenly instead of mostly at the start), picked fresh on every visit, instead of a fixed
-       left-to-right wave. The fixed values in the CSS are the fallback. All slices of
-       one frame get the same values so the curved copies stay in step. */
-    const rnd = (a: number, b: number) => a + Math.random() * (b - a);
-    const sign = () => (Math.random() < 0.5 ? -1 : 1);
-    const pick = (els: HTMLElement[]) => {
-      const v = {
-        "--kx": `${(sign() * rnd(2, 4)).toFixed(2)}%`,
-        "--ky": `${(sign() * rnd(1, 2.5)).toFixed(2)}%`,
-        "--kd": `${rnd(0, 3.5).toFixed(2)}s`,
-        "--kt": `${rnd(12, 17).toFixed(2)}s`,
-      };
-      els.forEach((el) => Object.entries(v).forEach(([k, val]) => el.style.setProperty(k, val)));
-    };
-    sec.querySelectorAll<HTMLElement>(".hb-four > li").forEach((li) => {
-      pick([li]);
-      const extras = Array.from(li.querySelectorAll<HTMLElement>("span.hb-xframe"));
-      if (extras.length) pick(extras);
-    });
-    sec.classList.add("hb-kb-ready");
-    const io = new IntersectionObserver(
-      (es) => {
-        if (es.some((e) => e.isIntersecting)) {
-          sec.classList.add("hb-kb-run");
-          io.disconnect();
-        }
-      },
-      { threshold: 0.35 },
-    );
-    io.observe(sec);
-    return () => io.disconnect();
-  }, []);
-};
-
-/* Dec 19, 2026 (David, test version): positions for the curved film strip. Each of the
-   N frames is cut into CURVE_SLICES vertical slices; slice g of the whole strip sits on a
-   cylinder whose arc length equals the strip width, spanning CURVE_DEG degrees. Values are
-   in units of 1cqw (1% of the strip's width) so they scale with the layout. */
-const CURVE_SLICES = 8;
-const CURVE_DEG = 56;
-/* Dec 19, 2026 (David): slices widen toward the ends (up to about 1.3x at the outer edge)
-   to make up for the curve's foreshortening, so the strip reaches out to the width of
-   the captions under the end frames instead of ending short of them. */
-const CURVE_STRETCH = 0.35;
-const curveSlice = (frame: number, m: number, frames: number, local = m, end?: "l" | "r"): React.CSSProperties => {
-  const total = frames * CURVE_SLICES;
-  const g = frame * CURVE_SLICES + m; // may run past the four real frames (decorative end frames)
-  const span = (CURVE_DEG * Math.PI) / 180;
-  const widen = (k: number) => Math.min(1.6, 1 + CURVE_STRETCH * (((k + 0.5) / total) * 2 - 1) ** 2);
-  let arc = 0;
-  if (g >= 0) for (let k = 0; k < g; k++) arc += widen(k) / total;
-  else for (let k = g; k < 0; k++) arc -= widen(k) / total;
-  arc += widen(g) / total / 2; // centre of this slice along the strip
-  let length = 0;
-  for (let k = 0; k < total; k++) length += widen(k) / total;
-  const r = length / span; // radius in strip widths (set by the four real frames)
-  const phi = arc / r - span / 2;
-  const flatX = -0.5 + (g + 0.5) / total;
-  const dx = (r * Math.sin(phi) - flatX) * 100;
-  const dz = r * (Math.cos(phi) - 1) * 100;
-  const edge = end === "l" ? { "--pl": "12px" } : end === "r" ? { "--pr": "12px" } : {};
-  /* Specular highlight: up to +8% brightness where the curve faces the viewer (phi = 0). */
-  const spec = 0.08 * Math.exp(-((phi / (span * 0.2)) ** 2));
-  return { "--spec": spec.toFixed(3), "--m": m, "--mm": local, "--dx": dx.toFixed(3), "--dz": dz.toFixed(3), "--rot": ((phi * 180) / Math.PI).toFixed(2), "--sx": widen(g).toFixed(3), "--shade": Math.min(0.5, 0.16 * (phi / (span / 2)) ** 2).toFixed(3), ...edge } as React.CSSProperties;
-};
-
-/* Dec 19, 2026 (David, test version): one extra, decorative frame at each end of the curved
-   strip, continuing the roll round the drum. No caption, no link, hidden from screen readers,
-   and only on screens wide enough to show it (see the CSS). Left: grandparents baking with the grandchildren;
-   right: a couple going over papers at the kitchen table (both licensed from iStock). */
-const FILM_EXTRA = { l: { img: filmEndBaking, num: "▸23A" }, r: { img: filmEndCouple, num: "26" } } as const;
-const FilmExtra = ({ side, frames }: { side: "l" | "r"; frames: number }) => {
-  const x = FILM_EXTRA[side];
-  return (
-    <>
-      {Array.from({ length: CURVE_SLICES }, (_, n) => {
-        const m = side === "l" ? n - CURVE_SLICES : CURVE_SLICES + n; // position relative to its neighbouring real frame
-        const outer = side === "l" ? n === 0 : n === CURVE_SLICES - 1;
-        return (
-          <span key={`x${n}`} className={`hb-col hb-xcol${outer ? (side === "l" ? " hb-xend-l" : " hb-xend-r") : ""}`} style={curveSlice(side === "l" ? 0 : frames - 1, m, frames, n, outer ? side : undefined)}>
-            <span className="hb-frame hb-slice hb-xframe">
-              {side === "l" && <span className="hb-edge hb-edge-top hb-edge-left">Real Property Planning</span>}
-              {side === "r" && <span className="hb-edge hb-edge-top hb-edge-right">ISO 400</span>}
-              <span className="hb-edge hb-edge-num">{x.num}</span>
-              <span className="hb-kb"><img src={x.img} alt="" width={800} height={533} loading="lazy" decoding="async" /></span>
-            </span>
-          </span>
-        );
-      })}
-    </>
-  );
-};
+/* Dec 22, 2026: the curved four-frame strip, its drift and its decorative end frames were replaced by
+   src/components/home/FilmCarousel.tsx. The old code is in git history (before this date). */
 
 const HeroPictures = ({ rot, children }: { rot: HeroRot; children: React.ReactNode }) => {
   /* Remember which photo was showing before this one: it stays underneath while the new one fades in.
@@ -871,7 +755,6 @@ const HeroCaption = ({ rot, where }: { rot: HeroRot; where: "wide" | "narrow" })
 
 const RPPHomeV4 = () => {
   const rot = useHeroRotation();
-  useFilmDrift();
   const { t } = useTranslation();
   const offersRef = useRef<HTMLUListElement>(null);
   /* Dec 15, 2026 (David): no comma drawn after the script "Life" (it looked
@@ -899,6 +782,7 @@ const RPPHomeV4 = () => {
           <div className="rpp-door-inner">
           <h1 id="rpp-hero-heading" className="hb-h1">
             <span className="hb-slogan"><span className="hb-life">{lifeWord}{lifeComma && <span className="hb-sr">,</span>}</span> <span className="hb-cont">{t("hero.sloganAccent")}</span></span>{" "}
+            <span className="hb-tagline">{t("hero.tagline")}</span>{" "}
             <span className="hb-topics">
               <span className="hb-lead">{t("hero.topicsLead")}</span>{" "}
               <span className="hb-topic">{t("hero.topic1")}<span className="hb-sr">, </span></span>
@@ -919,38 +803,9 @@ const RPPHomeV4 = () => {
         <section id="rpp-start-here" className="hb-band hb-start">
           <div className="hb-wrap">
             <h2 className="hb-h">{t("funnel.heading")}</h2>
-            <ul className="hb-four">
-              {TILES.map(({ key, href, img }, i) => (
-                <li key={key}>
-                  <Link to={href} data-home-tile={key} className="hb-pic">
-                    <span className="hb-fwrap">
-                    {(() => { const frame = (slice?: number) => (
-                    <span key={slice ?? "real"} className={`hb-frame${slice === undefined ? "" : " hb-slice"}`}>
-                    {i === 0 && <span className="hb-edge hb-edge-top hb-edge-left" aria-hidden="true">Real Property Planning</span>}
-                    {i === TILES.length - 1 && <span className="hb-edge hb-edge-top hb-edge-right" aria-hidden="true">ISO 400</span>}
-                    <span className="hb-edge hb-edge-num" aria-hidden="true">{FILM_NUMBERS[i]}</span>
-                    <span className="hb-kb">
-                    <img
-                      src={img[1]}
-                      srcSet={`${img[0]} 420w, ${img[1]} 640w, ${img[2]} 1160w`}
-                      sizes="(max-width: 999px) 46vw, 280px"
-                      alt={slice === undefined ? t(`funnel.tiles.${key}.imgAlt`) : ""}
-                      width={1160}
-                      height={793}
-                      loading="eager"
-                      decoding="async"
-                    /></span></span>);
-                    return <>{frame()}<span className="hb-slices" aria-hidden="true">{Array.from({ length: CURVE_SLICES }, (_, m) => <span key={m} className={`hb-col${i === 0 && m === 0 ? " hb-end-l" : ""}${i === TILES.length - 1 && m === CURVE_SLICES - 1 ? " hb-end-r" : ""}`} style={curveSlice(i, m, TILES.length, m, i === 0 && m === 0 ? "l" : i === TILES.length - 1 && m === CURVE_SLICES - 1 ? "r" : undefined)}>{frame(m)}</span>)}
-                    {(i === 0 || i === TILES.length - 1) && <FilmExtra side={i === 0 ? "l" : "r"} frames={TILES.length} />}</span></>; })()}
-                    </span>
-                    <span className="hb-row">
-                      <span className="hb-name">{t(`funnel.tiles.${key}.title`)}</span>
-                      <span className="hb-go" aria-hidden="true"><RppArrow size={29} /></span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {/* Dec 22, 2026 (David): the four-frame curved strip became a rotating strip of ten
+                topics (src/components/home/FilmCarousel.tsx). */}
+            <FilmCarousel />
           </div>
         </section>
 
