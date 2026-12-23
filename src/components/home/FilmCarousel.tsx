@@ -232,8 +232,15 @@ button.fc-topic.fc-now::before { background: #8F1A2B; }
 @media (hover: hover) { button.fc-topic:hover { color: #8F1A2B !important; } }
 button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 1px; }
 @media (max-width: 699px) {
-  .fc-under { grid-template-columns: 1fr 1fr; grid-template-areas: "c c" "l r"; gap: 14px 10px; padding: 0; }
-  .fc-list.fc-l, .fc-list.fc-r { justify-self: stretch; }
+  .fc-under { grid-template-columns: 1fr 1fr; grid-template-areas: none; gap: 0 14px; padding: 0; }
+  .fc-capwrap { margin-bottom: 14px; }
+  /* Phones: the two lists share rows, so each left topic lines up with the right one beside
+     it and both columns end together (Dec 22, 2026). */
+  .fc-capwrap { grid-row: 1; grid-column: 1 / -1; }
+  .fc-list.fc-l, .fc-list.fc-r { display: contents; }
+  .fc-l li { grid-column: 1; } .fc-r li { grid-column: 2; }
+  ${[1, 2, 3, 4, 5].map((n) => `.fc-list li:nth-child(${n}) { grid-row: ${n + 1}; }`).join(" ")}
+  .fc-list li { display: flex !important; align-items: center; align-self: stretch !important; border-bottom: 1px solid #eeeceb; }
   .fc-l button.fc-topic { flex-direction: row; text-align: left; }
   button.fc-topic { font-size: 16px !important; padding: 7px 2px !important; }
 }
