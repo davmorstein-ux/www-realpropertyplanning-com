@@ -125,6 +125,7 @@ const BACK = Array.from({ length: Math.round(Math.PI / BACK_STEP) + 1 }, (_, n) 
     "--tz": (R * (Math.cos(phi) - 1)).toFixed(4),
     "--ry": `${((phi * 180) / Math.PI).toFixed(2)}deg`,
     "--bs": shade.toFixed(3),
+    "--n": n,
   } as React.CSSProperties;
 });
 
@@ -148,11 +149,16 @@ const CSS = `
   --dim: .16; transition: transform .35s ease, opacity ${SLIDE_MS}ms ease, --dim .35s ease; opacity: var(--op); }
 /* The lit frame: the one the mouse is over, otherwise the middle one. It grows and
    brightens; the others stay a little dimmer (Dec 22, 2026). */
-.fc-item.fc-lit { transform: scale(1.06); --dim: 0; }
-.fc-item.fc-lit.fc-on { transition-delay: ${SLIDE_MS - 150}ms; }
-/* Chosen: once it reaches the middle it pulses, then its page opens. */
-@keyframes fc-pulse { 0% { transform: scale(1.06); } 45% { transform: scale(1.15); } 100% { transform: scale(1.09); } }
-.fc-going .fc-item.fc-on { animation: fc-pulse .6s ease-out both; --dim: 0; }
+/* Only the photo grows, not the film it sits on, so no gaps open between frames
+   (Dec 22, 2026). Each slice holds its part of the photo; all grow from the frame's centre. */
+.fc-item.fc-lit { --dim: 0; }
+.fc-photo { transition: transform .35s ease; transform-origin: 50% 50%; }
+.fc-item.fc-lit .fc-photo { transform: scale(1.06); }
+.fc-item.fc-lit.fc-on .fc-photo { transition-delay: ${SLIDE_MS - 150}ms; }
+/* Chosen: once it reaches the middle its photo pulses, then its page opens. */
+@keyframes fc-pulse { 0% { transform: scale(1.06); } 45% { transform: scale(1.14); } 100% { transform: scale(1.08); } }
+.fc-going .fc-item.fc-on .fc-photo { animation: fc-pulse .6s ease-out both; }
+.fc-going .fc-item.fc-on { --dim: 0; }
 a.fc-link { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
 .fc-sl { position: absolute; top: 0; height: 100%; left: calc(50% - var(--fw) / ${SLICES} / 2 - 1px); width: calc(var(--fw) / ${SLICES} + 3px); overflow: hidden; background: #161311;
   transform: translate3d(calc(var(--fw) * var(--tx)), 0, calc(var(--fw) * var(--tz))) rotateY(var(--ry));
@@ -166,7 +172,12 @@ a.fc-link { position: absolute; inset: 0; display: block; transform-style: prese
 .fc-bk { position: absolute; top: 0; height: 100%; left: calc(50% - var(--fw) / ${SLICES} / 2 - 1px); width: calc(var(--fw) / ${SLICES} + 3px);
   transform: translate3d(calc(var(--fw) * var(--tx)), 0, calc(var(--fw) * var(--tz))) rotateY(var(--ry));
   background: linear-gradient(180deg, #2a241f, #141110 30%, #141110 70%, #0b0908); }
-.fc-bk::before, .fc-bk::after { content: ""; position: absolute; left: 0; right: 0; height: 7px; background: linear-gradient(90deg, transparent 0 30%, #b9b3aa 30% 70%, transparent 70%) 0 0 / 100% 100%; }
+/* The back's sprocket holes slide as the strip turns, the opposite way on screen to the
+   front, so front and back read as one loop (Dec 22, 2026). --sh is the turn count. */
+.fc-bk::before, .fc-bk::after { content: ""; position: absolute; left: 0; right: 0; height: 7px;
+  background: linear-gradient(90deg, transparent 0 24%, #b9b3aa 24% 76%, transparent 76%) repeat-x;
+  background-size: calc(var(--fw) / 5) 100%; background-position: calc(var(--fw) * var(--sh) - var(--fw) / ${SLICES} * var(--n)) 0;
+  transition: background-position ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1); }
 .fc-bk::before { top: 10px; } .fc-bk::after { bottom: 25px; }
 .fc-bk > i { position: absolute; inset: 0; background: rgba(0,0,0,var(--bs)); }
 .fc-item.fc-gone { pointer-events: none; }
@@ -256,14 +267,20 @@ export default function FilmCarousel() {
 
   const step = useCallback((d: number) => setI((x) => x + d), []);
 
-  /* Auto-advance. */
+  /* Auto-advance. The middle photo shrinks back first, then the strip turns (Dec 22, 2026). */
+  const [settle, setSettle] = useState(false);
   useEffect(() => {
     if (stopped || hold || !inView) return;
-    const t = setTimeout(() => step(1), HOLD_MS + SLIDE_MS);
-    return () => clearTimeout(t);
+    const t = setTimeout(() => setSettle(true), HOLD_MS + SLIDE_MS - 380);
+    const u = setTimeout(() => { setSettle(false); step(1); }, HOLD_MS + SLIDE_MS);
+    return () => { clearTimeout(t); clearTimeout(u); setSettle(false); };
   }, [i, stopped, hold, inView, step]);
 
-  const manual = (d: number) => { setStopped(true); step(d); };
+  const manual = (d: number) => {
+    setStopped(true);
+    setSettle(true);
+    window.setTimeout(() => { setSettle(false); step(d); }, 300);
+  };
 
   /* A click on any photo or caption turns that frame to the middle, lets it grow, then
      opens its page (Dec 22, 2026). Ctrl/Cmd-click and middle-click still open a new tab,
@@ -322,14 +339,14 @@ export default function FilmCarousel() {
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div ref={view} className="fc-view" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         <ul className="fc-track">
-          <li className="fc-back" aria-hidden="true">
+          <li className="fc-back" aria-hidden="true" style={{ "--sh": -i } as React.CSSProperties}>
             {BACK.map((st, n) => <span key={n} className="fc-bk" style={st}><i /></span>)}
           </li>
           {FRAMES.map((f, k) => {
             const d = dist(k);
             const on = d === 0;
             const gone = Math.abs(d) >= 3;
-            const lit = chosen ? on : hov == null ? on : hov === k;
+            const lit = chosen ? on : hov == null ? on && !settle : hov === k;
             const th = d * ALPHA;
             return (
               <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${Math.abs(d - (prevD.current[k] ?? d)) > N / 2 ? " fc-jump" : ""}${lit ? " fc-lit" : ""}${gone ? " fc-gone" : ""}`} style={{ "--op": 1, "--ox": (R * Math.sin(th)).toFixed(4), "--oz": (R * (Math.cos(th) - 1)).toFixed(4) } as React.CSSProperties}>
