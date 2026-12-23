@@ -58,11 +58,22 @@ const FRAMES: Frame[] = [
 
 const N = FRAMES.length;
 const START = 2; // the middle frame on first view ("I'm planning ahead", with the other original three around it)
-const HOLD_MS = 4000; // the middle frame stays still this long
+const HOLD_MS = 2600; // the middle frame stays still this long (David, Dec 22: 4s felt long)
 const SLIDE_MS = 1000; // one frame's slide
 /* Each frame is a flat panel on a drum; ALPHA is the angle between neighbouring frames.
    With radius W / (2 tan(ALPHA/2)) the frames' edges touch, so the strip reads as one roll. */
-const ALPHA = (15 * Math.PI) / 180;
+const ALPHA = (21 * Math.PI) / 180;
+/* Perspective distance in frame widths (the CSS below uses the same number). Closer = deeper curve. */
+const PERSP = 4.2;
+/* Where a frame's centre lands on screen (in frame widths from the middle) and how large it
+   looks, after the drum's perspective: captions sit flat under that point. */
+const projected = (d: number) => {
+  const th = d * ALPHA;
+  const k = 1 / (2 * Math.tan(ALPHA / 2));
+  const tz = k * (Math.cos(th) - 1);
+  const s = PERSP / (PERSP - tz);
+  return { x: k * Math.sin(th) * s, s, w: Math.max(0.2, Math.cos(th)) * s };
+};
 const drum = (d: number): React.CSSProperties => {
   const th = d * ALPHA;
   const k = 1 / (2 * Math.tan(ALPHA / 2)); // radius in frame widths
@@ -71,7 +82,7 @@ const drum = (d: number): React.CSSProperties => {
     "--tx": (k * Math.sin(th)).toFixed(4),
     "--tz": (k * (Math.cos(th) - 1)).toFixed(4),
     "--ry": `${((th * 180) / Math.PI).toFixed(2)}deg`,
-    "--br": (1 - Math.min(0.5, 0.075 * far * far)).toFixed(3),
+    "--br": (1 + 0.05 * Math.exp(-far * far * 2) - Math.min(0.55, 0.11 * far * far)).toFixed(3),
     "--op": far >= 3.5 ? "0" : "1",
   } as React.CSSProperties;
 };
@@ -80,17 +91,16 @@ const CSS = `
 .fc-root { position: relative; margin: 0 auto; max-width: 1240px; overflow: hidden; overflow: clip; overflow-clip-margin: 24px; }
 /* The strip is a drum: frames are flat panels around a cylinder that turns. Each frame's
    place on the drum comes from its distance from the middle (--d), worked out in JS. */
-.fc-view { position: relative; container-type: inline-size; --vis: 5; --fw: calc(100cqw / var(--vis));
-  height: calc((var(--fw) - 8px) * 2 / 3 + 72px + 150px); perspective: calc(var(--fw) * 7); perspective-origin: 50% 35%; }
+.fc-view { position: relative; container-type: inline-size; --vis: 4.3; --fw: calc(100cqw / var(--vis));
+  height: calc((var(--fw) - 8px) * 2 / 3 + 72px + 150px); perspective: calc(var(--fw) * 4.2); perspective-origin: 50% 40%; }
 @media (max-width: 999px) { .fc-view { --vis: 3; } }
-@media (max-width: 699px) { .fc-view { --vis: 1.7; height: calc((var(--fw) - 8px) * 2 / 3 + 72px + 128px); } }
+@media (max-width: 699px) { .fc-view { --vis: 1.7; height: calc((var(--fw) - 8px) * 2 / 3 + 72px + 128px); } .fc-caps { left: -20px; right: -20px; } }
 .fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
 .fc-item { position: absolute; top: 18px; left: 50%; width: var(--fw); margin: 0 0 0 calc(var(--fw) / -2) !important; padding: 0 !important; list-style: none;
   transform: translate3d(calc(var(--fw) * var(--tx)), 0, calc(var(--fw) * var(--tz))) rotateY(var(--ry));
   transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1), opacity ${SLIDE_MS}ms ease; opacity: var(--op); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .fc-item::before { content: none !important; }
 .fc-item.fc-gone { pointer-events: none; }
-.fc-item.fc-gone .fc-cap { visibility: hidden; }
 a.fc-link { display: block; text-decoration: none !important; color: inherit; outline: none; }
 .fc-frame { position: relative; display: block; padding: 28px 4px 44px; background: linear-gradient(180deg, #2a241f 0%, #1b1714 18%, #161311 45%, #161311 72%, #0e0b09 100%);
   transform: scale(1); transform-origin: 50% 60%; transition: transform .35s ease, box-shadow .35s ease, filter ${SLIDE_MS}ms ease; filter: brightness(var(--br)); }
@@ -103,15 +113,27 @@ a.fc-link { display: block; text-decoration: none !important; color: inherit; ou
 .fc-ph { display: flex; height: 100%; align-items: center; justify-content: center; color: #8F1A2B; }
 .fc-ph svg { width: 34%; height: 34%; }
 .fc-item.fc-on .fc-frame { transform: scale(1.07); box-shadow: 0 16px 28px -12px rgba(0,0,0,.55); border-radius: 6px; transition-delay: ${SLIDE_MS - 150}ms; }
-.fc-cap { position: relative; display: block; min-height: 118px; padding: 16px 8px 0; text-align: center; }
+/* Captions are flat links in their own layer under the drum (Dec 22: tapping text on a
+   turned 3D panel was unreliable, and David wants every caption clickable at all times).
+   Each one slides to sit under its frame. */
+.fc-caps { position: absolute; left: 0; right: 0; top: calc(18px + (var(--fw) - 8px) * 2 / 3 + 72px + 16px); height: 140px; }
+a.fc-cap { position: absolute; top: 0; left: 50%; width: calc(var(--fw) * var(--cw) * 0.96 / var(--cs)); margin-left: calc(var(--fw) * var(--cw) * -0.48 / var(--cs)); display: block; text-align: center; text-decoration: none !important;
+  transform: translateX(calc(var(--fw) * var(--cx))) scale(var(--cs)); transform-origin: 50% 0; opacity: var(--cop);
+  transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1), opacity .5s ease; }
+a.fc-cap.fc-gone { pointer-events: none; }
 .fc-title, .fc-more { display: block; transition: opacity .45s ease; }
 .fc-title { font-size: 21px !important; font-weight: 700 !important; line-height: 1.22 !important; letter-spacing: -0.015em; color: #0D3A76 !important; }
-.fc-more { position: absolute; left: 8px; right: 8px; top: 14px; opacity: 0; pointer-events: none; }
+.fc-more { position: absolute; left: 0; right: 0; top: -2px; opacity: 0; }
 .fc-line { display: block; font-size: 17px !important; font-weight: 600 !important; line-height: 1.32 !important; color: #1c1917 !important; }
 .fc-go { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 16px !important; font-weight: 700 !important; color: #0D3A76 !important; }
-.fc-item.fc-on .fc-title { opacity: 0; }
-.fc-item.fc-on .fc-more { opacity: 1; transition-delay: ${SLIDE_MS - 100}ms; }
-@media (hover: hover) { a.fc-link:hover .fc-title { color: #8F1A2B !important; } }
+a.fc-cap.fc-on .fc-title { opacity: 0; }
+a.fc-cap.fc-on .fc-more { opacity: 1; transition-delay: ${SLIDE_MS - 100}ms; }
+a.fc-cap:not(.fc-on) .fc-more { visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+@media (hover: hover) { a.fc-cap:hover .fc-title { color: #8F1A2B !important; } }
+a.fc-cap:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; border-radius: 6px; }
+/* A soft shadow under the drum so it floats, as the old strip did. */
+.fc-view::after { content: ""; position: absolute; left: 8%; right: 8%; top: calc(18px + (var(--fw) - 8px) * 2 / 3 + 72px - 6px); height: 26px; pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.30), rgba(0,0,0,0) 70%); filter: blur(2px); }
 a.fc-link:focus-visible .fc-frame { outline: 3px solid #8F1A2B; outline-offset: 3px; }
 .fc-arrow { position: absolute; top: var(--fc-arrow-top, 30%); z-index: 5; display: flex !important; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0 !important; border-radius: 50%; border: 1.5px solid #0D3A76 !important; background: #fff !important; color: #0D3A76 !important; box-shadow: 0 2px 8px rgba(0,0,0,.12); cursor: pointer; }
 .fc-arrow svg { width: 26px; height: 26px; }
@@ -124,13 +146,12 @@ a.fc-link:focus-visible .fc-frame { outline: 3px solid #8F1A2B; outline-offset: 
 @media (max-width: 699px) {
   .fc-title { font-size: 19px !important; }
   .fc-line { font-size: 16px !important; }
-  .fc-cap { min-height: 112px; }
-  .fc-item:not(.fc-on) .fc-cap { visibility: hidden; }
+  a.fc-cap:not(.fc-on) { opacity: 0; pointer-events: none; }
   .fc-ctl { align-items: center; gap: 18px; }
   .fc-arrow { position: static; width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fc-item, .fc-frame, .fc-title, .fc-more { transition: none !important; }
+  .fc-item, .fc-frame, .fc-title, .fc-more, a.fc-cap { transition: none !important; }
 }
 `;
 
@@ -213,29 +234,47 @@ export default function FilmCarousel() {
             const gone = Math.abs(d) >= 3;
             return (
               <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${gone ? " fc-gone" : ""}`} style={drum(d)}>
-                <Link to={f.href} className="fc-link" tabIndex={gone ? -1 : undefined} data-home-tile={f.key}>
+                <Link to={f.href} className="fc-link" tabIndex={-1} aria-hidden="true">
                   <span className="fc-frame">
                     <span className="fc-photo">
                       {f.img ? (
-                        <img src={f.img} srcSet={f.srcSet} sizes="(max-width: 699px) 62vw, (max-width: 999px) 33vw, 250px" alt={f.alt} width={640} height={427} loading={Math.abs(k - START) <= 2 ? "eager" : "lazy"} decoding="async" style={f.pos ? { objectPosition: f.pos } : undefined} />
+                        <img src={f.img} srcSet={f.srcSet} sizes="(max-width: 699px) 62vw, (max-width: 999px) 33vw, 250px" alt="" width={640} height={427} loading={Math.abs(k - START) <= 2 ? "eager" : "lazy"} decoding="async" style={f.pos ? { objectPosition: f.pos } : undefined} />
                       ) : (
                         <span className="fc-ph" aria-hidden="true"><Home strokeWidth={1.4} /></span>
                       )}
                     </span>
                     <span className="fc-num" aria-hidden="true">{24 + k}{k % 2 ? "A" : ""}</span>
                   </span>
-                  <span className="fc-cap">
-                    <span className="fc-title">{f.title}</span>
-                    <span className="fc-more" aria-hidden={on ? undefined : true}>
-                      <span className="fc-line">{f.line}</span>
-                      <span className="fc-go">Learn more <RppArrow size={24} /></span>
-                    </span>
-                  </span>
                 </Link>
               </li>
             );
           })}
         </ul>
+        <div className="fc-caps">
+          {FRAMES.map((f, k) => {
+            const d = dist(k);
+            const on = d === 0;
+            const gone = Math.abs(d) >= 3;
+            const p = projected(d);
+            return (
+              <Link
+                key={f.key}
+                to={f.href}
+                data-home-tile={f.key}
+                className={`fc-cap${on ? " fc-on" : ""}${gone ? " fc-gone" : ""}`}
+                tabIndex={gone ? -1 : undefined}
+                aria-label={`${f.title}. ${f.line}`}
+                style={{ "--cx": p.x.toFixed(4), "--cs": Math.min(1, p.s).toFixed(3), "--cw": p.w.toFixed(3), "--cop": gone ? 0 : 1 } as React.CSSProperties}
+              >
+                <span className="fc-title">{f.title}</span>
+                <span className="fc-more">
+                  <span className="fc-line">{f.line}</span>
+                  <span className="fc-go">Learn more <RppArrow size={24} /></span>
+                </span>
+              </Link>
+            );
+          })}
+        </div>
       </div>
       <div className="fc-ctl">
         <button type="button" className="fc-arrow fc-prev" aria-label="Move the strip left" onClick={() => manual(1)}><RppArrow size={26} /></button>
