@@ -1359,6 +1359,14 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
     faq: routeFaqForMeta("/afh-club/costs-fees"),
     article: { datePublished: "2026-07-24", dateModified: "2026-09-28" },
   },
+  "/afh-club/newsletter": {
+    title: "AFH Club Newsletter: Washington Adult Family Home Updates | Real Property Planning",
+    description: "Free email updates for Washington State (WA) adult family home owners, buyers and investors: new AFH listings, the monthly AFH market report, and DSHS licensing, Medicaid rate and financing changes.",
+    h1: "The AFH Club Newsletter",
+    quickAnswerQ: "What does the AFH Club newsletter send?",
+    quickAnswerA: "New adult family homes and AFH businesses for sale in Washington, the monthly AFH Market Report (sales and newly licensed homes), and DSHS licensing, change-of-ownership, Medicaid rate and financing changes that could affect buying, selling or leasing a home. It is free, goes out only when there is something worth knowing, and every email has an unsubscribe link.",
+    intro: "A free email newsletter from AFH Club, part of Real Property Planning, for adult family home owners, buyers and investors in Washington State. General information, not legal, tax, lending or appraisal advice.",
+  },
   "/afh-club/market-report": {
     title: "Washington State Adult Family Home Market Report | AFH Club",
     description: "A regular report on Washington State (WA) adult family homes: licensed homes and beds from DSHS records, new licenses, ownership changes and closures, and adult family home sales.",
@@ -2614,6 +2622,7 @@ const ssgNav = (route: string) => {
 const ssgAfhQuickLinks = () =>
   `<p style="margin:0 0 16px;line-height:2"><strong>AFH Club:</strong> ` +
   AFH_QUICK_LINKS.map((l) => `<a href="${l.href}" style="${SSG_LINK};margin-right:12px;white-space:nowrap">${escHtml(l.label)}</a>`).join("") +
+  `<a href="/afh-club/newsletter" style="${SSG_LINK};margin-right:12px;white-space:nowrap">Newsletter</a>` +
   `</p>`;
 const ssgBack = (route: string) => {
   if (route === "/") return "";

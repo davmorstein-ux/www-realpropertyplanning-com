@@ -40,6 +40,7 @@ export const siteSearchIndex: SearchEntry[] = [
   { path: "/afh-club/for-sale/seattle-wa", label: "AFH For Sale Seattle WA" },
   { path: "/afh-club/find-a-professional", label: "AFH Find Professional" },
   { path: "/afh-club/market-report", label: "Washington State AFH Market Report (licenses, ownership changes, sales)" },
+  { path: "/afh-club/newsletter", label: "AFH Club Newsletter (listings, market report, DSHS and Medicaid rate changes)" },
   { path: "/afh-club/new-licenses", label: "Newly Licensed Adult Family Homes" },
   { path: "/afh-club/caregivers", label: "AFH Caregiver Board (caregiver jobs, caregivers looking for work)" },
   { path: "/afh-club/getting-started", label: "AFH Getting Started" },

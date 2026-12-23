@@ -311,6 +311,7 @@ export const AFH_SITE_MAP: SiteMapSection[] = dedupe([
           { title: "Directory of Licensed Adult Family Homes", href: "/afh-club/homes" },
           { title: "Washington State Adult Family Homes by the Numbers", href: "/afh-club/washington-afh-data" },
           { title: "Washington State AFH Market Report", href: "/afh-club/market-report" },
+          { title: "AFH Club Newsletter", href: "/afh-club/newsletter" },
           { title: "AFH Market Report: December 2026", href: "/afh-club/market-report/2026-12" },
           { title: "AFH Market Report: October 2026", href: "/afh-club/market-report/2026-10" },
           { title: "Newly Licensed Adult Family Homes", href: "/afh-club/new-licenses" },

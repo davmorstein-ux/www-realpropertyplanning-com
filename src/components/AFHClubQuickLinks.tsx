@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { Mail } from "lucide-react";
 import { AFH_QUICK_LINKS, isAFHClubPath, isActiveQuickLink } from "@/lib/afhQuickLinks";
 import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
 
@@ -31,7 +32,15 @@ const GREEN = "#192A19";
 const CREAM = "#F3F0EA";
 const CSS = `
 .afhq { background: ${GREEN}; border-bottom: 3px solid #0a5648; }
-.afhq .afhq-in { max-width: 1240px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; gap: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+/* Newsletter button (Dec 22, 2026, owner: easy to see right away on every AFH Club
+   page): a separate amber pill pinned at the right end of the bar, outside the
+   scrolling row, so on phones it stays in view while the links scroll beside it. */
+.afhq .afhq-bar { max-width: 1360px; margin: 0 auto; display: flex; align-items: center; padding-right: 12px; }
+.afhq a.afhq-news { flex: 0 0 auto; display: inline-flex !important; align-items: center; gap: 7px; height: 36px !important; margin: 8px 0 8px 10px; padding: 0 14px !important; border-radius: 999px; background: #E3A35B; color: ${GREEN} !important; font-family: 'DM Sans', 'DM Sans Fallback', sans-serif !important; font-size: 15px !important; font-weight: 700 !important; text-decoration: none !important; white-space: nowrap; box-shadow: 0 0 0 2px rgba(243,240,234,.18); }
+.afhq a.afhq-news svg { width: 17px; height: 17px; }
+.afhq a.afhq-news[aria-current="page"] { background: ${CREAM}; }
+@media (hover: hover) { .afhq a.afhq-news:hover { background: #ecb571; } }
+.afhq .afhq-in { flex: 1 1 auto; min-width: 0; max-width: 1240px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; gap: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .afhq .afhq-in::-webkit-scrollbar { display: none; }
 .afhq a.afhq-brand { flex: 0 0 auto; display: inline-flex !important; align-items: center; gap: 8px; height: auto !important; margin-right: 6px; padding: 0 16px 0 0 !important; border-right: 1px solid rgba(243,240,234,0.35); text-decoration: none !important; }
 .afhq a.afhq-brand img { height: 26px; width: auto; display: block; }
@@ -41,6 +50,7 @@ const CSS = `
 .afhq span.afhq-sep { flex: 0 0 auto; margin: 0 4px; font-size: 18px !important; font-weight: 300 !important; line-height: 1; color: rgba(243,240,234,0.5) !important; user-select: none; }
 @media (hover: hover) { .afhq a.afhq-link:not([aria-current="page"]):hover { background: rgba(243,240,234,0.14); } }
 .afhq a:focus-visible { outline: 2px solid ${CREAM}; outline-offset: 2px; }
+@media (max-width: 640px) { .afhq .afhq-bar { padding-right: 8px; } .afhq a.afhq-news { padding: 0 11px !important; font-size: 14px !important; margin-left: 6px; } }
 @media (max-width: 640px) { .afhq a.afhq-brand span { font-size: 16px !important; } .afhq a.afhq-link { font-size: 14px !important; padding: 0 10px !important; } .afhq span.afhq-sep { margin: 0 3px; } }
 /* Breathing room between the bar and the page (see comment above). */
 .afhq ~ #main-content > *:first-child { padding-top: 28px !important; }
@@ -63,6 +73,7 @@ export default function AFHClubQuickLinks() {
   return (
     <div className="afhq" role="navigation" aria-label="AFH Club pages">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <div className="afhq-bar">
       <div className="afhq-in" ref={row}>
         <Link to="/afh-club" className="afhq-brand" aria-label="AFH Club home">
           <img src={afhGlyph} alt="" width={200} height={194} />
@@ -79,6 +90,10 @@ export default function AFHClubQuickLinks() {
             </Fragment>
           );
         })}
+      </div>
+      <Link to="/afh-club/newsletter" className="afhq-news" aria-current={pathname.replace(/\/+$/, "") === "/afh-club/newsletter" ? "page" : undefined}>
+        <Mail aria-hidden="true" /> Newsletter
+      </Link>
       </div>
     </div>
   );
