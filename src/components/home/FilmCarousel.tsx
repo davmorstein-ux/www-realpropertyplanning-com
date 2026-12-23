@@ -61,6 +61,7 @@ const START = 2; // the middle frame on first view ("I'm planning ahead", with t
 /* The middle frame stays still this long (Dec 22, 2026: 4s felt long). */
 const HOLD_MS = 2600;
 const SLIDE_MS = 1000; // one frame's slide
+const STEP_GAP = 380; // between frames when the strip turns several at once
 /* Each frame is a flat panel on a drum; ALPHA is the angle between neighbouring frames.
    With radius W / (2 tan(ALPHA/2)) the frames' edges touch, so the strip reads as one roll. */
 const ALPHA = (21 * Math.PI) / 180;
@@ -92,8 +93,7 @@ const slice = (d: number, m: number): React.CSSProperties => {
     "--ry": `${((phi * 180) / Math.PI).toFixed(2)}deg`,
     "--a0": shade(q - half),
     "--a1": shade(q + half),
-    /* Slices past the side of the drum face away: hide them (the back of the roll is drawn separately). */
-    "--so": Math.abs(phi) > SIL + 0.06 ? 0 : 1,
+    /* Slices past the side face away from the eye, and the browser hides them (backface). */
     "--m": m,
   } as React.CSSProperties;
 };
@@ -146,9 +146,12 @@ const CSS = `
 .fc-going .fc-item.fc-on .fc-photo { animation: fc-pulse .6s ease-out both; }
 .fc-going .fc-item.fc-on { --dim: 0; }
 .fc-link { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
+/* Each slice sits on the drum by turning round its axis (move to the axis, turn, move out to
+   the rim), so while the strip turns every slice travels along the circle and the film never
+   pulls apart at the sides (Dec 22, 2026). */
 .fc-sl { position: absolute; top: 0; height: 100%; left: calc(50% - var(--fw) / ${SLICES} / 2 - 1px); width: calc(var(--fw) / ${SLICES} + 3px); overflow: hidden; background: #161311;
-  transform: translate3d(calc(var(--fw) * var(--tx)), 0, calc(var(--fw) * var(--tz))) rotateY(var(--ry));
-  opacity: var(--so); transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1), --a0 ${SLIDE_MS}ms ease, --a1 ${SLIDE_MS}ms ease, opacity ${SLIDE_MS / 2}ms ease; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  transform: translateZ(calc(var(--fw) * -${R.toFixed(4)})) rotateY(var(--ry)) translateZ(calc(var(--fw) * ${R.toFixed(4)}));
+  transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1), --a0 ${SLIDE_MS}ms ease, --a1 ${SLIDE_MS}ms ease; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .fc-sl::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: linear-gradient(90deg, rgba(0,0,0,calc(var(--a0) + var(--dim))) 1px, rgba(0,0,0,calc(var(--a1) + var(--dim))) calc(100% - 1px)); }
 .fc-sl > .fc-frame { position: absolute; top: 0; left: calc(var(--fw) / ${SLICES} * var(--m) * -1 + 1px); width: var(--fw); height: 100%; box-sizing: border-box; }
@@ -156,7 +159,7 @@ const CSS = `
 .fc-item.fc-jump .fc-sl { transition: none !important; }
 .fc-back { pointer-events: none; transform-style: preserve-3d; }
 .fc-bk { position: absolute; top: 0; height: 100%; left: calc(50% - var(--fw) / ${SLICES} / 2 - 1px); width: calc(var(--fw) / ${SLICES} + 3px);
-  transform: translate3d(calc(var(--fw) * var(--tx)), 0, calc(var(--fw) * var(--tz))) rotateY(var(--ry));
+  transform: translateZ(calc(var(--fw) * -${R.toFixed(4)})) rotateY(var(--ry)) translateZ(calc(var(--fw) * ${R.toFixed(4)}));
   background: linear-gradient(180deg, #2a241f, #141110 30%, #141110 70%, #0b0908); }
 /* The back's sprocket holes slide as the strip turns, the opposite way on screen to the
    front, so front and back read as one loop (Dec 22, 2026). --sh is the turn count. */
@@ -291,6 +294,18 @@ export default function FilmCarousel() {
   /* A click on any photo or caption turns that frame to the middle, lets it grow, then
      opens its page (Dec 22, 2026). Ctrl/Cmd-click and middle-click still open a new tab,
      and with reduced motion the page opens at once. */
+  /* A move of several frames goes one frame at a time in quick succession, so frames that
+     wrap round the loop do it out of sight behind the drum (Dec 22, 2026). */
+  const spinT = useRef<number[]>([]);
+  const spin = (d: number) => {
+    spinT.current.forEach((t) => window.clearTimeout(t));
+    spinT.current = [];
+    const dir = Math.sign(d);
+    for (let n = 0; n < Math.abs(d); n++) {
+      spinT.current.push(window.setTimeout(() => setI((x) => x + dir), n * STEP_GAP));
+    }
+  };
+  useEffect(() => () => spinT.current.forEach((t) => window.clearTimeout(t)), []);
   const navigate = useNavigate();
   const [going, setGoing] = useState(false);
   const [chosen, setChosen] = useState(false);
@@ -307,8 +322,8 @@ export default function FilmCarousel() {
     setStopped(true);
     setChosen(true);
     setHov(null);
-    if (d !== 0) setI((x) => x + d);
-    const arrive = d === 0 ? 0 : SLIDE_MS + 100;
+    spin(d);
+    const arrive = d === 0 ? 0 : (Math.abs(d) - 1) * STEP_GAP + SLIDE_MS + 100;
     window.setTimeout(() => setGoing(true), arrive); // pulse once it sits in the middle
     window.setTimeout(() => navigate(href), arrive + 700);
   };
@@ -328,7 +343,7 @@ export default function FilmCarousel() {
     const d = dist(k);
     setStopped(true);
     setHov(null);
-    if (d !== 0) setI((x) => x + d);
+    spin(d);
   };
   const topic = (f: Frame, k: number) => (
     <li key={f.key}>
