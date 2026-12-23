@@ -152,9 +152,10 @@ const TopicBody = ({
 
           <h2 className="apf-h2">What to do now</h2>
           <ol className="apf-steps">
-            {simple.steps.map((s) => (
+            {simple.steps.map((s, n) => (
               <li key={s.title} className="apf-step">
-                <img src={s.image} alt="" width={480} height={480} loading="lazy" decoding="async" />
+                {/* Step number in place of the AI photo (Dec 23, 2026). */}
+                <span className="apf-num" aria-hidden="true">{n + 1}</span>
                 <div>
                   <p className="apf-step-title">{s.title}</p>
                   <p className="apf-step-text">{s.text}</p>
