@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
+import type { LucideIcon } from "lucide-react";
+import LineArt from "@/components/LineArt";
 export interface ProfessionalNetworkTile {
   title: string;
   href: string;
-  imageSrc: string;
+  Icon: LucideIcon;
   altText: string;
 }
 
@@ -24,16 +26,8 @@ const ProfessionalNetworkCard = ({ tile }: { tile: ProfessionalNetworkTile }) =>
             fills it absolutely: a sitewide rule gives images their natural
             height, so a wider photo (probate attorneys, 912x569) made its
             tile shorter than the rest (Oct 23, 2026). */}
-        <div className="relative aspect-[5/4] w-full overflow-hidden bg-cream">
-          <img
-            src={tile.imageSrc}
-            alt={tile.altText}
-            className="absolute inset-0 h-full w-full object-cover"
-            loading="lazy"
-            sizes="100vw"
-            decoding="async"
-          />
-        </div>
+        {/* Garnet line art in place of the AI photos (Dec 23, 2026). */}
+        <LineArt Icon={tile.Icon} ratio="5 / 4" radius={0} size={0.4} style={{ border: 0, borderBottom: "1px solid #e7e5e4" }} />
         <h3 className="flex min-h-[74px] w-full flex-1 items-center justify-center px-3 py-3 text-center font-serif font-semibold text-navy text-[18px] md:text-[19px] leading-tight bg-card">
           {tile.title}
         </h3>

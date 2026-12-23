@@ -13,20 +13,13 @@ import { FEATURED_BROKER } from "@/data/featuredProfessionals";
 import PhotoSteps from "@/components/PhotoSteps";
 /* Step 1: the attorney's office (the step ends "confirm this with the attorney handling the
    estate"); the key-on-folder photo looked too much like step 3's insurance folder. */
-import imgAuthority from "@/assets/estate/probate-3.webp";
-import imgSecure from "@/assets/estate/first-steps-1.webp";
-import imgInsurance from "@/assets/estate/executor-insurance.webp";
-import imgDocuments from "@/assets/estate/first-steps-2.webp";
-import imgCondition from "@/assets/estate/preparing-2.webp";
-import imgValue from "@/assets/estate/property-value-1.webp";
-import imgImprove from "@/assets/estate/preparing-3.webp";
-import imgFamily from "@/assets/estate/what-to-do-2.webp";
-import imgTimeline from "@/assets/estate/property-value-2.webp";
-import imgStrategy from "@/assets/estate/executor-sale-strategy.webp";
+import { CalendarClock, ClipboardList, FileText, Lock, Paintbrush, Scale, ShieldCheck, Tag, Users, Wrench } from "lucide-react";
 
 /* One photo per step, in step order (Oct 27, 2026): the site's square estate set in place of the
    numbers 1-10, as on the simplified topic pages. */
-const STEP_IMAGES = [imgAuthority, imgSecure, imgInsurance, imgDocuments, imgCondition, imgValue, imgImprove, imgFamily, imgTimeline, imgStrategy];
+/* Line icons per step (Dec 23, 2026, in place of the AI photos): authority, secure, insurance,
+   documents, condition, value, improve, family, timeline, sale strategy. */
+const STEP_ICONS = [Scale, Lock, ShieldCheck, FileText, Wrench, ClipboardList, Paintbrush, Users, CalendarClock, Tag];
 
 const steps = [
   {
@@ -135,7 +128,7 @@ const WashingtonExecutorsChecklist = () => {
               <PhotoSteps
                 as="h2"
                 label="10 steps every executor should know"
-                steps={steps.map((st, i) => ({ title: st.title, body: st.body, image: STEP_IMAGES[i] }))}
+                steps={steps.map((st, i) => ({ title: st.title, body: st.body, Icon: STEP_ICONS[i] }))}
               />
             </div>
           </div>

@@ -1,14 +1,16 @@
 import React from 'react';
+import { Gavel, HandHeart, HeartCrack, House, ScrollText, Users } from "lucide-react";
+import LineArt from "@/components/LineArt";
 import { Link } from 'react-router-dom';
 
 import RppArrow from "@/components/RppArrow";
 const TILES = [
-  { pill: "Legal Services", title: "Divorce Attorneys", tagline: "Legal Guidance Through Divorce & Property Division", imgSrc: "/tiles/attorneys/divorce-attorneys.webp", href: "/for-divorce-attorneys" },
-  { pill: "Legal Services", title: "Elder Law Attorneys", tagline: "Protecting Seniors' Rights & Long-Term Planning", imgSrc: "/tiles/attorneys/elder-law-attorneys.webp", href: "/for-elder-law-attorneys" },
-  { pill: "Legal Services", title: "Family Law Attorneys", tagline: "Compassionate Legal Support for Families in Transition", imgSrc: "/tiles/attorneys/family-law-attorneys.webp", href: "/for-family-law-attorneys" },
-  { pill: "Legal Services", title: "Probate Attorneys", tagline: "Expert Guidance Through the Probate Process", imgSrc: "/tiles/attorneys/probate-attorneys.webp", href: "/for-probate-attorneys" },
-  { pill: "Legal Services", title: "Real Estate Attorneys", tagline: "Protecting Your Interests in Every Property Transaction", imgSrc: "/tiles/attorneys/real-estate-attorneys.webp", href: "/real-estate-attorneys" },
-  { pill: "Legal Services", title: "Estate Planning Attorneys", tagline: "Planning Today for Peace of Mind Tomorrow", imgSrc: "/tiles/attorneys/estate-planning-attorneys.webp", href: "/for-estate-planning-attorneys" },
+  { pill: "Legal Services", title: "Divorce Attorneys", tagline: "Legal Guidance Through Divorce & Property Division", Icon: HeartCrack, href: "/for-divorce-attorneys" },
+  { pill: "Legal Services", title: "Elder Law Attorneys", tagline: "Protecting Seniors' Rights & Long-Term Planning", Icon: HandHeart, href: "/for-elder-law-attorneys" },
+  { pill: "Legal Services", title: "Family Law Attorneys", tagline: "Compassionate Legal Support for Families in Transition", Icon: Users, href: "/for-family-law-attorneys" },
+  { pill: "Legal Services", title: "Probate Attorneys", tagline: "Expert Guidance Through the Probate Process", Icon: Gavel, href: "/for-probate-attorneys" },
+  { pill: "Legal Services", title: "Real Estate Attorneys", tagline: "Protecting Your Interests in Every Property Transaction", Icon: House, href: "/real-estate-attorneys" },
+  { pill: "Legal Services", title: "Estate Planning Attorneys", tagline: "Planning Today for Peace of Mind Tomorrow", Icon: ScrollText, href: "/for-estate-planning-attorneys" },
 ];
 
 const FeaturedAttorneys = () => (
@@ -35,12 +37,8 @@ const FeaturedAttorneys = () => (
                 <div className="tile-white__face h-full">
                   <div className="flex h-full flex-col">
                     <div className="relative w-full overflow-hidden bg-transparent flex items-center justify-center" style={{ aspectRatio: "500 / 312" }}>
-                      <img
-                        src={s.imgSrc}
-                        alt={s.title}
-                        className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-                        loading="lazy"
-                      />
+                      {/* Garnet line art in place of the AI photos (Dec 23, 2026). */}
+                      <LineArt Icon={s.Icon} ratio="500 / 312" radius={0} size={0.4} style={{ border: 0, borderBottom: "1px solid #e7e5e4" }} />
                     </div>
                     <div className="rpp-m2-pad relative flex flex-1 flex-col items-center text-center overflow-hidden" style={{ padding: "16px" }}>
                       <span

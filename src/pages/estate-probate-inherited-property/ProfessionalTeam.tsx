@@ -1,4 +1,5 @@
 import EstateSubPageLayout, { SubH2, P, Divider } from "@/components/EstateSubPageLayout";
+import { Gavel, PiggyBank, Ruler, Signpost, Tag, Truck } from "lucide-react";
 import ProfessionalNetworkCard, { type ProfessionalNetworkTile } from "@/components/ProfessionalNetworkCard";
 
 const DISCLAIMER =
@@ -7,18 +8,18 @@ const DISCLAIMER =
 // Tile data inlined Nov 20, 2026 when the unused professional-network
 // tile list (and its AI-people images) was deleted.
 const teamTiles: ProfessionalNetworkTile[] = [
-  { title: "Real Estate Broker", href: "/realtor", imageSrc: "/tiles/set1/real-estate-brokers.webp?v=20260602b", altText: "Real estate brokers Washington State" },
-  { title: "Certified Appraiser", href: "/real-estate-appraiser", imageSrc: "/tiles/set1/real-estate-appraisers.webp?v=20260708a", altText: "Certified real estate appraisers Washington State" },
-  { title: "Probate Attorney", href: "/for-probate-attorneys", imageSrc: "/tiles/attorneys/probate-attorneys.webp", altText: "Probate attorneys Washington State" },
-  { title: "Senior Move Manager", href: "/senior-move-managers", imageSrc: "/tiles/set1/senior-move-managers.webp?v=20260708a", altText: "Senior move managers Washington State" },
-  { title: "Financial Planner or CPA", href: "/for-financial-planners", imageSrc: "/tiles/set1/financial-planner-real.webp", altText: "Financial planners for estate and senior transitions in Washington State" },
+  { title: "Real Estate Broker", href: "/realtor", Icon: Signpost, altText: "Real estate brokers Washington State" },
+  { title: "Certified Appraiser", href: "/real-estate-appraiser", Icon: Ruler, altText: "Certified real estate appraisers Washington State" },
+  { title: "Probate Attorney", href: "/for-probate-attorneys", Icon: Gavel, altText: "Probate attorneys Washington State" },
+  { title: "Senior Move Manager", href: "/senior-move-managers", Icon: Truck, altText: "Senior move managers Washington State" },
+  { title: "Financial Planner or CPA", href: "/for-financial-planners", Icon: PiggyBank, altText: "Financial planners for estate and senior transitions in Washington State" },
   // Oct 23, 2026: Senior Living Advisor removed (this page is about a property
   // after a death, not placing a parent); the estate liquidator works with the
   // senior move manager and the broker.
   {
     title: "Estate Liquidator",
     href: "/estate-liquidators",
-    imageSrc: "/tiles/set1/estate-liquidators-tile.webp?v=20260602b",
+    Icon: Tag,
     altText: "Estate liquidators Washington State",
   },
 ];

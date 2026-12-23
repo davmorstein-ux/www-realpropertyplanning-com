@@ -8,10 +8,7 @@ import PageFAQ from "@/components/PageFAQ";
 import BackToResources from "@/components/BackToResources";
 import HeroBandTitle from "@/components/HeroBandTitle";
 import PhotoSteps from "@/components/PhotoSteps";
-import imgWhat from "@/assets/estate/probate-1.webp";
-import imgWho from "@/assets/estate/probate-2.webp";
-import imgTiming from "@/assets/estate/property-value-2.webp";
-import imgSpecialist from "@/assets/estate/professional-team-1.webp";
+import { Clock, Landmark, ScrollText, Users } from "lucide-react";
 import { FEATURED_BROKER } from "@/data/featuredProfessionals";
 import AuthorByline from "@/components/AuthorByline";
 import ProbateStartHere from "@/components/ProbateStartHere";
@@ -98,22 +95,22 @@ const HowProbateRealEstateWorks = () => (
             steps={[
               {
                 title: "What Is Probate Real Estate?",
-                image: imgWhat,
+                Icon: Landmark,
                 body: "When someone passes away owning property, that property often must pass through probate before it can be sold. Probate is the court process for settling an estate: establishing legal authority, settling debts, and distributing assets to heirs.",
               },
               {
                 title: "Who Has Authority to Sell?",
-                image: imgWho,
+                Icon: ScrollText,
                 body: "The personal representative (also called the executor), named in the will or appointed by the court, holds legal authority to sell estate property. This authority is documented through letters testamentary, which must be in place before a property can be listed or transferred.",
               },
               {
                 title: "Why Timing Matters",
-                image: imgTiming,
+                Icon: Clock,
                 body: "Probate properties often sit vacant while legal authority is being established, accumulating carrying costs: utilities, insurance, maintenance, and property taxes. Coordinating the real estate timeline with the legal process from the start helps protect the estate's value and limit unnecessary expense.",
               },
               {
                 title: "Why Work With a Specialist?",
-                image: imgSpecialist,
+                Icon: Users,
                 body: "Probate sales require careful pricing, well-documented valuations, and close coordination with estate attorneys. A broker who specializes in probate and holds certified appraiser credentials can handle much of this in one place, which reduces the burden on executors and helps protect the interests of the heirs.",
               },
             ]}

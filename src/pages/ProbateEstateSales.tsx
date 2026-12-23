@@ -1,4 +1,6 @@
 import Header from "@/components/Header";
+import { KeyRound, Scale } from "lucide-react";
+import LineArt from "@/components/LineArt";
 import HeroBandTitle from "@/components/HeroBandTitle";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
@@ -25,8 +27,8 @@ const whatMakesDifferentMeta = [
 ] as const;
 
 const comparisonMeta = [
-  { key: "probate", image: "/tiles/set2/probate-property-real.webp", href: "/guides/how-probate-real-estate-works" },
-  { key: "inherited", image: "/tiles/set2/inherited-property-real.webp", href: "/guides/inherited-house-washington" },
+  { key: "probate", Icon: Scale, href: "/guides/how-probate-real-estate-works" },
+  { key: "inherited", Icon: KeyRound, href: "/guides/inherited-house-washington" },
 ] as const;
 
 const ProbateEstateSales = () => {
@@ -99,7 +101,6 @@ const ProbateEstateSales = () => {
                 {comparisonMeta.map((s) => {
                   const title = t(`probateEstateSales.comparison.${s.key}.title`);
                   const description = t(`probateEstateSales.comparison.${s.key}.description`);
-                  const alt = t(`probateEstateSales.comparison.${s.key}.alt`);
                   const cta = t("probateEstateSales.comparison.learnMore");
                   return (
                   <Link
@@ -115,14 +116,8 @@ const ProbateEstateSales = () => {
                             className="relative w-full overflow-hidden bg-transparent flex items-center justify-center"
                             style={{ aspectRatio: "500 / 420" }}
                           >
-                            <img
-                              src={s.image}
-                              alt={alt}
-                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                              loading="lazy"
-                              sizes="100vw"
-                              decoding="async"
-                            />
+                            {/* Garnet line art in place of the AI photos (Dec 23, 2026). */}
+                            <LineArt Icon={s.Icon} ratio="500 / 420" radius={0} size={0.36} style={{ border: 0, borderBottom: "1px solid #e7e5e4" }} />
                           </div>
                           <div className="relative flex flex-1 flex-col items-center text-center overflow-hidden p-5 md:p-6">
                             <h3

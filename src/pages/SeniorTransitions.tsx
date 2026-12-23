@@ -13,21 +13,22 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-import attorneysTileImg from "@/assets/legal/attorneys-tile.webp";
+import { Building2, Gavel, PiggyBank, Ruler, Signpost, Stethoscope, Tag, Truck } from "lucide-react";
+import LineArt from "@/components/LineArt";
 
 import HeroBandTitle from "@/components/HeroBandTitle";
 import IntentCTA from "@/components/IntentCTA";
 
 import RppArrow from "@/components/RppArrow";
 const tileMeta = [
-  { key: "moveManagers", image: "/tiles/set1/senior-move-managers-tile.webp", href: "/senior-move-managers" },
-  { key: "livingAdvisors", image: "/tiles/set1/senior-living-advisors-tile.webp", href: "/senior-living-advisors" },
-  { key: "estateSale", image: "/tiles/set1/estate-liquidators-tile.webp?v=20260602b", href: "/estate-liquidation" },
-  { key: "broker", image: "/tiles/set1/real-estate-brokers-tile.webp?v=20260602b", href: "/realtor" },
-  { key: "appraiser", image: "/tiles/set1/real-estate-appraisers-tile.webp", href: "/real-estate-appraiser" },
-  { key: "attorneys", image: attorneysTileImg, href: "/for-attorneys" },
-  { key: "medicare", image: "/tiles/set1/medicare-providers-tile.webp", href: "/medicare-providers" },
-  { key: "financial", image: "/tiles/set1/financial-planner-real-sq.webp", href: "/for-financial-planners" },
+  { key: "moveManagers", Icon: Truck, href: "/senior-move-managers" },
+  { key: "livingAdvisors", Icon: Building2, href: "/senior-living-advisors" },
+  { key: "estateSale", Icon: Tag, href: "/estate-liquidation" },
+  { key: "broker", Icon: Signpost, href: "/realtor" },
+  { key: "appraiser", Icon: Ruler, href: "/real-estate-appraiser" },
+  { key: "attorneys", Icon: Gavel, href: "/for-attorneys" },
+  { key: "medicare", Icon: Stethoscope, href: "/medicare-providers" },
+  { key: "financial", Icon: PiggyBank, href: "/for-financial-planners" },
 ] as const;
 
 const SeniorTransitions = () => {
@@ -89,7 +90,6 @@ const SeniorTransitions = () => {
                 {tileMeta.map((s) => {
                   const title = t(`seniorTransitions.whoHelps.${s.key}.title`);
                   const description = t(`seniorTransitions.whoHelps.${s.key}.description`);
-                  const alt = t(`seniorTransitions.whoHelps.${s.key}.alt`);
                   const cta = t(`seniorTransitions.whoHelps.${s.key}.cta`);
                   return (
                   <Link
@@ -101,15 +101,8 @@ const SeniorTransitions = () => {
                     <div className="tile-white__inner h-full relative w-full">
                       <div className="tile-white__face h-full">
                         <div className="overflow-hidden">
-                          <img
-                            src={s.image}
-                            alt={alt}
-                            className="float-left w-[110px] sm:w-[140px] mr-5 mb-3 rounded-md object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                            style={{ aspectRatio: "1 / 1" }}
-                            loading="lazy"
-                            sizes="100vw"
-                            decoding="async"
-                          />
+                          {/* Garnet line art in place of the AI photos (Dec 23, 2026). */}
+                          <LineArt Icon={s.Icon} ratio="1 / 1" radius={10} size={0.5} className="float-left w-[110px] sm:w-[140px] mr-5 mb-3" style={{ width: undefined }} />
                           <h3 className="font-serif text-[20px] md:text-[22px] font-semibold text-navy leading-snug mb-2">
                             {title}
                           </h3>

@@ -7,9 +7,8 @@ import HeroBandTitle from "@/components/HeroBandTitle";
 import DirectAnswerBlock from "@/components/DirectAnswerBlock";
 import PageFAQ from "@/components/PageFAQ";
 import { Link } from "react-router-dom";
-import executorImg from "@/assets/executors/executor-tile.webp";
-import poaImg from "@/assets/executors/power-of-attorney-tile.webp";
-import trusteeImg from "@/assets/executors/trustee-tile.webp";
+import { FileSignature, Gavel, Landmark } from "lucide-react";
+import LineArt from "@/components/LineArt";
 import IntentCTA from "@/components/IntentCTA";
 import ProbateStartHere from "@/components/ProbateStartHere";
 
@@ -19,7 +18,7 @@ const roles = [
     title: "Executors",
     subtitle: "Personal Representatives",
     href: "/executors/executors-guide",
-    image: executorImg,
+    Icon: Gavel,
     alt: "Executor reviewing estate documents at a desk",
     description:
       "An executor (called a Personal Representative in Washington) is named in a will or appointed by the court to manage a deceased person's estate, including securing and eventually selling real property.",
@@ -34,7 +33,7 @@ const roles = [
     title: "Powers of Attorney",
     subtitle: "Acting on behalf of a living person",
     href: "/power-of-attorney",
-    image: poaImg,
+    Icon: FileSignature,
     alt: "Power of attorney document with pen and estate planning book",
     description:
       "A Power of Attorney lets one person (the agent) make decisions, including real estate decisions, on behalf of another person (the principal) who can no longer manage their own affairs.",
@@ -49,7 +48,7 @@ const roles = [
     title: "Trustees",
     subtitle: "Administering assets held in trust",
     href: "/trustees",
-    image: trusteeImg,
+    Icon: Landmark,
     alt: "Trustee meeting with beneficiaries outside a family home",
     description:
       "A trustee manages assets held in a trust, including real property, on behalf of the trust's beneficiaries and outside of court supervision.",
@@ -113,23 +112,8 @@ const Executors = () => (
                   overflow: "hidden",
                 }}
               >
-                {/* Photo — sits cleanly above content, no overlap */}
-                <div style={{ width: "100%", height: 200, overflow: "hidden", flexShrink: 0 }}>
-                  <img
-                    src={role.image}
-                    alt={role.alt}
-                    loading="lazy"
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      objectPosition: "center",
-                      display: "block",
-                    }}
-                    sizes="100vw"
-                    decoding="async"
-                  />
-                </div>
+                {/* Garnet line art in place of the AI photos (Dec 23, 2026). */}
+                <LineArt Icon={role.Icon} radius={0} style={{ height: 200, aspectRatio: "auto", border: 0, borderBottom: "1px solid #e7e5e4" }} />
 
                 {/* Title bar — navy background makes it the clear focal point.
                     Fixed height so all 3 cards align regardless of subtitle length. */}
