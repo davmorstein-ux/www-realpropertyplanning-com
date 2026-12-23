@@ -127,7 +127,7 @@ const Footer = () => {
   const isAFH = pathname.startsWith("/afh-club");
   /* Hidden where the page has its own signup offering the same checklist
      (Oct 25, 2026), so a visitor never sees the offer twice. */
-  const showNews = !["/newsletter", "/my-plan", "/family-home-planning", "/afh-club/newsletter"].includes(pathname.replace(/\/$/, ""));
+  const showNews = !["/newsletter", "/my-plan", "/family-home-planning", "/afh-club/newsletter", "/afh-club"] /* /afh-club: its green newsletter band already asks (Dec 23, 2026) */.includes(pathname.replace(/\/$/, ""));
   return (
     <>
     {/* "Did this help?" testimonial ask on family-side guides and calculators only (Dec 20, 2026). */}

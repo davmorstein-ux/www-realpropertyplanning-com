@@ -133,8 +133,10 @@ main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-cont { font-size: inherit !
    His wording; "guidance", never "help". Logo navy (#00295C) so it stands apart from the grey slogan and topics. */
 main#main-content.hb h1.hb-h1 span.hb-tagline { display: block; max-width: 30em; margin: 18px 0 0 0.2em; white-space: normal; font-size: clamp(17px, 4.6vw, 21px) !important; font-weight: 600 !important; line-height: 1.38 !important; letter-spacing: -0.01em !important; color: #00295C !important; }
 main#main-content.hb h1.hb-h1 span.hb-topics { display: block; margin: 28px 0 0; }
+main#main-content.hb h1.hb-h1 a.hb-topic svg { flex: none; color: #0D3A76; opacity: .55; transition: opacity .2s ease, transform .2s ease; }
+@media (hover: hover) { main#main-content.hb h1.hb-h1 a.hb-topic:hover { color: #0D3A76 !important; } main#main-content.hb h1.hb-h1 a.hb-topic:hover svg { opacity: 1; transform: translateX(3px); } }
 main#main-content.hb h1.hb-h1 span.hb-lead { display: inline-block; text-transform: uppercase; font-size: 15px !important; font-weight: 700 !important; line-height: 1.3 !important; letter-spacing: 0.16em !important; color: #3d3d3d !important; padding: 0 0 10px; margin: 0 0 12px; border-bottom: 1px solid #1c1917; white-space: nowrap; }
-main#main-content.hb h1.hb-h1 span.hb-topic { display: block; position: relative; padding: 7px 0; white-space: nowrap; font-size: clamp(22px, 6.4vw, 27px) !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; color: #3d3d3d !important; }
+main#main-content.hb h1.hb-h1 a.hb-topic { display: flex; align-items: center; gap: 10px; width: max-content; text-decoration: none !important; position: relative; padding: 7px 0; white-space: nowrap; font-size: clamp(22px, 6.4vw, 27px) !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; color: #3d3d3d !important; }
 main#main-content.hb h1.hb-h1 span.hb-sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
 main#main-content.hb div.rpp-door-hero picture { position: relative; display: block; line-height: 0; margin: 26px 0 0; }
 /* Hero slides (Dec 17, 2026): the pictures share one box; .hb-rot carries the margin. */
@@ -317,7 +319,7 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   main#main-content.hb div.hb-cap-narrow { width: min(640px, calc(100% - 80px)); }
   main#main-content.hb h1.hb-h1 span.hb-slogan { font-size: 62px !important; }
   main#main-content.hb h1.hb-h1 span.hb-lead { font-size: 16px !important; }
-  main#main-content.hb h1.hb-h1 span.hb-topic { font-size: 30px !important; }
+  main#main-content.hb h1.hb-h1 a.hb-topic { font-size: 30px !important; }
   main#main-content.hb div.rpp-door-hero picture { margin-top: 34px; }
   main#main-content.hb div.rpp-door-hero div.hb-rot { margin-top: 34px; }
   main#main-content.hb div.rpp-door-hero img.rpp-door-img { aspect-ratio: 155 / 100; object-position: 50% 0; }
@@ -565,7 +567,7 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
   main#main-content.hb div.rpp-door-hero { padding-top: 14px !important; }
   main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 22px; }
   main#main-content.hb h1.hb-h1 span.hb-lead { font-size: 13px !important; }
-  main#main-content.hb h1.hb-h1 span.hb-topic { padding: 3px 0; font-size: 23px !important; }
+  main#main-content.hb h1.hb-h1 a.hb-topic { padding: 3px 0; font-size: 23px !important; }
   main#main-content.hb div.rpp-door-hero div.hb-rot { margin-top: 12px; }
   main#main-content.hb div.rpp-door-hero img.rpp-door-img { aspect-ratio: 16 / 10; object-position: 50% 30%; }
   main#main-content.hb div.rpp-door-hero div.hb-rot > picture:not(.hb-slide) img.rpp-door-img { object-position: 50% 0; }
@@ -694,6 +696,7 @@ const HERO_SLIDES: { caption: string; sub: string; href: string; img?: string; i
    longer sits on the photo. On a laptop it is part of the text column under the topics;
    on phones and tablets it sits under the photo as plain text. A thin line fills while
    each slide shows; pause and previous/next buttons sit beside "1 / 4". */
+const HERO_STILL = true;
 const SLIDE_MS = 6000; /* Dec 18, 2026: 3s fade + about 3s fully still on each photo */
 type HeroRot = { on: number; ready: boolean; paused: boolean; reduce: boolean; go: (i: number) => void; togglePause: () => void };
 
@@ -704,6 +707,7 @@ const useHeroRotation = (): HeroRot => {
   const firstDone = useRef(false);
   const reduce = typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   useEffect(() => {
+    if (HERO_STILL) return;
     const start = () => window.setTimeout(() => setReady(true), 200); /* the first photo no longer lingers */
     if (document.readyState === "complete") { const t = start(); return () => clearTimeout(t); }
     let t = 0; const onLoad = () => { t = start(); };
@@ -711,6 +715,9 @@ const useHeroRotation = (): HeroRot => {
     return () => { window.removeEventListener("load", onLoad); clearTimeout(t); };
   }, []);
   useEffect(() => {
+    /* Dec 23, 2026: the hero is one still photo now; the film strip below is the one thing
+       that moves. Set HERO_STILL to false to bring the rotation back. */
+    if (HERO_STILL) return;
     if (!ready || paused || reduce) return;
     /* The very first photo, seen on arrival, moves on sooner than the rest (4s). */
     const t = window.setTimeout(() => { firstDone.current = true; setOn((n) => (n + 1) % HERO_SLIDES.length); }, firstDone.current ? SLIDE_MS : 4000);
@@ -745,7 +752,7 @@ const HeroPictures = ({ rot, children }: { rot: HeroRot; children: React.ReactNo
 const HeroCaption = ({ rot, where }: { rot: HeroRot; where: "wide" | "narrow" }) => {
   const n = HERO_SLIDES.length;
   return (
-    <div className={`hb-cap hb-cap-${where}`} role="group" aria-roledescription="carousel" aria-label="Guides">
+    <div className={`hb-cap hb-cap-${where}`} {...(HERO_STILL ? {} : { role: "group", "aria-roledescription": "carousel", "aria-label": "Guides" })}>
       {/* Dec 21, 2026 (David): the "Popular guide" label was removed to clean up the hero; the
           question and the navy arrow already read as a link, and "popular" was an unsupported claim. */}
       <div className="hb-cap-stack" aria-live={rot.paused ? "polite" : "off"}>
@@ -756,7 +763,7 @@ const HeroCaption = ({ rot, where }: { rot: HeroRot; where: "wide" | "narrow" })
           </Link>
         ))}
       </div>
-      <div className="hb-cap-ctl">
+      {!HERO_STILL && <div className="hb-cap-ctl">
         {HERO_SLIDES.map((sl, i) => (
           <button key={sl.href} type="button" className={`hb-cap-dot${i === rot.on ? " hb-on" : ""}`} onClick={() => rot.go(i)} aria-label={`Show guide ${i + 1} of ${n}: ${sl.caption}`} aria-current={i === rot.on}>
             <span className="hb-cap-pip" aria-hidden="true" />
@@ -767,7 +774,7 @@ const HeroCaption = ({ rot, where }: { rot: HeroRot; where: "wide" | "narrow" })
             ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
             : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z" fill="currentColor" /></svg>}
         </button>
-      </div>
+      </div>}
     </div>
   );
 };
@@ -804,9 +811,10 @@ const RPPHomeV4 = () => {
             <span className="hb-tagline">{t("hero.tagline")}</span>{" "}
             <span className="hb-topics">
               <span className="hb-lead">{t("hero.topicsLead")}</span>{" "}
-              <span className="hb-topic">{t("hero.topic1")}<span className="hb-sr">, </span></span>
-              <span className="hb-topic">{t("hero.topic2")}<span className="hb-sr"> and </span></span>
-              <span className="hb-topic">{t("hero.topic3")}</span>
+              {/* Dec 23, 2026: the three topics became links (they looked like links and did nothing). */}
+              <Link to="/planning-before-a-crisis" className="hb-topic">{t("hero.topic1")}<RppArrow size={26} /><span className="hb-sr">, </span></Link>
+              <Link to="/understanding-housing-care-options" className="hb-topic">{t("hero.topic2")}<RppArrow size={26} /><span className="hb-sr"> and </span></Link>
+              <Link to="/washington-probate-guide" className="hb-topic">{t("hero.topic3")}<RppArrow size={26} /></Link>
             </span>
           </h1>
           </div>

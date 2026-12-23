@@ -65,6 +65,17 @@ const CHOICES = [
 ];
 
 const PAGE_CSS = `
+/* Professional categories as compact tiles (Dec 23, 2026). Class names avoid "card"/"tile"
+   substrings except rpp-afh-protile, which is styled fully here with !important. */
+main .rpp-afh-progrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { main .rpp-afh-progrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { main .rpp-afh-progrid { grid-template-columns: 1fr; } }
+main div.rpp-afh-protile { display: block !important; width: auto !important; overflow: visible !important; background: #ffffff; border: 1px solid #e7e5e4; border-top: 4px solid #0a5648; border-radius: 12px; padding: 18px 18px 20px !important; }
+main p.rpp-afh-pro-n { margin: 0 0 6px !important; font-size: 15px !important; font-weight: 800 !important; letter-spacing: .08em; color: #0a5648 !important; }
+main h3.rpp-afh-pro-h { margin: 0 0 4px !important; font-size: 20px !important; line-height: 1.25 !important; font-weight: 700 !important; color: #1c1917 !important; }
+main p.rpp-afh-pro-who { margin: 0 0 8px !important; font-size: 15px !important; font-weight: 700 !important; color: #0a5648 !important; }
+main p.rpp-afh-pro-body { margin: 0 !important; font-size: 16px !important; line-height: 1.5 !important; color: #1c1917 !important; }
+
 /* Linked cube tiles (Oct 26, 2026). Neutral frame, arrow in the cube's own
    colour (David: too much green). Leasing (teal) and Buying swapped so the
    teal and green cubes are not side by side. */
@@ -986,7 +997,7 @@ const AFHClub = () => {
                 fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif",
                 lineHeight: 1.8,
                 maxWidth: 720,
-                margin: "0 auto 48px",
+                margin: "0 auto 28px",
                 textAlign: "center",
               }}
             >
@@ -995,7 +1006,7 @@ const AFHClub = () => {
               services, fees, advice, and client relationships.
             </p>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
+            <div className="rpp-afh-progrid">
               {[
                 {
                   n: "01",
@@ -1027,71 +1038,17 @@ const AFHClub = () => {
                   who: "Independent investors",
                   body: "There are investors interested in backing qualified buyers of adult family homes. Availability, structure, and terms vary by deal and are discussed individually. Nothing about these arrangements is offered or described on this site.",
                 },
-              ].map((row, i) => (
-                <div
-                  key={row.n}
-                  style={{
-                    display: "flex",
-                    gap: 26,
-                    alignItems: "flex-start",
-                    padding: "28px 0",
-                    borderTop: i === 0 ? "1px solid #e7e5e4" : "none",
-                    borderBottom: "1px solid #e7e5e4",
-                  }}
-                >
-                  <div
-                    style={{
-                      flexShrink: 0,
-                      fontFamily: "'DM Sans', 'DM Sans Fallback', system-ui, sans-serif",
-                      fontSize: 30,
-                      fontWeight: 700,
-                      color: "#0a5648",
-                      lineHeight: 1,
-                      width: 54,
-                      paddingTop: 4,
-                    }}
-                    aria-hidden="true"
-                  >
-                    {row.n}
-                  </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <h3
-                      style={{
-                        fontSize: "clamp(21px, 2.1vw, 26px)",
-                        fontFamily: "'DM Sans', 'DM Sans Fallback', system-ui, sans-serif",
-                        fontWeight: 700,
-                        lineHeight: 1.3,
-                        margin: "0 0 6px",
-                      }}
-                    >
-                      {row.title}
-                    </h3>
-                    <p
-                      style={{
-                        fontSize: 17,
-                        fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif",
-                        fontWeight: 600,
-                        lineHeight: 1.6,
-                        margin: "0 0 10px",
-                      }}
-                    >
-                      {row.who}
-                    </p>
-                    <p
-                      style={{
-                        fontSize: 18,
-                        fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif",
-                        lineHeight: 1.7,
-                        margin: 0,
-                      }}
-                    >
-                      {row.body}
-                    </p>
-                  </div>
+              ].map((row) => (
+                /* Dec 23, 2026: compact tiles, three across on computers, instead of five
+                   full-width rows; same wording, about a third of the height. */
+                <div key={row.n} className="rpp-afh-protile">
+                  <p className="rpp-afh-pro-n" aria-hidden="true">{row.n}</p>
+                  <h3 className="rpp-afh-pro-h">{row.title}</h3>
+                  <p className="rpp-afh-pro-who">{row.who}</p>
+                  <p className="rpp-afh-pro-body">{row.body}</p>
                 </div>
               ))}
             </div>
-
             <div style={{ marginTop: 28 }}>
               <Link
                 to="/afh-club/find-a-professional"
@@ -1273,228 +1230,26 @@ const AFHClub = () => {
           </div>
         </section>
 
-        {/* Category list */}
-        <section style={{ maxWidth: 900, margin: "0 auto", padding: "56px 24px 80px" }}>
-          <h2
-            style={{
-              fontSize: "clamp(28px, 3vw, 38px)",
-              fontFamily: "'DM Sans', 'DM Sans Fallback', system-ui, sans-serif",
-              fontWeight: 700,
-              color: "#084238",
-              marginBottom: 48,
-            }}
-          >
-            {t("afhClubPage.exploreHeading")}
-          </h2>
-          <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
-            {categories.map((cat, i) => (
-              <Link
-                key={cat.href}
-                to={cat.href}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 24,
-                  padding: "22px 0",
-                  borderBottom: "1px solid #e7e5e4",
-                  borderTop: i === 0 ? "1px solid #e7e5e4" : "none",
-                  textDecoration: "none",
-                  transition: "background 0.2s ease",
-                }}
-                onMouseEnter={(e) =>
-                  ((e.currentTarget as HTMLAnchorElement).style.background = "rgba(184,115,51,0.04)")
-                }
-                onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.background = "transparent")}
-              >
-                <div
-                  style={{
-                    flexShrink: 0,
-                    width: 90,
-                    height: 120,
-                    borderRadius: 4,
-                    overflow: "hidden",
-                    background: cat.placeholder,
-                    boxShadow: "0 2px 12px rgba(10,22,40,0.12)",
-                  }}
-                >
-                  <img
-                    src={cat.img}
-                    alt={cat.title}
-                    className="rpp-cover-edge"
-                    width={90}
-                    height={120}
-                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).style.display = "none";
-                    }}
-                    loading="lazy"
-                  />
-                </div>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <h3
-                    style={{
-                      fontSize: "clamp(20px, 2vw, 24px)",
-                      fontWeight: 700,
-                      color: "#084238",
-                      margin: "0 0 8px",
-                      lineHeight: 1.3,
-                      fontFamily: "'DM Sans', 'DM Sans Fallback', system-ui, sans-serif",
-                    }}
-                  >
-                    {cat.title}
-                  </h3>
-                  <p
-                    style={{
-                      fontSize: "clamp(18px, 1.8vw, 20px)",
-                      color: "#1c1917",
-                      margin: "0 0 12px",
-                      lineHeight: 1.65,
-                      fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif",
-                      fontWeight: 400,
-                    }}
-                  >
-                    {cat.description}
-                  </p>
-                  <span
-                    className="rpp-afh-kicker"
-                    style={{ color: "#084238", display: "inline-flex", alignItems: "center", gap: 5 }}
-                  >
-                    {t("afhClubPage.exploreLabel")}
-                    <RppArrow />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {/* What is an AFH */}
-        <section style={{ background: "#ffffff", padding: "80px 24px" }}>
+        {/* Dec 23, 2026: the "Explore AFH Club" list was removed; it repeated the four
+            resource posters near the top of the page. */}
+        {/* What is an AFH (Dec 23, 2026: trimmed to one paragraph and a link to the full
+            guide, to shorten the page; the full text lives in the guide). */}
+        <section style={{ background: "#ffffff", padding: "48px 24px 56px" }}>
           <div style={{ maxWidth: 720, margin: "0 auto" }}>
-            <p className="rpp-afh-eyebrow" style={{ margin: "0 0 16px" }}>
-              {t("afhClubPage.whatIsAfh.eyebrow")}
-            </p>
-            <h2
-              style={{
-                fontSize: "clamp(30px, 3.5vw, 42px)",
-                fontFamily: "'DM Sans', 'DM Sans Fallback', system-ui, sans-serif",
-                fontWeight: 700,
-                color: "#084238",
-                lineHeight: 1.2,
-                margin: "0 0 20px",
-              }}
-            >
+            <h2 style={{ fontSize: "clamp(26px, 3vw, 34px)", fontFamily: "'DM Sans', 'DM Sans Fallback', system-ui, sans-serif", fontWeight: 700, color: "#084238", lineHeight: 1.2, margin: "0 0 14px" }}>
               {t("afhClubPage.whatIsAfh.heading")}
             </h2>
-            <p
-              style={{
-                fontSize: "clamp(19px, 2vw, 22px)",
-                fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif",
-                fontWeight: 400,
-                color: "#1c1917",
-                lineHeight: 1.85,
-                margin: "0 0 22px",
-              }}
-            >
+            <p style={{ fontSize: 19, fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif", color: "#1c1917", lineHeight: 1.7, margin: "0 0 14px" }}>
               {t("afhClubPage.whatIsAfh.paragraph1")}
             </p>
-            <p
-              style={{
-                fontSize: "clamp(19px, 2vw, 22px)",
-                fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif",
-                fontWeight: 400,
-                color: "#1c1917",
-                lineHeight: 1.85,
-                margin: "0 0 22px",
-              }}
-            >
-              {t("afhClubPage.whatIsAfh.paragraph2")}
-            </p>
-            <p
-              style={{
-                fontSize: "clamp(19px, 2vw, 22px)",
-                fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif",
-                fontWeight: 400,
-                color: "#1c1917",
-                lineHeight: 1.85,
-                margin: 0,
-              }}
-            >
-              {t("afhClubPage.whatIsAfh.paragraph3")}
-            </p>
+            <Link to="/afh-club/washington-adult-family-home-guide" style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "#0a5648", fontWeight: 700, fontSize: 18, textDecoration: "none" }}>
+              Read the complete guide to Washington adult family homes <RppArrow />
+            </Link>
           </div>
         </section>
 
-        {/* Featured: AFH Marketplace */}
-        <section
-          className="rpp-afh-marketplace"
-          style={{
-            /* Dark green, flat. Was a teal gradient; a gradient makes the
-               band's apparent width shift with screen size, so it read as a
-               different band on different pages. One colour, like the navy
-               band component.
-
-               The 1px rule along the top edge matches the homepage hero band:
-               #14161A, a very dark neutral rather than true black. Against a
-               field this deep, pure black reads as a hole rather than an edge.
-               borderTop rather than a wrapper or pseudo-element, so it is part
-               of the band's own box and cannot drift out of alignment. */
-            background: "#1F4A34",
-            borderTop: "1px solid #14161A",
-            padding: "56px 24px",
-            color: "#ffffff",
-          }}
-        >
-          <div style={{ maxWidth: 920, margin: "0 auto", textAlign: "center" }}>
-            {/* Size, weight and letter-spacing now live in the class. Keeping
-                letterSpacing inline made this h2 match
-                  main [style*="letter-spacing"] { font-size: 14px !important }
-                and collapse from clamp(28px, 4vw, 40px) to 14px. */}
-            <h2 className="rpp-afh-marketplace-heading">{t("afhClubPage.readyToBuySell.heading")}</h2>
-            <p style={{ margin: "0 auto 28px", maxWidth: 640 }}>{t("afhClubPage.readyToBuySell.description")}</p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 14, justifyContent: "center" }}>
-              <Link
-                to="/afh-club/listings"
-                className="rpp-afh-btn-solid"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 8,
-                  background: "#ffffff",
-                  fontSize: 16,
-                  fontWeight: 700,
-                  padding: "14px 28px",
-                  borderRadius: 10,
-                  textDecoration: "none",
-                  minHeight: 52,
-                  boxShadow: "0 4px 14px rgba(0,0,0,0.15)",
-                }}
-              >
-                {t("afhClubPage.readyToBuySell.browseListings")}
-              </Link>
-              <Link
-                to="/afh-submit"
-                className="rpp-afh-btn-outline"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 8,
-                  background: "transparent",
-                  fontSize: 16,
-                  fontWeight: 700,
-                  padding: "14px 28px",
-                  borderRadius: 10,
-                  textDecoration: "none",
-                  minHeight: 52,
-                  border: "2px solid rgba(255,255,255,0.85)",
-                }}
-              >
-                {t("afhClubPage.readyToBuySell.sellYourAfh")}
-              </Link>
-            </div>
-          </div>
-        </section>
-
+        {/* Dec 23, 2026: the dark "Ready to Buy or Sell an AFH?" band was removed. It repeated
+            the Buy / Sell choices at the top of the page and the AFH Marketplace buttons above. */}
         <CTASection />
         <RouteFAQ />
         <DisclaimerSection />
