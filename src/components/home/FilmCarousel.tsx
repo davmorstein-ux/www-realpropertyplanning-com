@@ -21,8 +21,9 @@ import standAdvisor from "@/assets/tiles/tile-find-professionals-v4-640.webp";
 /**
  * "What brings you here today?" film strip, rotating (Dec 22, 2026, David, after
  * feedback from real users: the decorative end frames were not clickable). Ten frames
- * on a loop. Laptops show five, phones show the middle frame with part of each
- * neighbour. Every few seconds the strip slides one frame to the left and stops; the
+ * on a loop, curved round a drum as the old four-frame strip was (David, Dec 22: "the 3D
+ * rounded slide film" adds more than a flat strip). Laptops show five, phones the middle
+ * frame with part of each neighbour. Every few seconds the strip slides one frame to the left and stops; the
  * middle frame grows slightly and its caption becomes one short sentence and
  * "Learn more". Arrows and swipe move it by hand: each arrow moves the strip the way it
  * points (David, Dec 22: right arrow = strip moves right), and a swipe moves it with the finger. It stops turning for good once the
@@ -59,22 +60,40 @@ const N = FRAMES.length;
 const START = 2; // the middle frame on first view ("I'm planning ahead", with the other original three around it)
 const HOLD_MS = 4000; // the middle frame stays still this long
 const SLIDE_MS = 1000; // one frame's slide
+/* Each frame is a flat panel on a drum; ALPHA is the angle between neighbouring frames.
+   With radius W / (2 tan(ALPHA/2)) the frames' edges touch, so the strip reads as one roll. */
+const ALPHA = (15 * Math.PI) / 180;
+const drum = (d: number): React.CSSProperties => {
+  const th = d * ALPHA;
+  const k = 1 / (2 * Math.tan(ALPHA / 2)); // radius in frame widths
+  const far = Math.abs(d);
+  return {
+    "--tx": (k * Math.sin(th)).toFixed(4),
+    "--tz": (k * (Math.cos(th) - 1)).toFixed(4),
+    "--ry": `${((th * 180) / Math.PI).toFixed(2)}deg`,
+    "--br": (1 - Math.min(0.5, 0.075 * far * far)).toFixed(3),
+    "--op": far >= 3.5 ? "0" : "1",
+  } as React.CSSProperties;
+};
 
 const CSS = `
-.fc-root { position: relative; margin: 0 auto; max-width: 1240px; }
-.fc-view { position: relative; overflow: hidden; container-type: inline-size; padding: 22px 0 8px; --vis: 5; --fw: calc(100cqw / var(--vis));
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
+.fc-root { position: relative; margin: 0 auto; max-width: 1240px; overflow: hidden; overflow: clip; overflow-clip-margin: 24px; }
+/* The strip is a drum: frames are flat panels around a cylinder that turns. Each frame's
+   place on the drum comes from its distance from the middle (--d), worked out in JS. */
+.fc-view { position: relative; container-type: inline-size; --vis: 5; --fw: calc(100cqw / var(--vis));
+  height: calc((var(--fw) - 8px) * 2 / 3 + 72px + 150px); perspective: calc(var(--fw) * 7); perspective-origin: 50% 35%; }
 @media (max-width: 999px) { .fc-view { --vis: 3; } }
-@media (max-width: 699px) { .fc-view { --vis: 1.6; -webkit-mask-image: none; mask-image: none; } }
-.fc-track { display: flex; margin: 0; padding: 0; list-style: none; width: max-content;
-  transform: translate3d(calc(50cqw - (var(--i) + 0.5) * var(--fw)), 0, 0);
-  transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1); will-change: transform; }
-.fc-track.fc-jump { transition: none !important; }
-.fc-item { flex: none; width: var(--fw); margin: 0 !important; padding: 0 !important; list-style: none; }
+@media (max-width: 699px) { .fc-view { --vis: 1.7; height: calc((var(--fw) - 8px) * 2 / 3 + 72px + 128px); } }
+.fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
+.fc-item { position: absolute; top: 18px; left: 50%; width: var(--fw); margin: 0 0 0 calc(var(--fw) / -2) !important; padding: 0 !important; list-style: none;
+  transform: translate3d(calc(var(--fw) * var(--tx)), 0, calc(var(--fw) * var(--tz))) rotateY(var(--ry));
+  transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1), opacity ${SLIDE_MS}ms ease; opacity: var(--op); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .fc-item::before { content: none !important; }
+.fc-item.fc-gone { pointer-events: none; }
+.fc-item.fc-gone .fc-cap { visibility: hidden; }
 a.fc-link { display: block; text-decoration: none !important; color: inherit; outline: none; }
 .fc-frame { position: relative; display: block; padding: 28px 4px 44px; background: linear-gradient(180deg, #2a241f 0%, #1b1714 18%, #161311 45%, #161311 72%, #0e0b09 100%);
-  transform: translateZ(0) scale(1); transform-origin: 50% 60%; transition: transform .35s ease, box-shadow .35s ease, filter .5s ease; filter: brightness(.86); }
+  transform: scale(1); transform-origin: 50% 60%; transition: transform .35s ease, box-shadow .35s ease, filter ${SLIDE_MS}ms ease; filter: brightness(var(--br)); }
 .fc-frame::before, .fc-frame::after { content: ""; position: absolute; left: 0; right: 0; height: 7px; border-radius: 1px;
   background: linear-gradient(90deg, transparent 0 24%, #f4f2ee 24% 76%, transparent 76%) 0 0 / 20% 100% repeat-x; }
 .fc-frame::before { top: 10px; } .fc-frame::after { bottom: 25px; }
@@ -83,8 +102,7 @@ a.fc-link { display: block; text-decoration: none !important; color: inherit; ou
 .fc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .fc-ph { display: flex; height: 100%; align-items: center; justify-content: center; color: #8F1A2B; }
 .fc-ph svg { width: 34%; height: 34%; }
-.fc-item.fc-on { position: relative; z-index: 2; }
-.fc-item.fc-on .fc-frame { transform: translateZ(0) scale(1.07); filter: brightness(1); box-shadow: 0 14px 26px -12px rgba(0,0,0,.55); border-radius: 6px; transition-delay: ${SLIDE_MS - 150}ms; }
+.fc-item.fc-on .fc-frame { transform: scale(1.07); box-shadow: 0 16px 28px -12px rgba(0,0,0,.55); border-radius: 6px; transition-delay: ${SLIDE_MS - 150}ms; }
 .fc-cap { position: relative; display: block; min-height: 118px; padding: 16px 8px 0; text-align: center; }
 .fc-title, .fc-more { display: block; transition: opacity .45s ease; }
 .fc-title { font-size: 21px !important; font-weight: 700 !important; line-height: 1.22 !important; letter-spacing: -0.015em; color: #0D3A76 !important; }
@@ -93,7 +111,7 @@ a.fc-link { display: block; text-decoration: none !important; color: inherit; ou
 .fc-go { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 16px !important; font-weight: 700 !important; color: #0D3A76 !important; }
 .fc-item.fc-on .fc-title { opacity: 0; }
 .fc-item.fc-on .fc-more { opacity: 1; transition-delay: ${SLIDE_MS - 100}ms; }
-@media (hover: hover) { a.fc-link:hover .fc-frame { filter: brightness(1.04); } a.fc-link:hover .fc-title { color: #8F1A2B !important; } }
+@media (hover: hover) { a.fc-link:hover .fc-title { color: #8F1A2B !important; } }
 a.fc-link:focus-visible .fc-frame { outline: 3px solid #8F1A2B; outline-offset: 3px; }
 .fc-arrow { position: absolute; top: var(--fc-arrow-top, 30%); z-index: 5; display: flex !important; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0 !important; border-radius: 50%; border: 1.5px solid #0D3A76 !important; background: #fff !important; color: #0D3A76 !important; box-shadow: 0 2px 8px rgba(0,0,0,.12); cursor: pointer; }
 .fc-arrow svg { width: 26px; height: 26px; }
@@ -112,13 +130,12 @@ a.fc-link:focus-visible .fc-frame { outline: 3px solid #8F1A2B; outline-offset: 
   .fc-arrow { position: static; width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fc-track, .fc-frame, .fc-title, .fc-more { transition: none !important; }
+  .fc-item, .fc-frame, .fc-title, .fc-more { transition: none !important; }
 }
 `;
 
 export default function FilmCarousel() {
-  const [i, setI] = useState(N + START); // index into the tripled list; the middle copy is N..2N-1
-  const [jump, setJump] = useState(false);
+  const [i, setI] = useState(START); // the frame in the middle, counted without wrapping (it keeps growing)
   const [stopped, setStopped] = useState(false); // stopped for good (arrow, swipe, pause, reduced motion)
   const [hold, setHold] = useState(false); // paused while hovered, focused or off screen
   const [inView, setInView] = useState(false);
@@ -160,20 +177,6 @@ export default function FilmCarousel() {
     return () => clearTimeout(t);
   }, [i, stopped, hold, inView, step]);
 
-  /* After a slide ends, quietly move back into the middle copy so the loop never runs out. */
-  const onEnd = (e: React.TransitionEvent) => {
-    if (e.target !== e.currentTarget || e.propertyName !== "transform") return;
-    if (i >= 2 * N || i < N) {
-      setJump(true);
-      setI((x) => (x >= 2 * N ? x - N : x + N));
-    }
-  };
-  useEffect(() => {
-    if (!jump) return;
-    const r = requestAnimationFrame(() => requestAnimationFrame(() => setJump(false)));
-    return () => cancelAnimationFrame(r);
-  }, [jump]);
-
   const manual = (d: number) => { setStopped(true); step(d); };
   const onTouchStart = (e: React.TouchEvent) => { touchX.current = e.touches[0].clientX; setHold(true); };
   const onTouchEnd = (e: React.TouchEvent) => {
@@ -185,8 +188,9 @@ export default function FilmCarousel() {
     if (Math.abs(dx) > 40) manual(dx < 0 ? 1 : -1);
   };
 
-  const list = [...FRAMES, ...FRAMES, ...FRAMES];
   const active = ((i % N) + N) % N;
+  /* Distance of frame f from the middle, -5..4, so every frame takes the shortest way round. */
+  const dist = (f: number) => ((((f - i + N / 2) % N) + N) % N) - N / 2;
 
   return (
     <div
@@ -202,30 +206,27 @@ export default function FilmCarousel() {
     >
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div ref={view} className="fc-view" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-        <ul
-          className={`fc-track${jump ? " fc-jump" : ""}`}
-          style={{ "--i": i } as React.CSSProperties}
-          onTransitionEnd={onEnd}
-        >
-          {list.map((f, k) => {
-            const copy = Math.floor(k / N);
-            const real = copy === 1;
+        <ul className="fc-track">
+          {FRAMES.map((f, k) => {
+            const d = dist(k);
+            const on = d === 0;
+            const gone = Math.abs(d) >= 3;
             return (
-              <li key={`${f.key}-${copy}`} className={`fc-item${k === i ? " fc-on" : ""}`} aria-hidden={real ? undefined : true}>
-                <Link to={f.href} className="fc-link" tabIndex={real ? undefined : -1} data-home-tile={real ? f.key : undefined}>
+              <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${gone ? " fc-gone" : ""}`} style={drum(d)}>
+                <Link to={f.href} className="fc-link" tabIndex={gone ? -1 : undefined} data-home-tile={f.key}>
                   <span className="fc-frame">
                     <span className="fc-photo">
                       {f.img ? (
-                        <img src={f.img} srcSet={f.srcSet} sizes="(max-width: 699px) 62vw, (max-width: 999px) 33vw, 250px" alt={real ? f.alt : ""} width={640} height={427} loading={copy === 1 && Math.abs((k % N) - START) <= 2 ? "eager" : "lazy"} decoding="async" style={f.pos ? { objectPosition: f.pos } : undefined} />
+                        <img src={f.img} srcSet={f.srcSet} sizes="(max-width: 699px) 62vw, (max-width: 999px) 33vw, 250px" alt={f.alt} width={640} height={427} loading={Math.abs(k - START) <= 2 ? "eager" : "lazy"} decoding="async" style={f.pos ? { objectPosition: f.pos } : undefined} />
                       ) : (
                         <span className="fc-ph" aria-hidden="true"><Home strokeWidth={1.4} /></span>
                       )}
                     </span>
-                    <span className="fc-num" aria-hidden="true">{24 + (k % N)}{k % 2 ? "A" : ""}</span>
+                    <span className="fc-num" aria-hidden="true">{24 + k}{k % 2 ? "A" : ""}</span>
                   </span>
                   <span className="fc-cap">
                     <span className="fc-title">{f.title}</span>
-                    <span className="fc-more" aria-hidden={k === i ? undefined : true}>
+                    <span className="fc-more" aria-hidden={on ? undefined : true}>
                       <span className="fc-line">{f.line}</span>
                       <span className="fc-go">Learn more <RppArrow size={24} /></span>
                     </span>
