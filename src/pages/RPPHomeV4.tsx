@@ -292,7 +292,8 @@ main#main-content.hb a.hb-afh { display: flex !important; flex-direction: column
 main#main-content.hb a.hb-afh span.hb-afh-name { display: flex; align-items: center; justify-content: center; font-size: 32px !important; font-weight: 600 !important; line-height: 1.1 !important; letter-spacing: 0.02em !important; color: #ffffff !important; }
 main#main-content.hb a.hb-afh span.hb-afh-name img { height: 0.95em !important; width: auto !important; margin: 0 1px 0 0 !important; display: block; }
 main#main-content.hb a.hb-afh span.hb-afh-who { display: block; margin-top: 10px; font-size: 19px !important; font-weight: 400 !important; line-height: 1.45 !important; color: #ffffff !important; text-wrap: balance; }
-main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; color: #0a5648 !important; }
+main#main-content.hb a.hb-afh span.hb-afh-what { display: block; margin-top: 10px; max-width: 34em; font-size: 16px !important; font-weight: 400 !important; line-height: 1.5 !important; color: #e3efeb !important; text-wrap: pretty; }
+main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; color: #0a5648 !important; flex: none; }
 
 @media (hover: hover) {
   main#main-content.hb .hb-pill:hover, main#main-content.hb a.hb-panel:hover .hb-pill, main#main-content.hb .hb-ask button.rpp-ask-send:hover { background: var(--hb-navy-dark) !important; }
@@ -905,6 +906,8 @@ const RPPHomeV4 = () => {
               <span>
                 <span className="hb-afh-name"><img src={afhGlyph} alt="" width={200} height={194} loading="lazy" decoding="async" />FH Club</span>
                 <span className="hb-afh-who">For adult family home owners and buyers.</span>
+                {/* Dec 22, 2026 (owner): say what is inside. */}
+                <span className="hb-afh-what">Homes for sale, a directory of every licensed home in Washington, the monthly market report, calculators, professionals and the free AFH Club Handbook.</span>
               </span>
               <span className="hb-pill">Explore AFH Club</span>
             </Link>

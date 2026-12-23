@@ -54,17 +54,34 @@ footer.rpp-ftr-home button.rpp-ftr-fold svg { width: 20px; height: 20px; flex: n
  *  on every page, scoped to main#main-content.hb as well. */
 export const HomeChecklistSignup = () => (
   <div className="rpp-footer-news">
+    {/* Dec 22, 2026 (owner, from reader feedback): nothing handed over before an address is
+        given. The PDF arrives in a personal welcome email (MailerLite automation on the
+        Family group); the box lists three reasons to sign up. */}
     <NewsletterSignup
       variant="footer"
       list="family"
       source="footer:/"
-      checklist
+      emailOnly
+      checklist={false}
+      doneMessage={
+        <>
+          <p style={{ margin: "0 0 10px", fontWeight: 700, fontSize: 20 }}>Thank you. Your checklist is on its way.</p>
+          <p style={{ margin: 0 }}>
+            Look for an email from Real Property Planning in the next few minutes, with a link to the checklist. If it
+            isn&apos;t there, check your spam or promotions folder.
+          </p>
+        </>
+      }
       copy={{
         eyebrow: "Free 7-step checklist · Planning for the family home",
         heading: "Planning for Mom and Dad's house? Start here.",
-        /* Dec 22, 2026 (David: the old line was too vague). Names the checklist's seven steps. */
-        body: "Seven steps to talk through with your parents before a move or an illness: what they want, how the home is owned, the papers, who can sign, the money, how the house can pass, and a one-page summary. Plus an occasional newsletter.",
-        cta: "Send me the checklist",
+        body: "For adult children and parents who want to talk about the house before a move, an illness or an estate forces the question.",
+        benefits: [
+          "The free 7-step Family Home Checklist, sent to your inbox right away",
+          "A fill-in summary page to keep with your important papers",
+          "Occasional plain-English notes on probate, care costs and the family home",
+        ],
+        cta: "Send me the free checklist",
       }}
     />
   </div>

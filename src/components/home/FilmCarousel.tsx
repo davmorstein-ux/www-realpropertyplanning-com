@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Home, Pause, Play } from "lucide-react";
 import RppArrow from "@/components/RppArrow";
 import tileHelping from "@/assets/tiles/tile-helping-loved-one-v3.webp";
@@ -66,25 +66,43 @@ const SLIDE_MS = 1000; // one frame's slide
 const ALPHA = (21 * Math.PI) / 180;
 /* Perspective distance in frame widths (the CSS below uses the same number). Closer = deeper curve. */
 const PERSP = 4.2;
-/* Where a frame's centre lands on screen (in frame widths from the middle) and how large it
-   looks, after the drum's perspective: captions sit flat under that point. */
+/* Each frame is drawn as SLICES narrow vertical strips, each on its own place on the drum,
+   so the film bends smoothly instead of in flat panels with corners (Dec 22, 2026: "edges
+   should be curved, not edgy"). R is the drum's radius in frame widths: one frame spans ALPHA. */
+const SLICES = 7;
+const R = 1 / ALPHA;
+/* Where a frame's centre lands on screen (in frame widths from the middle), how large it
+   looks there, and how wide: captions sit flat under that point. */
 const projected = (d: number) => {
   const th = d * ALPHA;
-  const k = 1 / (2 * Math.tan(ALPHA / 2));
-  const tz = k * (Math.cos(th) - 1);
+  const tz = R * (Math.cos(th) - 1);
   const s = PERSP / (PERSP - tz);
-  return { x: k * Math.sin(th) * s, s, w: Math.max(0.2, Math.cos(th)) * s };
+  return { x: R * Math.sin(th) * s, s };
 };
-const drum = (d: number): React.CSSProperties => {
-  const th = d * ALPHA;
-  const k = 1 / (2 * Math.tan(ALPHA / 2)); // radius in frame widths
-  const far = Math.abs(d);
+/* Caption box for frame d: its left edge and width in frame widths. Neighbouring captions
+   share the room between their frames (inner side) so they can never overlap; the outer
+   pair may reach outward, where no caption follows. Long titles wrap to two lines. */
+const capBox = (d: number) => {
+  const a = Math.abs(d);
+  const X = (n: number) => projected(n).x;
+  const g = (n: number) => X(n) - X(n - 1); // gap between frame n-1 and n (n >= 1)
+  const h0 = 0.47 * g(1);
+  const hout = (n: number): number => (n === 0 ? h0 : n === 1 ? 0.47 * g(2) : 0.62 * g(2));
+  const hin = (n: number): number => (n === 0 ? h0 : 0.94 * g(n) - hout(n - 1));
+  const inner = hin(Math.min(a, 2));
+  const outer = hout(Math.min(a, 2));
+  const x = X(d);
+  return d >= 0 ? { left: x - inner, width: inner + outer } : { left: x - outer, width: inner + outer };
+};
+const slice = (d: number, m: number): React.CSSProperties => {
+  const phi = (d + (m + 0.5) / SLICES - 0.5) * ALPHA;
+  const q = phi / ALPHA;
   return {
-    "--tx": (k * Math.sin(th)).toFixed(4),
-    "--tz": (k * (Math.cos(th) - 1)).toFixed(4),
-    "--ry": `${((th * 180) / Math.PI).toFixed(2)}deg`,
-    "--br": (1 + 0.05 * Math.exp(-far * far * 2) - Math.min(0.55, 0.11 * far * far)).toFixed(3),
-    "--op": far >= 3.5 ? "0" : "1",
+    "--tx": (R * Math.sin(phi)).toFixed(4),
+    "--tz": (R * (Math.cos(phi) - 1)).toFixed(4),
+    "--ry": `${((phi * 180) / Math.PI).toFixed(2)}deg`,
+    "--br": (1 + 0.05 * Math.exp(-q * q * 2) - Math.min(0.58, 0.11 * q * q)).toFixed(3),
+    "--m": m,
   } as React.CSSProperties;
 };
 
@@ -96,16 +114,22 @@ const CSS = `
 .fc-view { position: relative; --vis: 4.3; --fw: calc(100cqw / var(--vis));
   height: calc((var(--fw) - 8px) * 2 / 3 + 72px + 142px); perspective: calc(var(--fw) * 4.2); perspective-origin: 50% 40%; }
 @media (max-width: 999px) { .fc-view { --vis: 3; } }
-@media (max-width: 699px) { .fc-view { --vis: 1.7; height: calc((var(--fw) - 8px) * 2 / 3 + 72px + 128px); } .fc-caps { left: -20px; right: -20px; } }
+@media (max-width: 699px) { .fc-view { --vis: 1.7; height: calc((var(--fw) - 8px) * 2 / 3 + 72px + 152px); } .fc-caps { left: -20px; right: -20px; } }
 .fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
-.fc-item { position: absolute; top: 18px; left: 50%; width: var(--fw); margin: 0 0 0 calc(var(--fw) / -2) !important; padding: 0 !important; list-style: none;
+.fc-item { position: absolute; top: 18px; left: 50%; width: var(--fw); height: calc((var(--fw) - 8px) * 2 / 3 + 72px); margin: 0 0 0 calc(var(--fw) / -2) !important; padding: 0 !important; list-style: none;
+  transform-style: preserve-3d; transform: scale(1); transition: transform .35s ease, opacity ${SLIDE_MS}ms ease; opacity: var(--op); }
+.fc-item.fc-on { transform: scale(1.06); transition-delay: ${SLIDE_MS - 150}ms; }
+/* Chosen: the middle frame grows a little more just before its page opens. */
+.fc-going .fc-item.fc-on { transform: scale(1.12); }
+a.fc-link { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
+.fc-sl { position: absolute; top: 0; height: 100%; left: calc(50% - var(--fw) / ${SLICES} / 2); width: calc(var(--fw) / ${SLICES} + 2px); overflow: hidden;
   transform: translate3d(calc(var(--fw) * var(--tx)), 0, calc(var(--fw) * var(--tz))) rotateY(var(--ry));
-  transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1), opacity ${SLIDE_MS}ms ease; opacity: var(--op); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1), filter ${SLIDE_MS}ms ease; filter: brightness(var(--br)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.fc-sl > .fc-frame { position: absolute; top: 0; left: calc(var(--fw) / ${SLICES} * var(--m) * -1); width: var(--fw); height: 100%; box-sizing: border-box; }
 .fc-item::before { content: none !important; }
 .fc-item.fc-gone { pointer-events: none; }
-a.fc-link { display: block; text-decoration: none !important; color: inherit; outline: none; }
 .fc-frame { position: relative; display: block; padding: 28px 4px 44px; background: linear-gradient(180deg, #2a241f 0%, #1b1714 18%, #161311 45%, #161311 72%, #0e0b09 100%);
-  transform: scale(1); transform-origin: 50% 60%; transition: transform .35s ease, box-shadow .35s ease, filter ${SLIDE_MS}ms ease; filter: brightness(var(--br)); }
+}
 .fc-frame::before, .fc-frame::after { content: ""; position: absolute; left: 0; right: 0; height: 7px; border-radius: 1px;
   background: linear-gradient(90deg, transparent 0 24%, #f4f2ee 24% 76%, transparent 76%) 0 0 / 20% 100% repeat-x; }
 .fc-frame::before { top: 10px; } .fc-frame::after { bottom: 25px; }
@@ -114,17 +138,16 @@ a.fc-link { display: block; text-decoration: none !important; color: inherit; ou
 .fc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .fc-ph { display: flex; height: 100%; align-items: center; justify-content: center; color: #8F1A2B; }
 .fc-ph svg { width: 34%; height: 34%; }
-.fc-item.fc-on .fc-frame { transform: scale(1.07); box-shadow: 0 16px 28px -12px rgba(0,0,0,.55); border-radius: 6px; transition-delay: ${SLIDE_MS - 150}ms; }
 /* Captions are flat links in their own layer under the drum (Dec 22: tapping text on a
    turned 3D panel was unreliable, and David wants every caption clickable at all times).
    Each one slides to sit under its frame. */
 .fc-caps { position: absolute; left: 0; right: 0; top: calc(18px + (var(--fw) - 8px) * 2 / 3 + 72px + 16px); height: 140px; }
-a.fc-cap { position: absolute; top: 0; left: 50%; width: calc(var(--fw) * var(--cw) * 0.96 / var(--cs)); margin-left: calc(var(--fw) * var(--cw) * -0.48 / var(--cs)); display: block; text-align: center; text-decoration: none !important;
-  transform: translateX(calc(var(--fw) * var(--cx))) scale(var(--cs)); transform-origin: 50% 0; opacity: var(--cop);
-  transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1), opacity .5s ease; }
+a.fc-cap { position: absolute; top: 0; left: 50%; width: calc(var(--fw) * var(--cw)); display: block; text-align: center; text-decoration: none !important; text-wrap: balance;
+  transform: translateX(calc(var(--fw) * var(--cl))); opacity: var(--cop);
+  transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1), width ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1), opacity .5s ease; }
 a.fc-cap.fc-gone { pointer-events: none; }
 .fc-title, .fc-more { display: block; transition: opacity .45s ease; }
-.fc-title { font-size: 21px !important; font-weight: 700 !important; line-height: 1.22 !important; letter-spacing: -0.015em; color: #0D3A76 !important; }
+.fc-title { font-size: calc(21px * var(--cs, 1)) !important; font-weight: 700 !important; line-height: 1.22 !important; letter-spacing: -0.015em; color: #0D3A76 !important; }
 .fc-more { position: absolute; left: 0; right: 0; top: -2px; opacity: 0; }
 .fc-line { display: block; font-size: 17px !important; font-weight: 600 !important; line-height: 1.32 !important; color: #1c1917 !important; }
 .fc-go { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 16px !important; font-weight: 700 !important; color: #0D3A76 !important; }
@@ -136,7 +159,6 @@ a.fc-cap:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; border
 /* A soft shadow under the drum so it floats, as the old strip did. */
 .fc-view::after { content: ""; position: absolute; left: 8%; right: 8%; top: calc(18px + (var(--fw) - 8px) * 2 / 3 + 72px - 6px); height: 26px; pointer-events: none;
   background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.30), rgba(0,0,0,0) 70%); filter: blur(2px); }
-a.fc-link:focus-visible .fc-frame { outline: 3px solid #8F1A2B; outline-offset: 3px; }
 .fc-arrow { position: absolute; top: var(--fc-arrow-top, 30%); z-index: 5; display: flex !important; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0 !important; border-radius: 50%; border: 1.5px solid #0D3A76 !important; background: #fff !important; color: #0D3A76 !important; box-shadow: 0 2px 8px rgba(0,0,0,.12); cursor: pointer; }
 .fc-arrow svg { width: 26px; height: 26px; }
 .fc-prev { left: 2px; } .fc-prev svg { transform: scaleX(-1); }
@@ -146,14 +168,14 @@ a.fc-link:focus-visible .fc-frame { outline: 3px solid #8F1A2B; outline-offset: 
 .fc-pause svg { width: 16px; height: 16px; }
 .fc-arrow:focus-visible, .fc-pause:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
 @media (max-width: 699px) {
-  .fc-title { font-size: 19px !important; }
+  .fc-title { font-size: calc(19px * var(--cs, 1)) !important; }
   .fc-line { font-size: 16px !important; }
   a.fc-cap:not(.fc-on) { opacity: 0; pointer-events: none; }
   .fc-ctl { align-items: center; gap: 18px; }
   .fc-arrow { position: static; width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fc-item, .fc-frame, .fc-title, .fc-more, a.fc-cap { transition: none !important; }
+  .fc-item, .fc-sl, .fc-title, .fc-more, a.fc-cap { transition: none !important; }
 }
 `;
 
@@ -201,6 +223,24 @@ export default function FilmCarousel() {
   }, [i, stopped, hold, inView, step]);
 
   const manual = (d: number) => { setStopped(true); step(d); };
+
+  /* A click on any photo or caption turns that frame to the middle, lets it grow, then
+     opens its page (Dec 22, 2026). Ctrl/Cmd-click and middle-click still open a new tab,
+     and with reduced motion the page opens at once. */
+  const navigate = useNavigate();
+  const [going, setGoing] = useState(false);
+  const choose = (e: React.MouseEvent, k: number, href: string) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (going) return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { navigate(href); return; }
+    const d = dist(k);
+    setStopped(true);
+    setGoing(true);
+    if (d !== 0) setI((x) => x + d);
+    window.setTimeout(() => navigate(href), (d === 0 ? 0 : SLIDE_MS + 250) + 450);
+  };
   const onTouchStart = (e: React.TouchEvent) => { touchX.current = e.touches[0].clientX; setHold(true); };
   const onTouchEnd = (e: React.TouchEvent) => {
     const x0 = touchX.current;
@@ -218,7 +258,7 @@ export default function FilmCarousel() {
   return (
     <div
       ref={root}
-      className="fc-root"
+      className={`fc-root${going ? " fc-going" : ""}`}
       role="region"
       aria-roledescription="carousel"
       aria-label="Topics"
@@ -235,18 +275,22 @@ export default function FilmCarousel() {
             const on = d === 0;
             const gone = Math.abs(d) >= 3;
             return (
-              <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${gone ? " fc-gone" : ""}`} style={drum(d)}>
-                <Link to={f.href} className="fc-link" tabIndex={-1} aria-hidden="true">
-                  <span className="fc-frame">
-                    <span className="fc-photo">
-                      {f.img ? (
-                        <img src={f.img} srcSet={f.srcSet} sizes="(max-width: 699px) 62vw, (max-width: 999px) 33vw, 250px" alt="" width={640} height={427} loading={Math.abs(k - START) <= 2 ? "eager" : "lazy"} decoding="async" style={f.pos ? { objectPosition: f.pos } : undefined} />
-                      ) : (
-                        <span className="fc-ph" aria-hidden="true"><Home strokeWidth={1.4} /></span>
-                      )}
+              <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${gone ? " fc-gone" : ""}`} style={{ "--op": Math.abs(d) >= 3.5 ? 0 : 1 } as React.CSSProperties}>
+                <Link to={f.href} className="fc-link" tabIndex={-1} aria-hidden="true" onClick={(e) => choose(e, k, f.href)}>
+                  {Array.from({ length: SLICES }, (_, m) => (
+                    <span key={m} className="fc-sl" style={slice(d, m)}>
+                      <span className="fc-frame">
+                        <span className="fc-photo">
+                          {f.img ? (
+                            <img src={f.img} srcSet={f.srcSet} sizes="(max-width: 699px) 62vw, (max-width: 999px) 33vw, 250px" alt="" width={640} height={427} loading={Math.abs(k - START) <= 2 ? "eager" : "lazy"} decoding="async" style={f.pos ? { objectPosition: f.pos } : undefined} />
+                          ) : (
+                            <span className="fc-ph"><Home strokeWidth={1.4} /></span>
+                          )}
+                        </span>
+                        <span className="fc-num">{24 + k}{k % 2 ? "A" : ""}</span>
+                      </span>
                     </span>
-                    <span className="fc-num" aria-hidden="true">{24 + k}{k % 2 ? "A" : ""}</span>
-                  </span>
+                  ))}
                 </Link>
               </li>
             );
@@ -258,6 +302,9 @@ export default function FilmCarousel() {
             const on = d === 0;
             const gone = Math.abs(d) >= 3;
             const p = projected(d);
+            /* Width = the room between this frame's neighbours, so captions never overlap;
+               long ones wrap to two lines. */
+            const box = capBox(d);
             return (
               <Link
                 key={f.key}
@@ -266,7 +313,8 @@ export default function FilmCarousel() {
                 className={`fc-cap${on ? " fc-on" : ""}${gone ? " fc-gone" : ""}`}
                 tabIndex={gone ? -1 : undefined}
                 aria-label={`${f.title}. ${f.line}`}
-                style={{ "--cx": p.x.toFixed(4), "--cs": Math.min(1, p.s).toFixed(3), "--cw": p.w.toFixed(3), "--cop": gone ? 0 : 1 } as React.CSSProperties}
+                style={{ "--cl": box.left.toFixed(4), "--cw": box.width.toFixed(4), "--cs": Math.max(0.82, Math.min(1, p.s)).toFixed(3), "--cop": gone ? 0 : 1 } as React.CSSProperties}
+                onClick={(e) => choose(e, k, f.href)}
               >
                 <span className="fc-title">{f.title}</span>
                 <span className="fc-more">

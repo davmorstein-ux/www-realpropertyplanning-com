@@ -83,7 +83,7 @@ const PAGE_TILTS = ["2deg", "-1.5deg", "2.5deg", "-2deg", "1.5deg", "-1deg"];
    copies of its own cover. */
 const NEWSLETTER_PAGES = [newsletterPage1, newsletterPage2, newsletterPage3, newsletterPage4, newsletterPage5, newsletterPage6];
 
-const COPY: Record<Variant, { heading: string; body: string; cta: string; eyebrow?: string }> = {
+const COPY: Record<Variant, { heading: string; body: string; cta: string; eyebrow?: string; benefits?: string[] }> = {
   general: {
     eyebrow: FAMILY_EYEBROW,
     heading: FAMILY_HEADING,
@@ -129,7 +129,10 @@ interface NewsletterSignupProps {
   /* Overrides the variant copy for a specific use, e.g. a city listing alert.
      The signup still lands in the same MailerLite group; the source tag is
      what tells the alerts apart. */
-  copy?: { heading: string; body: string; cta: string; eyebrow?: string };
+  copy?: { heading: string; body: string; cta: string; eyebrow?: string; benefits?: string[] };
+  /* Dec 22, 2026 (homepage): show the checklist picture but send the PDF by email only;
+     the picture is not a link, so nothing is handed over before an address is given. */
+  emailOnly?: boolean;
   /* Which list. Defaults to "afh" on any /afh-club page and "family" elsewhere,
      so the AFH city alerts and Market Report join the AFH list on their own. */
   list?: NewsletterList;
@@ -159,7 +162,7 @@ async function subscribeRequest(payload: {
   if (error) throw error;
 }
 
-const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, list: listProp, doneMessage, checklist }: NewsletterSignupProps) => {
+const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, list: listProp, doneMessage, checklist, emailOnly }: NewsletterSignupProps) => {
   const { pathname } = useLocation();
   const list: NewsletterList = listProp ?? (pathname.startsWith("/afh-club") ? "afh" : "family");
   /* Accent by list: navy for the family side, AFH Club hunter green. The old
@@ -503,6 +506,20 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
           overflow: hidden !important;
         }
         .rpp-news-turnstile { margin-top: 14px; }
+        /* Dec 22, 2026 (homepage checklist): three reasons to sign up, with check marks,
+           and a larger navy button with the site's ring arrow. */
+        ul.rpp-news-perks { list-style: none !important; margin: 0 0 20px !important; padding: 0 !important; display: grid; gap: 10px; }
+        ul.rpp-news-perks li { display: flex !important; align-items: flex-start; gap: 10px; margin: 0 !important; padding: 0 !important; font-family: "DM Sans", "DM Sans Fallback", system-ui, sans-serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.4 !important; color: #1c1917 !important; }
+        ul.rpp-news-perks li::before { content: none !important; }
+        ul.rpp-news-perks svg { flex: none; width: 24px; height: 24px; margin-top: 0; }
+        ul.rpp-news-perks svg circle { fill: #0D3A76; }
+        ul.rpp-news-perks svg path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+        .rpp-news-submit.rpp-news-submit.rpp-news-big { display: inline-flex !important; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 12px 26px !important; font-size: 18px !important; border-radius: 999px !important; background: #0D3A76 !important; box-shadow: 0 6px 16px -6px rgba(13,58,118,.55); transition: transform .18s ease, box-shadow .18s ease, background .2s ease; }
+        .rpp-news-big svg.rpp-news-go { width: 26px; height: 26px; transition: transform .18s ease; }
+        .rpp-news-big svg.rpp-news-go circle { fill: none; stroke: #fff; stroke-width: 1.6; }
+        .rpp-news-big svg.rpp-news-go path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+        @media (hover: hover) { .rpp-news-submit.rpp-news-submit.rpp-news-big:hover { background: #0a2f60 !important; transform: translateY(-1px); box-shadow: 0 10px 20px -8px rgba(13,58,118,.6); } .rpp-news-big:hover svg.rpp-news-go { transform: translateX(3px); } }
+        @media (max-width: 560px) { .rpp-news-submit.rpp-news-submit.rpp-news-big { width: 100%; } }
         @media (prefers-reduced-motion: reduce) {
           .rpp-news-submit.rpp-news-submit { transition: none !important; }
         }
@@ -533,18 +550,21 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         </p>
       ) : (
         <form onSubmit={handleSubmit} noValidate>
-          {checklistDone ? (
+          {checklistDone || emailOnly ? (
             <div className="rpp-news-intro">
               {copy.eyebrow && <p className="rpp-news-eyebrow">{eyebrowText(copy.eyebrow)}</p>}
               <div ref={coverRef} className={`rpp-news-strip${coverAnim}`}>
-              <a className="rpp-news-cover" href={pdfHref} target="_blank" rel="noopener" aria-label={`Preview the free ${pdfName} (PDF)`}>
+              {(() => { const inner = (<>
                 <img src={pdfCover} alt="" width={300} height={388} loading="lazy" decoding="async" />
                 <svg className="rpp-news-tick" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
                   <circle cx="16" cy="16" r="15" />
                   <path d="M9.5 16.5l4.5 4.5 8.5-9" />
                 </svg>
                 <span className="rpp-news-cover-tag" aria-hidden="true">Free PDF</span>
-              </a>
+              </>);
+              return emailOnly ? <span className="rpp-news-cover" aria-hidden="true">{inner}</span> : (
+                <a className="rpp-news-cover" href={pdfHref} target="_blank" rel="noopener" aria-label={`Preview the free ${pdfName} (PDF)`}>{inner}</a>
+              ); })()}
               {PAGE_TILTS.map((tilt, i) => (
                 <span key={i} className="rpp-news-np" aria-hidden="true" style={{ ["--i" as string]: i + 1, ["--r" as string]: tilt } as React.CSSProperties}>
                   <img src={isProbatePdf ? pdfCover : NEWSLETTER_PAGES[i]} alt="" width={300} height={388} loading="lazy" decoding="async" />
@@ -554,6 +574,16 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
               <div>
                 <p className="rpp-news-heading">{copy.heading}</p>
                 <p className="rpp-news-body">{copy.body}</p>
+                {copy.benefits && (
+                  <ul className="rpp-news-perks">
+                    {copy.benefits.map((b) => (
+                      <li key={b}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" /><path d="M7 12.5l3.2 3.2L17 9" /></svg>
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
           ) : (
@@ -583,8 +613,11 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
               onFocus={() => setWantsTurnstile(true)}
               disabled={status === "sending"}
             />
-            <button className="rpp-news-submit" type="submit" disabled={status === "sending"}>
+            <button className={`rpp-news-submit${copy.benefits ? " rpp-news-big" : ""}`} type="submit" disabled={status === "sending"}>
               {status === "sending" ? "Sending…" : copy.cta}
+              {copy.benefits && status !== "sending" && (
+                <svg className="rpp-news-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" /><path d="M10.5 7.5 15 12l-4.5 4.5" /></svg>
+              )}
             </button>
           </div>
 
