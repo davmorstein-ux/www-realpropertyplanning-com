@@ -126,11 +126,11 @@ const CSS = `
    place on the drum comes from its distance from the middle (--d), worked out in JS. */
 /* The width units (cqw) measure .fc-root, so the strip and its own height agree. */
 .fc-view { position: relative; --vis: 4.3; --fw: calc(100cqw / var(--vis)); --ft: calc(var(--fw) * .1);
-  height: calc(var(--ft) + (var(--fw) - 8px) * 2 / 3 + 72px + 140px); perspective: calc(var(--fw) * 4.2);
+  height: calc(var(--ft) + (var(--fw) - 8px) * 2 / 3 + 72px + 22px); perspective: calc(var(--fw) * 4.2);
   /* Eye a little above the strip, so the back of the roll peeks over the front. */
   perspective-origin: 50% calc(var(--ft) - var(--fw) * .13); }
 @media (max-width: 999px) { .fc-view { --vis: 3; } }
-@media (max-width: 699px) { .fc-view { --vis: 1.7; height: calc(var(--ft) + (var(--fw) - 8px) * 2 / 3 + 72px + 140px); } }
+@media (max-width: 699px) { .fc-view { --vis: 1.7; } }
 .fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
 .fc-item, .fc-back { position: absolute; top: var(--ft); left: 50%; width: var(--fw); height: calc((var(--fw) - 8px) * 2 / 3 + 72px); margin: 0 0 0 calc(var(--fw) / -2) !important; padding: 0 !important; list-style: none;
   transform-style: preserve-3d; transform: scale(1); transform-origin: calc(50% + var(--fw) * var(--ox)) 50% calc(var(--fw) * var(--oz));
@@ -185,8 +185,12 @@ const CSS = `
 a.fc-hit { position: absolute; top: 0; height: 100%; left: calc(50% + var(--fw) * var(--hl)); width: calc(var(--fw) * var(--hw)); display: block; }
 /* One caption, under the middle: the lit frame's title, a short sentence and "Learn more".
    It fades from one topic to the next instead of sliding (Dec 22, 2026). */
-.fc-capwrap { position: absolute; left: 50%; width: min(440px, 92%); transform: translateX(-50%); top: calc(var(--ft) + (var(--fw) - 8px) * 2 / 3 + 72px + 16px); height: 118px; }
-a.fc-cap { position: absolute; inset: 0 0 auto 0; display: block; text-align: center; text-decoration: none !important; text-wrap: balance; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+/* Under the strip: five topics on the left, the middle topic's caption in the centre, five
+   on the right (Dec 22, 2026). Choosing a topic turns the strip until it is in the middle;
+   the caption then links to its page. */
+.fc-under { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px) minmax(0, 1fr); grid-template-areas: "l c r"; align-items: start; gap: 0 22px; margin-top: 4px; padding: 0 8px; }
+.fc-capwrap { grid-area: c; display: grid; }
+a.fc-cap { grid-area: 1 / 1; display: block; text-align: center; text-decoration: none !important; text-wrap: balance; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
 a.fc-cap.fc-show { opacity: 1; visibility: visible; transition: opacity .35s ease; }
 a.fc-cap.fc-show.fc-wait { transition-delay: ${SLIDE_MS - 200}ms; }
 .fc-title { display: block; font-size: 21px !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.01em; color: #0D3A76 !important; }
@@ -194,16 +198,25 @@ a.fc-cap.fc-show.fc-wait { transition-delay: ${SLIDE_MS - 200}ms; }
 .fc-go { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 16px !important; font-weight: 700 !important; color: #0D3A76 !important; }
 @media (hover: hover) { a.fc-cap:hover .fc-title { color: #8F1A2B !important; } }
 a.fc-cap:focus-visible, a.fc-hit:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; border-radius: 6px; }
-/* All ten topics as a plain list under the strip, so every choice is one click away. */
-.fc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 28px; max-width: 760px; margin: 18px auto 0 !important; padding: 0 12px !important; list-style: none; }
+.fc-list { margin: 0 !important; padding: 0 !important; list-style: none; }
+.fc-list.fc-l { grid-area: l; justify-self: end; } .fc-list.fc-r { grid-area: r; justify-self: start; }
 .fc-list li { margin: 0 !important; padding: 0 !important; list-style: none; }
 .fc-list li::before { content: none !important; }
-.fc-list a { display: flex; align-items: center; gap: 10px; padding: 9px 6px; border-bottom: 1px solid #e7e5e4; font-size: 17px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; text-decoration: none !important; }
-.fc-list a::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #d6d3d1; transition: background .3s ease; }
-.fc-list a.fc-now::before { background: #8F1A2B; }
-@media (hover: hover) { .fc-list a:hover { color: #8F1A2B !important; } }
-.fc-list a:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; border-radius: 4px; }
-@media (max-width: 599px) { .fc-list { grid-template-columns: 1fr; } }
+button.fc-topic { display: flex; align-items: center; gap: 9px; width: 100%; padding: 6px 4px !important; border: 0 !important; background: transparent !important; text-align: left; cursor: pointer;
+  font-size: 16px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; border-radius: 6px; }
+button.fc-topic::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #d6d3d1; transition: background .3s ease; }
+.fc-l button.fc-topic { flex-direction: row-reverse; text-align: right; }
+button.fc-topic.fc-now { color: #8F1A2B !important; }
+button.fc-topic.fc-now::before { background: #8F1A2B; }
+@media (hover: hover) { button.fc-topic:hover { color: #8F1A2B !important; } }
+button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 1px; }
+@media (max-width: 699px) {
+  .fc-under { grid-template-columns: 1fr 1fr; grid-template-areas: "c c" "l r"; gap: 14px 10px; padding: 0; }
+  .fc-list.fc-l, .fc-list.fc-r { justify-self: stretch; }
+  .fc-l button.fc-topic { flex-direction: row; text-align: left; }
+  button.fc-topic { font-size: 15px !important; padding: 7px 2px !important; }
+}
+
 /* A soft shadow under the drum so it floats, as the old strip did. */
 .fc-view::after { content: ""; position: absolute; left: 8%; right: 8%; top: calc(var(--ft) + (var(--fw) - 8px) * 2 / 3 + 72px - 6px); height: 26px; pointer-events: none;
   background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.30), rgba(0,0,0,0) 70%); filter: blur(2px); }
@@ -310,6 +323,18 @@ export default function FilmCarousel() {
   };
 
   const active = ((i % N) + N) % N;
+  /* A topic in the list turns the strip, the shortest way, until that topic is in the middle. */
+  const goTo = (k: number) => {
+    const d = dist(k);
+    setStopped(true);
+    setHov(null);
+    if (d !== 0) setI((x) => x + d);
+  };
+  const topic = (f: Frame, k: number) => (
+    <li key={f.key}>
+      <button type="button" className={`fc-topic${k === active ? " fc-now" : ""}`} aria-pressed={k === active} onClick={() => goTo(k)}>{f.title}</button>
+    </li>
+  );
   /* The lit frame: the one under the mouse, otherwise the middle one. */
   const litK = chosen || hov == null ? active : hov;
   /* Distance of frame f from the middle, -5..4, so every frame takes the shortest way round. */
@@ -387,26 +412,34 @@ export default function FilmCarousel() {
             );
           })}
         </div>
-        <div className="fc-capwrap">
-          {FRAMES.map((f, k) => {
-            const show = k === litK && !(settle && hov == null);
-            return (
-              <Link
-                key={f.key}
-                to={f.href}
-                data-home-tile={f.key}
-                className={`fc-cap${show ? " fc-show" : ""}${hov == null ? " fc-wait" : ""}`}
-                tabIndex={show ? undefined : -1}
-                aria-hidden={show ? undefined : true}
-                onClick={(e) => choose(e, k, f.href)}
-              >
-                <span className="fc-title">{f.title}</span>
-                <span className="fc-line">{f.line}</span>
-                <span className="fc-go">Learn more <RppArrow size={24} /></span>
-              </Link>
-            );
-          })}
-        </div>
+      </div>
+      <div className="fc-under">
+        <ul className="fc-list fc-l" aria-label="Topics, first half">
+          {FRAMES.slice(0, 5).map((f, k) => topic(f, k))}
+        </ul>
+          <div className="fc-capwrap">
+            {FRAMES.map((f, k) => {
+              const show = k === litK && !(settle && hov == null);
+              return (
+                <Link
+                  key={f.key}
+                  to={f.href}
+                  data-home-tile={f.key}
+                  className={`fc-cap${show ? " fc-show" : ""}${hov == null ? " fc-wait" : ""}`}
+                  tabIndex={show ? undefined : -1}
+                  aria-hidden={show ? undefined : true}
+                  onClick={(e) => choose(e, k, f.href)}
+                >
+                  <span className="fc-title">{f.title}</span>
+                  <span className="fc-line">{f.line}</span>
+                  <span className="fc-go">Learn more <RppArrow size={24} /></span>
+                </Link>
+              );
+            })}
+          </div>
+        <ul className="fc-list fc-r" aria-label="Topics, second half">
+          {FRAMES.slice(5).map((f, k) => topic(f, k + 5))}
+        </ul>
       </div>
       <div className="fc-ctl">
         <button type="button" className="fc-arrow fc-prev" aria-label="Move the strip left" onClick={() => manual(1)}><RppArrow size={26} /></button>
@@ -416,13 +449,6 @@ export default function FilmCarousel() {
         </button>
         <button type="button" className="fc-arrow fc-next" aria-label="Move the strip right" onClick={() => manual(-1)}><RppArrow size={26} /></button>
       </div>
-      <ul className="fc-list" aria-label="All topics">
-        {FRAMES.map((f, k) => (
-          <li key={f.key}>
-            <Link to={f.href} data-home-tile={f.key} className={k === active ? "fc-now" : undefined} onPointerEnter={(e) => enter(e, k)} onPointerLeave={(e) => leave(e, k)}>{f.title}</Link>
-          </li>
-        ))}
-      </ul>
       <p className="sr-only" aria-live="polite">{stopped ? `${FRAMES[active].title}: ${FRAMES[active].line}` : ""}</p>
     </div>
   );
