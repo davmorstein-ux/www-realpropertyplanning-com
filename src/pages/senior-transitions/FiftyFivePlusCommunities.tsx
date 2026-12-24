@@ -123,6 +123,8 @@ const FiftyFivePlusCommunities = () => (
               Who can sign for the estate is covered in{" "}
               <Link className="ptx-link" to="/guides/who-has-authority-sell-probate-property-washington">who has authority to sell probate property</Link>, and the first weeks in{" "}
               <Link className="ptx-link" to="/estate-probate-inherited-property/first-steps">first steps after a death</Link>.
+              If the home is a manufactured home on a rented lot, see{" "}
+              <Link className="ptx-link" to="/articles/manufactured-home-on-rented-land">owning a manufactured home on rented land</Link>.
             </p>
           )}
           {s.id === "kinds-of-communities" && (
@@ -144,6 +146,8 @@ const FiftyFivePlusCommunities = () => (
       <Section bg={FP_SECTIONS.length % 2 === 0 ? "#f7f4ef" : "#ffffff"}>
         <h2 className="ptx-h2">Related guides</h2>
         <ul className="ptx-related">
+          <li><Link className="ptx-link" to="/articles/priced-out-of-retirement">Priced Out of Retirement: Manufactured Homes and Rising Space Rent</Link></li>
+          <li><Link className="ptx-link" to="/articles/manufactured-home-on-rented-land">Owning a Manufactured Home on Rented Land</Link></li>
           <li><Link className="ptx-link" to="/downsizing-preparing-for-transition">Downsizing &amp; Preparing for a Transition</Link></li>
           <li><Link className="ptx-link" to="/senior-transitions/can-parent-afford-to-stay-home">Can a Parent Afford to Stay at Home?</Link></li>
           <li><Link className="ptx-link" to="/sell-house-fund-senior-living">Selling a Parent's House to Pay for Care</Link></li>
