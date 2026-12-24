@@ -156,6 +156,8 @@ export const GUIDE_LIBRARY: GuideGroup[] = [
       { title: "Independent Living", href: "/senior-living/independent-living" },
       { title: "Memory Care", href: "/senior-living/memory-care" },
       { title: "Nursing & Skilled Care", href: "/senior-living/nursing-and-skilled-care" },
+      { title: "Owning a Manufactured Home on Rented Land", href: "/articles/manufactured-home-on-rented-land" },
+      { title: "Priced Out of Retirement: Manufactured Homes and Rising Space Rent", href: "/articles/priced-out-of-retirement" },
       { title: "Renting a Room in a Shared Home", href: "/senior-living/shared-housing" },
       { title: "Senior Housing Options", href: "/articles/senior-housing-options" },
       { title: "Senior Housing Options Explained", href: "/senior-living-and-relocation" },

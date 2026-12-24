@@ -58,6 +58,8 @@ export const siteSearchIndex: SearchEntry[] = [
   { path: "/about", label: "About" },
   { path: "/senior-living/adult-family-homes", label: "Adult Family Homes" },
   { path: "/articles/affordable-senior-housing", label: "Affordable Senior Housing" },
+  { path: "/articles/priced-out-of-retirement", label: "Priced Out of Retirement (manufactured homes, space rent, lot rent, mobile home parks)" },
+  { path: "/articles/manufactured-home-on-rented-land", label: "Owning a Manufactured Home on Rented Land (lot rent, mobile home park, selling, inheriting)" },
   { path: "/senior-living/aging-in-place", label: "Aging In Place" },
   { path: "/articles/aging-in-place", label: "Aging In Place Article" },
   { path: "/senior-transitions/can-parent-afford-to-stay-home", label: "Can a Parent Afford to Stay Home? Worksheet" },

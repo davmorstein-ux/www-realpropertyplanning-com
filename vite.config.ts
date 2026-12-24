@@ -1595,6 +1595,20 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
     description: "Explore senior housing options including independent living, assisted living, memory care, CCRCs, affordable housing, and aging in place with support.",
     h1: "Senior Housing Options",
   },
+  "/articles/priced-out-of-retirement": {
+    title: "Priced Out of Retirement: Manufactured Homes, Rising Space Rent and Seniors in Washington State",
+    description: "Seniors who own manufactured homes on leased land in Washington State face rising space rent. What the 5% rent cap does and doesn't do, resale value, waiting lists and options.",
+    h1: "Priced Out of Retirement",
+    quickAnswerQ: "Can seniors be priced out of a manufactured home they own in Washington State?",
+    quickAnswerA: "Washington State caps manufactured home lot rent increases at 5% a year for most communities, but a cap controls how fast rent rises, not whether a senior on a fixed income can afford it. Rising space rent can also lower what a buyer will pay for the home, and affordable senior housing waiting lists can run for years, which can leave owners unable to afford to stay or to leave.",
+  },
+  "/articles/manufactured-home-on-rented-land": {
+    title: "Owning a Manufactured Home on Rented Land in Washington State: Lot Rent, Selling and Inheriting",
+    description: "A guide for seniors and families in Washington State: the 5% lot rent cap and exemptions, selling or inheriting a manufactured home on leased land, the 55+ rule, and your options.",
+    h1: "Owning a Manufactured Home on Rented Land",
+    quickAnswerQ: "How does owning a manufactured home on rented land work in Washington State?",
+    quickAnswerA: "In a manufactured home community, the owner usually owns the home but rents the land. Since May 7, 2025, Washington State limits lot rent increases to 5% in any 12-month period (RCW 59.20.370), with exemptions in RCW 59.20.380, including a one-time increase not subject to the cap after a home is sold. Sellers must give the community 15 days' notice to transfer the rental agreement, and the community can refuse a buyer in writing (RCW 59.20.073).",
+  },
   "/articles/silver-tsunami": {
     title: "The Silver Tsunami: Aging America's Housing & Care Shift",
     description: "How the Silver Tsunami — millions of Baby Boomers turning 65 — is reshaping housing, retirement, caregiving, and senior support across America.",

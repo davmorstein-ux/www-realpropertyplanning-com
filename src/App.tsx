@@ -204,6 +204,8 @@ const SeniorHousingCosts = lazy(() => import("./pages/articles/SeniorHousingCost
 const SeniorHousingGuide = lazy(() => import("./pages/articles/SeniorHousingGuide"));
 const HowToChooseSeniorHousing = lazy(() => import("./pages/articles/HowToChooseSeniorHousing"));
 const WillsTrustsOtherOptions = lazy(() => import("./pages/articles/WillsTrustsOtherOptions"));
+const PricedOutOfRetirement = lazy(() => import("./pages/articles/PricedOutOfRetirement"));
+const ManufacturedHomeRentedLand = lazy(() => import("./pages/articles/ManufacturedHomeRentedLand"));
 const ArticlesIndex = lazy(() => import("./pages/Articles"));
 const AFHClub = lazy(() => import("./pages/AFHClub"));
 const AFHGettingStarted = lazy(() => import("./pages/AFHGettingStarted"));
@@ -638,6 +640,8 @@ export const AppRoutes = () => (
       <Route path="/articles/senior-housing-guide" element={<SeniorHousingGuide />} />
       <Route path="/articles/how-to-choose-senior-housing" element={<HowToChooseSeniorHousing />} />
       <Route path="/articles/wills-trusts-other-options" element={<WillsTrustsOtherOptions />} />
+      <Route path="/articles/priced-out-of-retirement" element={<PricedOutOfRetirement />} />
+      <Route path="/articles/manufactured-home-on-rented-land" element={<ManufacturedHomeRentedLand />} />
 
       {/* ══════════════════════════════════════════════════════════
           REDIRECTS — Phase 2a SEO consolidation
