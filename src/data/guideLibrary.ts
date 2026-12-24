@@ -224,6 +224,36 @@ export const GUIDE_LIBRARY: GuideGroup[] = [
   },
 ];
 
+/**
+ * "New on the site" (Dec 24, 2026): the newest pieces, shown first on the library
+ * page so a new article is visible the day it goes live. Newest first; keep three
+ * or four. Each must also be in a group above.
+ */
+export interface NewGuide { title: string; href: string; date: string; blurb: string }
+export const NEW_GUIDES: NewGuide[] = [
+  {
+    title: "Priced Out of Retirement",
+    href: "/articles/priced-out-of-retirement",
+    date: "2026-12-23",
+    blurb: "When owning your home is no longer enough: rising space rent and seniors in manufactured home communities.",
+  },
+  {
+    title: "Owning a Manufactured Home on Rented Land",
+    href: "/articles/manufactured-home-on-rented-land",
+    date: "2026-12-23",
+    blurb: "Lot rent rules, selling, inheriting, living trusts and the 55+ rule in Washington State.",
+  },
+];
+
+/** "What's going on?" buttons on the library page: each shows only its groups. */
+export const LIBRARY_SITUATIONS: { label: string; groups: string[] }[] = [
+  { label: "Someone died", groups: ["probate-inherited", "executors-trustees", "pricing-appraisal"] },
+  { label: "Mom or Dad needs care", groups: ["senior-transitions", "senior-housing", "care-costs", "long-term-care"] },
+  { label: "Inherited a house", groups: ["probate-inherited", "pricing-appraisal"] },
+  { label: "Planning ahead", groups: ["planning-ahead", "senior-housing"] },
+  { label: "Behind on the mortgage", groups: ["facing-foreclosure"] },
+];
+
 export const GUIDE_COUNT = GUIDE_LIBRARY.reduce((n, g) => n + g.pieces.length, 0);
 
 /** The homepage claim ("110+" with 114 guides): the count rounded down to the nearest 10,

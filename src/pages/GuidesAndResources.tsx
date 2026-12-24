@@ -4,11 +4,10 @@ import SEOHead from "@/components/SEOHead";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import DisclaimerSection from "@/components/DisclaimerSection";
 import HeroBandTitle from "@/components/HeroBandTitle";
-import ArticlesCarousel from "@/components/ArticlesCarousel";
 import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
-import { Search as SearchIcon, X } from "lucide-react";
-import { GUIDE_LIBRARY, GUIDE_COUNT } from "@/data/guideLibrary";
+import { Search as SearchIcon, X, ChevronRight, ChevronDown } from "lucide-react";
+import { GUIDE_LIBRARY, GUIDE_COUNT, NEW_GUIDES, LIBRARY_SITUATIONS } from "@/data/guideLibrary";
 
 import RppArrow from "@/components/RppArrow";
 const NAV_FONT = { fontFamily: "'DM Sans', 'DM Sans Fallback', system-ui, sans-serif" };
@@ -51,6 +50,40 @@ const LIBRARY_CSS = `
   .rpp-lib-find-status a { color: #1B3A6B !important; font-weight: 700; text-decoration: underline !important; text-underline-offset: 3px; }
   .rpp-lib-topic { display: none; max-width: 760px; margin: 0 auto; }
   .rpp-lib-topic select.rpp-lib-topic-select { width: 100%; min-height: 52px; padding: 10px 44px 10px 14px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 17px !important; font-weight: 600; color: #142c52; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231B3A6B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; border: 1px solid #c9a9ac; border-radius: 12px; -webkit-appearance: none; appearance: none; }
+
+  /* Dec 24, 2026 redesign (test version): newest first, "What's going on?" buttons,
+     groups that open and close, and plain full-width title rows instead of a big
+     Read button on every line, so two to three times as many titles fit on a phone. */
+  .rpp-lib-newwrap { max-width: 900px; margin: 0 auto 26px; }
+  .rpp-lib-kicker.rpp-lib-kicker { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 15px !important; font-weight: 700 !important; color: #142c52; margin: 0 0 10px !important; }
+  .rpp-lib-newgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+  a.rpp-lib-newitem.rpp-lib-newitem { display: block; border: 1px solid #d6d3d1; border-top: 3px solid #8F1A2B; border-radius: 10px; background: #fff; padding: 14px 16px; text-decoration: none !important; }
+  @media (hover: hover) { a.rpp-lib-newitem.rpp-lib-newitem:hover { border-color: #1B3A6B; border-top-color: #8F1A2B; } }
+  .rpp-lib-newitem .rpp-lib-newtag { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #8F1A2B; }
+  .rpp-lib-newitem .rpp-lib-newtitle { display: block; margin-top: 4px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 18px; font-weight: 700; line-height: 1.3; color: #142c52; }
+  .rpp-lib-newitem .rpp-lib-newblurb { display: block; margin-top: 6px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 15.5px; line-height: 1.5; color: #44403c; }
+  .rpp-lib-sits { max-width: 900px; margin: 18px auto 0; }
+  .rpp-lib-sitlist { display: flex; flex-wrap: wrap; gap: 8px; }
+  button.rpp-lib-sit.rpp-lib-sit { min-height: 44px; padding: 8px 16px; border: 1px solid #b8b2ab; border-radius: 999px; background: #fff; color: #142c52; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 16px !important; font-weight: 600; cursor: pointer; }
+  button.rpp-lib-sit.rpp-lib-sit[aria-pressed="true"] { background: #1B3A6B; border-color: #1B3A6B; color: #fff; }
+  .rpp-lib-grp { max-width: 900px; margin: 0 auto; border-top: 1px solid #d6d3d1; }
+  .rpp-lib-grp:last-of-type { border-bottom: 1px solid #d6d3d1; }
+  html body main h2 button.rpp-lib-grphead.rpp-lib-grphead { font-weight: 700 !important; color: #142c52 !important; line-height: 1.3 !important; }
+  button.rpp-lib-grphead.rpp-lib-grphead { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 4px; background: transparent; border: 0; cursor: pointer; text-align: left; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 20px !important; font-weight: 700; color: #142c52; }
+  .rpp-lib-grphead .rpp-lib-grpcount { flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 500; color: #57534e; }
+  .rpp-lib-grpbody { padding: 0 4px 16px; }
+  a.rpp-lib-start.rpp-lib-start { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 8px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 16.5px !important; font-weight: 700 !important; color: #8F1A2B !important; text-decoration: none !important; }
+  ul.rpp-lib-rows { list-style: none; margin: 0; padding: 0; }
+  ul.rpp-lib-rows li { border-top: 1px solid #ece8e3; }
+  a.rpp-lib-row.rpp-lib-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 10px 2px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 17px !important; font-weight: 600 !important; line-height: 1.35; color: #142c52 !important; text-decoration: none !important; }
+  a.rpp-lib-row.rpp-lib-row svg { flex-shrink: 0; color: #8F1A2B; }
+  @media (hover: hover) { a.rpp-lib-row.rpp-lib-row:hover { color: #8F1A2B !important; } }
+  button.rpp-lib-more.rpp-lib-more { margin-top: 6px; min-height: 44px; padding: 8px 2px; background: transparent; border: 0; cursor: pointer; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 16px !important; font-weight: 700; color: #1B3A6B; text-decoration: underline; text-underline-offset: 3px; }
+  /* index.css forces span text to 400; these spans need their own weights. */
+  html body main .rpp-lib-grphead span.rpp-lib-grplabel { font-weight: 700 !important; }
+  html body main .rpp-lib-grphead span.rpp-lib-grpcount { font-weight: 500 !important; }
+  html body main a.rpp-lib-row span { font-weight: 600 !important; }
+  html body main a.rpp-lib-newitem span.rpp-lib-newtag, html body main a.rpp-lib-newitem span.rpp-lib-newtitle { font-weight: 700 !important; }
   .rpp-lib-pro { background: #f7f4ef; padding: 32px 24px; text-align: center; }
   /* Keep the longer title on one line on small phones (360px wide). */
   @media (max-width: 389px) {
@@ -77,20 +110,25 @@ const matches = (q: string, title: string, group: string) => {
     .every((w) => hay.includes(w));
 };
 
+const PREVIEW = 4;
+
 const GuidesAndResources = () => {
   const [query, setQuery] = useState("");
+  const [situation, setSituation] = useState<string | null>(null);
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [all, setAll] = useState<Record<string, boolean>>({});
   const q = query.trim();
+  const sitGroups = situation ? LIBRARY_SITUATIONS.find((x) => x.label === situation)?.groups ?? [] : null;
   const shown = useMemo(
-    () => categories.map((c) => ({ ...c, articles: q ? c.articles.filter((a) => matches(q, a.title, c.label)) : c.articles })),
-    [q],
+    () =>
+      categories
+        .filter((c) => !sitGroups || sitGroups.includes(c.id))
+        .map((c) => ({ ...c, articles: q ? c.articles.filter((a) => matches(q, a.title, c.label)) : c.articles })),
+    [q, situation],
   );
   const hits = shown.reduce((n, c) => n + c.articles.length, 0);
-  const jumpTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  };
+  /* Searching or picking a situation opens every group that is showing. */
+  const isOpen = (id: string, i: number) => (q || situation ? true : open[id] ?? i === 0);
   return (
     <>
       <SEOHead
@@ -117,14 +155,28 @@ const GuidesAndResources = () => {
         {/* Oct 28, 2026: the "Browse the Articles Library" link that sat here was removed (the
             covers and the list below both lead to the articles), and the "Looking for a
             professional" line moved to the end of the page, so the list starts sooner. */}
-        <ArticlesCarousel showHeading={false} />
-
-        {/* How many, a search box, and a way to jump to a group */}
-        <div style={{ background: "#fff", padding: "30px 20px 28px" }}>
+        <div style={{ background: "#fff", padding: "30px 20px 12px" }}>
           <style dangerouslySetInnerHTML={{ __html: LIBRARY_CSS }} />
+
+          {NEW_GUIDES.length > 0 && (
+            <div className="rpp-lib-newwrap">
+              <p className="rpp-lib-kicker">New on the site</p>
+              <div className="rpp-lib-newgrid">
+                {NEW_GUIDES.map((n) => (
+                  <Link key={n.href} to={n.href} className="rpp-lib-newitem">
+                    <span className="rpp-lib-newtag">
+                      New · {new Date(n.date + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+                    </span>
+                    <span className="rpp-lib-newtitle">{n.title}</span>
+                    <span className="rpp-lib-newblurb">{n.blurb}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
           <p className="rpp-lib-count">
-            <strong>{GUIDE_COUNT} guides and articles</strong> for Washington families, executors, and trustees. Search by
-            topic, or browse the {categories.length} groups below.
+            <strong>{GUIDE_COUNT} guides and articles</strong> for Washington families, executors, and trustees.
           </p>
           <div className="rpp-lib-find" role="search">
             <label htmlFor="rpp-lib-q" className="rpp-lib-find-label">Find a guide</label>
@@ -141,7 +193,7 @@ const GuidesAndResources = () => {
                 onChange={(e) => setQuery(e.target.value)}
               />
               {query && (
-                <button type="button" className="rpp-lib-find-clear" aria-label="Clear search" onClick={() => setQuery("")}>
+                <button type="button" data-nav-button className="rpp-lib-find-clear" aria-label="Clear search" onClick={() => setQuery("")}>
                   <X size={22} aria-hidden="true" />
                 </button>
               )}
@@ -158,115 +210,84 @@ const GuidesAndResources = () => {
               )}
             </p>
           </div>
-          {!q && (
-            <>
-              <ul className="rpp-lib-jump">
-                {categories.map((c) => (
-                  <li key={c.id}>
-                    <a href={`#${c.id}`} className="rpp-lib-chip bg-transparent">
-                      {c.label} <span style={{ fontWeight: 400, color: "#1c1917" }}>({c.articles.length})</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <div className="rpp-lib-topic">
-                <select
-                  className="rpp-lib-topic-select"
-                  aria-label="Jump to a topic"
-                  value=""
-                  onChange={(e) => e.target.value && jumpTo(e.target.value)}
+
+          <div className="rpp-lib-sits">
+            <p className="rpp-lib-kicker" id="rpp-lib-sits-label">What's going on?</p>
+            <div className="rpp-lib-sitlist" role="group" aria-labelledby="rpp-lib-sits-label">
+              {LIBRARY_SITUATIONS.map((x) => (
+                <button
+                  key={x.label}
+                  type="button"
+                  data-nav-button
+                  className="rpp-lib-sit"
+                  aria-pressed={situation === x.label}
+                  onClick={() => setSituation(situation === x.label ? null : x.label)}
                 >
-                  <option value="">Or jump to a topic…</option>
-                  {categories.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.label} ({c.articles.length})
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </>
-          )}
+                  {x.label}
+                </button>
+              ))}
+              {situation && (
+                <button type="button" data-nav-button className="rpp-lib-sit" aria-pressed={false} onClick={() => setSituation(null)}>
+                  Show all topics
+                </button>
+              )}
+            </div>
+          </div>
         </div>
 
-        {/* Category Sections (while searching, only groups with a matching guide show) */}
-        {shown.map((cat, catIndex) => cat.articles.length === 0 ? null : (
-          <section
-            key={cat.id}
-            id={cat.id}
-            style={{ background: catIndex % 2 === 0 ? "#fff" : "#f7f4ef", padding: "56px 24px" }}
-          >
-            <div style={{ maxWidth: 900, margin: "0 auto" }}>
-              {/* Category Header */}
-              <div style={{ marginBottom: 8, paddingBottom: 16, borderBottom: `2px solid ${GOLD}` }}>
-                <h2
-                  style={{
-                    fontFamily: "'DM Sans', 'DM Sans Fallback', system-ui, sans-serif",
-                    fontSize: "clamp(20px, 2.5vw, 28px)",
-                    fontWeight: 700,
-                    color: "#142c52",
-                    margin: 0,
-                  }}
-                >
-                  {cat.label}
+        {/* Topic groups: open and close; four titles, then "Show all" */}
+        <div style={{ background: "#fff", padding: "8px 20px 48px" }}>
+          {shown.map((cat, i) => {
+            if (cat.articles.length === 0) return null;
+            const expanded = isOpen(cat.id, i);
+            const full = q || situation || all[cat.id];
+            const list = full ? cat.articles : cat.articles.slice(0, PREVIEW);
+            return (
+              <div key={cat.id} id={cat.id} className="rpp-lib-grp">
+                <h2 style={{ margin: 0 }}>
+                  <button
+                    type="button"
+                    data-nav-button
+                    className="rpp-lib-grphead"
+                    aria-expanded={expanded}
+                    aria-controls={`${cat.id}-list`}
+                    onClick={() => setOpen({ ...open, [cat.id]: !expanded })}
+                  >
+                    <span className="rpp-lib-grplabel">{cat.label}</span>
+                    <span className="rpp-lib-grpcount">
+                      {cat.articles.length}
+                      <ChevronDown size={20} aria-hidden="true" style={{ transform: expanded ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
+                    </span>
+                  </button>
                 </h2>
-                {cat.landing && (
-                  <Link to={cat.landing.href} className="rpp-lib-landing bg-transparent">
-                    {cat.landing.label}
-                  </Link>
+                {expanded && (
+                  <div className="rpp-lib-grpbody" id={`${cat.id}-list`}>
+                    {cat.landing && !q && (
+                      <Link to={cat.landing.href} className="rpp-lib-start">
+                        {cat.landing.label} <ChevronRight size={18} aria-hidden="true" />
+                      </Link>
+                    )}
+                    <ul className="rpp-lib-rows">
+                      {list.map((a) => (
+                        <li key={a.href}>
+                          <Link to={a.href} className="rpp-lib-row">
+                            <span>{a.title}</span>
+                            <ChevronRight size={20} aria-hidden="true" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    {!full && cat.articles.length > PREVIEW && (
+                      <button type="button" data-nav-button className="rpp-lib-more" onClick={() => setAll({ ...all, [cat.id]: true })}>
+                        Show all {cat.articles.length}
+                      </button>
+                    )}
+                  </div>
                 )}
               </div>
-
-              {/* Article List */}
-              <div style={{ display: "flex", flexDirection: "column" }}>
-                {cat.articles.map((article, i) => (
-                  <Link
-                    key={article.href}
-                    to={article.href}
-                    className="group"
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 16,
-                      padding: "14px 12px",
-                      borderBottom: i < cat.articles.length - 1 ? "1px solid #dfc9cb" : "none",
-                      textDecoration: "none",
-                      transition: "background 0.2s",
-                      borderRadius: 4,
-                    }}
-                    onMouseEnter={(e) =>
-                      ((e.currentTarget as HTMLAnchorElement).style.background = "rgba(139,105,20,0.04)")
-                    }
-                    onMouseLeave={(e) => ((e.currentTarget as HTMLAnchorElement).style.background = "transparent")}
-                  >
-                    {/* Gold dot */}
-                    <div style={{ width: 7, height: 7, borderRadius: "50%", background: GOLD, flexShrink: 0 }} />
-
-                    {/* Title */}
-                    <div
-                      style={{
-                        flex: 1,
-                        fontFamily: "'DM Sans', 'DM Sans Fallback', system-ui, sans-serif",
-                        fontSize: 16,
-                        fontWeight: 700,
-                        color: "#142c52",
-                        lineHeight: 1.4,
-                      }}
-                    >
-                      {article.title}
-                    </div>
-
-                    {/* CTA */}
-                    <span className="gold-cta">
-                      Read
-                      <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1"> <RppArrow />
-                      </span>
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </section>
-        ))}
+            );
+          })}
+        </div>
 
         {/* Looking for a professional? (moved here from above the list, Oct 28, 2026) */}
         <div className="rpp-lib-pro">
