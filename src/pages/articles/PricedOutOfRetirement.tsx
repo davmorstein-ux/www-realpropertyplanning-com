@@ -117,13 +117,13 @@ const PricedOutOfRetirement = () => {
               <hr className={hrClass} />
 
               <p className={pClass}>
-                Not long ago, I visited a retired couple I had helped sell their home a few years earlier. After the sale, they lived in a temporary apartment for a while, then bought a manufactured home in a 55+ community in south King County. They own the home outright. They rent the land under it, and that rent is now about $1,500 a month, on top of electricity, repairs and everything else that comes with owning a home.
+                Not long ago, I visited a retired couple whose home I had helped sell about a year earlier. After the sale, they lived in a temporary apartment for a while, then bought a manufactured home in a 55+ community in south King County. They own the home outright. They rent the land under it, and that rent is now about $1,500 a month, on top of electricity, repairs and everything else that comes with owning a home.
               </p>
               <p className={pClass}>
                 They live on a fixed income, and they had questions I could not answer on the spot. What happens to the home if they both pass away? Should they put it in a living trust? And what happens to people in the park who can no longer keep up with the rising rent?
               </p>
               <p className={pClass}>
-                They told me something else that stayed with me. Some neighbors who have lived there for years pay about $700 a month. That sounds like a bargain next to $1,500, but many of those long-time residents are the ones struggling most: their rent has kept rising, and their fixed incomes have not kept up. The couple knows that if they stay long enough, the same thing could happen to them.
+                They told me something else that stayed with me. Some neighbors who have lived there for years started out paying about $700 a month. Today they pay about $1,500, the same as the couple, and the rent keeps going up every year. At 5% a year, $1,500 becomes about $2,000 in six years. Many of those long-time residents live on fixed incomes that have not kept up, and they are the ones being priced out. The couple knows that if they stay long enough, the same thing could happen to them.
               </p>
               <p className={pClass}>
                 As I drove through the community, I counted at least ten homes with "For Sale" signs. The couple told me the reasons varied. Some owners had moved on to assisted living. One or two had passed away. Others could no longer afford to stay after the rent increases.
@@ -225,9 +225,6 @@ const PricedOutOfRetirement = () => {
                 One provision of the law deserves more attention than it gets. When a home is sold and the lot rental agreement transfers to the buyer, the community may make a one-time rent increase that is not subject to the 5% cap, at the first renewal after the transfer. To use it, the community must notify the buyer of this option before the final transfer of the rental agreement ({ext(RCW("59.20.380"), "RCW 59.20.380(3)")}).
               </p>
               <p className={pClass}>In other words, the current owner is protected by the 5% cap, but the next owner may not be.</p>
-              <p className={pClass}>
-                I don't know the history behind the numbers in the couple's community, but a gap like about $700 for long-time residents and about $1,500 for newer owners is the kind of difference this rule can create.
-              </p>
               <p className={pClass}><strong>Hypothetical example</strong></p>
               <div className="rpp-po-scroll">
                 <table className="rpp-po-table">
