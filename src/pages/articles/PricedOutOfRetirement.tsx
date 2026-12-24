@@ -9,6 +9,7 @@ import HeroBandTitle from "@/components/HeroBandTitle";
 import AuthorByline from "@/components/AuthorByline";
 import { articleSchema } from "@/lib/schema";
 import { Link } from "react-router-dom";
+import { QuizProvider, QuizQuestions, QuizAnswers, type QuizQuestion } from "@/components/QuickQuiz";
 
 /**
  * Priced Out of Retirement (Dec 23, 2026). A signed feature in the founder's own
@@ -57,6 +58,27 @@ const relatedResources = [
   { title: "Senior Move Managers", href: "/senior-move-managers" },
 ];
 
+const quiz: QuizQuestion[] = [
+  {
+    q: "True or false: Washington State caps manufactured home lot rent increases at 5% a year for most communities.",
+    options: ["True", "False"],
+    answer: 0,
+    explain: "True. Since May 2025, most communities can raise lot rent no more than 5% in any 12-month period (RCW 59.20.370). But a cap controls how fast rent rises, not whether a senior on a fixed income can afford it.",
+  },
+  {
+    q: "When a manufactured home is sold, can the community raise the buyer's rent by more than 5%?",
+    options: ["No, never", "Yes, once, at the first renewal, if the buyer was told before the sale", "Yes, any time it wants"],
+    answer: 1,
+    explain: "The law allows a one-time increase not subject to the 5% cap at the first renewal after the transfer, as long as the buyer was notified before the sale (RCW 59.20.380). A buyer who expects it may pay less for the home.",
+  },
+  {
+    q: "About how long is the estimated wait for the Snohomish County housing authority's senior and disabled housing program?",
+    options: ["About 6 months", "1 to 2 years", "7 to 9 years or more"],
+    answer: 2,
+    explain: "The Housing Authority of Snohomish County estimates 7 to 9 years or more from the date of application. A senior who can no longer afford the rent usually needs a solution in months.",
+  },
+];
+
 const jsonLd = articleSchema({
   headline: "Priced Out of Retirement: When Owning Your Home Is No Longer Enough",
   description:
@@ -83,6 +105,7 @@ const PricedOutOfRetirement = () => {
 
         <section className={sectionBase + " bg-background"}>
           <div className={contentWrap}>
+            <QuizProvider questions={quiz}>
             <article className={proseWrap}>
               <p className={leadClass}>
                 When owning your home is no longer enough to secure your retirement: what rising space rent means for seniors in Washington State's manufactured home communities.
@@ -109,6 +132,8 @@ const PricedOutOfRetirement = () => {
               <p className={pClass + " italic text-[15px] md:text-base"}>
                 The couple's names and their community are not identified, and some details have been changed to protect their privacy.
               </p>
+
+              <QuizQuestions />
 
               <hr className={hrClass} />
 
@@ -417,6 +442,8 @@ const PricedOutOfRetirement = () => {
 
               <hr className={hrClass} />
 
+              <QuizAnswers />
+
               <h2 className={h2Class}>Share your experience</h2>
               <p className={pClass}>
                 This is a subject I intend to keep following, including what is happening to rents, resale values and time on the market in these communities. If you own a manufactured home on leased land, are helping a parent who does, or work with residents or community owners, I would like to hear from you at{" "}
@@ -445,6 +472,7 @@ const PricedOutOfRetirement = () => {
                 This article is general information, not legal or financial advice. Laws change; check the current rules or talk to an attorney before acting. Last reviewed December 2026.
               </p>
             </article>
+            </QuizProvider>
           </div>
         </section>
 

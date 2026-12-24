@@ -6,7 +6,7 @@ import DisclaimerSection from "@/components/DisclaimerSection";
 import HeroBandTitle from "@/components/HeroBandTitle";
 import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
-import { Search as SearchIcon, X, ChevronRight, ChevronDown } from "lucide-react";
+import { Search as SearchIcon, X, ChevronRight, ChevronDown, Landmark, ClipboardList, Tags, FileSignature, HeartHandshake, Home, Wallet, HandCoins, HeartPulse, BookOpen, Sparkles, type LucideIcon } from "lucide-react";
 import { GUIDE_LIBRARY, GUIDE_COUNT, NEW_GUIDES, LIBRARY_SITUATIONS } from "@/data/guideLibrary";
 
 import RppArrow from "@/components/RppArrow";
@@ -112,6 +112,29 @@ const matches = (q: string, title: string, group: string) => {
 
 const PREVIEW = 4;
 
+/* Garnet line icon beside each topic (Dec 24, 2026: David wanted something to break
+   up the text). Topics get line art, people get photos. */
+const GROUP_ICONS: Record<string, LucideIcon> = {
+  "probate-inherited": Landmark,
+  "executors-trustees": ClipboardList,
+  "pricing-appraisal": Tags,
+  "planning-ahead": FileSignature,
+  "senior-transitions": HeartHandshake,
+  "senior-housing": Home,
+  "care-costs": Wallet,
+  "facing-foreclosure": HandCoins,
+  "long-term-care": HeartPulse,
+  reference: BookOpen,
+};
+const IconBox = ({ Icon }: { Icon: LucideIcon }) => (
+  <span
+    aria-hidden="true"
+    style={{ flexShrink: 0, width: 46, height: 46, display: "inline-flex", alignItems: "center", justifyContent: "center", border: "1px solid #d6d3d1", borderRadius: 10, background: "#fff" }}
+  >
+    <Icon size={26} strokeWidth={1.5} style={{ stroke: "#8F1A2B" }} />
+  </span>
+);
+
 const GuidesAndResources = () => {
   const [query, setQuery] = useState("");
   const [situation, setSituation] = useState<string | null>(null);
@@ -160,7 +183,7 @@ const GuidesAndResources = () => {
 
           {NEW_GUIDES.length > 0 && (
             <div className="rpp-lib-newwrap">
-              <p className="rpp-lib-kicker">New on the site</p>
+              <p className="rpp-lib-kicker" style={{ display: "flex", alignItems: "center", gap: 6 }}><Sparkles size={18} strokeWidth={1.75} style={{ stroke: "#8F1A2B" }} aria-hidden="true" /> New on the site</p>
               <div className="rpp-lib-newgrid">
                 {NEW_GUIDES.map((n) => (
                   <Link key={n.href} to={n.href} className="rpp-lib-newitem">
@@ -253,7 +276,7 @@ const GuidesAndResources = () => {
                     aria-controls={`${cat.id}-list`}
                     onClick={() => setOpen({ ...open, [cat.id]: !expanded })}
                   >
-                    <span className="rpp-lib-grplabel">{cat.label}</span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 14 }}>{GROUP_ICONS[cat.id] && <IconBox Icon={GROUP_ICONS[cat.id]} />}<span className="rpp-lib-grplabel">{cat.label}</span></span>
                     <span className="rpp-lib-grpcount">
                       {cat.articles.length}
                       <ChevronDown size={20} aria-hidden="true" style={{ transform: expanded ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
