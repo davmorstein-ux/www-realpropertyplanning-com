@@ -356,9 +356,19 @@ const PricedOutOfRetirement = () => {
 
               <h2 className={h2Class}>Can the children inherit?</h2>
               <p className={pClass}>
-                The couple asked what happens to their home when they're both gone, and whether a living trust makes sense. The short answer is that two different things are involved. Inheriting ownership of the home is one matter. Being allowed to live in it, in a 55+ community, is another, and that depends on the community's rules, which vary. Families should review the home's title, the rental agreement and the community's age policy, and get estate planning advice before a death occurs, not after. A living trust is one option some owners use for a manufactured home; whether it fits, and how the community's rental agreement treats it, is a question for an estate planning attorney. The companion guide,{" "}
+                The couple asked what happens to their home when they're both gone, and whether a living trust makes sense. The short answer is that two different things are involved. Inheriting ownership of the home is one matter. Being allowed to live in it, in a 55+ community, is another, and that depends on the community's rules, which vary. Families should review the home's title, the rental agreement and the community's age policy, and get estate planning advice before a death occurs, not after. The companion guide,{" "}
                 <Link to="/articles/manufactured-home-on-rented-land" className={inlineLink}>Owning a Manufactured Home on Rented Land</Link>, explains the details.
               </p>
+              <p className={pClass}><strong>Should they put the home in a living trust?</strong></p>
+              <p className={pClass}>
+                This was one of the most important questions the couple asked. There is no single right answer, but a few points help frame the conversation with an estate planning attorney:
+              </p>
+              <ul className={ulClass}>
+                <li><strong>A manufactured home on rented land is titled like a vehicle,</strong> so it counts as personal property, not real estate. In Washington State, when a person's whole probate estate is worth $100,000 or less after debts, an heir can often collect personal property with a sworn statement 40 days after the death, without opening probate ({ext(RCW("11.62.010"), "RCW 11.62.010")}). For a modest estate, that can make a trust less necessary than it would be for a house.</li>
+                <li><strong>A trust can still help</strong> if the estate is larger, or if the couple wants someone ready to manage or sell the home should they both need care. A durable power of attorney can also cover that.</li>
+                <li><strong>Simpler options exist,</strong> such as listing both spouses as joint owners with right of survivorship on the title, or a community property agreement.</li>
+                <li><strong>Things to check before deciding:</strong> how the Department of Licensing retitles a home into a trust, whether the community's rental agreement allows a trust as the owner, and that a revocable living trust does not shield the home from Medicaid.</li>
+              </ul>
 
               <hr className={hrClass} />
 

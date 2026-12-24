@@ -203,9 +203,23 @@ const ManufacturedHomeRentedLand = () => {
                 <li><strong>Rent keeps coming due.</strong> Lot rent continues while the estate is settled. Families should contact the community early, keep rent current where possible, and decide quickly whether to sell, keep or move the home.</li>
                 <li><strong>Who owes the rent.</strong> Who is responsible for rent that goes unpaid after a death depends on the rental agreement, the estate and what the heirs do, such as signing a new agreement. An estate planning or probate attorney can advise on the family's situation before anyone signs anything.</li>
                 <li><strong>Living there.</strong> In a 55+ community, an heir's ability to live in the home depends on the community's age rules.</li>
-                <li><strong>Planning ahead.</strong> Some owners hold a manufactured home in a living trust or name a joint owner. Which approach fits is a question for an estate planning attorney. See{" "}
-                  <Link to="/articles/wills-trusts-other-options" className={inlineLink}>Wills, Trusts, and Other Options</Link>.</li>
               </ul>
+
+              <p className={pClass}><strong>Should the home go in a living trust?</strong></p>
+              <p className={pClass}>
+                Families often ask whether a manufactured home should be held in a living trust. There is no single right answer. These points help frame the conversation with an estate planning attorney:
+              </p>
+              <ul className={ulClass}>
+                <li><strong>It is personal property.</strong> A manufactured home on rented land is titled through the Department of Licensing like a vehicle, not deeded like a house.</li>
+                <li><strong>Small estates can skip probate.</strong> In Washington State, when a person's whole probate estate is worth $100,000 or less after debts, a successor can often collect personal property with a sworn statement 40 days after the death, without opening probate ({ext(RCW("11.62.010"), "RCW 11.62.010")}). The Department of Licensing also has its own affidavit of inheritance for titles. For a modest estate, a trust may matter less than it would for a house.</li>
+                <li><strong>When a trust can still help:</strong> a larger estate, other assets that would go through probate, or wanting a successor trustee ready to manage or sell the home if both owners need care. A durable power of attorney can also give someone authority to act during the owners' lifetimes.</li>
+                <li><strong>Simpler options:</strong> joint ownership with right of survivorship on the title, a community property agreement between spouses, or a will.</li>
+                <li><strong>Check before deciding:</strong> how the Department of Licensing retitles a home into a trust; whether the community's rental agreement allows a trust as the owner, or needs to be updated; and that a revocable living trust does not protect the home from being counted for Medicaid long-term care.</li>
+              </ul>
+              <p className={pClass}>
+                See also{" "}
+                <Link to="/articles/wills-trusts-other-options" className={inlineLink}>Wills, Trusts, and Other Options</Link>.
+              </p>
 
               <hr className={hrClass} />
 
