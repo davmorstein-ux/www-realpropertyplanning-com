@@ -229,19 +229,21 @@ export const GUIDE_LIBRARY: GuideGroup[] = [
  * page so a new article is visible the day it goes live. Newest first; keep three
  * or four. Each must also be in a group above.
  */
-export interface NewGuide { title: string; href: string; date: string; blurb: string }
+export interface NewGuide { title: string; href: string; date: string; blurb: string; img?: string }
 export const NEW_GUIDES: NewGuide[] = [
   {
     title: "Priced Out of Retirement",
     href: "/articles/priced-out-of-retirement",
     date: "2026-12-23",
     blurb: "When owning your home is no longer enough: rising space rent and seniors in manufactured home communities.",
+    img: "/priced-out-of-retirement-cover.webp",
   },
   {
     title: "Owning a Manufactured Home on Rented Land",
     href: "/articles/manufactured-home-on-rented-land",
     date: "2026-12-23",
     blurb: "Lot rent rules, selling, inheriting, living trusts and the 55+ rule in Washington State.",
+    img: "/manufactured-home-on-rented-land-cover.webp",
   },
 ];
 
