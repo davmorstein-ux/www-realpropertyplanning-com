@@ -62,7 +62,7 @@ const SeniorHousingCosts = () => {
             <article className={proseWrap}>
               <div className="mb-6"><ArticleAudioPlayer audioSrc={audioAsset} /></div>
               <ArticleCover src="/Senior_Housing_Costs.webp" alt="Cover art: Senior Housing Costs" width={1024} height={1365} />
-              <h2 className={h2Class + " mt-0"}>The Real Cost of Senior Housing</h2>
+              <h2 className={h2Class + " mt-0"}>What Senior Housing Costs</h2>
               <p className={leadClass}>What each type of senior housing costs in Washington, what drives the price, and what to ask before comparing</p>
 
               <p className={pClass}>
@@ -74,9 +74,9 @@ const SeniorHousingCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Why the Numbers Vary So Widely</h2>
+              <h2 className={h2Class}>Why Costs Vary</h2>
               <p className={pClass}>
-                Senior housing is not a single product. It is a range of living arrangements, each built around a different level of support.
+                Senior housing covers a range of living arrangements, each built around a different level of support.
               </p>
               <p className={pClass}>
                 At one end, <strong>independent living</strong> is for older adults who want a simpler life without home maintenance: no lawn care, no furnace repairs, and meals available when they want them. At the other end, <strong>memory care</strong> provides round-the-clock support for people living with Alzheimer's or another dementia, with more staff, secured buildings and a structured daily routine.
@@ -90,7 +90,7 @@ const SeniorHousingCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Independent Living: The Entry Point</h2>
+              <h2 className={h2Class}>Independent Living</h2>
               <p className={pClass}>
                 Independent living is generally the least expensive senior housing option, because it does not include daily personal care. This site uses an estimate of about $3,145 a month: no survey publishes a Washington figure, and Seattle-area communities often charge more.
               </p>
@@ -103,7 +103,7 @@ const SeniorHousingCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Assisted Living: Housing Plus Care</h2>
+              <h2 className={h2Class}>Assisted Living</h2>
               <p className={pClass}>
                 Assisted living costs more because it adds personal care. The Washington median is about $7,550 a month (CareScout 2025 survey), roughly 22% above the national median. Communities provide housing plus help with daily activities such as bathing, dressing and medication management, along with meals, housekeeping and social support.
               </p>
@@ -116,7 +116,7 @@ const SeniorHousingCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Memory Care: Specialized Support at a Premium</h2>
+              <h2 className={h2Class}>Memory Care</h2>
               <p className={pClass}>
                 Short of a nursing home, memory care usually costs the most of any senior housing option. This site's working estimate for Washington is about $9,500 a month, roughly 25% above assisted living; CareScout publishes no memory care figure. A semi-private nursing home room has a Washington median of about $13,155 a month (CareScout 2025 survey).
               </p>
@@ -126,7 +126,7 @@ const SeniorHousingCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>CCRCs: Stability at a Price</h2>
+              <h2 className={h2Class}>CCRCs (Continuing Care Retirement Communities)</h2>
               <p className={pClass}>
                 Continuing care retirement communities (CCRCs) offer something the other options generally don't: a contractual commitment to care across several stages of life. Residents move in while they are healthy and independent, and the community provides more care if their needs change.
               </p>
@@ -142,7 +142,7 @@ const SeniorHousingCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Affordable Senior Housing: Real Options for Limited Budgets</h2>
+              <h2 className={h2Class}>Affordable Senior Housing</h2>
               <p className={pClass}>
                 Affordable senior housing programs typically offer income-based or subsidized rent, which puts them within reach when private-market options are not.
               </p>
@@ -155,7 +155,7 @@ const SeniorHousingCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Aging in Place: Freedom With Fine Print</h2>
+              <h2 className={h2Class}>Aging in Place</h2>
               <p className={pClass}>
                 Aging in place may start as the least expensive option, but its cost climbs as care needs grow. Professional support at home can include in-home care, meal delivery, transportation, housekeeping, and home modifications that improve safety.
               </p>
@@ -166,7 +166,7 @@ const SeniorHousingCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>The Questions That Matter Most</h2>
+              <h2 className={h2Class}>Questions to Ask</h2>
               <p className={pClass}>
                 Before choosing any senior housing option, ask:
               </p>
@@ -184,7 +184,7 @@ const SeniorHousingCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Cost Is a Factor. It Shouldn't Be the Only One.</h2>
+              <h2 className={h2Class}>Looking Beyond the Price</h2>
               <p className={pClass}>
                 Plan for the cost, but weigh it alongside safety, support, quality of life and the needs of the person who will live there.
               </p>

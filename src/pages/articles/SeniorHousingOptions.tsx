@@ -77,7 +77,7 @@ const SeniorHousingOptions = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>The Spectrum of Senior Living</h2>
+              <h2 className={h2Class}>The Main Options</h2>
               <p className={pClass}>
                 Senior housing options differ in three ways: the level of daily care they provide, the lifestyle they
                 offer, and how they are paid for. Choose for where someone is today and where they are likely to be in
@@ -86,7 +86,7 @@ const SeniorHousingOptions = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Independent Living: For Adults Ready to Simplify</h2>
+              <h2 className={h2Class}>Independent Living</h2>
               <p className={pClass}>
                 Independent living is for older adults who are healthy and active but ready to stop maintaining a house:
                 the lawn, the furnace, the roof that needs attention every few years. The community takes care of all
@@ -111,7 +111,7 @@ const SeniorHousingOptions = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Assisted Living: Independence, With a Hand When You Need It</h2>
+              <h2 className={h2Class}>Assisted Living</h2>
               <p className={pClass}>Assisted living combines housing with personal care.</p>
               <p className={pClass}>
                 These communities provide private or semi-private residences plus help with bathing, dressing,
@@ -130,7 +130,7 @@ const SeniorHousingOptions = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Memory Care: When the Priority Is Safety and Specialized Support</h2>
+              <h2 className={h2Class}>Memory Care</h2>
               <p className={pClass}>
                 Memory care is built for people living with Alzheimer's disease or another form of dementia, and it
                 differs from every other senior housing option in its building, its staff and its daily routine.
@@ -156,7 +156,7 @@ const SeniorHousingOptions = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>CCRCs: One Community, Every Stage</h2>
+              <h2 className={h2Class}>CCRCs (Continuing Care Retirement Communities)</h2>
               <p className={pClass}>
                 Continuing care retirement communities (CCRCs) offer a single address for every stage of later life.
               </p>
@@ -194,7 +194,7 @@ const SeniorHousingOptions = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Affordable Senior Housing: Options for Every Budget</h2>
+              <h2 className={h2Class}>Affordable Senior Housing</h2>
               <p className={pClass}>
                 Affordable senior housing programs are income-based or subsidized communities for older adults with
                 limited financial resources, who often cannot afford the private senior housing market.
@@ -221,7 +221,7 @@ const SeniorHousingOptions = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Aging in Place: Staying Home With Support</h2>
+              <h2 className={h2Class}>Aging in Place</h2>
               <p className={pClass}>
                 With enough outside support, staying home is often possible, and some older adults will not consider
                 anything else.
@@ -247,7 +247,7 @@ const SeniorHousingOptions = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>How to Actually Decide</h2>
+              <h2 className={h2Class}>How to Decide</h2>
               <p className={pClass}>
                 Choosing senior housing means weighing four things together: where someone is today, where they might
                 be in a few years, what they can afford, and, often most important, what they actually want. No formula
@@ -276,7 +276,7 @@ const SeniorHousingOptions = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Why Starting Early Matters</h2>
+              <h2 className={h2Class}>Why It Helps to Start Early</h2>
               <p className={pClass}>
                 Starting the conversation before a crisis keeps more options open.
               </p>

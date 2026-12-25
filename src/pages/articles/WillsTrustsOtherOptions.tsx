@@ -148,7 +148,7 @@ const WillsTrustsOtherOptions = () => {
 
             {/* Section: Decision */}
             <h3 style={{ fontFamily: "'DM Sans', 'DM Sans Fallback', serif", fontSize: "clamp(20px, 3.5vw, 26px)", fontWeight: 700, color: "hsl(220 40% 12%)", marginTop: 48, marginBottom: 12 }}>
-              The decision that matters
+              Choosing a method
             </h3>
             <p style={{ fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif", fontSize: 18, lineHeight: 1.8, color: "hsl(220 25% 22%)", marginBottom: 16 }}>
               There is no universal winner. A will may be enough for a simple estate. A trust may be the better answer when privacy and control matter. A transfer on death deed may suit a Washington homeowner with a clear plan. Gifting may be appropriate in rare cases, though it carries the most risk. Joint ownership can be useful, but only when the risks above are understood.

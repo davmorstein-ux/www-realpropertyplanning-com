@@ -80,7 +80,7 @@ const HowToChooseSeniorHousing = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Step One: Get Honest About What's Actually Needed</h2>
+              <h2 className={h2Class}>Step One: Decide What Help Is Needed</h2>
               <p className={pClass}>
                 Before looking at a single community, take a clear look at where things stand today and where they might reasonably stand in two or five years.
               </p>
@@ -101,7 +101,7 @@ const HowToChooseSeniorHousing = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Step Two: Build a Real Budget</h2>
+              <h2 className={h2Class}>Step Two: Build a Budget</h2>
               <p className={pClass}>
                 Budget for the full cost, not the advertised monthly rate. Senior housing costs vary widely, and a rate that looks affordable can carry significant added charges for care, meals, medication management, or services that didn't seem necessary at first but become essential quickly.
               </p>
@@ -186,7 +186,7 @@ const HowToChooseSeniorHousing = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Step Six: Read the Contract. All of It.</h2>
+              <h2 className={h2Class}>Step Six: Read the Whole Contract</h2>
               <p className={pClass}>
                 Read the whole contract before signing, and make sure you understand exactly what you're agreeing to. Senior housing contracts can be complex, and the details matter.
               </p>

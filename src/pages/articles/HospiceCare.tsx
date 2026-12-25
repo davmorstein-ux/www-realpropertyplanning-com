@@ -230,7 +230,7 @@ const HospiceCare = () => {
                 the hospice services. Nothing about the placement has to change.
               </p>
 
-              <h2 className={h2Class}>What "24-hour hospice" actually means</h2>
+              <h2 className={h2Class}>What "24-hour hospice" means</h2>
               <p className={pClass}>
                 Washington's Medicaid rule (WAC 182-551-1000) describes hospice as a 24-hour-a-day program, with care
                 coordinated by a hospice interdisciplinary team. The program is available around the clock, meaning a nurse

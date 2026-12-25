@@ -80,7 +80,7 @@ const AffordableSeniorHousing = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>What Affordable Senior Housing Actually Is</h2>
+              <h2 className={h2Class}>What Affordable Senior Housing Is</h2>
               <p className={pClass}>
                 Affordable senior housing is a broad term covering several distinct types of programs, all designed to make housing accessible to older adults with limited income.
               </p>
@@ -98,7 +98,7 @@ const AffordableSeniorHousing = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>The Waitlist Reality</h2>
+              <h2 className={h2Class}>Waiting Lists</h2>
               <p className={pClass}>
                 Waitlists for affordable senior housing can be very long, and families often learn this only when they need a unit quickly.
               </p>
@@ -141,7 +141,7 @@ const AffordableSeniorHousing = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>The Hidden Costs Worth Planning For</h2>
+              <h2 className={h2Class}>Costs to Plan For</h2>
               <p className={pClass}>
                 Rent in affordable senior housing is lower than in the private market, sometimes much lower, but residents still have other costs.
               </p>
@@ -196,7 +196,7 @@ const AffordableSeniorHousing = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>The Real Value of Affordable Senior Housing</h2>
+              <h2 className={h2Class}>Why It's Worth Applying</h2>
               <p className={pClass}>
                 For older adults on limited incomes, stable housing is what makes the rest of the budget work.
               </p>

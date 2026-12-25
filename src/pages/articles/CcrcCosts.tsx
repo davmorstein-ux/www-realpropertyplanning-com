@@ -60,7 +60,7 @@ const CcrcCosts = () => {
             <article className={proseWrap}>
               <div className="mb-6"><ArticleAudioPlayer audioSrc={audioAsset} /></div>
               <ArticleCover src="/CCRC_Costs.webp" alt="Cover art: CCRC Costs" width={930} height={1240} />
-              <h2 className={h2Class + " mt-0"}>CCRC Costs: What You're Really Buying</h2>
+              <h2 className={h2Class + " mt-0"}>CCRC Costs</h2>
               <p className="text-muted-foreground text-lg md:text-xl italic mb-8">
                 An entrance fee, a monthly fee and a contract type that decides how future care is paid for.
               </p>
@@ -75,7 +75,7 @@ const CcrcCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>What a CCRC Actually Is</h2>
+              <h2 className={h2Class}>What a CCRC Is</h2>
               <p className={pClass}>A continuing care retirement community offers several levels of care on one campus, so a resident can stay as their needs change.</p>
               <p className={pClass}>
                 Residents move in while healthy and independent. Independent living comes first, assisted living follows if it is needed, and skilled nursing after that if it comes to it. All of it is on the same campus, with staff who already know the resident, and without another move.
@@ -145,7 +145,7 @@ const CcrcCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>For Couples, the Calculus Is Different</h2>
+              <h2 className={h2Class}>CCRCs for Couples</h2>
               <p className={pClass}>CCRCs suit couples especially well.</p>
               <p className={pClass}>
                 They handle one situation better than other options: one partner is healthy and independent and the other is beginning to need more support. In a CCRC, both can stay on the same campus, in the same community and dining room and near each other, even as one partner's level of care increases.
@@ -170,7 +170,7 @@ const CcrcCosts = () => {
                 Some communities offer a largely refundable entrance fee, returned to the resident or their estate when they leave or pass away (under some contracts only after the unit is re-occupied, so ask about timing). Others offer partial refunds on a declining scale. Others are non-refundable entirely. The refund terms come from the contract itself; Washington law does not require refundable fees to be held in trust.
               </p>
               <p className={pClass}>
-                The refund policy matters for estate planning and for how to think about the entrance fee. A non-refundable entrance fee is essentially a prepayment for future care. A refundable one works more like a security deposit.
+                The refund policy affects estate planning and how to think about the entrance fee. A non-refundable entrance fee is essentially a prepayment for future care. A refundable one works more like a security deposit.
               </p>
               <p className={pClass}>
                 Neither is inherently better, but know which one you are signing.
@@ -178,7 +178,7 @@ const CcrcCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>When a CCRC Makes Sense, and When It Doesn't</h2>
+              <h2 className={h2Class}>When a CCRC Makes Sense</h2>
               <p className={pClass}>A CCRC tends to make sense when:</p>
               <ul className="list-disc pl-6 mb-5 text-muted-foreground text-[17px] md:text-lg leading-[1.8] space-y-2">
                 <li>The older adult or couple values long-term certainty above most other considerations</li>
@@ -207,7 +207,7 @@ const CcrcCosts = () => {
                 <li>What are the financial health indicators of the community itself?</li>
               </ul>
               <p className={pClass}>
-                The last question matters because a CCRC is a long-term financial relationship with an organization. Check its financial stability (occupancy rates, reserves and history of fee increases) as part of due diligence.
+                Ask the last question because a CCRC is a long-term financial relationship with an organization. Check its financial stability (occupancy rates, reserves and history of fee increases) as part of due diligence.
               </p>
               <p className={pClass}>
                 Washington law helps here. A continuing care retirement community must register with the Department of Social and Health Services (DSHS) and must give you its disclosure statement before you sign a residency agreement or pay an entrance fee. That statement includes its two most recent audited financial statements, the current range of each fee, its refund policies, and how much notice it gives before raising fees (<a href="https://lawfilesext.leg.wa.gov/law/RCW/RCW%20%2018%20%20TITLE/RCW%20%2018%20.390%20%20CHAPTER/RCW%20%2018%20.390%20.060.htm" target="_blank" rel="noopener noreferrer" className={inlineLink}>RCW 18.390.060</a>). Registration is not a license or an endorsement: DSHS reviews the application for completeness only (<a href="https://lawfilesext.leg.wa.gov/law/RCW/RCW%20%2018%20%20TITLE/RCW%20%2018%20.390%20%20CHAPTER/RCW%20%2018%20.390%20.040.htm" target="_blank" rel="noopener noreferrer" className={inlineLink}>RCW 18.390.040</a>). Ask for the disclosure statement early and read it alongside the contract.
@@ -215,7 +215,7 @@ const CcrcCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>The Bottom Line</h2>
+              <h2 className={h2Class}>Deciding</h2>
               <p className={pClass}>
                 CCRCs are expensive. For someone with the means, good health at entry and a strong wish for certainty, they are a way to settle future care in advance.
               </p>

@@ -82,7 +82,7 @@ const MemoryCareCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>What Memory Care Actually Provides</h2>
+              <h2 className={h2Class}>What Memory Care Provides</h2>
               <p className={pClass}>
                 Memory care is senior housing built around the needs of people living with Alzheimer's disease or another
                 form of dementia. In Washington it is often a secured unit within an assisted living community; some{" "}
@@ -117,7 +117,7 @@ const MemoryCareCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>What Memory Care Costs, and Why</h2>
+              <h2 className={h2Class}>What Memory Care Costs</h2>
               <p className={pClass}>
                 Short of a nursing home, memory care is usually the most expensive form of senior housing. Monthly
                 figures for Washington:

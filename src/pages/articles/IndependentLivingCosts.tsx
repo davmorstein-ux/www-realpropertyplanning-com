@@ -56,7 +56,7 @@ const IndependentLivingCosts = () => {
           <div className={contentWrap}>
             <article className={proseWrap}>
               <ArticleCover src="/Independent_Living_Costs.webp" alt="Cover art: Independent Living Costs" width={979} height={1305} />
-              <h2 className={h2Class + " mt-0"}>The Real Cost of Independent Living</h2>
+              <h2 className={h2Class + " mt-0"}>What Independent Living Costs</h2>
               <p className="text-muted-foreground text-lg md:text-xl italic mb-8">
                 What the monthly fee covers, what it leaves out, and how to compare it with staying home
               </p>
@@ -78,7 +78,7 @@ const IndependentLivingCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>What Independent Living Is, and Isn't</h2>
+              <h2 className={h2Class}>What Independent Living Is</h2>
               <p className={pClass}>
                 Independent living is housing for older adults who don't need daily personal care but want a simpler
                 household to run.
@@ -101,7 +101,7 @@ const IndependentLivingCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>What the Monthly Fee Actually Includes</h2>
+              <h2 className={h2Class}>What the Monthly Fee Includes</h2>
               <p className={pClass}>Independent living monthly fees typically bundle:</p>
               <ul className="list-disc pl-6 mb-5 text-muted-foreground text-[17px] md:text-lg leading-[1.8] space-y-2">
                 <li>Rent and utilities</li>
@@ -178,7 +178,7 @@ const IndependentLivingCosts = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Comparing Costs the Right Way</h2>
+              <h2 className={h2Class}>How to Compare Costs</h2>
               <p className={pClass}>
                 Compare the community with the current home, with every cost included. That comparison tells you more
                 than comparing one community with another.

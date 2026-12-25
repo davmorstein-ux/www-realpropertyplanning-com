@@ -92,7 +92,7 @@ const SeniorHousingGuide = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>The Landscape, Plainly Mapped</h2>
+              <h2 className={h2Class}>The Main Types of Senior Housing</h2>
               <p className={pClass}>
                 Senior housing is a range of living arrangements. Each is built around a different level of need, a
                 different daily routine and a different way of paying.
@@ -100,7 +100,7 @@ const SeniorHousingGuide = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Independent Living: For Adults Ready for a Simpler Chapter</h2>
+              <h2 className={h2Class}>Independent Living</h2>
               <p className={pClass}>
                 Independent living is for older adults who don't need daily personal care but want to stop maintaining
                 a home.
@@ -124,7 +124,7 @@ const SeniorHousingGuide = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Assisted Living: Independence, Supported</h2>
+              <h2 className={h2Class}>Assisted Living</h2>
               <p className={pClass}>
                 When someone starts to need help getting dressed in the morning, reminders to take medications or
                 assistance with bathing, assisted living is often the next step.
@@ -142,7 +142,7 @@ const SeniorHousingGuide = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Memory Care: When Safety Becomes the Priority</h2>
+              <h2 className={h2Class}>Memory Care</h2>
               <p className={pClass}>
                 Memory care communities are purpose-built for individuals living with Alzheimer's disease or other forms
                 of dementia. They offer secure environments, staff trained in dementia care, and structured daily programming
@@ -164,7 +164,7 @@ const SeniorHousingGuide = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>CCRCs: A Plan for Every Stage</h2>
+              <h2 className={h2Class}>CCRCs (Continuing Care Retirement Communities)</h2>
               <p className={pClass}>
                 Continuing care retirement communities (CCRCs) offer something the other options generally don't: a
                 contract that can cover housing and care across multiple life stages. How much future care is promised,
@@ -192,7 +192,7 @@ const SeniorHousingGuide = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Affordable Senior Housing: Real Options for Real Budgets</h2>
+              <h2 className={h2Class}>Affordable Senior Housing</h2>
               <p className={pClass}>
                 Affordable senior housing programs are subsidized or income-based communities for older adults with
                 limited means. They exist because the private market doesn't serve everyone.
@@ -212,7 +212,7 @@ const SeniorHousingGuide = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Aging in Place: Staying Home, With Support</h2>
+              <h2 className={h2Class}>Aging in Place</h2>
               <p className={pClass}>
                 Most older adults, when asked, say they want to stay home. With enough support, that is often possible.
               </p>
@@ -237,7 +237,7 @@ const SeniorHousingGuide = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>How to Actually Choose</h2>
+              <h2 className={h2Class}>How to Choose</h2>
               <p className={pClass}>
                 No formula settles it. The choice weighs care needs, money, lifestyle preferences and what the older adult
                 wants. That conversation is best held early, while there is still time to act on their wishes.
@@ -264,7 +264,7 @@ const SeniorHousingGuide = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>The One Thing That Changes Everything</h2>
+              <h2 className={h2Class}>Start Early</h2>
               <p className={pClass}>
                 Starting early matters more than any other factor in how well a senior housing decision goes.
               </p>

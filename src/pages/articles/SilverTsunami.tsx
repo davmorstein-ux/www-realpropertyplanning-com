@@ -95,7 +95,7 @@ const SilverTsunami = () => {
 
               <hr className="my-8 border-border" />
 
-              <h2 className={h2Class}>The Wave Nobody Was Ready For</h2>
+              <h2 className={h2Class}>Why the Change Is So Large</h2>
               <p className={pClass}>
                 The Silver Tsunami means millions of people facing the same decisions at the same time: where to live,
                 how to pay for care, and what to do when the family home no longer fits the person living in it.
@@ -132,7 +132,7 @@ const SilverTsunami = () => {
 
               <hr className="my-8 border-border" />
 
-              <h2 className={h2Class}>The Financial Fault Line</h2>
+              <h2 className={h2Class}>Retirement Savings Fall Short</h2>
               <p className={pClass}>
                 Many older adults have not saved enough for a long retirement. According to a 2024 AARP survey, one in
                 five Americans age 50 and older has no retirement savings, and more than half worry they will not have
@@ -172,7 +172,7 @@ const SilverTsunami = () => {
 
               <hr className="my-8 border-border" />
 
-              <h2 className={h2Class}>Planning Is the Best Defense</h2>
+              <h2 className={h2Class}>Planning Ahead</h2>
               <p className={pClass}>
                 Families who start the conversation before they have to keep more options open. The conversation is
                 rarely easy, but having it early means a parent can choose their next home instead of having one chosen
@@ -194,7 +194,7 @@ const SilverTsunami = () => {
 
               <hr className="my-8 border-border" />
 
-              <h2 className={h2Class}>A Transition to Plan For</h2>
+              <h2 className={h2Class}>What This Means for Families</h2>
               <p className={pClass}>
                 The Silver Tsunami is often described as a looming catastrophe, and the challenges are real: housing
                 supply, caregiving capacity, retirement security, and communities that weren't designed for a

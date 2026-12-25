@@ -79,7 +79,7 @@ const AgingInPlace = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>What Aging in Place Actually Means</h2>
+              <h2 className={h2Class}>What Aging in Place Means</h2>
               <p className={pClass}>
                 Aging in place means staying in your own home instead of moving to a senior living community. With support, the home is backed by services and modifications that keep it safe and workable as needs change.
               </p>
@@ -104,7 +104,7 @@ const AgingInPlace = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>The True Cost of Staying Home</h2>
+              <h2 className={h2Class}>What It Costs to Stay Home</h2>
               <p className={pClass}>
                 Staying home often costs more than families expect. The usual mistake is to compare a senior living monthly fee with a mortgage payment and conclude that home is cheaper, but the mortgage is only one part of what home costs.
               </p>
@@ -145,7 +145,7 @@ const AgingInPlace = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>When the Math Starts to Change</h2>
+              <h2 className={h2Class}>When It Stops Working</h2>
               <p className={pClass}>
                 Aging in place should be reassessed as circumstances change. These situations often signal that it is time to reconsider:
               </p>
@@ -199,7 +199,7 @@ const AgingInPlace = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>The Answer That Fits</h2>
+              <h2 className={h2Class}>Making the Decision</h2>
               <p className={pClass}>
                 Aging in place with support suits some people and not others. It is one option among several and should be judged on its merits with full information, not chosen by default because every other option feels like giving something up.
               </p>
