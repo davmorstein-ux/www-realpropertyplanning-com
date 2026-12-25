@@ -588,6 +588,13 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
   main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 21px !important; height: 21px !important; }
   main#main-content.hb div.hb-cap-ctl { margin-top: 0; }
   main#main-content.hb section.hb-start { padding-top: 22px !important; }
+  /* Dec 25, 2026 (David, test version): bring the top of the film strip onto the first
+     phone screen. Shorter photo crop that keeps both faces, tighter spacing, and the
+     caption under the photo hidden on phones (the same topic is in the film strip). */
+  main#main-content.hb div.rpp-door-hero img.rpp-door-img { aspect-ratio: 16 / 7 !important; }
+  main#main-content.hb div.rpp-door-hero div.hb-rot { margin-top: 8px; }
+  main#main-content.hb div.hb-cap-narrow { display: none !important; }
+  main#main-content.hb section.hb-start { padding-top: 10px !important; }
   main#main-content.hb section.hb-start h2.hb-h { margin-bottom: 16px !important; }
 }
 
