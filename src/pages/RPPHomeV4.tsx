@@ -133,6 +133,7 @@ main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-cont { font-size: inherit !
    His wording; "guidance", never "help". Logo navy (#00295C) so it stands apart from the grey slogan and topics. */
 main#main-content.hb h1.hb-h1 span.hb-tagline { display: block; max-width: 30em; margin: 18px 0 0 0.2em; white-space: normal; font-size: clamp(17px, 4.6vw, 21px) !important; font-weight: 600 !important; line-height: 1.38 !important; letter-spacing: -0.01em !important; color: #00295C !important; }
 main#main-content.hb h1.hb-h1 span.hb-topics { display: block; margin: 28px 0 0; }
+main#main-content.hb h1.hb-h1 span.hb-topicrow { display: contents; }
 main#main-content.hb h1.hb-h1 a.hb-topic svg { flex: none; color: #0D3A76; opacity: .55; transition: opacity .2s ease, transform .2s ease; }
 @media (hover: hover) { main#main-content.hb h1.hb-h1 a.hb-topic:hover { color: #0D3A76 !important; } main#main-content.hb h1.hb-h1 a.hb-topic:hover svg { opacity: 1; transform: translateX(3px); } }
 main#main-content.hb h1.hb-h1 span.hb-lead { display: inline-block; text-transform: uppercase; font-size: 15px !important; font-weight: 700 !important; line-height: 1.3 !important; letter-spacing: 0.16em !important; color: #3d3d3d !important; padding: 0 0 10px; margin: 0 0 12px; border-bottom: 1px solid #1c1917; white-space: nowrap; }
@@ -572,6 +573,11 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
   main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 22px; }
   main#main-content.hb h1.hb-h1 span.hb-lead { font-size: 13px !important; }
   main#main-content.hb h1.hb-h1 a.hb-topic { padding: 3px 0; font-size: 23px !important; }
+  /* Dec 25, 2026 (David, test version): the three topics on one line on phones. */
+  main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 16px; }
+  main#main-content.hb h1.hb-h1 span.hb-topicrow { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 4px; margin-top: 4px; }
+  main#main-content.hb h1.hb-h1 a.hb-topic { gap: 3px; min-height: 44px; padding: 0 !important; font-size: clamp(13px, 3.8vw, 16.5px) !important; letter-spacing: -0.01em !important; }
+  main#main-content.hb h1.hb-h1 a.hb-topic svg { width: clamp(17px, 4.8vw, 20px) !important; height: clamp(17px, 4.8vw, 20px) !important; }
   main#main-content.hb div.rpp-door-hero div.hb-rot { margin-top: 12px; }
   main#main-content.hb div.rpp-door-hero img.rpp-door-img { aspect-ratio: 16 / 10; object-position: 50% 30%; }
   main#main-content.hb div.rpp-door-hero div.hb-rot > picture:not(.hb-slide) img.rpp-door-img { object-position: 50% 0; }
@@ -823,9 +829,11 @@ const RPPHomeV4 = () => {
             <span className="hb-topics">
               <span className="hb-lead">{t("hero.topicsLead")}</span>{" "}
               {/* Dec 23, 2026: the three topics became links (they looked like links and did nothing). */}
+              <span className="hb-topicrow">
               <Link to="/planning-before-a-crisis" className="hb-topic">{t("hero.topic1")}<RppArrow size={26} /><span className="hb-sr">, </span></Link>
               <Link to="/understanding-housing-care-options" className="hb-topic">{t("hero.topic2")}<RppArrow size={26} /><span className="hb-sr"> and </span></Link>
               <Link to="/washington-probate-guide" className="hb-topic">{t("hero.topic3")}<RppArrow size={26} /></Link>
+              </span>
             </span>
           </h1>
           </div>
