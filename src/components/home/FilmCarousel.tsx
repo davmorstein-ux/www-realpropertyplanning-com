@@ -256,6 +256,13 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
   /* Phones: the caption panel first, then the two lists sharing rows, so each left topic
      lines up with the right one beside it and both columns end together (Dec 22, 2026). */
   .fc-capwrap { grid-row: 1; grid-column: 1 / -1; margin-bottom: 8px; padding: 18px 16px 14px; }
+  /* Dec 25, 2026 (David: save space without losing clarity). Phones: no boxed panel and no
+     separate "Learn more" line; the title keeps its words and gains the arrow, the sentence
+     stays under it, and the whole caption is still one link. */
+  .fc-capwrap { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 2px 6px 6px !important; margin-bottom: 4px !important; }
+  a.fc-cap .fc-go { display: none !important; }
+  a.fc-cap .fc-tarrow { display: inline-flex !important; vertical-align: -5px; margin-left: 6px; }
+  a.fc-cap .fc-line { margin-top: 4px !important; }
   .fc-list.fc-l, .fc-list.fc-r { display: contents; }
   .fc-l li { grid-column: 1; } .fc-r li { grid-column: 2; }
   ${[1, 2, 3, 4, 5].map((n) => `.fc-list li:nth-child(${n}) { grid-row: ${n + 1}; }`).join(" ")}
@@ -513,7 +520,7 @@ export default function FilmCarousel() {
                   aria-hidden={show ? undefined : true}
                   onClick={(e) => choose(e, k, f.href)}
                 >
-                  <span className="fc-title">{f.title}</span>
+                  <span className="fc-title">{f.title}<span className="fc-tarrow" aria-hidden="true" style={{ display: "none" }}><RppArrow size={24} /></span></span>
                   <span className="fc-line">{noBreak(f.line)}</span>
                   <span className="fc-go">Learn more <RppArrow size={24} /></span>
                 </Link>
