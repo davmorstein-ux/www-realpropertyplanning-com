@@ -575,9 +575,12 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
   main#main-content.hb h1.hb-h1 a.hb-topic { padding: 3px 0; font-size: 23px !important; }
   /* Dec 25, 2026 (David, test version): the three topics on one line on phones. */
   main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 16px; }
-  main#main-content.hb h1.hb-h1 span.hb-topicrow { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 4px; margin-top: 4px; }
-  main#main-content.hb h1.hb-h1 a.hb-topic { gap: 3px; min-height: 44px; padding: 0 !important; font-size: clamp(13px, 3.8vw, 16.5px) !important; letter-spacing: -0.01em !important; }
-  main#main-content.hb h1.hb-h1 a.hb-topic svg { width: clamp(17px, 4.8vw, 20px) !important; height: clamp(17px, 4.8vw, 20px) !important; }
+  /* Then (same day, David): pills instead of arrows, matching the film-strip topic buttons
+     below (white, thin warm border, navy text). */
+  main#main-content.hb h1.hb-h1 span.hb-topicrow { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin-top: 10px; }
+  main#main-content.hb h1.hb-h1 a.hb-topic { flex: 1 1 auto; justify-content: center; white-space: nowrap; min-height: 44px; padding: 0 8px !important; border: 1px solid #ddd6cb; border-radius: 999px; background: #ffffff; box-shadow: 0 1px 2px rgba(28,25,23,.06); font-size: clamp(12.5px, 3.75vw, 16px) !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #0D3A76 !important; }
+  main#main-content.hb h1.hb-h1 a.hb-topic svg { display: none !important; }
+  main#main-content.hb h1.hb-h1 a.hb-topic:active { background: #0D3A76; border-color: #0D3A76; color: #ffffff !important; }
   main#main-content.hb div.rpp-door-hero div.hb-rot { margin-top: 12px; }
   main#main-content.hb div.rpp-door-hero img.rpp-door-img { aspect-ratio: 16 / 10; object-position: 50% 30%; }
   main#main-content.hb div.rpp-door-hero div.hb-rot > picture:not(.hb-slide) img.rpp-door-img { object-position: 50% 0; }
