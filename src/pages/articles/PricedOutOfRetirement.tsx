@@ -109,7 +109,7 @@ const PricedOutOfRetirement = () => {
           <div className={contentWrap}>
             <QuizProvider questions={quiz}>
             <article className={proseWrap}>
-              <ArticleCover src="/priced-out-of-retirement-cover.webp" alt="Cover art: a manufactured home porch with two empty chairs in a 55+ community" width={930} height={1240} />
+              <ArticleCover src="/priced-out-of-retirement-cover.webp" alt="Cover art: Priced Out of Retirement, a manufactured home porch with two empty chairs in a 55+ community" width={930} height={1240} />
               <p className={leadClass}>
                 When owning your home is no longer enough to secure your retirement: what rising space rent means for seniors in Washington State's manufactured home communities.
               </p>
