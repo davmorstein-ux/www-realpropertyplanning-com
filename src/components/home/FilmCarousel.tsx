@@ -201,7 +201,7 @@ ${(["in", "lin", "out"] as const).map((m) => `.fc-sp-${m} .fc-sl { transition-du
 .fc-frame::before, .fc-frame::after { content: ""; position: absolute; left: 0; right: 0; height: var(--hole-h);
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect x='29' y='0' width='42' height='100' rx='9' ry='7' fill='%23f4f2ee'/%3E%3C/svg%3E") 0 0 / 12.5% 100% repeat-x; }
 .fc-frame::before { top: calc((34px - var(--hole-h)) / 2); } .fc-frame::after { bottom: calc(38px - 6px - var(--hole-h)); }
-.fc-num { position: absolute; left: 7%; right: 7%; bottom: 7px; display: flex; justify-content: space-between; align-items: baseline; font: 700 9px/1 'DM Sans', 'DM Sans Fallback', sans-serif; letter-spacing: .12em; color: #E0822E; z-index: 1; }
+.fc-num { position: absolute; left: 7%; right: 7%; bottom: 3px; display: flex; justify-content: space-between; align-items: baseline; font: 700 9px/1 'DM Sans', 'DM Sans Fallback', sans-serif; letter-spacing: .12em; color: #E0822E; z-index: 1; }
 .fc-num b { font-weight: 800; font-size: 11px; letter-spacing: .08em; }
 /* Dec 25, 2026 (David's iPhone): index.css forces span text to 18px, so the edge print
    grew over the sprocket holes. Pin the sizes, scaled to the frame width. */
