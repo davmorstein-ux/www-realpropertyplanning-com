@@ -166,6 +166,10 @@ main#main-content.hb a.hb-cap-link.hb-on { opacity: 1; visibility: visible; tran
    page when the fade ends, a hair off: the caption seemed to jump as each photo finished.
    Keeping every caption on its own layer the whole time means it is never redrawn. */
 main#main-content.hb a.hb-cap-link { will-change: opacity; -webkit-backface-visibility: hidden; backface-visibility: hidden; transform: translateZ(0); }
+/* Dec 25, 2026 (David: the caption under the still photo looked jumpy on his iPhone).
+   With HERO_STILL nothing fades, so the caption no longer needs its own layer; on iOS a
+   layered line of text can shift a pixel or two against the page while scrolling. */
+main#main-content.hb div.hb-cap-still a.hb-cap-link { will-change: auto; -webkit-backface-visibility: visible; backface-visibility: visible; transform: none; transition: none; }
 main#main-content.hb a.hb-cap-link span.hb-cap-q { font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 24px !important; font-weight: 700 !important; line-height: 1.2 !important; color: #1c1917 !important; letter-spacing: -0.015em; }
 main#main-content.hb a.hb-cap-link span.hb-cap-sub { display: inline-flex; align-items: center; gap: 6px; font-size: 18px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; }
 main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 24px; height: 24px; flex: none; transition: transform .2s ease; }
@@ -752,7 +756,7 @@ const HeroPictures = ({ rot, children }: { rot: HeroRot; children: React.ReactNo
 const HeroCaption = ({ rot, where }: { rot: HeroRot; where: "wide" | "narrow" }) => {
   const n = HERO_SLIDES.length;
   return (
-    <div className={`hb-cap hb-cap-${where}`} {...(HERO_STILL ? {} : { role: "group", "aria-roledescription": "carousel", "aria-label": "Guides" })}>
+    <div className={`hb-cap hb-cap-${where}${HERO_STILL ? " hb-cap-still" : ""}`} {...(HERO_STILL ? {} : { role: "group", "aria-roledescription": "carousel", "aria-label": "Guides" })}>
       {/* Dec 21, 2026 (David): the "Popular guide" label was removed to clean up the hero; the
           question and the navy arrow already read as a link, and "popular" was an unsupported claim. */}
       <div className="hb-cap-stack" aria-live={rot.paused ? "polite" : "off"}>
