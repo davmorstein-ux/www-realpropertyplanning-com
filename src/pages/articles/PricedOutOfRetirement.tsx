@@ -160,7 +160,7 @@ const PricedOutOfRetirement = () => {
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>A rent cap is not the same as affordability</h2>
+              <h2 className={h2Class}>What the 5% rent cap does, and doesn't do</h2>
               <p className={pClass}>
                 Since May 2025, Washington State has limited lot rent increases to 5% a year for most manufactured home communities ({ext(RCW("59.20.370"), "RCW 59.20.370")}). That is real protection against sudden jumps. But a cap controls how fast rent rises, not whether a household can afford it.
               </p>
@@ -200,10 +200,10 @@ const PricedOutOfRetirement = () => {
 
               <h2 className={h2Class}>Asset trapped: when you can't afford to stay, and can't afford to leave</h2>
               <p className={pClass}>
-                The greatest risk is not only a high monthly bill. It is being asset trapped: unable to afford to stay, unable to sell for enough, and unable to afford to move.
+                The bigger risk is being asset trapped: unable to afford to stay, unable to sell for enough, and unable to afford to move.
               </p>
               <p className={pClass}>
-                No single factor causes this. It is the combination that does the damage. Rent keeps rising while retirement income lags behind. Higher rent shrinks the number of buyers who can qualify, and lowers what those buyers can pay. Financing for manufactured homes in communities is often harder to get than for houses, and rates are often higher. Homes can take longer to sell, and the owner keeps paying rent the whole time. Moving the home is rarely an option. And when the sale finally closes, the proceeds may not cover deposits and rent somewhere else, in a market with little affordable senior housing.
+                It usually takes several things at once. Rent keeps rising while retirement income lags behind. Higher rent shrinks the number of buyers who can qualify, and lowers what those buyers can pay. Financing for manufactured homes in communities is often harder to get than for houses, and rates are often higher. Homes can take longer to sell, and the owner keeps paying rent the whole time. Moving the home is rarely an option. And when the sale finally closes, the proceeds may not cover deposits and rent somewhere else, in a market with little affordable senior housing.
               </p>
               <p className={pClass}>
                 <strong>How rent affects price.</strong> As an appraiser, this is the part I most want readers to understand. A buyer weighs the home price and the lot rent together. Take a buyer who can afford $2,200 a month in total. If the lot rent is $900, they have $1,300 a month for a loan payment. If the rent is $1,500, they have $700. That $600 difference is roughly $90,000 less they can borrow at 7% over 30 years, or roughly $69,000 at 8.5% over 20 years. (Hypothetical. This assumes the full $600 goes to principal and interest, with other housing costs the same. Manufactured home loan rates, terms, down payments and availability vary widely.)
@@ -227,7 +227,7 @@ const PricedOutOfRetirement = () => {
               <p className={pClass}>
                 One provision of the law deserves more attention than it gets. When a home is sold and the lot rental agreement transfers to the buyer, the community may make a one-time rent increase that is not subject to the 5% cap, at the first renewal after the transfer. To use it, the community must notify the buyer of this option before the final transfer of the rental agreement ({ext(RCW("59.20.380"), "RCW 59.20.380(3)")}).
               </p>
-              <p className={pClass}>In other words, the current owner is protected by the 5% cap, but the next owner may not be.</p>
+              <p className={pClass}>So the current owner is protected by the 5% cap, but the next owner may not be.</p>
               <p className={pClass}><strong>Hypothetical example</strong></p>
               <div className="rpp-po-scroll">
                 <table className="rpp-po-table">
@@ -278,7 +278,7 @@ const PricedOutOfRetirement = () => {
                 </table>
               </div>
               <p className={pClass}>
-                That is a structural tension, not an accusation. It exists whether the owner is a family, a large company or anyone else.
+                That tension is built into the arrangement. It exists whether the owner is a family, a large company or anyone else.
               </p>
               <p className={pClass}>
                 News coverage shows what increases have looked like in some communities. In March 2025, before the rent cap took effect, OPB reported that one Cascade Park Estates resident's lot rent had gone from $525 to $1,350 over seven years, and a Woodland Park East resident's from $610 in 2017 to $1,300 ({ext("https://www.opb.org/article/2025/03/05/manufactured-home-park-residents-pray-for-relief-as-lawmakers-aim-at-rent/", "OPB")}). In the same story, Clark County Assessor Peter Van Nortwick said that when a new owner buys a park and raises rents, home values tend to drop somewhat as the market adjusts. That is one assessor's observation, not a statewide study, but it matches what an appraiser would expect. A park co-owner in the story pointed to inflation, insurance and property taxes, and said his company tries to limit increases.
@@ -344,7 +344,7 @@ const PricedOutOfRetirement = () => {
                 State relocation help has a gap, too. The Department of Commerce offers up to $11,000 for a single-section home and $17,000 for a multi-section home, but only when a community is closing ({ext("https://www.commerce.wa.gov/homeownership/relocation-assistance/", "Commerce")}). A senior who simply can't afford the rent anymore does not qualify for that program.
               </p>
               <p className={pClass}>
-                The cost of moving is not only financial. A senior who leaves a community can lose friends and neighbors they have relied on for years, familiar doctors and pharmacies, transportation, and the independence of living on their own terms. An unplanned move late in life is hard on anyone's health.
+                Moving costs more than money. A senior who leaves a community can lose friends and neighbors they have relied on for years, familiar doctors and pharmacies, transportation, and the independence of living on their own terms. An unplanned move late in life is hard on anyone's health.
               </p>
 
               <aside className="rpp-po-box" aria-label="Housing waiting lists at a glance">
@@ -405,7 +405,7 @@ const PricedOutOfRetirement = () => {
 
               <h2 className={h2Class}>Before you buy</h2>
               <p className={pClass}>
-                For anyone considering a manufactured home on leased land, the question is not only whether the price and today's rent are affordable. It is whether the arrangement will stay affordable for the rest of retirement, and how you would get out if you needed to. Before buying, ask:
+                For anyone considering a manufactured home on leased land, the price and today's rent are only the start. The real question is whether the arrangement will stay affordable for the rest of retirement, and how you would get out if you needed to. Before buying, ask:
               </p>
               <ul className={ulClass}>
                 <li>How much has the rent gone up over the last five to ten years?</li>
@@ -467,7 +467,7 @@ const PricedOutOfRetirement = () => {
                 But for some, the home they bought to protect their retirement could become a burden they struggle to escape.
               </p>
               <p className={pClass}>
-                The conversation about affordable housing has to include not only helping people find a home, but helping them stay in the homes they already own. The question is not only whether community owners have the legal right to raise rents. It is whether this kind of housing can keep providing the security so many seniors depend on.
+                Talk about affordable housing usually centers on helping people find a home. It also has to include helping them stay in the homes they already own. Community owners have the legal right to raise rents; the harder question is whether this kind of housing can keep providing the security so many seniors depend on.
               </p>
               <p className={pClass}>And it brings me back to the question that started all of this:</p>
               <p className={pClass + " font-serif text-xl md:text-2xl text-foreground"}>Where are these people supposed to go?</p>
