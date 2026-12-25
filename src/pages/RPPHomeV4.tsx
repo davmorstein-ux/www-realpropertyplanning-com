@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer, { HomeChecklistSignup } from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import AskBox from "@/components/AskBox";
+import { HomeNewOnSite, HomeFounder } from "@/components/home/HomeNewAndFounder";
 import HomeTileIntro from "@/components/HomeTileIntro";
 import RppArrow from "@/components/RppArrow";
 import FilmCarousel from "@/components/home/FilmCarousel";
@@ -844,6 +845,11 @@ const RPPHomeV4 = () => {
           </div>
         </section>
 
+        {/* Dec 24, 2026 (test version): newest articles, from NEW_GUIDES. */}
+        <section className="hb-band">
+          <HomeNewOnSite />
+        </section>
+
         <section className="hb-band hb-ask">
           <div className="hb-wrap">
             <AskBox demo accent="#8F1A2B" titleEnd="." />
@@ -907,6 +913,11 @@ const RPPHomeV4 = () => {
           </div>
         </section>
 
+
+        {/* Dec 24, 2026 (test version): who is behind the site. */}
+        <section className="hb-band">
+          <HomeFounder />
+        </section>
 
         <section className="hb-band">
           <div className="hb-wrap">
