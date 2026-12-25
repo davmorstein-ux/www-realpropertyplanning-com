@@ -58,9 +58,13 @@ const FRAMES: Frame[] = [
   { key: "payForCare", title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
   { key: "sellParentsHome", title: "Selling a parent’s home", line: "Using the house to pay for senior living.", href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
   { key: "mortgage", title: "Behind on the mortgage", line: "Options and deadlines when foreclosure is close.", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
+  /* Dec 25, 2026 (David): an 11th topic, so the list below can always leave out the one
+     under Pause. Photo to come from David; until then the frame shows the house placeholder. */
+  { key: "lotRent", title: "Priced out by rising lot rent", line: "Manufactured homes on rented land: rights, rent limits and options.", href: "/articles/manufactured-home-on-rented-land", alt: "" },
 ];
 
 const N = FRAMES.length;
+const H = Math.floor(N / 2); // farthest distance either way round the loop (works for odd N)
 const START = 2; // the middle frame on first view ("I'm planning ahead", with the other original three around it)
 /* The middle frame stays still this long, time to read its caption (Dec 22, 2026). */
 const HOLD_MS = 4200;
@@ -419,6 +423,25 @@ export default function FilmCarousel() {
     setHov(null);
     spin(d);
   };
+  /* The ten topics in the list below (one of the eleven is always left out). While the strip
+     turns by itself the list holds still, so no button moves under a finger. Once the visitor
+     has stopped it (a tap, an arrow, a swipe or Pause), the topic under Pause is never also in
+     the list: the one just chosen leaves its spot and the one it replaced takes that spot. */
+  const [slots, setSlots] = useState<number[]>(() => FRAMES.map((_, k) => k).filter((k) => k !== START));
+  /* The strip reaches a far topic one frame at a time, so the swap waits until it has
+     settled; otherwise every frame it passed would shuffle the list. */
+  useEffect(() => {
+    if (!stopped) return;
+    const t = window.setTimeout(() => setSlots((s) => {
+      const p = s.indexOf(active);
+      if (p < 0) return s;
+      const missing = FRAMES.findIndex((_, k) => !s.includes(k));
+      const out = [...s];
+      out[p] = missing;
+      return out;
+    }), 700);
+    return () => window.clearTimeout(t);
+  }, [active, stopped]);
   const topic = (f: Frame, k: number) => (
     <li key={f.key}>
       <button type="button" className={`fc-topic${k === active ? " fc-now" : ""}`} aria-pressed={k === active} onClick={() => goTo(k)}>{f.title}</button>
@@ -427,7 +450,7 @@ export default function FilmCarousel() {
   /* The lit frame: the one under the mouse, otherwise the middle one. */
   const litK = chosen || hov == null ? active : hov;
   /* Distance of frame f from the middle, -5..4, so every frame takes the shortest way round. */
-  const dist = (f: number) => ((((f - i + N / 2) % N) + N) % N) - N / 2;
+  const dist = (f: number) => ((((f - i + H) % N) + N) % N) - H;
   /* Each frame's distance on the last render: a frame that wraps round the back (from one
      end of the loop to the other) jumps there without sweeping across the front. */
   const prevD = useRef<number[]>([]);
@@ -505,7 +528,7 @@ export default function FilmCarousel() {
       </div>
       <div className="fc-under">
         <ul className="fc-list fc-l" aria-label="Topics, first half">
-          {FRAMES.slice(0, 5).map((f, k) => topic(f, k))}
+          {slots.slice(0, 5).map((k) => topic(FRAMES[k], k))}
         </ul>
           <div className="fc-capwrap">
             {FRAMES.map((f, k) => {
@@ -528,7 +551,7 @@ export default function FilmCarousel() {
             })}
           </div>
         <ul className="fc-list fc-r" aria-label="Topics, second half">
-          {FRAMES.slice(5).map((f, k) => topic(f, k + 5))}
+          {slots.slice(5).map((k) => topic(FRAMES[k], k))}
         </ul>
       </div>
       <div className="fc-ctl">
