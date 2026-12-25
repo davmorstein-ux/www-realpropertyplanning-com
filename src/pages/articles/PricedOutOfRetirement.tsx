@@ -6,6 +6,7 @@ import BackToResources from "@/components/BackToResources";
 import DisclaimerSection from "@/components/DisclaimerSection";
 import RelatedResourcesSection from "@/components/RelatedResourcesSection";
 import HeroBandTitle from "@/components/HeroBandTitle";
+import ArticleCover from "@/components/ArticleCover";
 import AuthorByline from "@/components/AuthorByline";
 import { articleSchema } from "@/lib/schema";
 import { Link } from "react-router-dom";
@@ -97,6 +98,7 @@ const PricedOutOfRetirement = () => {
         title="Priced Out of Retirement: Manufactured Homes, Rising Space Rent and Seniors in Washington State"
         description="Seniors who own manufactured homes on leased land in Washington State face rising space rent. What the 5% rent cap does and doesn't do, resale value, waiting lists and options."
         jsonLd={jsonLd}
+        ogImage="https://realpropertyplanning.com/priced-out-of-retirement-cover.webp"
       />
       <style>{TABLE_CSS}</style>
       <Header />
@@ -107,6 +109,7 @@ const PricedOutOfRetirement = () => {
           <div className={contentWrap}>
             <QuizProvider questions={quiz}>
             <article className={proseWrap}>
+              <ArticleCover src="/priced-out-of-retirement-cover.webp" alt="Cover art: a manufactured home porch with two empty chairs in a 55+ community" width={930} height={1240} />
               <p className={leadClass}>
                 When owning your home is no longer enough to secure your retirement: what rising space rent means for seniors in Washington State's manufactured home communities.
               </p>

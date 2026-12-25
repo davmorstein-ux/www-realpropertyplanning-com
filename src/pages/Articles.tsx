@@ -29,7 +29,14 @@ const actionLinkStyle: CSSProperties = {
   minHeight: 44,
 };
 
-const ARTICLES = [
+const ARTICLES: { title: string; href: string; minutes: number; listenMinutes?: number; img: string; description: string }[] = [
+  {
+    title: "Priced Out of Retirement",
+    href: "/articles/priced-out-of-retirement",
+    minutes: 19,
+    img: "/priced-out-of-retirement-cover.webp",
+    description: "When owning your home is no longer enough: rising space rent and seniors in Washington's manufactured home communities.",
+  },
   {
     title: "The Silver Tsunami",
     href: "/articles/silver-tsunami",
