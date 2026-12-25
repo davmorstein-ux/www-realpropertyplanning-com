@@ -6,6 +6,7 @@ import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import RppArrow, { RppChevron } from "@/components/RppArrow";
 const ARTICLES = [
   { title: "Priced Out of Retirement", href: "/articles/priced-out-of-retirement", img: "/priced-out-of-retirement-cover.webp" },
+  { title: "Owning a Manufactured Home on Rented Land", href: "/articles/manufactured-home-on-rented-land", img: "/manufactured-home-on-rented-land-cover.webp" },
   { title: "The Silver Tsunami", href: "/articles/silver-tsunami", img: "/The_Silver_Tsunami.webp" },
   { title: "The Senior Housing Guide", href: "/articles/senior-housing-guide", img: "/The_Senior_Housing_Guide.webp" },
   { title: "Senior Housing Options", href: "/articles/senior-housing-options", img: "/Senior_Housing_Options.webp" },

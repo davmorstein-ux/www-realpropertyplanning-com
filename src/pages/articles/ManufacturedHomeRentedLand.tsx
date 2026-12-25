@@ -6,6 +6,7 @@ import BackToResources from "@/components/BackToResources";
 import DisclaimerSection from "@/components/DisclaimerSection";
 import RelatedResourcesSection from "@/components/RelatedResourcesSection";
 import HeroBandTitle from "@/components/HeroBandTitle";
+import ArticleCover from "@/components/ArticleCover";
 import AuthorByline from "@/components/AuthorByline";
 import { articleSchema } from "@/lib/schema";
 import { Link } from "react-router-dom";
@@ -69,6 +70,7 @@ const ManufacturedHomeRentedLand = () => {
         title="Owning a Manufactured Home on Rented Land in Washington State: Lot Rent, Selling and Inheriting"
         description="A guide for seniors and families in Washington State: the 5% lot rent cap and exemptions, selling or inheriting a manufactured home on leased land, the 55+ rule, and your options."
         jsonLd={jsonLd}
+        ogImage="https://realpropertyplanning.com/manufactured-home-on-rented-land-cover.webp"
       />
       <style>{TABLE_CSS}</style>
       <Header />
@@ -78,6 +80,7 @@ const ManufacturedHomeRentedLand = () => {
         <section className={sectionBase + " bg-background"}>
           <div className={contentWrap}>
             <article className={proseWrap}>
+              <ArticleCover src="/manufactured-home-on-rented-land-cover.webp" alt="Cover art: Owning a Manufactured Home on Rented Land, a kitchen table with a calculator, key and papers" width={930} height={1240} />
               <p className={leadClass}>
                 A guide for seniors and families in Washington State.
               </p>

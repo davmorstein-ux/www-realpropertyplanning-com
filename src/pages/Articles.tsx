@@ -38,6 +38,13 @@ const ARTICLES: { title: string; href: string; minutes: number; listenMinutes?: 
     description: "When owning your home is no longer enough: rising space rent and seniors in Washington's manufactured home communities.",
   },
   {
+    title: "Owning a Manufactured Home on Rented Land",
+    href: "/articles/manufactured-home-on-rented-land",
+    minutes: 10,
+    img: "/manufactured-home-on-rented-land-cover.webp",
+    description: "Lot rent rules, selling, inheriting, living trusts and the 55+ rule in Washington State.",
+  },
+  {
     title: "The Silver Tsunami",
     href: "/articles/silver-tsunami",
     minutes: 5,
