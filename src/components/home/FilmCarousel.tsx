@@ -138,6 +138,11 @@ const CSS = `
 @property --a1 { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --dim { syntax: "<number>"; inherits: true; initial-value: 0; }
 .fc-root { position: relative; margin: 0 auto; max-width: 1240px; overflow: hidden; overflow: clip; overflow-clip-margin: 24px; container-type: inline-size; }
+/* Dec 25, 2026 (David: the hero caption above the strip jumped each time the strip turned,
+   on his iPhone). Safari re-layers the page around the 3D slices on every turn and redraws
+   nearby text a hair off. One permanent layer for the whole strip, isolated from the page,
+   keeps those redraws inside the strip. */
+.fc-root { isolation: isolate; transform: translateZ(0); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 /* The strip is a drum: frames are flat panels around a cylinder that turns. Each frame's
    place on the drum comes from its distance from the middle (--d), worked out in JS. */
 /* The width units (cqw) measure .fc-root, so the strip and its own height agree. */
