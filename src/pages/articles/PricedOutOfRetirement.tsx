@@ -132,7 +132,7 @@ const PricedOutOfRetirement = () => {
                 As I drove through the community, I counted at least ten homes with "For Sale" signs. The couple told me the reasons varied. Some owners had moved on to assisted living. One or two had passed away. Others could no longer afford to stay after the rent increases.
               </p>
               <p className={pClass}>
-                That last group stayed with me. How many seniors in Washington State bought a manufactured home believing they had secured affordable housing for retirement, and are now wondering whether they can afford to stay?
+                Those who were priced out are the ones I keep thinking about. How many seniors in Washington State bought a manufactured home believing they had secured affordable housing for retirement, and are now wondering whether they can afford to stay?
               </p>
               <p className={pClass}>And if they can't, where are they supposed to go?</p>
               <p className={pClass + " italic text-[15px] md:text-base"}>
