@@ -19,6 +19,7 @@ import frameExecutor from "@/assets/hero/frame-executor-960.webp";
 import frameInherited from "@/assets/hero/frame-inherited-960.webp";
 import frameCare from "@/assets/hero/frame-care-960.webp";
 import frameSelling from "@/assets/hero/frame-probate-960.webp";
+import frameLotRent from "@/assets/hero/frame-lot-rent-960.webp";
 import tileMortgage from "@/assets/tiles/tile-behind-on-mortgage-v1.webp";
 import tileMortgageSm from "@/assets/tiles/tile-behind-on-mortgage-v1-640.webp";
 
@@ -59,8 +60,8 @@ const FRAMES: Frame[] = [
   { key: "sellParentsHome", title: "Selling a parent’s home", line: "Using the house to pay for senior living.", href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
   { key: "mortgage", title: "Behind on the mortgage", line: "Options and deadlines when foreclosure is close.", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
   /* Dec 25, 2026 (David): an 11th topic, so the list below can always leave out the one
-     under Pause. Photo to come from David; until then the frame shows the house placeholder. */
-  { key: "lotRent", title: "Priced out by rising lot rent", line: "Manufactured homes on rented land: rights, rent limits and options.", href: "/articles/manufactured-home-on-rented-land", alt: "" },
+     under Pause. Photo: iStock 2214611317, licensed by David. */
+  { key: "lotRent", title: "Priced out by rising lot rent", line: "Manufactured homes on rented land: rights, rent limits and options.", href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
 ];
 
 const N = FRAMES.length;
