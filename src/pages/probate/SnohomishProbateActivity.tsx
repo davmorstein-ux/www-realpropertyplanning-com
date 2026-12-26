@@ -245,8 +245,8 @@ export default function SnohomishProbateActivity() {
             </p>
             <div className="prp-note">
               <p style={{ marginBottom: 0 }}>
-                General information, not legal advice. Real Property Planning does not refer anyone to attorneys; confirm any
-                lawyer's license with the Washington State Bar Association (wsba.org).
+                General information, not legal advice. Choose your own attorney, and confirm their
+                license with the Washington State Bar Association (wsba.org).
               </p>
             </div>
             <div className="prp-nextrow" style={{ marginTop: 22 }}>

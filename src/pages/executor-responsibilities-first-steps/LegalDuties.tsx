@@ -147,7 +147,7 @@ const LegalDuties = () => (
     </UL>
     <P>…professional guidance should be treated as essential.</P>
     <P>
-      Real Property Planning does not refer anyone to attorneys. Choose a Washington-licensed probate attorney yourself; you can confirm any lawyer's license with the Washington State Bar Association (wsba.org).
+      Choose a Washington-licensed probate attorney yourself, and confirm their license with the Washington State Bar Association (wsba.org).
     </P>
   </ExecutorSubPageLayout>
 );

@@ -877,9 +877,9 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
   },
   "/estate-planning-powers-of-attorney": {
     title: "Estate Planning Attorneys in Washington State | Real Property Planning",
-    description: "What an estate planning attorney does: drafts wills, trusts, powers of attorney, and health care directives. Real Property Planning does not refer clients to attorneys; confirm any lawyer's license at wsba.org.",
+    description: "What an estate planning attorney does: drafts wills, trusts, powers of attorney, and health care directives. Choose your own attorney and confirm their license at wsba.org.",
     h1: "Estate Planning Attorney",
-    intro: "An estate planning attorney drafts the documents that let the right people act if you cannot. This page explains their role; Real Property Planning does not refer clients to attorneys. For the documents themselves, see /planning-before-a-crisis/legal-documents.",
+    intro: "An estate planning attorney drafts the documents that let the right people act if you cannot. This page explains their role; you choose your own attorney. For the documents themselves, see /planning-before-a-crisis/legal-documents.",
   },
   "/building-your-professional-team": {
     title: "Building Your Professional Team | Real Property Planning",

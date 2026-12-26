@@ -23,7 +23,7 @@ const faqs = [
   {
     question: "Do we need an attorney to put these documents in place?",
     answer:
-      "For documents like powers of attorney, healthcare directives, wills, and trusts, working with an estate planning or elder law attorney licensed in Washington State helps make sure the documents are valid and reflect your family's wishes. Real Property Planning does not refer anyone to attorneys; you can confirm any lawyer's license with the Washington State Bar Association (wsba.org).",
+      "For documents like powers of attorney, healthcare directives, wills, and trusts, working with an estate planning or elder law attorney licensed in Washington State helps make sure the documents are valid and reflect your family's wishes. Choose your own attorney, and confirm their license with the Washington State Bar Association (wsba.org).",
   },
   {
     question: "What if family members don't agree on the plan?",

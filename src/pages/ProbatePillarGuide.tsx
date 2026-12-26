@@ -106,7 +106,7 @@ const ProbatePillarGuide = () => (
             Every deadline, with its statute, is on <Link className="prp-link" to={DEADLINES_PATH}>Deadlines &amp; key rules</Link>.
             How many probate cases a county opens each month:{" "}
             <Link className="prp-link" to="/washington-probate-guide/snohomish-county-probate-activity">Snohomish County probate activity</Link>.
-            General information, not legal advice. Real Property Planning does not refer anyone to attorneys.
+            General information, not legal advice. If you need an attorney, choose one yourself and confirm their license at wsba.org.
           </p>
         </div>
       </section>

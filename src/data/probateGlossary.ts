@@ -15,7 +15,7 @@
  *   sourced figure is the point of the term.
  * - Audience: executors, heirs, trustees and families (the family side of the
  *   site, not AFH Club). Nothing here is legal advice; the page says so and
- *   points to an attorney. The site does not refer attorneys.
+ *   points to an attorney. Visitors choose their own attorney.
  * - Statute links use lawfilesext.leg.wa.gov (the per-section files). On Sept
  *   30, 2026, app.leg.wa.gov/RCW/default.aspx?cite= served the wrong chapter to
  *   automated readers; the lawfilesext files are the same official text.

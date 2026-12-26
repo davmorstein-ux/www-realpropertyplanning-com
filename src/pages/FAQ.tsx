@@ -89,7 +89,7 @@ const faqs = [
   },
   {
     question: `Can ${FEATURED_BROKER.role} start working with you before the estate attorney is even hired?`,
-    answer: `Yes. Some families call ${FEATURED_BROKER.role} first because the property is the most visible part of the estate. ${FEATURED_BROKER.Role} will tell you honestly whether you need an attorney (almost always yes for Washington probate). Real Property Planning does not refer anyone to attorneys; choose a Washington-licensed probate attorney and confirm their license with the Washington State Bar Association (wsba.org). Then ${FEATURED_BROKER.pronoun.subject} works alongside whichever attorney you choose: the attorney handles the legal proceeding, and ${FEATURED_BROKER.pronoun.subject} handles the property.\n\n${softCta}`,
+    answer: `Yes. Some families call ${FEATURED_BROKER.role} first because the property is the most visible part of the estate. ${FEATURED_BROKER.Role} will tell you honestly whether you need an attorney (almost always yes for Washington probate). Choose a Washington-licensed probate attorney yourself and confirm their license with the Washington State Bar Association (wsba.org). Then ${FEATURED_BROKER.pronoun.subject} works alongside whichever attorney you choose: the attorney handles the legal proceeding, and ${FEATURED_BROKER.pronoun.subject} handles the property.\n\n${softCta}`,
   },
   {
     question: "What areas does the featured broker work in?",

@@ -101,7 +101,7 @@ const FirstSteps = () => (
       Talk with a Washington State probate attorney as early as possible, ideally within the first two weeks. An attorney can confirm whether probate is required, explain the filing deadlines, and set out how administration would work for this particular estate.
     </P>
     <P>
-      Real Property Planning does not refer anyone to attorneys. Choose a Washington-licensed probate attorney yourself; you can confirm any lawyer's license with the Washington State Bar Association (wsba.org).
+      Choose a Washington-licensed probate attorney yourself, and confirm their license with the Washington State Bar Association (wsba.org).
     </P>
   </EstateSubPageLayout>
 );

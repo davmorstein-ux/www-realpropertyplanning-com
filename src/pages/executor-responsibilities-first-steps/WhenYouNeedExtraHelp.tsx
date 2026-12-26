@@ -52,7 +52,7 @@ const WhenYouNeedExtraHelp = () => (
     </UL>
     <P>As executor, you are legally obligated to administer the estate fairly, even though you are personally connected to the people involved.</P>
     <P>
-      In these situations, an experienced probate attorney is essential. In some cases, a mediator can help resolve disputes without litigation. Real Property Planning does not refer anyone to attorneys or mediators; choose them yourself, and confirm an attorney's license with the Washington State Bar Association (wsba.org).
+      In these situations, an experienced probate attorney is essential. In some cases, a mediator can help resolve disputes without litigation. Choose the attorney or mediator yourself, and confirm an attorney's license with the Washington State Bar Association (wsba.org).
     </P>
 
     <Divider />
