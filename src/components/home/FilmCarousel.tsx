@@ -298,6 +298,9 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
 @media (max-width: 699px) {
   .fc-ctl { align-items: center; gap: 18px; }
   .fc-arrow { position: static; width: 44px; height: 44px; }
+  /* Dec 25, 2026: phones drop the arrows (swipe and the topic buttons do the same job);
+     Pause stays, required for anything that moves by itself. */
+  .fc-ctl .fc-arrow { display: none !important; }
   /* Phones: arrows and Pause sit right under the strip, above the caption and topics (Dec 22, 2026). */
   .fc-root { display: flex; flex-direction: column; }
   .fc-view { order: 1; } .fc-ctl { order: 2; margin: 0 0 10px; } .fc-under { order: 3; }
