@@ -406,7 +406,7 @@ export default function FilmCarousel() {
     const d = dist(k);
     setStopped(true);
     setHov(null);
-    if (d !== 0) { lockHover(e); spin(d); return; }
+    if (d !== 0) { lockHover(e); setPicked(k); spin(d); return; }
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { navigate(href); return; }
     setChosen(true);
     setGoing(true);
@@ -427,6 +427,7 @@ export default function FilmCarousel() {
   /* A topic in the list turns the strip, the shortest way, until that topic is in the middle. */
   const goTo = (k: number) => {
     const d = dist(k);
+    setPicked(k);
     setStopped(true);
     setHov(null);
     spin(d);
@@ -435,28 +436,32 @@ export default function FilmCarousel() {
      turns by itself the list holds still, so no button moves under a finger. Once the visitor
      has stopped it (a tap, an arrow, a swipe or Pause), the topic under Pause is never also in
      the list: the one just chosen leaves its spot and the one it replaced takes that spot. */
+  /* The topic just tapped. While the strip turns to it, the list and the caption show only it,
+     not each topic the strip passes on the way (which flickered like a short circuit). */
+  const [picked, setPicked] = useState<number | null>(null);
+  const shown = stopped ? picked : active;
   const [slots, setSlots] = useState<number[]>(() => FRAMES.map((_, k) => k).filter((k) => k !== START));
   /* The strip reaches a far topic one frame at a time, so the swap waits until it has
      settled; otherwise every frame it passed would shuffle the list. */
   useEffect(() => {
     if (!stopped) return;
-    const t = window.setTimeout(() => setSlots((s) => {
+    const t = window.setTimeout(() => { setPicked(null); setSlots((s) => {
       const p = s.indexOf(active);
       if (p < 0) return s;
       const missing = FRAMES.findIndex((_, k) => !s.includes(k));
       const out = [...s];
       out[p] = missing;
       return out;
-    }), 700);
+    }); }, 700);
     return () => window.clearTimeout(t);
   }, [active, stopped]);
   const topic = (f: Frame, k: number) => (
     <li key={f.key}>
-      <button type="button" className={`fc-topic${k === active ? " fc-now" : ""}`} aria-pressed={k === active} onClick={() => goTo(k)}>{f.title}</button>
+      <button type="button" className={`fc-topic${k === shown ? " fc-now" : ""}`} aria-pressed={k === shown} onClick={() => goTo(k)}>{f.title}</button>
     </li>
   );
   /* The lit frame: the one under the mouse, otherwise the middle one. */
-  const litK = chosen || hov == null ? active : hov;
+  const litK = chosen || hov == null ? (picked ?? active) : hov;
   /* Distance of frame f from the middle, -5..4, so every frame takes the shortest way round. */
   const dist = (f: number) => ((((f - i + H) % N) + N) % N) - H;
   /* Each frame's distance on the last render: a frame that wraps round the back (from one
