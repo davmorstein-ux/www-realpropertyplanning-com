@@ -75,9 +75,13 @@ const SLIDE_MS = 1000; // one frame's slide
 /* Dec 25, 2026 (David: a tap made the strip race to its frame, which felt rigid and
    stressful). Slower and calmer: the strip may lag behind the tap, and it eases past the
    middle and settles back, like a prize wheel coming to rest. */
-/* The swing past the middle (a quarter of a frame) and the time it takes to settle back. */
-const OVER_DEG = 5;
-const OVER_BACK_MS = 800;
+/* The swing past the middle (a fifth of a frame) and the slow drift back (Dec 25, 2026:
+   David asked for a slower settle). */
+const OVER_FRAMES = 0.2;
+const OVER_BACK_MS = 1500;
+/* A gentle ease-in-out (sine-shaped): lower top speed than a sharper curve, so the turn reads
+   as one calm glide. */
+const GLIDE = "cubic-bezier(.37,0,.63,1)";
 /* Each frame is a flat panel on a drum; ALPHA is the angle between neighbouring frames.
    With radius W / (2 tan(ALPHA/2)) the frames' edges touch, so the strip reads as one roll. */
 const ALPHA = (21 * Math.PI) / 180;
@@ -156,13 +160,7 @@ const CSS = `
   perspective-origin: 50% calc(var(--ft) - var(--fw) * .13); }
 @media (max-width: 999px) { .fc-view { --vis: 3; } }
 @media (max-width: 699px) { .fc-view { --vis: 1.7; } }
-.fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d;
-  transform-origin: 50% 50% calc(var(--fw) * -${R.toFixed(4)}); transform: rotateY(0deg); transition: transform ${OVER_BACK_MS}ms cubic-bezier(.4,0,.3,1); }
-/* The swing past the middle: the whole drum turns a little further round its own axis while
-   the last frame arrives, then eases back (the default transition above). */
-.fc-over-p .fc-track, .fc-over-n .fc-track { transition-duration: var(--ovd, 800ms); transition-timing-function: cubic-bezier(.45,0,.55,1); }
-.fc-over-p .fc-track { transform: rotateY(-${OVER_DEG}deg); }
-.fc-over-n .fc-track { transform: rotateY(${OVER_DEG}deg); }
+.fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
 .fc-item, .fc-back { position: absolute; top: var(--ft); left: 50%; width: var(--fw); height: calc((var(--fw) - 8px) * 2 / 3 + 72px); margin: 0 0 0 calc(var(--fw) / -2) !important; padding: 0 !important; list-style: none;
   transform-style: preserve-3d; transform: scale(1); transform-origin: calc(50% + var(--fw) * var(--ox)) 50% calc(var(--fw) * var(--oz));
   --dim: .22; transition: transform .35s ease, opacity ${SLIDE_MS}ms ease, --dim .35s ease; opacity: var(--op); }
@@ -176,7 +174,7 @@ const CSS = `
 @keyframes fc-pulse { 0%, 50%, 100% { filter: brightness(1); } 22%, 72% { filter: brightness(1.3); } }
 .fc-going .fc-item.fc-on .fc-photo { animation: fc-pulse .9s ease-in-out both; }
 .fc-going .fc-item.fc-on { --dim: 0; }
-.fc-spin .fc-sl, .fc-spin .fc-bk::before, .fc-spin .fc-bk::after { transition-duration: var(--spd) !important; transition-timing-function: cubic-bezier(.45,0,.35,1) !important; }
+.fc-spin .fc-sl, .fc-spin .fc-bk::before, .fc-spin .fc-bk::after { transition-duration: var(--spd) !important; transition-timing-function: ${GLIDE} !important; }
 .fc-link { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
 /* Each slice sits on the drum by turning round its axis (move to the axis, turn, move out to
    the rim), so while the strip turns every slice travels along the circle and the film never
@@ -305,8 +303,7 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
   .fc-view { order: 1; } .fc-ctl { order: 2; margin: 0 0 10px; } .fc-under { order: 3; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fc-item, .fc-sl, .fc-track, a.fc-cap { transition: none !important; animation: none !important; }
-  .fc-over-p .fc-track, .fc-over-n .fc-track { transform: none !important; }
+  .fc-item, .fc-sl, a.fc-cap { transition: none !important; animation: none !important; }
 }
 `;
 
@@ -378,23 +375,24 @@ export default function FilmCarousel() {
      at the back, one paint before the strip moves; once it stops, the counts wrap again. */
   const [spinMs, setSpinMs] = useState<number | null>(null); // the turn's length while turning
   const [mid, setMid] = useState<number | null>(null);
-  const [over, setOver] = useState(0); // swinging past the middle: 1 or -1 (the turn's direction), else 0
-  const [overMs, setOverMs] = useState(800);
+  /* How far past its place every frame is carried, in frames: the strip glides a little past
+     the middle, then this eases back to 0 and the strip drifts home. */
+  const [nudge, setNudge] = useState(0);
   const spin = (d: number) => {
     spinT.current.forEach((t) => window.clearTimeout(t));
     spinT.current = [];
     const n = Math.abs(d);
     if (n === 0) return;
     const dir = Math.sign(d);
-    const T = 1000 + 320 * n; // one frame 1.3 s, five frames 2.6 s
+    const T = 1300 + 380 * n; // one frame 1.7 s, five frames 3.2 s, then the drift back
     setMid(i + d / 2);
     setSpinMs(T);
     /* Let the regrouping at the back paint first, then turn. */
     spinT.current.push(window.setTimeout(() => {
       setI(i + d);
-      spinT.current.push(window.setTimeout(() => { setOverMs(T * 0.45); setOver(dir); }, T * 0.55));
-      spinT.current.push(window.setTimeout(() => setOver(0), T));
-      spinT.current.push(window.setTimeout(() => { setSpinMs(null); setMid(null); }, T + OVER_BACK_MS));
+      setNudge(-dir * OVER_FRAMES);
+      spinT.current.push(window.setTimeout(() => { setSpinMs(OVER_BACK_MS); setNudge(0); }, T));
+      spinT.current.push(window.setTimeout(() => { setSpinMs(null); setMid(null); }, T + OVER_BACK_MS + 60));
     }, 60));
   };
 
@@ -489,8 +487,8 @@ export default function FilmCarousel() {
   return (
     <div
       ref={root}
-      className={`fc-root${going ? " fc-going" : ""}${spinMs ? " fc-spin" : ""}${over > 0 ? " fc-over-p" : over < 0 ? " fc-over-n" : ""}`}
-      style={{ "--ovd": `${overMs}ms`, "--spd": `${spinMs ?? 1000}ms` } as React.CSSProperties}
+      className={`fc-root${going ? " fc-going" : ""}${spinMs ? " fc-spin" : ""}`}
+      style={{ "--spd": `${spinMs ?? 1000}ms` } as React.CSSProperties}
       role="region"
       aria-roledescription="carousel"
       aria-label="Topics"
@@ -511,12 +509,12 @@ export default function FilmCarousel() {
             const on = d === 0;
             const gone = Math.abs(d) >= 3;
             const lit = chosen ? on : hov == null ? on && !settle && !spinMs : hov === k;
-            const th = d * ALPHA;
+            const th = (d + nudge) * ALPHA;
             return (
               <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${Math.abs(d - (prevD.current[k] ?? d)) > N / 2 ? " fc-jump" : ""}${lit ? " fc-lit" : ""}${gone ? " fc-gone" : ""}`} style={{ "--op": 1, "--ox": (R * Math.sin(th)).toFixed(4), "--oz": (R * (Math.cos(th) - 1)).toFixed(4) } as React.CSSProperties}>
                 <span className="fc-link" aria-hidden="true">
                   {Array.from({ length: SLICES }, (_, m) => (
-                    <span key={m} className="fc-sl" style={slice(d, m)}>
+                    <span key={m} className="fc-sl" style={slice(d + nudge, m)}>
                       <span className="fc-frame">
                         <span className="fc-photo">
                           {f.img ? (
