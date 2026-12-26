@@ -371,11 +371,13 @@ export default function FilmCarousel() {
   const spinT = useRef<number[]>([]);
   /* Dec 25, 2026 (David: still rigid; it must flow, and no frame should light up until it
      stops). A tap now turns the strip in ONE continuous motion straight to its frame, instead
-     of a chain of one-frame steps. While it turns, each frame's distance is counted from where
-     the strip started (anchor), without wrapping round, so every frame travels the whole way
-     along the drum; once it has stopped the distances wrap again, out of sight at the back. */
+     of a chain of one-frame steps. While it turns, each frame's distance is counted from the
+     halfway point of the turn (mid), so every frame travels the whole way along the drum and
+     the frames that should come in round the far side do (Dec 25, 2026: frames went missing
+     when they were counted from the start). Frames that change their count do it out of sight
+     at the back, one paint before the strip moves; once it stops, the counts wrap again. */
   const [spinMs, setSpinMs] = useState<number | null>(null); // the turn's length while turning
-  const [anchor, setAnchor] = useState<number | null>(null);
+  const [mid, setMid] = useState<number | null>(null);
   const [over, setOver] = useState(0); // swinging past the middle: 1 or -1 (the turn's direction), else 0
   const [overMs, setOverMs] = useState(800);
   const spin = (d: number) => {
@@ -385,13 +387,15 @@ export default function FilmCarousel() {
     if (n === 0) return;
     const dir = Math.sign(d);
     const T = 1000 + 320 * n; // one frame 1.3 s, five frames 2.6 s
-    setAnchor((a) => (a == null ? i : a));
+    setMid(i + d / 2);
     setSpinMs(T);
-    setI(i + d);
-    /* The swing past the middle begins as the strip slows near its frame. */
-    spinT.current.push(window.setTimeout(() => { setOverMs(T * 0.45); setOver(dir); }, T * 0.55));
-    spinT.current.push(window.setTimeout(() => setOver(0), T));
-    spinT.current.push(window.setTimeout(() => { setSpinMs(null); setAnchor(null); }, T + OVER_BACK_MS));
+    /* Let the regrouping at the back paint first, then turn. */
+    spinT.current.push(window.setTimeout(() => {
+      setI(i + d);
+      spinT.current.push(window.setTimeout(() => { setOverMs(T * 0.45); setOver(dir); }, T * 0.55));
+      spinT.current.push(window.setTimeout(() => setOver(0), T));
+      spinT.current.push(window.setTimeout(() => { setSpinMs(null); setMid(null); }, T + OVER_BACK_MS));
+    }, 60));
   };
 
   useEffect(() => () => spinT.current.forEach((t) => window.clearTimeout(t)), []);
@@ -476,7 +480,7 @@ export default function FilmCarousel() {
   /* The lit frame: the one under the mouse, otherwise the middle one. */
   const litK = chosen || hov == null ? (picked ?? active) : hov;
   /* Distance of frame f from the middle, -5..4, so every frame takes the shortest way round. */
-  const dist = (f: number) => (anchor == null ? ((((f - i + H) % N) + N) % N) - H : ((((f - anchor + H) % N) + N) % N) - H - (i - anchor));
+  const dist = (f: number) => (mid == null ? ((((f - i + H) % N) + N) % N) - H : (f - mid) - N * Math.round((f - mid) / N) + (mid - i));
   /* Each frame's distance on the last render: a frame that wraps round the back (from one
      end of the loop to the other) jumps there without sweeping across the front. */
   const prevD = useRef<number[]>([]);
