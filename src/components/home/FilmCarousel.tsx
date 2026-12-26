@@ -416,7 +416,7 @@ export default function FilmCarousel() {
     setMid(i + d / 2);
     setSpinMs(T);
     /* Centre the holes' strip on this turn, so it never runs out of spare length. */
-    setHnt(true); setHBase(Math.round(-i + d / 2));
+    setHnt(true); setHBase(Math.round(-i - d / 2)); // strip runs from +d/2 to -d/2
     /* Let the regrouping at the back paint first, then turn. Dec 26, 2026: on iPhone the two
        steps could land in one paint, and then the regrouped frames slid the long way round,
        across the front, through the others. So: make the browser take in the regrouping now
