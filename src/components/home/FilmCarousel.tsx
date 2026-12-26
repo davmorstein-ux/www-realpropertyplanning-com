@@ -77,7 +77,7 @@ const SLIDE_MS = 1000; // one frame's slide
    middle and settles back, like a prize wheel coming to rest. */
 /* The swing past the middle (a tenth of a frame) and the slow drift back (Dec 25, 2026:
    David asked for a slower settle). */
-const OVER_FRAMES = 0.1; // halved Dec 25, 2026 (David: it overshot too far)
+const OVER_FRAMES = 0.1; // halved Dec 25, 2026: it overshot too far
 const OVER_BACK_MS = 1500;
 /* A gentle ease-in-out (sine-shaped): lower top speed than a sharper curve, so the turn reads
    as one calm glide. */
