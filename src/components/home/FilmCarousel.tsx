@@ -302,13 +302,22 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
 .fc-ctl { display: flex; justify-content: center; margin-top: 2px; }
 .fc-pause { display: inline-flex !important; align-items: center; gap: 6px; height: 40px; padding: 0 12px !important; border: 0 !important; background: transparent !important; color: #57534e !important; font-size: 14px !important; font-weight: 600 !important; cursor: pointer; border-radius: 8px; }
 .fc-pause svg { width: 16px; height: 16px; }
-.fc-arrow:focus-visible, .fc-pause:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
+.fc-pin { display: none !important; }
+.fc-arrow:focus-visible, .fc-pause:focus-visible, .fc-pin:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
 @media (max-width: 699px) {
   .fc-ctl { align-items: center; gap: 18px; }
   .fc-arrow { position: static; width: 44px; height: 44px; }
   /* Dec 25, 2026: phones drop the arrows (swipe and the topic buttons do the same job);
      Pause stays, required for anything that moves by itself. */
   .fc-ctl .fc-arrow { display: none !important; }
+  /* Dec 26, 2026: the Pause row is gone on phones, so the chosen topic sits right under the
+     strip. Stopping the strip (needed for anything that moves by itself) is a small round
+     button in the strip's bottom-right corner instead. */
+  .fc-ctl { display: none !important; }
+  .fc-pin { display: flex !important; position: absolute; right: 10px; bottom: 30px; z-index: 6; align-items: center; justify-content: center;
+    width: 40px; height: 40px; padding: 0 !important; border-radius: 50%; border: 1.5px solid #0D3A76 !important; background: rgba(255,255,255,.94) !important; color: #0D3A76 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.28); cursor: pointer; }
+  .fc-pin svg { width: 17px; height: 17px; fill: currentColor; }
   /* Phones: arrows and Pause sit right under the strip, above the caption and topics (Dec 22, 2026). */
   .fc-root { display: flex; flex-direction: column; }
   .fc-view { order: 1; } .fc-ctl { order: 2; margin: 0 0 10px; } .fc-under { order: 3; }
@@ -560,6 +569,9 @@ export default function FilmCarousel() {
             );
           })}
         </ul>
+        <button type="button" className="fc-pin" onClick={() => setStopped((s) => !s)} aria-label={stopped ? "Start the topics turning" : "Stop the topics turning"}>
+          {stopped ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+        </button>
         <div className="fc-hits">
           {FRAMES.map((f, k) => {
             const d = dist(k);
