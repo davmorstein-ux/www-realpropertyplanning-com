@@ -575,7 +575,7 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
   main#main-content.hb h1.hb-h1 span.hb-lead { display: table; margin: 0 auto 22px !important; padding-left: 0.18em !important; font-size: 16.5px !important; font-weight: 800 !important; letter-spacing: 0.18em !important; color: #1c1917 !important; }
   main#main-content.hb h1.hb-h1 a.hb-topic { padding: 3px 0; font-size: 23px !important; }
   /* Dec 25, 2026 (David, test version): the three topics on one line on phones. */
-  main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 16px; }
+  main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 30px; }
   /* Then (same day, David): pills instead of arrows, matching the film-strip topic buttons
      below (white, thin warm border, navy text). */
   main#main-content.hb h1.hb-h1 span.hb-topicrow { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin-top: 10px; }

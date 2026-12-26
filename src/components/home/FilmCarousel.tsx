@@ -170,6 +170,8 @@ const CSS = `
    (Dec 22, 2026). The others stay a little dimmer. */
 .fc-item.fc-lit { --dim: 0; }
 .fc-item.fc-lit.fc-on { transition-delay: ${SLIDE_MS - 150}ms; }
+/* After a tap's turn, the frame lights the moment the strip comes to rest (Dec 26, 2026). */
+.fc-litnow .fc-item.fc-lit.fc-on { transition-delay: 0ms !important; transition-duration: 250ms !important; }
 /* Chosen: once it reaches the middle its photo flashes brighter, then its page opens. */
 @keyframes fc-pulse { 0%, 50%, 100% { filter: brightness(1); } 22%, 72% { filter: brightness(1.3); } }
 .fc-going .fc-item.fc-on .fc-photo { animation: fc-pulse .9s ease-in-out both; }
@@ -361,7 +363,7 @@ export default function FilmCarousel() {
     return () => ro.disconnect();
   }, []);
 
-  const step = useCallback((d: number) => setI((x) => x + d), []);
+  const step = useCallback((d: number) => { setLitNow(false); setI((x) => x + d); }, []);
 
   /* Auto-advance. The middle photo shrinks back first, then the strip turns (Dec 22, 2026). */
   const [settle, setSettle] = useState(false);
@@ -398,6 +400,7 @@ export default function FilmCarousel() {
   /* How far past its place every frame is carried, in frames: the strip glides a little past
      the middle, then this eases back to 0 and the strip drifts home. */
   const [nudge, setNudge] = useState(0);
+  const [litNow, setLitNow] = useState(false);
   /* The holes' strip offset is (turns - hBase). hBase only ever changes by whole turns, with
      the strip's transition off for that paint, so the change can't be seen. */
   const [hBase, setHBase] = useState(-START);
@@ -409,6 +412,7 @@ export default function FilmCarousel() {
     if (n === 0) return;
     const dir = Math.sign(d);
     const T = 1300 + 380 * n; // one frame 1.7 s, five frames 3.2 s, then the drift back
+    setLitNow(false);
     setMid(i + d / 2);
     setSpinMs(T);
     /* Centre the holes' strip on this turn, so it never runs out of spare length. */
@@ -419,7 +423,7 @@ export default function FilmCarousel() {
       setI(i + d);
       setNudge(-dir * OVER_FRAMES);
       spinT.current.push(window.setTimeout(() => { setSpinMs(OVER_BACK_MS); setNudge(0); }, T));
-      spinT.current.push(window.setTimeout(() => { setSpinMs(null); setMid(null); }, T + OVER_BACK_MS + 60));
+      spinT.current.push(window.setTimeout(() => { setLitNow(true); setSpinMs(null); setMid(null); }, T + OVER_BACK_MS + 60));
     }, 60));
   };
 
@@ -524,7 +528,7 @@ export default function FilmCarousel() {
   return (
     <div
       ref={root}
-      className={`fc-root${going ? " fc-going" : ""}${spinMs ? " fc-spin" : ""}${hnt ? " fc-hnt" : ""}`}
+      className={`fc-root${going ? " fc-going" : ""}${spinMs ? " fc-spin" : ""}${hnt ? " fc-hnt" : ""}${litNow ? " fc-litnow" : ""}`}
       style={{ "--spd": `${spinMs ?? 1000}ms` } as React.CSSProperties}
       role="region"
       aria-roledescription="carousel"
