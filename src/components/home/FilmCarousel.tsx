@@ -268,6 +268,13 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
   a.fc-cap .fc-go { display: none !important; }
   a.fc-cap .fc-tarrow { display: inline-flex !important; vertical-align: -5px; margin-left: 6px; }
   a.fc-cap .fc-line { margin-top: 4px !important; }
+  /* Dec 25, 2026 (David): the arrows and Pause sit just above, so the title's own circled
+     arrow made three in a row. The title becomes a solid navy pill instead (the same navy the
+     chosen topic used in the list), which reads as the chosen topic and as something to tap. */
+  a.fc-cap .fc-tarrow { display: none !important; }
+  a.fc-cap .fc-title { display: inline-flex !important; align-items: center; justify-content: center; min-height: 46px; max-width: 100%; padding: 8px 20px !important; border-radius: 999px; background: #0D3A76 !important; color: #ffffff !important; font-size: 18.5px !important; line-height: 1.2 !important; text-align: center; box-shadow: 0 6px 14px -6px rgba(13,58,118,.55); }
+  a.fc-cap:active .fc-title { background: #142c52 !important; }
+  a.fc-cap .fc-line { margin-top: 8px !important; }
   .fc-list.fc-l, .fc-list.fc-r { display: contents; }
   .fc-l li { grid-column: 1; } .fc-r li { grid-column: 2; }
   ${[1, 2, 3, 4, 5].map((n) => `.fc-list li:nth-child(${n}) { grid-row: ${n + 1}; }`).join(" ")}
