@@ -206,6 +206,9 @@ main#main-content.hb section.hb-start { padding: 60px 0 50px !important; }
 main#main-content.hb section.hb-start h2.hb-h { text-align: center !important; font-size: clamp(23px, 6.9vw, 34px) !important; letter-spacing: -0.035em !important; margin: 0 0 32px !important; }
 /* Dec 22, 2026 (David): a line under the question. */
 main#main-content.hb section.hb-start h2.hb-h { margin-bottom: 14px !important; }
+main#main-content.hb section.hb-start p.hb-askjump { display: block; width: 100%; max-width: none !important; text-align: center !important; margin: 26px auto 0 !important; font-size: 17px !important; font-weight: 500 !important; line-height: 1.4 !important; color: #57534e !important; }
+main#main-content.hb section.hb-start p.hb-askjump a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700 !important; color: #0D3A76 !important; text-decoration: none !important; }
+@media (hover: hover) { main#main-content.hb section.hb-start p.hb-askjump a:hover { color: #8F1A2B !important; text-decoration: underline !important; text-underline-offset: 4px; } }
 main#main-content.hb section.hb-start p.hb-sub { display: block; width: 100%; max-width: none !important; text-align: center !important; margin: 0 auto 18px !important; font-size: 18px !important; font-weight: 500 !important; line-height: 1.35 !important; color: #57534e !important; }
 main#main-content.hb .hb-four { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 16px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
 main#main-content.hb .hb-four > li { margin: 0 !important; padding: 0 !important; list-style: none !important; }
@@ -827,6 +830,16 @@ const HeroCaption = ({ rot, where }: { rot: HeroRot; where: "wide" | "narrow" })
   );
 };
 
+/* Scroll to the ask box, then put the cursor in its question field. */
+const jumpToAsk = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const box = document.getElementById("rpp-ask");
+  if (!box) return;
+  e.preventDefault();
+  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+  window.setTimeout(() => box.querySelector<HTMLElement>(".rpp-ask-input")?.focus({ preventScroll: true }), reduce ? 0 : 650);
+};
+
 const RPPHomeV4 = () => {
   const rot = useHeroRotation();
   const { t } = useTranslation();
@@ -884,6 +897,12 @@ const RPPHomeV4 = () => {
                 topics (src/components/home/FilmCarousel.tsx). Dec 26, 2026: the instruction
                 moved under the strip, right above the topic buttons. */}
             <FilmCarousel prompt="Select the topic that best fits your situation." />
+            {/* Dec 26, 2026 (David): for anyone whose situation isn't among the topics, a short
+                link down to the "Ask a question" box (it scrolls there and puts the cursor in it). */}
+            <p className="hb-askjump">
+              Don&rsquo;t see your situation?{" "}
+              <a href="#rpp-ask" onClick={jumpToAsk}>Ask a question<RppArrow size={22} /></a>
+            </p>
           </div>
         </section>
 
@@ -894,7 +913,7 @@ const RPPHomeV4 = () => {
           </div>
         </section>
 
-        <section className="hb-band hb-ask">
+        <section id="rpp-ask" className="hb-band hb-ask">
           <div className="hb-wrap">
             <AskBox demo accent="#8F1A2B" titleEnd="." />
             <Link to="/my-plan" className="hb-plan">
