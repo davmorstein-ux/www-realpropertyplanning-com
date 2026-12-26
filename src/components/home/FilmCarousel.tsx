@@ -209,6 +209,14 @@ const CSS = `
   background-size: calc(var(--fw) / 8) 100%; background-position: calc(var(--fw) / ${SLICES} * var(--n) * -1) 0;
   transform: translateX(calc(var(--fw) * var(--hx, 0))); transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1); }
 .fc-hnt .fc-bk::before, .fc-hnt .fc-bk::after { transition: none !important; }
+/* Dec 26, 2026: on iPhone the long strip sometimes dropped out mid-turn (half or all of the
+   back holes vanished until the strip stopped). iPhones and iPads (Safari on iOS) slide the
+   holes the earlier way instead, by moving the pattern inside each slice, which always draws. */
+@supports (-webkit-touch-callout: none) {
+  .fc-bk::before, .fc-bk::after { left: 0; right: 0; will-change: auto; transform: none;
+    background-position: calc(var(--fw) * var(--hx, 0) - var(--fw) / ${SLICES} * var(--n)) 0;
+    transition: background-position ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1); }
+}
 .fc-bk::before { top: calc((34px - var(--hole-h)) / 2); } .fc-bk::after { bottom: calc(38px - 6px - var(--hole-h)); }
 .fc-bk > i { position: absolute; inset: 0; background: rgba(0,0,0,var(--bs)); }
 .fc-item.fc-gone { pointer-events: none; }
