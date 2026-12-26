@@ -269,7 +269,7 @@ a.fc-hit { position: absolute; top: 0; height: 100%; left: calc(50% + var(--fw) 
 .fc-capwrap { grid-area: c; display: grid; }
 /* Dec 26, 2026: the instruction moved from above the strip to right above the topic buttons,
    bolder and a little larger (laptops: across the whole row; phones: under the chosen topic). */
-p.fc-prompt { grid-area: p; margin: 6px 0 18px !important; text-align: center; font-size: 20px !important; font-weight: 700 !important; line-height: 1.3 !important; color: #1c1917 !important; }
+p.fc-prompt { grid-area: p; justify-self: center; max-width: none !important; width: auto; margin: 6px auto 18px !important; text-align: center !important; font-size: 20px !important; font-weight: 700 !important; line-height: 1.3 !important; color: #1c1917 !important; }
 /* The chosen topic's title starts with the same gold dot as its button in the list. */
 .fc-title::before { content: ""; display: inline-block; flex: none; width: 9px; height: 9px; margin-right: 10px; border-radius: 50%; background: #E3A35B; vertical-align: 2px; }
 a.fc-cap { grid-area: 1 / 1; display: block; text-align: center; text-decoration: none !important; text-wrap: balance; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
