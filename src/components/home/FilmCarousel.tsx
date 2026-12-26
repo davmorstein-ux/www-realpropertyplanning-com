@@ -301,26 +301,25 @@ button.fc-topic.fc-now::before { background: #E3A35B; }
 button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
 .fc-capwrap { align-self: stretch; background: #ffffff; border: 1px solid #e7e2d8; border-top: 4px solid #8F1A2B; border-radius: 16px; padding: 22px 22px 18px; box-shadow: 0 10px 24px -16px rgba(28,25,23,.35); align-content: center; }
 .fc-eyebrow { display: none; }
-/* Dec 26, 2026 (David: make the panel more refined). Laptops and tablets: a calm navy panel,
-   read top to bottom on the left: a small gold "YOUR TOPIC" label with a rule, the title,
-   a quieter sentence, then a row with what the link opens and the site's arrow. The whole
-   panel is still one link. Phones keep the navy pill and sentence. */
+/* Dec 26, 2026 (David chose this design, "#2"). Laptops and tablets: a white panel with a navy
+   band across the top, read top to bottom on the left: a small grey "YOUR TOPIC" label with
+   the gold dot of the chosen button, the title, a quieter sentence, then a row with what the
+   link opens and the site's arrow. The whole panel is one link. Phones keep the navy pill. */
 @media (min-width: 700px) {
-  .fc-capwrap { align-self: center; background: #0B3368 !important; border: 0 !important; border-radius: 20px; padding: 22px 24px 16px !important; outline: 1px solid rgba(255,255,255,.08); outline-offset: -1px; box-shadow: 0 14px 28px -18px rgba(11,51,104,.7) !important; }
+  .fc-capwrap { align-self: center; background: linear-gradient(#0D3A76, #0D3A76) top / 100% 6px no-repeat, #ffffff !important; border: 1px solid #dcd6cb !important; border-radius: 14px; padding: 28px 26px 16px !important; box-shadow: 0 12px 26px -20px rgba(28,25,23,.4) !important; }
   .fc-capwrap a.fc-cap { text-align: left; text-wrap: pretty; }
-  .fc-capwrap .fc-eyebrow { display: flex !important; align-items: center; gap: 10px; font-size: 12.5px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: .14em !important; text-transform: uppercase; color: #E3A35B !important; }
+  .fc-capwrap .fc-eyebrow { display: flex !important; align-items: center; gap: 9px; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: .16em !important; text-transform: uppercase; color: #5b6570 !important; }
   .fc-capwrap .fc-eyebrow::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #E3A35B; }
-  .fc-capwrap .fc-eyebrow::after { content: ""; flex: 1; height: 1px; background: rgba(227,163,91,.35); }
-  .fc-capwrap .fc-title { margin-top: 12px; font-size: 22px !important; line-height: 1.2 !important; letter-spacing: -0.01em !important; color: #ffffff !important; }
+  .fc-capwrap .fc-title { margin-top: 14px; font-size: 25px !important; font-weight: 700 !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; color: #0D3A76 !important; }
   .fc-capwrap .fc-title::before { display: none !important; }
-  .fc-capwrap .fc-line { max-width: none; margin: 8px 0 0 !important; font-size: 15.5px !important; font-weight: 500 !important; line-height: 1.5 !important; color: #C5D0E1 !important; }
-  .fc-capwrap .fc-go { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px !important; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.14); color: #ffffff !important; }
-  .fc-capwrap .fc-go .fc-gotext { font-size: 15.5px !important; font-weight: 700 !important; color: inherit !important; }
+  .fc-capwrap .fc-line { max-width: none; margin: 8px 0 0 !important; font-size: 16px !important; font-weight: 500 !important; line-height: 1.5 !important; color: #4b5560 !important; }
+  .fc-capwrap .fc-go { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px !important; padding-top: 12px; border-top: 1px solid #e4e0d8; color: #0D3A76 !important; }
+  .fc-capwrap .fc-go .fc-gotext { font-size: 16px !important; font-weight: 700 !important; color: inherit !important; }
   .fc-capwrap .fc-go svg { transition: transform .2s ease; }
-  .fc-capwrap a.fc-cap:focus-visible { outline-color: #E3A35B; }
+  .fc-capwrap a.fc-cap:focus-visible { outline-color: #8F1A2B; }
 }
 @media (min-width: 700px) and (hover: hover) {
-  .fc-capwrap a.fc-cap:hover .fc-title, .fc-capwrap a.fc-cap:hover .fc-go { color: #F3D9B5 !important; }
+  .fc-capwrap a.fc-cap:hover .fc-title, .fc-capwrap a.fc-cap:hover .fc-go { color: #8F1A2B !important; }
   .fc-capwrap a.fc-cap:hover .fc-go svg { transform: translateX(3px); }
 }
 @media (max-width: 699px) {
