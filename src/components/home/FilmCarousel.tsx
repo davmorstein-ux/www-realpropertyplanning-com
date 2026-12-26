@@ -501,7 +501,7 @@ export default function FilmCarousel() {
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div ref={view} className="fc-view" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         <ul className="fc-track">
-          <li className="fc-back" aria-hidden="true" style={{ "--sh": -i } as React.CSSProperties}>
+          <li className="fc-back" aria-hidden="true" style={{ "--sh": nudge - i } as React.CSSProperties}>
             {BACK.map((st, n) => <span key={n} className="fc-bk" style={st}><i /></span>)}
           </li>
           {FRAMES.map((f, k) => {
