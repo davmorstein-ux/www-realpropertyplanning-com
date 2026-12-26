@@ -16,6 +16,10 @@
          page before first paint so no garnet flashes. ScrollToTop keeps the
          class in step as visitors move between sections. */
       if (location.pathname.indexOf("/afh-club") === 0 || location.pathname.indexOf("/afh-submit") === 0) document.documentElement.classList.add("rpp-afh");
+      /* Dec 26, 2026: a page always opens at the top. Browsers otherwise put a reloaded or
+         retyped page back where it was scrolled (on the homepage, the film strip), and then
+         the site's own scroll-to-top jumped it up. Links to a spot (#name) still go there. */
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       if (location.hostname === "www.realpropertyplanning.com") {
         location.replace("https://realpropertyplanning.com" + location.pathname + location.search + location.hash);
       }
