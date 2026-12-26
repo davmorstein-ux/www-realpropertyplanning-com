@@ -562,12 +562,17 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   /* The topic just tapped. While the strip turns to it, the list and the caption show only it,
      not each topic the strip passes on the way (which flickered like a short circuit). */
   const [picked, setPicked] = useState<number | null>(null);
-  const shown = stopped ? picked : active;
+  /* Dec 26, 2026: on a computer with a mouse the swap also happens while the strip turns by
+     itself, so the topic in the middle is never in the list too. That is safe there: the
+     strip stops turning while the pointer is over it or the list, so no button moves under
+     the pointer. Touch screens keep the list still until the visitor first stops the strip. */
+  const mouseHolds = useRef(typeof window !== "undefined" && !!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches);
+  const shown = stopped || mouseHolds.current ? picked : active;
   const [slots, setSlots] = useState<number[]>(() => FRAMES.map((_, k) => k).filter((k) => k !== START));
   /* The strip reaches a far topic one frame at a time, so the swap waits until it has
      settled; otherwise every frame it passed would shuffle the list. */
   useEffect(() => {
-    if (!stopped || spinMs) return;
+    if ((!stopped && !mouseHolds.current) || spinMs) return;
     const t = window.setTimeout(() => { setPicked(null); setSlots((s) => {
       const p = s.indexOf(active);
       if (p < 0) return s;

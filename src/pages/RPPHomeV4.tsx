@@ -387,10 +387,11 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
      but raised about 70px into the photo's soft white bottom fade so it reads as the photo's label
      and the hero stays shorter than before. The photo keeps its earlier height. */
   /* Dec 26, 2026 (David: too much empty space above "What brings you here today?"): the
-     hero is 24px shorter and its caption sits 10px lower down; the photo keeps its height. */
+     hero is 24px shorter; the photo keeps its height. Its caption sits up in the photo's soft
+     bottom fade, centred under the photo. */
   main#main-content.hb div.rpp-door-hero { min-height: clamp(566px, calc(47vw - 24px), 696px); }
   main#main-content.hb div.rpp-door-hero picture, main#main-content.hb div.rpp-door-hero picture.hb-slide { bottom: 56px; }
-  main#main-content.hb div.hb-cap-narrow { position: absolute; z-index: 4; right: 0; bottom: 8px; width: 58%; margin: 0; text-align: center; }
+  main#main-content.hb div.hb-cap-narrow { position: absolute; z-index: 4; right: 0; bottom: 30px; width: 58%; margin: 0; text-align: center; }
   main#main-content.hb div.hb-cap-narrow a.hb-cap-link { align-items: center; }
   main#main-content.hb div.hb-cap-narrow div.hb-cap-ctl { justify-content: center; }
 }
@@ -613,7 +614,13 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
 /* Dec 26, 2026: laptops and tablets show the three topics as pills in one row too, matching
    phones (white with a thin warm border and navy words; navy with white words on hover). */
 @media (min-width: 700px) {
-  main#main-content.hb h1.hb-h1 span.hb-lead { margin-bottom: 18px; }
+  /* "Washington State" centred over the row of pills (the pair is one block, left-aligned). */
+  main#main-content.hb h1.hb-h1 span.hb-topics { display: inline-flex !important; flex-direction: column; align-items: center; }
+  main#main-content.hb h1.hb-h1 span.hb-lead { margin: 0 auto 18px !important; }
+  /* The caption under the photo: centred, each line. */
+  main#main-content.hb div.hb-cap-narrow { text-align: center; }
+  main#main-content.hb div.hb-cap-narrow a.hb-cap-link { align-items: center; }
+  main#main-content.hb div.hb-cap-narrow div.hb-cap-ctl { justify-content: center; }
   main#main-content.hb h1.hb-h1 span.hb-topicrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   main#main-content.hb h1.hb-h1 a.hb-topic { justify-content: center; min-height: 50px; padding: 0 22px !important; border: 1px solid #ddd6cb; border-radius: 999px; background: #ffffff; box-shadow: 0 1px 2px rgba(28,25,23,.06); font-size: 18px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #0D3A76 !important; transition: background .2s ease, color .2s ease, border-color .2s ease; }
   main#main-content.hb h1.hb-h1 a.hb-topic svg { display: none !important; }
