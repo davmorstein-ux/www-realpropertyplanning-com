@@ -294,6 +294,16 @@ button.fc-topic.fc-now::before { background: #E3A35B; }
 @media (hover: hover) { button.fc-topic:not(.fc-now):hover { border-color: #8F1A2B !important; color: #8F1A2B !important; } button.fc-topic:not(.fc-now):hover::before { background: #8F1A2B; } }
 button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
 .fc-capwrap { align-self: stretch; background: #ffffff; border: 1px solid #e7e2d8; border-top: 4px solid #8F1A2B; border-radius: 16px; padding: 22px 22px 18px; box-shadow: 0 10px 24px -16px rgba(28,25,23,.35); align-content: center; }
+/* Dec 26, 2026: laptops and tablets match the phone. The chosen topic sits in a smaller navy
+   panel with white words (the navy of the chosen topic button), not a large white box. */
+@media (min-width: 700px) {
+  .fc-capwrap { align-self: center; background: #0D3A76 !important; border: 0 !important; border-radius: 16px; padding: 16px 20px 14px !important; box-shadow: 0 10px 22px -12px rgba(13,58,118,.6) !important; }
+  .fc-capwrap .fc-title { font-size: 19px !important; color: #ffffff !important; }
+  .fc-capwrap .fc-line { font-size: 16px !important; font-weight: 500 !important; color: #ffffff !important; margin-top: 4px !important; }
+  .fc-capwrap .fc-go { font-size: 15px !important; color: #ffffff !important; margin-top: 8px !important; }
+  .fc-capwrap a.fc-cap:focus-visible { outline-color: #E3A35B; }
+}
+@media (min-width: 700px) and (hover: hover) { .fc-capwrap a.fc-cap:hover .fc-title, .fc-capwrap a.fc-cap:hover .fc-go { color: #F3D9B5 !important; } }
 @media (max-width: 699px) {
   .fc-under { grid-template-columns: 1fr 1fr; grid-template-areas: none; gap: 8px 8px; padding: 0; }
   /* Phones: the caption panel first, then the two lists sharing rows, so each left topic
@@ -414,15 +424,16 @@ export default function FilmCarousel() {
   /* A move of several frames goes one frame at a time in quick succession, so frames that
      wrap round the loop do it out of sight behind the drum (Dec 22, 2026). */
   const spinT = useRef<number[]>([]);
-  /* Dec 25, 2026 (David: still rigid; it must flow, and no frame should light up until it
-     stops). A tap now turns the strip in ONE continuous motion straight to its frame, instead
-     of a chain of one-frame steps. While it turns, each frame's distance is counted from the
-     halfway point of the turn (mid), so every frame travels the whole way along the drum and
-     the frames that should come in round the far side do (Dec 25, 2026: frames went missing
-     when they were counted from the start). Frames that change their count do it out of sight
-     at the back, one paint before the strip moves; once it stops, the counts wrap again. */
+  /* Dec 25, 2026: a tap turns the strip in ONE continuous motion straight to its frame,
+     instead of a chain of one-frame steps; the chosen frame lights at once. */
   const [spinMs, setSpinMs] = useState<number | null>(null); // the turn's length while turning
-  const [mid, setMid] = useState<number | null>(null);
+  /* Dec 26, 2026 (laptops still showed breaks: the drum shows more of its round there, and
+     eleven frames cannot cover it while turning five places). The strip is now an endless
+     loop: every frame position u (…, -1, 0, 1, …) shows topic u mod 11, so a turn simply
+     moves along it and new copies of the topics come round the back as needed. At rest the
+     eleven positions around the middle are drawn; during a turn, also every position the
+     turn passes (win). Two copies of one topic are eleven places apart, so never both in view. */
+  const [win, setWin] = useState<{ lo: number; hi: number } | null>(null);
   /* How far past its place every frame is carried, in frames: the strip glides a little past
      the middle, then this eases back to 0 and the strip drifts home. */
   const [nudge, setNudge] = useState(0);
@@ -435,7 +446,7 @@ export default function FilmCarousel() {
     const dir = Math.sign(d);
     const T = 1300 + 380 * n; // one frame 1.7 s, five frames 3.2 s, then the drift back
     setLitNow(false);
-    setMid(i + d / 2);
+    setWin((w) => ({ lo: Math.min(w?.lo ?? Infinity, i - H, i + d - H), hi: Math.max(w?.hi ?? -Infinity, i + H, i + d + H) }));
     setSpinMs(T);
     /* Let the regrouping at the back paint first, then turn. Dec 26, 2026: on iPhone the two
        steps could land in one paint, and then the regrouped frames slid the long way round,
@@ -445,7 +456,7 @@ export default function FilmCarousel() {
       setI(i + d);
       setNudge(-dir * OVER_FRAMES);
       spinT.current.push(window.setTimeout(() => { setSpinMs(OVER_BACK_MS); setNudge(0); }, T));
-      spinT.current.push(window.setTimeout(() => { setLitNow(true); setSpinMs(null); setMid(null); }, T + OVER_BACK_MS + 60));
+      spinT.current.push(window.setTimeout(() => { setLitNow(true); setSpinMs(null); setWin(null); }, T + OVER_BACK_MS + 60));
     };
     spinT.current.push(window.setTimeout(() => {
       void root.current?.offsetHeight;
@@ -568,12 +579,15 @@ export default function FilmCarousel() {
   );
   /* The lit frame: the one under the mouse, otherwise the middle one. */
   const litK = chosen || hov == null ? (picked ?? active) : hov;
-  /* Distance of frame f from the middle, -5..4, so every frame takes the shortest way round. */
-  const dist = (f: number) => (mid == null ? ((((f - i + H) % N) + N) % N) - H : (f - mid) - N * Math.round((f - mid) / N) + (mid - i));
-  /* Each frame's distance on the last render: a frame that wraps round the back (from one
-     end of the loop to the other) jumps there without sweeping across the front. */
-  const prevD = useRef<number[]>([]);
-  useEffect(() => { prevD.current = FRAMES.map((_, k) => dist(k)); });
+  /* Distance of topic f from the middle, -5..5: the shortest way round (for choosing a turn). */
+  const dist = (f: number) => ((((f - i + H) % N) + N) % N) - H;
+  /* The positions drawn: u, its topic k and its distance d from the middle. */
+  const lo = win ? win.lo : i - H;
+  const hi = win ? win.hi : i + H;
+  const cells = Array.from({ length: hi - lo + 1 }, (_, n) => {
+    const u = lo + n;
+    return { u, k: ((u % N) + N) % N, d: u - i };
+  });
 
   return (
     <div
@@ -595,14 +609,14 @@ export default function FilmCarousel() {
           <li ref={back} className="fc-back" aria-hidden="true">
             {BACK.map((st, n) => <span key={n} className="fc-bk" style={st}><i /></span>)}
           </li>
-          {FRAMES.map((f, k) => {
-            const d = dist(k);
+          {cells.map(({ u, k, d }) => {
+            const f = FRAMES[k];
             const on = d === 0;
             const gone = Math.abs(d) >= 3;
             const lit = chosen ? on : hov == null ? (spinMs ? on : on && !settle) : hov === k;
             const th = (d + nudge) * ALPHA;
             return (
-              <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${Math.abs(d - (prevD.current[k] ?? d)) > N / 2 ? " fc-jump" : ""}${lit ? " fc-lit" : ""}${gone ? " fc-gone" : ""}`} style={{ "--op": 1, "--ox": (R * Math.sin(th)).toFixed(4), "--oz": (R * (Math.cos(th) - 1)).toFixed(4) } as React.CSSProperties}>
+              <li key={u} className={`fc-item${on ? " fc-on" : ""}${lit ? " fc-lit" : ""}${gone ? " fc-gone" : ""}`} style={{ "--op": 1, "--ox": (R * Math.sin(th)).toFixed(4), "--oz": (R * (Math.cos(th) - 1)).toFixed(4) } as React.CSSProperties}>
                 <span className="fc-link" aria-hidden="true">
                   {Array.from({ length: SLICES }, (_, m) => (
                     <span key={m} className="fc-sl" style={slice(d + nudge, m)}>
@@ -627,14 +641,14 @@ export default function FilmCarousel() {
           {stopped ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
         </button>
         <div className="fc-hits">
-          {FRAMES.map((f, k) => {
-            const d = dist(k);
+          {cells.map(({ u, k, d }) => {
+            const f = FRAMES[k];
             if (Math.abs(d) > 2) return null;
             const a = projected(d - 0.5).x;
             const b = projected(d + 0.5).x;
             return (
               <Link
-                key={f.key}
+                key={u}
                 to={f.href}
                 className="fc-hit"
                 data-home-tile={f.key}
