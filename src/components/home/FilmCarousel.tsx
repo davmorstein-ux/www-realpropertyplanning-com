@@ -39,6 +39,7 @@ import tileMortgageSm from "@/assets/tiles/tile-behind-on-mortgage-v1-640.webp";
  */
 interface Frame {
   key: string;
+  cta?: string; // the link row in the laptop panel; default "Read the guide"
   title: string;
   line: string;
   href: string;
@@ -52,8 +53,8 @@ const FRAMES: Frame[] = [
   { key: "helpingParent", title: "I’m helping a parent", line: "Care, money and housing choices, one step at a time.", href: "/helping-an-aging-parent", img: tileHelpingSm, srcSet: `${tileHelpingSm} 640w, ${tileHelping} 1160w`, alt: "Adult daughter hugging her senior mother on a couch" },
   { key: "handlingEstate", title: "I’m handling an estate", line: "What to do first after a loved one dies.", href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
   { key: "planAhead", title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
-  { key: "needProfessional", title: "I need a professional", line: "Independent professionals families contact directly.", href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
-  { key: "executor", title: "I’m the executor", line: "A 10-step checklist for Washington executors.", href: "/resources/washington-executors-10-step-checklist", img: frameExecutor, alt: "A man at his kitchen table reading a letter, a laptop open beside him" },
+  { key: "needProfessional", cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
+  { key: "executor", cta: "Open the checklist", title: "I’m the executor", line: "A 10-step checklist for Washington executors.", href: "/resources/washington-executors-10-step-checklist", img: frameExecutor, alt: "A man at his kitchen table reading a letter, a laptop open beside him" },
   { key: "inherited", title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
   { key: "moreCare", title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
   { key: "payForCare", title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
@@ -299,16 +300,29 @@ button.fc-topic.fc-now::before { background: #E3A35B; }
 @media (hover: hover) { button.fc-topic:not(.fc-now):hover { border-color: #8F1A2B !important; color: #8F1A2B !important; } button.fc-topic:not(.fc-now):hover::before { background: #8F1A2B; } }
 button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
 .fc-capwrap { align-self: stretch; background: #ffffff; border: 1px solid #e7e2d8; border-top: 4px solid #8F1A2B; border-radius: 16px; padding: 22px 22px 18px; box-shadow: 0 10px 24px -16px rgba(28,25,23,.35); align-content: center; }
-/* Dec 26, 2026: laptops and tablets match the phone. The chosen topic sits in a smaller navy
-   panel with white words (the navy of the chosen topic button), not a large white box. */
+.fc-eyebrow { display: none; }
+/* Dec 26, 2026 (David: make the panel more refined). Laptops and tablets: a calm navy panel,
+   read top to bottom on the left: a small gold "YOUR TOPIC" label with a rule, the title,
+   a quieter sentence, then a row with what the link opens and the site's arrow. The whole
+   panel is still one link. Phones keep the navy pill and sentence. */
 @media (min-width: 700px) {
-  .fc-capwrap { align-self: center; background: #0D3A76 !important; border: 0 !important; border-radius: 16px; padding: 16px 20px 14px !important; box-shadow: 0 10px 22px -12px rgba(13,58,118,.6) !important; }
-  .fc-capwrap .fc-title { font-size: 19px !important; color: #ffffff !important; }
-  .fc-capwrap .fc-line { font-size: 16px !important; font-weight: 500 !important; color: #ffffff !important; margin-top: 4px !important; }
-  .fc-capwrap .fc-go { font-size: 15px !important; color: #ffffff !important; margin-top: 8px !important; }
+  .fc-capwrap { align-self: center; background: #0B3368 !important; border: 0 !important; border-radius: 20px; padding: 22px 24px 16px !important; outline: 1px solid rgba(255,255,255,.08); outline-offset: -1px; box-shadow: 0 14px 28px -18px rgba(11,51,104,.7) !important; }
+  .fc-capwrap a.fc-cap { text-align: left; text-wrap: pretty; }
+  .fc-capwrap .fc-eyebrow { display: flex !important; align-items: center; gap: 10px; font-size: 12.5px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: .14em !important; text-transform: uppercase; color: #E3A35B !important; }
+  .fc-capwrap .fc-eyebrow::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #E3A35B; }
+  .fc-capwrap .fc-eyebrow::after { content: ""; flex: 1; height: 1px; background: rgba(227,163,91,.35); }
+  .fc-capwrap .fc-title { margin-top: 12px; font-size: 22px !important; line-height: 1.2 !important; letter-spacing: -0.01em !important; color: #ffffff !important; }
+  .fc-capwrap .fc-title::before { display: none !important; }
+  .fc-capwrap .fc-line { max-width: none; margin: 8px 0 0 !important; font-size: 15.5px !important; font-weight: 500 !important; line-height: 1.5 !important; color: #C5D0E1 !important; }
+  .fc-capwrap .fc-go { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px !important; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.14); color: #ffffff !important; }
+  .fc-capwrap .fc-go .fc-gotext { font-size: 15.5px !important; font-weight: 700 !important; color: inherit !important; }
+  .fc-capwrap .fc-go svg { transition: transform .2s ease; }
   .fc-capwrap a.fc-cap:focus-visible { outline-color: #E3A35B; }
 }
-@media (min-width: 700px) and (hover: hover) { .fc-capwrap a.fc-cap:hover .fc-title, .fc-capwrap a.fc-cap:hover .fc-go { color: #F3D9B5 !important; } }
+@media (min-width: 700px) and (hover: hover) {
+  .fc-capwrap a.fc-cap:hover .fc-title, .fc-capwrap a.fc-cap:hover .fc-go { color: #F3D9B5 !important; }
+  .fc-capwrap a.fc-cap:hover .fc-go svg { transform: translateX(3px); }
+}
 @media (max-width: 699px) {
   .fc-under { grid-template-columns: 1fr 1fr; grid-template-areas: none; gap: 8px 8px; padding: 0; }
   /* Phones: the caption panel first, then the two lists sharing rows, so each left topic
@@ -692,9 +706,10 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
                   aria-hidden={show ? undefined : true}
                   onClick={(e) => choose(e, k, f.href)}
                 >
+                  <span className="fc-eyebrow" aria-hidden="true">Your topic</span>
                   <span className="fc-title">{f.title}<span className="fc-tarrow" aria-hidden="true" style={{ display: "none" }}><RppArrow size={24} /></span></span>
                   <span className="fc-line">{noBreak(f.line)}</span>
-                  <span className="fc-go">Learn more <RppArrow size={24} /></span>
+                  <span className="fc-go"><span className="fc-gotext">{f.cta ?? "Read the guide"}</span><RppArrow size={30} /></span>
                 </Link>
               );
             })}
