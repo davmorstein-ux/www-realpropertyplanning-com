@@ -172,6 +172,8 @@ const CSS = `
 .fc-item.fc-lit.fc-on { transition-delay: ${SLIDE_MS - 150}ms; }
 /* After a tap's turn, the frame lights the moment the strip comes to rest (Dec 26, 2026). */
 .fc-litnow .fc-item.fc-lit.fc-on { transition-delay: 0ms !important; transition-duration: 250ms !important; }
+/* Dec 26, 2026: during a tap's turn, the chosen frame lights at once and travels in lit. */
+.fc-spin .fc-item.fc-lit.fc-on { transition-delay: 0ms !important; transition-duration: 250ms !important; }
 /* Chosen: once it reaches the middle its photo flashes brighter, then its page opens. */
 @keyframes fc-pulse { 0%, 50%, 100% { filter: brightness(1); } 22%, 72% { filter: brightness(1.3); } }
 .fc-going .fc-item.fc-on .fc-photo { animation: fc-pulse .9s ease-in-out both; }
@@ -558,7 +560,7 @@ export default function FilmCarousel() {
             const d = dist(k);
             const on = d === 0;
             const gone = Math.abs(d) >= 3;
-            const lit = chosen ? on : hov == null ? on && !settle && !spinMs : hov === k;
+            const lit = chosen ? on : hov == null ? (spinMs ? on : on && !settle) : hov === k;
             const th = (d + nudge) * ALPHA;
             return (
               <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${Math.abs(d - (prevD.current[k] ?? d)) > N / 2 ? " fc-jump" : ""}${lit ? " fc-lit" : ""}${gone ? " fc-gone" : ""}`} style={{ "--op": 1, "--ox": (R * Math.sin(th)).toFixed(4), "--oz": (R * (Math.cos(th) - 1)).toFixed(4) } as React.CSSProperties}>
