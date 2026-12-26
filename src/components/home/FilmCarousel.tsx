@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Home, Pause, Play } from "lucide-react";
 import RppArrow from "@/components/RppArrow";
@@ -82,6 +82,25 @@ const OVER_BACK_MS = 1500;
 /* A gentle ease-in-out (sine-shaped): lower top speed than a sharper curve, so the turn reads
    as one calm glide. */
 const GLIDE = "cubic-bezier(.37,0,.63,1)";
+/* The same curves as functions of time, so the back holes can be moved in step with the front
+   by the code (CSS cubic-bezier, solved for x). */
+const bezier = (x1: number, y1: number, x2: number, y2: number) => (t: number) => {
+  if (t <= 0) return 0;
+  if (t >= 1) return 1;
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+  const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  let u = t;
+  for (let k = 0; k < 8; k++) {
+    const x = ((ax * u + bx) * u + cx) * u - t;
+    const dx = (3 * ax * u + 2 * bx) * u + cx;
+    if (Math.abs(x) < 1e-5 || dx === 0) break;
+    u -= x / dx;
+  }
+  u = Math.min(1, Math.max(0, u));
+  return ((ay * u + by) * u + cy) * u;
+};
+const EASE_GLIDE = bezier(0.37, 0, 0.63, 1);
+const EASE_SLIDE = bezier(0.45, 0.05, 0.35, 1);
 /* Each frame is a flat panel on a drum; ALPHA is the angle between neighbouring frames.
    With radius W / (2 tan(ALPHA/2)) the frames' edges touch, so the strip reads as one roll. */
 const ALPHA = (21 * Math.PI) / 180;
@@ -437,28 +456,38 @@ export default function FilmCarousel() {
   };
 
   useEffect(() => () => spinT.current.forEach((t) => window.clearTimeout(t)), []);
-  /* The back holes follow the front: read the middle slice of the lit-up (or centre) frame,
-     take its turn angle in frames, and keep the fraction. */
+  /* The back holes follow the front. The front's turn position is P = i - nudge; whenever it
+     changes, the front's CSS starts a transition of known length and curve, so this replays the
+     same motion in code each animation frame and sets --hx (the holes' place within one frame's
+     worth of pattern). It reads nothing from the page, so it can't disturb the front's motion
+     (Dec 26, 2026: reading the front's position every frame stopped iPhones animating it). */
   const back = useRef<HTMLLIElement | null>(null);
+  const seg = useRef({ from: -START, to: -START, start: 0, dur: 1, ease: EASE_SLIDE });
+  const posAt = (now: number) => {
+    const g = seg.current;
+    const t = Math.min(1, (now - g.start) / g.dur);
+    return g.from + (g.to - g.from) * g.ease(t);
+  };
+  useLayoutEffect(() => {
+    const now = performance.now();
+    const P = i - nudge;
+    if (P === seg.current.to) return;
+    seg.current = { from: posAt(now), to: P, start: now, dur: spinMs ?? SLIDE_MS, ease: spinMs ? EASE_GLIDE : EASE_SLIDE };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [i, nudge]);
   useEffect(() => {
-    if (!inView) return;
     let raf = 0;
     let last = NaN;
     const tick = () => {
       raf = requestAnimationFrame(tick);
-      const sl = root.current?.querySelector<HTMLElement>(`.fc-item.fc-on .fc-sl:nth-child(${Math.ceil(SLICES / 2)})`);
-      if (!sl || !back.current) return;
-      const t = getComputedStyle(sl).transform;
-      const m = t.match(/matrix3d\(([^)]+)\)/);
-      const v = m ? m[1].split(",").map(Number) : [1, 0, 0]; // a flat matrix: facing straight on
-      const deg = (Math.atan2(-v[2], v[0]) * 180) / Math.PI;
-      const q = deg / ((ALPHA * 180) / Math.PI);
+      if (!back.current) return;
+      const q = -posAt(performance.now());
       const hx = Math.round((q - Math.floor(q)) * 10000) / 10000;
       if (hx !== last) { last = hx; back.current.style.setProperty("--hx", String(hx)); }
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [inView]);
+  }, []);
   const navigate = useNavigate();
   const [going, setGoing] = useState(false);
   const [chosen, setChosen] = useState(false);
