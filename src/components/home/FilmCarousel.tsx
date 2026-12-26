@@ -479,7 +479,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
      worth of pattern). It reads nothing from the page, so it can't disturb the front's motion
      (Dec 26, 2026: reading the front's position every frame stopped iPhones animating it). */
   const back = useRef<HTMLLIElement | null>(null);
-  const seg = useRef({ from: -START, to: -START, start: 0, dur: 1, ease: EASE_SLIDE });
+  const seg = useRef({ from: START, to: START, start: 0, dur: 1, ease: EASE_SLIDE }); // starts where the strip starts (Dec 26, 2026: it began at -START, so the holes spun on arrival)
   const posAt = (now: number) => {
     const g = seg.current;
     const t = Math.min(1, (now - g.start) / g.dur);
