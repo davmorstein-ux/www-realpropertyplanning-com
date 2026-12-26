@@ -271,8 +271,8 @@ a.fc-hit { position: absolute; top: 0; height: 100%; left: calc(50% + var(--fw) 
 /* Dec 26, 2026: the instruction moved from above the strip to right above the topic buttons,
    bolder and a little larger (laptops: across the whole row; phones: under the chosen topic). */
 p.fc-prompt { grid-area: p; justify-self: center; max-width: none !important; width: auto; margin: 6px auto 18px !important; text-align: center !important; font-size: 20px !important; font-weight: 700 !important; line-height: 1.3 !important; color: #1c1917 !important; }
-/* The chosen topic's title starts with the same gold dot as its button in the list. */
-.fc-title::before { content: ""; display: inline-block; flex: none; width: 9px; height: 9px; margin-right: 10px; border-radius: 50%; background: #E3A35B; vertical-align: 2px; }
+/* The chosen topic's title starts with the same gold marker as its button in the list. */
+.fc-title::before { content: ""; display: inline-block; flex: none; width: 6px; height: 11px; margin-right: 10px; border-radius: 2px; background: #E3A35B; vertical-align: 1px; }
 a.fc-cap { grid-area: 1 / 1; display: block; text-align: center; text-decoration: none !important; text-wrap: balance; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
 a.fc-cap.fc-show { opacity: 1; visibility: visible; transition: opacity .35s ease; }
 a.fc-cap.fc-show.fc-wait { transition-delay: ${Math.round(SLIDE_MS * 0.45)}ms; }
@@ -294,7 +294,9 @@ a.fc-cap:focus-visible, a.fc-hit:focus-visible { outline: 3px solid #8F1A2B; out
 button.fc-topic { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 18px !important; border: 1px solid #ddd6cb !important; border-radius: 999px; background: #ffffff !important; text-align: left; cursor: pointer;
   font-size: 18px !important; font-weight: 600 !important; line-height: 1.25 !important; color: #0D3A76 !important; box-shadow: 0 1px 2px rgba(28,25,23,.06);
   transition: background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease; }
-button.fc-topic::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #cfc8bc; transition: background .25s ease; }
+/* Dec 26, 2026 (David): the marker is a film sprocket hole (a small upright rounded
+   rectangle, the shape along the strip) instead of a dot, here and on the chosen topic. */
+button.fc-topic::before { content: ""; flex: none; width: 6px; height: 10px; border-radius: 2px; background: #cfc8bc; transition: background .25s ease; }
 button.fc-topic.fc-now { background: #0D3A76 !important; border-color: #0D3A76 !important; color: #ffffff !important; box-shadow: 0 6px 14px -6px rgba(13,58,118,.55); }
 button.fc-topic.fc-now::before { background: #E3A35B; }
 @media (hover: hover) { button.fc-topic:not(.fc-now):hover { border-color: #8F1A2B !important; color: #8F1A2B !important; } button.fc-topic:not(.fc-now):hover::before { background: #8F1A2B; } }
@@ -309,7 +311,7 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
   .fc-capwrap { align-self: center; background: linear-gradient(#0D3A76, #0D3A76) top / 100% 6px no-repeat, #ffffff !important; border: 1px solid #dcd6cb !important; border-radius: 14px; padding: 28px 26px 16px !important; box-shadow: 0 12px 26px -20px rgba(28,25,23,.4) !important; }
   .fc-capwrap a.fc-cap { text-align: left; text-wrap: pretty; }
   .fc-capwrap .fc-eyebrow { display: flex !important; align-items: center; gap: 9px; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: .16em !important; text-transform: uppercase; color: #5b6570 !important; }
-  .fc-capwrap .fc-eyebrow::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #E3A35B; }
+  .fc-capwrap .fc-eyebrow::before { content: ""; flex: none; width: 6px; height: 10px; border-radius: 2px; background: #E3A35B; }
   .fc-capwrap .fc-title { margin-top: 14px; font-size: 25px !important; font-weight: 700 !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; color: #0D3A76 !important; }
   .fc-capwrap .fc-title::before { display: none !important; }
   .fc-capwrap .fc-line { max-width: none; margin: 8px 0 0 !important; font-size: 16px !important; font-weight: 500 !important; line-height: 1.5 !important; color: #4b5560 !important; }
