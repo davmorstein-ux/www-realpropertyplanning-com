@@ -178,7 +178,7 @@ const CSS = `
 @keyframes fc-pulse { 0%, 50%, 100% { filter: brightness(1); } 22%, 72% { filter: brightness(1.3); } }
 .fc-going .fc-item.fc-on .fc-photo { animation: fc-pulse .9s ease-in-out both; }
 .fc-going .fc-item.fc-on { --dim: 0; }
-.fc-spin .fc-sl, .fc-spin .fc-bk::before, .fc-spin .fc-bk::after { transition-duration: var(--spd) !important; transition-timing-function: ${GLIDE} !important; }
+.fc-spin .fc-sl { transition-duration: var(--spd) !important; transition-timing-function: ${GLIDE} !important; }
 .fc-link { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
 /* Each slice sits on the drum by turning round its axis (move to the axis, turn, move out to
    the rim), so while the strip turns every slice travels along the circle and the film never
@@ -200,22 +200,19 @@ const CSS = `
   overflow: hidden; outline: 1px solid transparent; }
 /* The back's sprocket holes slide as the strip turns, the opposite way on screen to the
    front, so front and back read as one loop (Dec 22, 2026). --sh is the turn count. */
-/* Dec 25, 2026 (jitter on laptops): the holes used to slide by animating background-position
-   on every slice, which repaints them all on each frame. Now each row of holes is a long strip
-   (3.5 frames spare either side) moved with transform, which the graphics card does on its own.
-   --hx is how far it has moved, kept near 0 at rest: a shift of a whole frame looks identical. */
-.fc-bk::before, .fc-bk::after { content: ""; position: absolute; left: calc(var(--fw) * -3.5); right: calc(var(--fw) * -3.5); height: var(--hole-h); will-change: transform;
+/* Dec 26, 2026: the back holes now follow the front exactly. Each animation frame the code
+   reads how far round the front frames actually are and sets --hx (0 to 1: where the holes are
+   within one frame's worth of pattern; a whole frame looks identical, so it simply wraps). No
+   transition of their own, so they can never move while the front stands still, or lag it.
+   Laptops move a strip with one frame spare (drawn by the graphics card, no jitter); iPhones
+   and iPads move the pattern inside each slice, which Safari always draws. */
+.fc-bk::before, .fc-bk::after { content: ""; position: absolute; left: calc(var(--fw) * -1); right: 0; height: var(--hole-h); will-change: transform;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect x='29' y='0' width='42' height='100' rx='9' ry='7' fill='%23a9a39a'/%3E%3C/svg%3E") repeat-x;
   background-size: calc(var(--fw) / 8) 100%; background-position: calc(var(--fw) / ${SLICES} * var(--n) * -1) 0;
-  transform: translateX(calc(var(--fw) * var(--hx, 0))); transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1); }
-.fc-hnt .fc-bk::before, .fc-hnt .fc-bk::after { transition: none !important; }
-/* Dec 26, 2026: on iPhone the long strip sometimes dropped out mid-turn (half or all of the
-   back holes vanished until the strip stopped). iPhones and iPads (Safari on iOS) slide the
-   holes the earlier way instead, by moving the pattern inside each slice, which always draws. */
+  transform: translateX(calc(var(--fw) * var(--hx, 0))); transition: none !important; }
 @supports (-webkit-touch-callout: none) {
-  .fc-bk::before, .fc-bk::after { left: 0; right: 0; will-change: auto; transform: none;
-    background-position: calc(var(--fw) * var(--hx, 0) - var(--fw) / ${SLICES} * var(--n)) 0;
-    transition: background-position ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1); }
+  .fc-bk::before, .fc-bk::after { left: 0; will-change: auto; transform: none;
+    background-position: calc(var(--fw) * var(--hx, 0) - var(--fw) / ${SLICES} * var(--n)) 0; }
 }
 .fc-bk::before { top: calc((34px - var(--hole-h)) / 2); } .fc-bk::after { bottom: calc(38px - 6px - var(--hole-h)); }
 .fc-bk > i { position: absolute; inset: 0; background: rgba(0,0,0,var(--bs)); }
@@ -411,13 +408,6 @@ export default function FilmCarousel() {
      the middle, then this eases back to 0 and the strip drifts home. */
   const [nudge, setNudge] = useState(0);
   const [litNow, setLitNow] = useState(false);
-  /* The holes' strip offset is (turns - hBase). hBase only ever changes by whole turns, with
-     the strip's transition off for that paint, so the change can't be seen. */
-  const [hBase, setHBase] = useState(-START);
-  const [hnt, setHnt] = useState(false);
-  /* iPhones slide the pattern itself (no length limit), so they never re-centre: re-centring
-     there could show as the back holes sliding on their own while the strip stood still. */
-  const patternHoles = useRef(typeof window !== "undefined" && !!window.CSS?.supports?.("-webkit-touch-callout", "none"));
   const spin = (d: number) => {
     spinT.current.forEach((t) => window.clearTimeout(t));
     spinT.current = [];
@@ -428,14 +418,11 @@ export default function FilmCarousel() {
     setLitNow(false);
     setMid(i + d / 2);
     setSpinMs(T);
-    /* Centre the holes' strip on this turn, so it never runs out of spare length. */
-    if (!patternHoles.current) { setHnt(true); setHBase(Math.round(-i - d / 2)); } // strip runs from +d/2 to -d/2
     /* Let the regrouping at the back paint first, then turn. Dec 26, 2026: on iPhone the two
        steps could land in one paint, and then the regrouped frames slid the long way round,
        across the front, through the others. So: make the browser take in the regrouping now
        (reading the layout forces it), then wait for two painted frames before turning. */
     const turn = () => {
-      setHnt(false);
       setI(i + d);
       setNudge(-dir * OVER_FRAMES);
       spinT.current.push(window.setTimeout(() => { setSpinMs(OVER_BACK_MS); setNudge(0); }, T));
@@ -450,20 +437,28 @@ export default function FilmCarousel() {
   };
 
   useEffect(() => () => spinT.current.forEach((t) => window.clearTimeout(t)), []);
-  /* After the strip comes to rest, bring the holes' strip back near 0. */
+  /* The back holes follow the front: read the middle slice of the lit-up (or centre) frame,
+     take its turn angle in frames, and keep the fraction. */
+  const back = useRef<HTMLLIElement | null>(null);
   useEffect(() => {
-    if (spinMs || patternHoles.current) return;
-    const t = window.setTimeout(() => {
-      if (Math.abs(-i - hBase) < 0.6) return;
-      setHnt(true); setHBase(-i);
-      /* Turn the transition back on only after the jump has been drawn. */
-      window.setTimeout(() => {
-        void root.current?.offsetHeight;
-        requestAnimationFrame(() => requestAnimationFrame(() => setHnt(false)));
-      }, 0);
-    }, SLIDE_MS + 80);
-    return () => window.clearTimeout(t);
-  }, [i, spinMs, hBase]);
+    if (!inView) return;
+    let raf = 0;
+    let last = NaN;
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      const sl = root.current?.querySelector<HTMLElement>(`.fc-item.fc-on .fc-sl:nth-child(${Math.ceil(SLICES / 2)})`);
+      if (!sl || !back.current) return;
+      const t = getComputedStyle(sl).transform;
+      const m = t.match(/matrix3d\(([^)]+)\)/);
+      const v = m ? m[1].split(",").map(Number) : [1, 0, 0]; // a flat matrix: facing straight on
+      const deg = (Math.atan2(-v[2], v[0]) * 180) / Math.PI;
+      const q = deg / ((ALPHA * 180) / Math.PI);
+      const hx = Math.round((q - Math.floor(q)) * 10000) / 10000;
+      if (hx !== last) { last = hx; back.current.style.setProperty("--hx", String(hx)); }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView]);
   const navigate = useNavigate();
   const [going, setGoing] = useState(false);
   const [chosen, setChosen] = useState(false);
@@ -554,7 +549,7 @@ export default function FilmCarousel() {
   return (
     <div
       ref={root}
-      className={`fc-root${going ? " fc-going" : ""}${spinMs ? " fc-spin" : ""}${hnt ? " fc-hnt" : ""}${litNow ? " fc-litnow" : ""}`}
+      className={`fc-root${going ? " fc-going" : ""}${spinMs ? " fc-spin" : ""}${litNow ? " fc-litnow" : ""}`}
       style={{ "--spd": `${spinMs ?? 1000}ms` } as React.CSSProperties}
       role="region"
       aria-roledescription="carousel"
@@ -568,7 +563,7 @@ export default function FilmCarousel() {
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div ref={view} className="fc-view" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         <ul className="fc-track">
-          <li className="fc-back" aria-hidden="true" style={{ "--hx": nudge - i - hBase } as React.CSSProperties}>
+          <li ref={back} className="fc-back" aria-hidden="true">
             {BACK.map((st, n) => <span key={n} className="fc-bk" style={st}><i /></span>)}
           </li>
           {FRAMES.map((f, k) => {
