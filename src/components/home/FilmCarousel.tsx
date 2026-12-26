@@ -265,8 +265,13 @@ a.fc-hit { position: absolute; top: 0; height: 100%; left: calc(50% + var(--fw) 
 /* Under the strip: five topics on the left, the middle topic's caption in the centre, five
    on the right (Dec 22, 2026). Choosing a topic turns the strip until it is in the middle;
    the caption then links to its page. */
-.fc-under { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px) minmax(0, 1fr); grid-template-areas: "l c r"; align-items: start; gap: 0 44px; margin-top: 4px; padding: 0 8px; }
+.fc-under { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px) minmax(0, 1fr); grid-template-areas: "p p p" "l c r"; align-items: start; gap: 0 44px; margin-top: 4px; padding: 0 8px; }
 .fc-capwrap { grid-area: c; display: grid; }
+/* Dec 26, 2026: the instruction moved from above the strip to right above the topic buttons,
+   bolder and a little larger (laptops: across the whole row; phones: under the chosen topic). */
+p.fc-prompt { grid-area: p; margin: 6px 0 18px !important; text-align: center; font-size: 20px !important; font-weight: 700 !important; line-height: 1.3 !important; color: #1c1917 !important; }
+/* The chosen topic's title starts with the same gold dot as its button in the list. */
+.fc-title::before { content: ""; display: inline-block; flex: none; width: 9px; height: 9px; margin-right: 10px; border-radius: 50%; background: #E3A35B; vertical-align: 2px; }
 a.fc-cap { grid-area: 1 / 1; display: block; text-align: center; text-decoration: none !important; text-wrap: balance; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
 a.fc-cap.fc-show { opacity: 1; visibility: visible; transition: opacity .35s ease; }
 a.fc-cap.fc-show.fc-wait { transition-delay: ${Math.round(SLIDE_MS * 0.45)}ms; }
@@ -309,6 +314,7 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
   /* Phones: the caption panel first, then the two lists sharing rows, so each left topic
      lines up with the right one beside it and both columns end together (Dec 22, 2026). */
   .fc-capwrap { grid-row: 1; grid-column: 1 / -1; margin-bottom: 8px; padding: 18px 16px 14px; }
+  p.fc-prompt { grid-area: auto; grid-row: 2; grid-column: 1 / -1; margin: 6px 0 4px !important; font-size: clamp(15px, 4.2vw, 18px) !important; letter-spacing: -0.01em; }
   /* Dec 25, 2026 (David: save space without losing clarity). Phones: no boxed panel and no
      separate "Learn more" line; the title keeps its words and gains the arrow, the sentence
      stays under it, and the whole caption is still one link. */
@@ -325,7 +331,7 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
   a.fc-cap .fc-line { margin-top: 8px !important; }
   .fc-list.fc-l, .fc-list.fc-r { display: contents; }
   .fc-l li { grid-column: 1; } .fc-r li { grid-column: 2; }
-  ${[1, 2, 3, 4, 5].map((n) => `.fc-list li:nth-child(${n}) { grid-row: ${n + 1}; }`).join(" ")}
+  ${[1, 2, 3, 4, 5].map((n) => `.fc-list li:nth-child(${n}) { grid-row: ${n + 2}; }`).join(" ")}
   .fc-list li { display: flex !important; align-self: stretch !important; }
   button.fc-topic { min-height: 52px; height: 100%; padding: 6px 12px !important; border-radius: 14px; font-size: 15.5px !important; gap: 8px; }
 }
@@ -365,7 +371,7 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
 }
 `;
 
-export default function FilmCarousel() {
+export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   const [i, setI] = useState(START); // the frame in the middle, counted without wrapping (it keeps growing)
   const [stopped, setStopped] = useState(false); // stopped for good (arrow, swipe, pause, reduced motion)
   const [hold, setHold] = useState(false); // paused while hovered, focused or off screen
@@ -664,6 +670,7 @@ export default function FilmCarousel() {
         </div>
       </div>
       <div className="fc-under">
+        {prompt ? <p className="fc-prompt">{prompt}</p> : null}
         <ul className="fc-list fc-l" aria-label="Topics, first half">
           {slots.slice(0, 5).map((k) => topic(FRAMES[k], k))}
         </ul>

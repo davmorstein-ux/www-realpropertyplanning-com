@@ -205,7 +205,7 @@ main#main-content.hb div.rpp-door-hero img.rpp-door-img { display: block !import
 main#main-content.hb section.hb-start { padding: 60px 0 50px !important; }
 main#main-content.hb section.hb-start h2.hb-h { text-align: center !important; font-size: clamp(23px, 6.9vw, 34px) !important; letter-spacing: -0.035em !important; margin: 0 0 32px !important; }
 /* Dec 22, 2026 (David): a line under the question. */
-main#main-content.hb section.hb-start h2.hb-h { margin-bottom: 8px !important; }
+main#main-content.hb section.hb-start h2.hb-h { margin-bottom: 14px !important; }
 main#main-content.hb section.hb-start p.hb-sub { display: block; width: 100%; max-width: none !important; text-align: center !important; margin: 0 auto 18px !important; font-size: 18px !important; font-weight: 500 !important; line-height: 1.35 !important; color: #57534e !important; }
 main#main-content.hb .hb-four { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 16px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
 main#main-content.hb .hb-four > li { margin: 0 !important; padding: 0 !important; list-style: none !important; }
@@ -864,10 +864,10 @@ const RPPHomeV4 = () => {
         <section id="rpp-start-here" className="hb-band hb-start">
           <div className="hb-wrap">
             <h2 className="hb-h">{t("funnel.heading")}</h2>
-            <p className="hb-sub">Select the topic that best fits your situation.</p>
             {/* Dec 22, 2026 (David): the four-frame curved strip became a rotating strip of ten
-                topics (src/components/home/FilmCarousel.tsx). */}
-            <FilmCarousel />
+                topics (src/components/home/FilmCarousel.tsx). Dec 26, 2026: the instruction
+                moved under the strip, right above the topic buttons. */}
+            <FilmCarousel prompt="Select the topic that best fits your situation." />
           </div>
         </section>
 
