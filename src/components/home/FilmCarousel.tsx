@@ -417,14 +417,23 @@ export default function FilmCarousel() {
     setSpinMs(T);
     /* Centre the holes' strip on this turn, so it never runs out of spare length. */
     setHnt(true); setHBase(Math.round(-i + d / 2));
-    /* Let the regrouping at the back paint first, then turn. */
-    spinT.current.push(window.setTimeout(() => {
+    /* Let the regrouping at the back paint first, then turn. Dec 26, 2026: on iPhone the two
+       steps could land in one paint, and then the regrouped frames slid the long way round,
+       across the front, through the others. So: make the browser take in the regrouping now
+       (reading the layout forces it), then wait for two painted frames before turning. */
+    const turn = () => {
       setHnt(false);
       setI(i + d);
       setNudge(-dir * OVER_FRAMES);
       spinT.current.push(window.setTimeout(() => { setSpinMs(OVER_BACK_MS); setNudge(0); }, T));
       spinT.current.push(window.setTimeout(() => { setLitNow(true); setSpinMs(null); setMid(null); }, T + OVER_BACK_MS + 60));
-    }, 60));
+    };
+    spinT.current.push(window.setTimeout(() => {
+      void root.current?.offsetHeight;
+      let go = true;
+      spinT.current.push(window.setTimeout(() => { if (go) { go = false; turn(); } }, 250)); // if frames are throttled
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (go) { go = false; void root.current?.offsetHeight; turn(); } }));
+    }, 0));
   };
 
   useEffect(() => () => spinT.current.forEach((t) => window.clearTimeout(t)), []);
