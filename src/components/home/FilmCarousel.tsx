@@ -190,13 +190,21 @@ const CSS = `
 .fc-back { pointer-events: none; transform-style: preserve-3d; }
 .fc-bk { position: absolute; top: 0; height: 100%; left: calc(50% - var(--fw) / ${SLICES} / 2 - 1px); width: calc(var(--fw) / ${SLICES} + 3px);
   transform: translateZ(calc(var(--fw) * -${R.toFixed(4)})) rotateY(var(--ry)) translateZ(calc(var(--fw) * ${R.toFixed(4)}));
-  background: linear-gradient(180deg, #2a241f, #141110 30%, #141110 70%, #0b0908); }
+  /* The top 1.5px fades in, so the back's top edge reads as one straight line instead of
+     small steps where neighbouring slices round to different pixels (Dec 25, 2026). */
+  background: linear-gradient(180deg, rgba(42,36,31,0) 0, #2a241f 1.5px, #141110 30%, #141110 70%, #0b0908);
+  overflow: hidden; outline: 1px solid transparent; }
 /* The back's sprocket holes slide as the strip turns, the opposite way on screen to the
    front, so front and back read as one loop (Dec 22, 2026). --sh is the turn count. */
-.fc-bk::before, .fc-bk::after { content: ""; position: absolute; left: 0; right: 0; height: var(--hole-h);
+/* Dec 25, 2026 (jitter on laptops): the holes used to slide by animating background-position
+   on every slice, which repaints them all on each frame. Now each row of holes is a long strip
+   (3.5 frames spare either side) moved with transform, which the graphics card does on its own.
+   --hx is how far it has moved, kept near 0 at rest: a shift of a whole frame looks identical. */
+.fc-bk::before, .fc-bk::after { content: ""; position: absolute; left: calc(var(--fw) * -3.5); right: calc(var(--fw) * -3.5); height: var(--hole-h); will-change: transform;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect x='29' y='0' width='42' height='100' rx='9' ry='7' fill='%23a9a39a'/%3E%3C/svg%3E") repeat-x;
-  background-size: calc(var(--fw) / 8) 100%; background-position: calc(var(--fw) * var(--sh) - var(--fw) / ${SLICES} * var(--n)) 0;
-  transition: background-position ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1); }
+  background-size: calc(var(--fw) / 8) 100%; background-position: calc(var(--fw) / ${SLICES} * var(--n) * -1) 0;
+  transform: translateX(calc(var(--fw) * var(--hx, 0))); transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1); }
+.fc-hnt .fc-bk::before, .fc-hnt .fc-bk::after { transition: none !important; }
 .fc-bk::before { top: calc((34px - var(--hole-h)) / 2); } .fc-bk::after { bottom: calc(38px - 6px - var(--hole-h)); }
 .fc-bk > i { position: absolute; inset: 0; background: rgba(0,0,0,var(--bs)); }
 .fc-item.fc-gone { pointer-events: none; }
@@ -381,6 +389,10 @@ export default function FilmCarousel() {
   /* How far past its place every frame is carried, in frames: the strip glides a little past
      the middle, then this eases back to 0 and the strip drifts home. */
   const [nudge, setNudge] = useState(0);
+  /* The holes' strip offset is (turns - hBase). hBase only ever changes by whole turns, with
+     the strip's transition off for that paint, so the change can't be seen. */
+  const [hBase, setHBase] = useState(-START);
+  const [hnt, setHnt] = useState(false);
   const spin = (d: number) => {
     spinT.current.forEach((t) => window.clearTimeout(t));
     spinT.current = [];
@@ -390,8 +402,11 @@ export default function FilmCarousel() {
     const T = 1300 + 380 * n; // one frame 1.7 s, five frames 3.2 s, then the drift back
     setMid(i + d / 2);
     setSpinMs(T);
+    /* Centre the holes' strip on this turn, so it never runs out of spare length. */
+    setHnt(true); setHBase(Math.round(-i + d / 2));
     /* Let the regrouping at the back paint first, then turn. */
     spinT.current.push(window.setTimeout(() => {
+      setHnt(false);
       setI(i + d);
       setNudge(-dir * OVER_FRAMES);
       spinT.current.push(window.setTimeout(() => { setSpinMs(OVER_BACK_MS); setNudge(0); }, T));
@@ -400,6 +415,16 @@ export default function FilmCarousel() {
   };
 
   useEffect(() => () => spinT.current.forEach((t) => window.clearTimeout(t)), []);
+  /* After the strip comes to rest, bring the holes' strip back near 0. */
+  useEffect(() => {
+    if (spinMs) return;
+    const t = window.setTimeout(() => {
+      if (Math.abs(-i - hBase) < 0.6) return;
+      setHnt(true); setHBase(-i);
+      window.setTimeout(() => setHnt(false), 60);
+    }, SLIDE_MS + 80);
+    return () => window.clearTimeout(t);
+  }, [i, spinMs, hBase]);
   const navigate = useNavigate();
   const [going, setGoing] = useState(false);
   const [chosen, setChosen] = useState(false);
@@ -490,7 +515,7 @@ export default function FilmCarousel() {
   return (
     <div
       ref={root}
-      className={`fc-root${going ? " fc-going" : ""}${spinMs ? " fc-spin" : ""}`}
+      className={`fc-root${going ? " fc-going" : ""}${spinMs ? " fc-spin" : ""}${hnt ? " fc-hnt" : ""}`}
       style={{ "--spd": `${spinMs ?? 1000}ms` } as React.CSSProperties}
       role="region"
       aria-roledescription="carousel"
@@ -504,7 +529,7 @@ export default function FilmCarousel() {
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div ref={view} className="fc-view" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         <ul className="fc-track">
-          <li className="fc-back" aria-hidden="true" style={{ "--sh": nudge - i } as React.CSSProperties}>
+          <li className="fc-back" aria-hidden="true" style={{ "--hx": nudge - i - hBase } as React.CSSProperties}>
             {BACK.map((st, n) => <span key={n} className="fc-bk" style={st}><i /></span>)}
           </li>
           {FRAMES.map((f, k) => {
