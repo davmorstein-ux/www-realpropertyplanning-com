@@ -72,16 +72,9 @@ const HOLD_MS = 4200;
 /* The first turn comes sooner, so visitors see at once that the strip moves. */
 const FIRST_MS = 1800;
 const SLIDE_MS = 1000; // one frame's slide
-/* Turning several frames at once: one smooth run at a steady speed of one frame per STEP_GAP,
-   speeding up over the first frame and slowing down over the last (Dec 22, 2026: stepping
-   frame by frame looked jumpy). The first and last frames take twice as long, with curves
-   whose speed where they meet the steady part matches it. */
 /* Dec 25, 2026 (David: a tap made the strip race to its frame, which felt rigid and
    stressful). Slower and calmer: the strip may lag behind the tap, and it eases past the
    middle and settles back, like a prize wheel coming to rest. */
-const STEP_GAP = 420;
-const SPIN_CURVE = { in: "cubic-bezier(.5,0,.75,.5)", lin: "linear", out: "cubic-bezier(.25,.5,.5,1)", one: "cubic-bezier(.45,.05,.35,1)" } as const;
-const SPIN_MS = { in: 2 * STEP_GAP, lin: STEP_GAP, out: 2 * STEP_GAP, one: 1100 } as const;
 /* The swing past the middle (a quarter of a frame) and the time it takes to settle back. */
 const OVER_DEG = 5;
 const OVER_BACK_MS = 800;
@@ -183,8 +176,7 @@ const CSS = `
 @keyframes fc-pulse { 0%, 50%, 100% { filter: brightness(1); } 22%, 72% { filter: brightness(1.3); } }
 .fc-going .fc-item.fc-on .fc-photo { animation: fc-pulse .9s ease-in-out both; }
 .fc-going .fc-item.fc-on { --dim: 0; }
-${(["in", "lin", "out", "one"] as const).map((m) => `.fc-sp-${m} .fc-sl { transition-duration: ${SPIN_MS[m]}ms !important; transition-timing-function: ${SPIN_CURVE[m]} !important; }
-.fc-sp-${m} .fc-bk::before, .fc-sp-${m} .fc-bk::after { transition-duration: ${SPIN_MS[m]}ms !important; transition-timing-function: ${SPIN_CURVE[m]} !important; }`).join("\n")}
+.fc-spin .fc-sl, .fc-spin .fc-bk::before, .fc-spin .fc-bk::after { transition-duration: var(--spd) !important; transition-timing-function: cubic-bezier(.45,0,.35,1) !important; }
 .fc-link { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
 /* Each slice sits on the drum by turning round its axis (move to the axis, turn, move out to
    the rim), so while the strip turns every slice travels along the circle and the film never
@@ -377,7 +369,13 @@ export default function FilmCarousel() {
   /* A move of several frames goes one frame at a time in quick succession, so frames that
      wrap round the loop do it out of sight behind the drum (Dec 22, 2026). */
   const spinT = useRef<number[]>([]);
-  const [spinMode, setSpinMode] = useState<keyof typeof SPIN_MS | null>(null);
+  /* Dec 25, 2026 (David: still rigid; it must flow, and no frame should light up until it
+     stops). A tap now turns the strip in ONE continuous motion straight to its frame, instead
+     of a chain of one-frame steps. While it turns, each frame's distance is counted from where
+     the strip started (anchor), without wrapping round, so every frame travels the whole way
+     along the drum; once it has stopped the distances wrap again, out of sight at the back. */
+  const [spinMs, setSpinMs] = useState<number | null>(null); // the turn's length while turning
+  const [anchor, setAnchor] = useState<number | null>(null);
   const [over, setOver] = useState(0); // swinging past the middle: 1 or -1 (the turn's direction), else 0
   const [overMs, setOverMs] = useState(800);
   const spin = (d: number) => {
@@ -386,24 +384,14 @@ export default function FilmCarousel() {
     const n = Math.abs(d);
     if (n === 0) return;
     const dir = Math.sign(d);
-    const swing = (start: number, dur: number) => {
-      spinT.current.push(window.setTimeout(() => { setOverMs(dur); setOver(dir); }, start));
-      spinT.current.push(window.setTimeout(() => setOver(0), start + dur));
-    };
-    if (n === 1) {
-      setSpinMode("one"); setI((x) => x + dir);
-      swing(SPIN_MS.one * 0.35, SPIN_MS.one * 0.65);
-      spinT.current.push(window.setTimeout(() => setSpinMode(null), SPIN_MS.one + 50));
-      return;
-    }
-    let at = 0;
-    for (let k = 0; k < n; k++) {
-      const mode = k === 0 ? "in" : k === n - 1 ? "out" : "lin";
-      if (mode === "out") swing(at, SPIN_MS.out);
-      spinT.current.push(window.setTimeout(() => { setSpinMode(mode); setI((x) => x + dir); }, at));
-      at += SPIN_MS[mode];
-    }
-    spinT.current.push(window.setTimeout(() => setSpinMode(null), at + 50));
+    const T = 1000 + 320 * n; // one frame 1.3 s, five frames 2.6 s
+    setAnchor((a) => (a == null ? i : a));
+    setSpinMs(T);
+    setI(i + d);
+    /* The swing past the middle begins as the strip slows near its frame. */
+    spinT.current.push(window.setTimeout(() => { setOverMs(T * 0.45); setOver(dir); }, T * 0.55));
+    spinT.current.push(window.setTimeout(() => setOver(0), T));
+    spinT.current.push(window.setTimeout(() => { setSpinMs(null); setAnchor(null); }, T + OVER_BACK_MS));
   };
 
   useEffect(() => () => spinT.current.forEach((t) => window.clearTimeout(t)), []);
@@ -469,7 +457,7 @@ export default function FilmCarousel() {
   /* The strip reaches a far topic one frame at a time, so the swap waits until it has
      settled; otherwise every frame it passed would shuffle the list. */
   useEffect(() => {
-    if (!stopped) return;
+    if (!stopped || spinMs) return;
     const t = window.setTimeout(() => { setPicked(null); setSlots((s) => {
       const p = s.indexOf(active);
       if (p < 0) return s;
@@ -477,9 +465,9 @@ export default function FilmCarousel() {
       const out = [...s];
       out[p] = missing;
       return out;
-    }); }, 1600);
+    }); }, 150);
     return () => window.clearTimeout(t);
-  }, [active, stopped]);
+  }, [active, stopped, spinMs]);
   const topic = (f: Frame, k: number) => (
     <li key={f.key}>
       <button type="button" className={`fc-topic${k === shown ? " fc-now" : ""}`} aria-pressed={k === shown} onClick={() => goTo(k)}>{f.title}</button>
@@ -488,7 +476,7 @@ export default function FilmCarousel() {
   /* The lit frame: the one under the mouse, otherwise the middle one. */
   const litK = chosen || hov == null ? (picked ?? active) : hov;
   /* Distance of frame f from the middle, -5..4, so every frame takes the shortest way round. */
-  const dist = (f: number) => ((((f - i + H) % N) + N) % N) - H;
+  const dist = (f: number) => (anchor == null ? ((((f - i + H) % N) + N) % N) - H : ((((f - anchor + H) % N) + N) % N) - H - (i - anchor));
   /* Each frame's distance on the last render: a frame that wraps round the back (from one
      end of the loop to the other) jumps there without sweeping across the front. */
   const prevD = useRef<number[]>([]);
@@ -497,8 +485,8 @@ export default function FilmCarousel() {
   return (
     <div
       ref={root}
-      className={`fc-root${going ? " fc-going" : ""}${spinMode ? ` fc-sp-${spinMode}` : ""}${over > 0 ? " fc-over-p" : over < 0 ? " fc-over-n" : ""}`}
-      style={{ "--ovd": `${overMs}ms` } as React.CSSProperties}
+      className={`fc-root${going ? " fc-going" : ""}${spinMs ? " fc-spin" : ""}${over > 0 ? " fc-over-p" : over < 0 ? " fc-over-n" : ""}`}
+      style={{ "--ovd": `${overMs}ms`, "--spd": `${spinMs ?? 1000}ms` } as React.CSSProperties}
       role="region"
       aria-roledescription="carousel"
       aria-label="Topics"
@@ -518,7 +506,7 @@ export default function FilmCarousel() {
             const d = dist(k);
             const on = d === 0;
             const gone = Math.abs(d) >= 3;
-            const lit = chosen ? on : hov == null ? on && !settle : hov === k;
+            const lit = chosen ? on : hov == null ? on && !settle && !spinMs : hov === k;
             const th = d * ALPHA;
             return (
               <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${Math.abs(d - (prevD.current[k] ?? d)) > N / 2 ? " fc-jump" : ""}${lit ? " fc-lit" : ""}${gone ? " fc-gone" : ""}`} style={{ "--op": 1, "--ox": (R * Math.sin(th)).toFixed(4), "--oz": (R * (Math.cos(th) - 1)).toFixed(4) } as React.CSSProperties}>
