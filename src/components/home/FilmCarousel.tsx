@@ -76,9 +76,15 @@ const SLIDE_MS = 1000; // one frame's slide
    speeding up over the first frame and slowing down over the last (Dec 22, 2026: stepping
    frame by frame looked jumpy). The first and last frames take twice as long, with curves
    whose speed where they meet the steady part matches it. */
-const STEP_GAP = 300;
-const SPIN_CURVE = { in: "cubic-bezier(.5,0,.75,.5)", lin: "linear", out: "cubic-bezier(.25,.5,.5,1)" } as const;
-const SPIN_MS = { in: 2 * STEP_GAP, lin: STEP_GAP, out: 2 * STEP_GAP } as const;
+/* Dec 25, 2026 (David: a tap made the strip race to its frame, which felt rigid and
+   stressful). Slower and calmer: the strip may lag behind the tap, and it eases past the
+   middle and settles back, like a prize wheel coming to rest. */
+const STEP_GAP = 420;
+const SPIN_CURVE = { in: "cubic-bezier(.5,0,.75,.5)", lin: "linear", out: "cubic-bezier(.25,.5,.5,1)", one: "cubic-bezier(.45,.05,.35,1)" } as const;
+const SPIN_MS = { in: 2 * STEP_GAP, lin: STEP_GAP, out: 2 * STEP_GAP, one: 1100 } as const;
+/* The swing past the middle (a quarter of a frame) and the time it takes to settle back. */
+const OVER_DEG = 5;
+const OVER_BACK_MS = 800;
 /* Each frame is a flat panel on a drum; ALPHA is the angle between neighbouring frames.
    With radius W / (2 tan(ALPHA/2)) the frames' edges touch, so the strip reads as one roll. */
 const ALPHA = (21 * Math.PI) / 180;
@@ -157,7 +163,13 @@ const CSS = `
   perspective-origin: 50% calc(var(--ft) - var(--fw) * .13); }
 @media (max-width: 999px) { .fc-view { --vis: 3; } }
 @media (max-width: 699px) { .fc-view { --vis: 1.7; } }
-.fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
+.fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d;
+  transform-origin: 50% 50% calc(var(--fw) * -${R.toFixed(4)}); transform: rotateY(0deg); transition: transform ${OVER_BACK_MS}ms cubic-bezier(.4,0,.3,1); }
+/* The swing past the middle: the whole drum turns a little further round its own axis while
+   the last frame arrives, then eases back (the default transition above). */
+.fc-over-p .fc-track, .fc-over-n .fc-track { transition-duration: var(--ovd, 800ms); transition-timing-function: cubic-bezier(.45,0,.55,1); }
+.fc-over-p .fc-track { transform: rotateY(-${OVER_DEG}deg); }
+.fc-over-n .fc-track { transform: rotateY(${OVER_DEG}deg); }
 .fc-item, .fc-back { position: absolute; top: var(--ft); left: 50%; width: var(--fw); height: calc((var(--fw) - 8px) * 2 / 3 + 72px); margin: 0 0 0 calc(var(--fw) / -2) !important; padding: 0 !important; list-style: none;
   transform-style: preserve-3d; transform: scale(1); transform-origin: calc(50% + var(--fw) * var(--ox)) 50% calc(var(--fw) * var(--oz));
   --dim: .22; transition: transform .35s ease, opacity ${SLIDE_MS}ms ease, --dim .35s ease; opacity: var(--op); }
@@ -171,7 +183,7 @@ const CSS = `
 @keyframes fc-pulse { 0%, 50%, 100% { filter: brightness(1); } 22%, 72% { filter: brightness(1.3); } }
 .fc-going .fc-item.fc-on .fc-photo { animation: fc-pulse .9s ease-in-out both; }
 .fc-going .fc-item.fc-on { --dim: 0; }
-${(["in", "lin", "out"] as const).map((m) => `.fc-sp-${m} .fc-sl { transition-duration: ${SPIN_MS[m]}ms !important; transition-timing-function: ${SPIN_CURVE[m]} !important; }
+${(["in", "lin", "out", "one"] as const).map((m) => `.fc-sp-${m} .fc-sl { transition-duration: ${SPIN_MS[m]}ms !important; transition-timing-function: ${SPIN_CURVE[m]} !important; }
 .fc-sp-${m} .fc-bk::before, .fc-sp-${m} .fc-bk::after { transition-duration: ${SPIN_MS[m]}ms !important; transition-timing-function: ${SPIN_CURVE[m]} !important; }`).join("\n")}
 .fc-link { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
 /* Each slice sits on the drum by turning round its axis (move to the axis, turn, move out to
@@ -301,7 +313,8 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
   .fc-view { order: 1; } .fc-ctl { order: 2; margin: 0 0 10px; } .fc-under { order: 3; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fc-item, .fc-sl, a.fc-cap { transition: none !important; animation: none !important; }
+  .fc-item, .fc-sl, .fc-track, a.fc-cap { transition: none !important; animation: none !important; }
+  .fc-over-p .fc-track, .fc-over-n .fc-track { transform: none !important; }
 }
 `;
 
@@ -365,16 +378,28 @@ export default function FilmCarousel() {
      wrap round the loop do it out of sight behind the drum (Dec 22, 2026). */
   const spinT = useRef<number[]>([]);
   const [spinMode, setSpinMode] = useState<keyof typeof SPIN_MS | null>(null);
+  const [over, setOver] = useState(0); // swinging past the middle: 1 or -1 (the turn's direction), else 0
+  const [overMs, setOverMs] = useState(800);
   const spin = (d: number) => {
     spinT.current.forEach((t) => window.clearTimeout(t));
     spinT.current = [];
     const n = Math.abs(d);
     if (n === 0) return;
     const dir = Math.sign(d);
-    if (n === 1) { setSpinMode(null); setI((x) => x + dir); return; }
+    const swing = (start: number, dur: number) => {
+      spinT.current.push(window.setTimeout(() => { setOverMs(dur); setOver(dir); }, start));
+      spinT.current.push(window.setTimeout(() => setOver(0), start + dur));
+    };
+    if (n === 1) {
+      setSpinMode("one"); setI((x) => x + dir);
+      swing(SPIN_MS.one * 0.35, SPIN_MS.one * 0.65);
+      spinT.current.push(window.setTimeout(() => setSpinMode(null), SPIN_MS.one + 50));
+      return;
+    }
     let at = 0;
     for (let k = 0; k < n; k++) {
       const mode = k === 0 ? "in" : k === n - 1 ? "out" : "lin";
+      if (mode === "out") swing(at, SPIN_MS.out);
       spinT.current.push(window.setTimeout(() => { setSpinMode(mode); setI((x) => x + dir); }, at));
       at += SPIN_MS[mode];
     }
@@ -452,7 +477,7 @@ export default function FilmCarousel() {
       const out = [...s];
       out[p] = missing;
       return out;
-    }); }, 700);
+    }); }, 1600);
     return () => window.clearTimeout(t);
   }, [active, stopped]);
   const topic = (f: Frame, k: number) => (
@@ -472,7 +497,8 @@ export default function FilmCarousel() {
   return (
     <div
       ref={root}
-      className={`fc-root${going ? " fc-going" : ""}${spinMode ? ` fc-sp-${spinMode}` : ""}`}
+      className={`fc-root${going ? " fc-going" : ""}${spinMode ? ` fc-sp-${spinMode}` : ""}${over > 0 ? " fc-over-p" : over < 0 ? " fc-over-n" : ""}`}
+      style={{ "--ovd": `${overMs}ms` } as React.CSSProperties}
       role="region"
       aria-roledescription="carousel"
       aria-label="Topics"
