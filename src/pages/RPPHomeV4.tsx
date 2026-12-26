@@ -571,7 +571,8 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
 @media (max-width: 699px) {
   main#main-content.hb div.rpp-door-hero { padding-top: 14px !important; }
   main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 22px; }
-  main#main-content.hb h1.hb-h1 span.hb-lead { font-size: 13px !important; }
+  /* Dec 25, 2026: centred over the three pills, larger and heavier. */
+  main#main-content.hb h1.hb-h1 span.hb-lead { display: table; margin: 0 auto 12px; padding-left: 0.18em !important; font-size: 16.5px !important; font-weight: 800 !important; letter-spacing: 0.18em !important; color: #1c1917 !important; }
   main#main-content.hb h1.hb-h1 a.hb-topic { padding: 3px 0; font-size: 23px !important; }
   /* Dec 25, 2026 (David, test version): the three topics on one line on phones. */
   main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 16px; }
