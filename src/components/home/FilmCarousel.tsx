@@ -415,6 +415,9 @@ export default function FilmCarousel() {
      the strip's transition off for that paint, so the change can't be seen. */
   const [hBase, setHBase] = useState(-START);
   const [hnt, setHnt] = useState(false);
+  /* iPhones slide the pattern itself (no length limit), so they never re-centre: re-centring
+     there could show as the back holes sliding on their own while the strip stood still. */
+  const patternHoles = useRef(typeof window !== "undefined" && !!window.CSS?.supports?.("-webkit-touch-callout", "none"));
   const spin = (d: number) => {
     spinT.current.forEach((t) => window.clearTimeout(t));
     spinT.current = [];
@@ -426,7 +429,7 @@ export default function FilmCarousel() {
     setMid(i + d / 2);
     setSpinMs(T);
     /* Centre the holes' strip on this turn, so it never runs out of spare length. */
-    setHnt(true); setHBase(Math.round(-i - d / 2)); // strip runs from +d/2 to -d/2
+    if (!patternHoles.current) { setHnt(true); setHBase(Math.round(-i - d / 2)); } // strip runs from +d/2 to -d/2
     /* Let the regrouping at the back paint first, then turn. Dec 26, 2026: on iPhone the two
        steps could land in one paint, and then the regrouped frames slid the long way round,
        across the front, through the others. So: make the browser take in the regrouping now
@@ -449,11 +452,15 @@ export default function FilmCarousel() {
   useEffect(() => () => spinT.current.forEach((t) => window.clearTimeout(t)), []);
   /* After the strip comes to rest, bring the holes' strip back near 0. */
   useEffect(() => {
-    if (spinMs) return;
+    if (spinMs || patternHoles.current) return;
     const t = window.setTimeout(() => {
       if (Math.abs(-i - hBase) < 0.6) return;
       setHnt(true); setHBase(-i);
-      window.setTimeout(() => setHnt(false), 60);
+      /* Turn the transition back on only after the jump has been drawn. */
+      window.setTimeout(() => {
+        void root.current?.offsetHeight;
+        requestAnimationFrame(() => requestAnimationFrame(() => setHnt(false)));
+      }, 0);
     }, SLIDE_MS + 80);
     return () => window.clearTimeout(t);
   }, [i, spinMs, hBase]);
