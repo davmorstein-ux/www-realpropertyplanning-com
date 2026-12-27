@@ -24,6 +24,9 @@ import { AFH_BUYER_STEPS } from "@/components/AFHBuyerSteps";
 const SHORT: Record<number, string> = { 1: "Find", 2: "Score", 3: "Revenue", 4: "Value", 5: "Financing", 6: "Connect" };
 const BREAKPOINT = 769;
 
+/* useLayoutEffect in the browser; a plain effect during the build-time page render. */
+const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 const AFHStepsBar = ({ current }: { current: number }) => {
   const [isMobile, setIsMobile] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
@@ -32,7 +35,10 @@ const AFHStepsBar = ({ current }: { current: number }) => {
   const collapsedRef = useRef(false);
   collapsedRef.current = collapsed;
 
-  useEffect(() => {
+  /* Dec 26, 2026 (David: the page flashed when moving between steps): decided before the
+     first paint, not after it. With a plain effect the new page painted once in the computer
+     layout (quick-links bar, breadcrumb, squeezed steps) and then jumped to the phone layout. */
+  useIsoLayoutEffect(() => {
     const check = () => setIsMobile(window.innerWidth < BREAKPOINT);
     check();
     window.addEventListener("resize", check);
@@ -54,6 +60,11 @@ const AFHStepsBar = ({ current }: { current: number }) => {
         document.documentElement.style.setProperty("--afh-stepsbar-h", `${h}px`);
       });
     };
+    /* First measurement straight away (before paint), so the spacer is right from the start. */
+    if (!collapsedRef.current) {
+      const h0 = Math.round(el.getBoundingClientRect().height);
+      if (h0) { setOpenH(h0); document.documentElement.style.setProperty("--afh-stepsbar-h", `${h0}px`); }
+    }
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
@@ -137,8 +148,9 @@ const AFHStepsBar = ({ current }: { current: number }) => {
           </ol>
         )}
       </nav>
-      {/* Phones: holds the open bar's footprint in the flow (the bar itself is fixed). */}
-      {isMobile && <div aria-hidden="true" style={{ height: openH }} />}
+      {/* Dec 26, 2026: no spacer on phones. The fixed bar sits over the AFH Club quick-links
+          bar and breadcrumb, which already hold its place in the flow; the old spacer added a
+          blank band under the bar. */}
       <style dangerouslySetInnerHTML={{ __html: STEPSBAR_CSS }} />
     </>
   );
@@ -151,35 +163,40 @@ const AFHStepsBar = ({ current }: { current: number }) => {
 const STEPSBAR_CSS = `
   .rpp-stepsbar { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; position: sticky; top: var(--header-height, 0px); z-index: 40; background: #faf8f4; border-bottom: 1px solid rgba(39,36,33,0.18); padding: 8px 24px; margin: 0; box-sizing: border-box; width: 100%; }
   /* !important on the box: sitewide mobile rules stretch a fixed <nav> to full height otherwise. */
-  .rpp-stepsbar.is-mobile { position: fixed !important; top: var(--header-height, 0px) !important; bottom: auto !important; left: 0; right: 0; height: auto !important; min-height: 0 !important; max-height: none !important; display: block !important; padding: 6px 10px; }
   .rpp-stepsbar ol { list-style: none; margin: 0 auto; padding: 0; max-width: 1100px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
-  .rpp-stepsbar.is-mobile ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
   .rpp-stepsbar li { margin: 0 !important; padding: 0 !important; min-width: 0; display: flex; }
   .rpp-stepsbar li::before, .rpp-stepsbar li::marker { content: none !important; }
   .rpp-stepsbar a.rpp-stepsbar-cell { position: relative; flex: 1 1 auto; display: flex !important; align-items: center; justify-content: center; gap: 10px; padding: 6px 10px 6px 14px !important; min-height: 52px; border: 1.5px solid #ddd6cc; border-radius: 10px; background: #fff; color: #272421 !important; text-decoration: none !important; line-height: 1.2 !important; box-sizing: border-box; min-width: 0; }
-  .rpp-stepsbar.is-mobile a.rpp-stepsbar-cell { gap: 4px; padding: 4px 5px !important; min-height: 44px; justify-content: flex-start; }
   .rpp-stepsbar img.rpp-stepsbar-ico { display: block; width: 40px; height: 40px; object-fit: contain; flex: 0 0 auto; margin: 0; }
-  .rpp-stepsbar.is-mobile img.rpp-stepsbar-ico { width: 30px; height: 30px; }
   .rpp-stepsbar .rpp-stepsbar-n { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: #0a5648; color: #fff !important; font-weight: 700; font-size: 13px !important; line-height: 1 !important; display: inline-flex; align-items: center; justify-content: center; }
   /* The number rides on the icon's corner so each cell stays one line wide. */
   .rpp-stepsbar a.rpp-stepsbar-cell .rpp-stepsbar-n { position: absolute; top: 3px; left: 3px; box-shadow: 0 0 0 2px #fff; }
-  .rpp-stepsbar.is-mobile a.rpp-stepsbar-cell .rpp-stepsbar-n { top: 2px; left: 2px; width: 18px; height: 18px; font-size: 11px !important; box-shadow: 0 0 0 1.5px #fff; }
   /* Tablet widths: six across leaves too little room for icon beside word, so stack them. */
   @media (min-width: 769px) and (max-width: 1099px) {
-    .rpp-stepsbar:not(.is-mobile) a.rpp-stepsbar-cell { flex-direction: column; gap: 2px; padding: 6px 4px !important; }
-    .rpp-stepsbar:not(.is-mobile) img.rpp-stepsbar-ico { width: 34px; height: 34px; }
-    .rpp-stepsbar:not(.is-mobile) .rpp-stepsbar-label { font-size: 16px !important; }
+    .rpp-stepsbar a.rpp-stepsbar-cell { flex-direction: column; gap: 2px; padding: 6px 4px !important; }
+    .rpp-stepsbar img.rpp-stepsbar-ico { width: 34px; height: 34px; }
+    .rpp-stepsbar .rpp-stepsbar-label { font-size: 16px !important; }
   }
   .rpp-stepsbar .rpp-stepsbar-label { font-weight: 700; font-size: 17px !important; line-height: 1.2 !important; color: #272421 !important; white-space: nowrap; min-width: 0; }
-  .rpp-stepsbar.is-mobile .rpp-stepsbar-label { font-size: 15px !important; overflow: hidden; text-overflow: clip; }
   .rpp-stepsbar li.is-current a.rpp-stepsbar-cell { border-color: #0a5648; border-width: 2px; background: #e3efea; }
   @media (hover: hover) { .rpp-stepsbar a.rpp-stepsbar-cell:hover { border-color: #0a5648; } }
   .rpp-stepsbar a.rpp-stepsbar-cell:focus-visible, .rpp-stepsbar .rpp-stepsbar-line:focus-visible { outline: 2px solid #0a5648; outline-offset: 2px; }
   .rpp-stepsbar .rpp-stepsbar-line { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 12px; border: 2px solid #0a5648; border-radius: 10px; background: #e3efea; color: #272421; font: inherit; font-weight: 700; font-size: 17px; text-align: left; cursor: pointer; box-sizing: border-box; }
   .rpp-stepsbar .rpp-stepsbar-linetext { flex: 1 1 auto; font-size: 17px !important; color: #272421 !important; }
   .rpp-stepsbar .rpp-stepsbar-chev { font-size: 18px !important; color: #0a5648 !important; }
+  /* Phones (Dec 26, 2026): the phone layout comes from the screen width in CSS, so it is
+     right from the very first paint, before any script runs (it used to wait for a script,
+     and pages flashed in the computer layout first). */
+  @media (max-width: 768px) {
+    .rpp-stepsbar { position: fixed !important; top: var(--header-height, 65px) !important; bottom: auto !important; left: 0; right: 0; height: auto !important; min-height: 0 !important; max-height: none !important; display: block !important; padding: 6px 10px; }
+    .rpp-stepsbar ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    .rpp-stepsbar a.rpp-stepsbar-cell { gap: 4px; padding: 4px 5px !important; min-height: 44px; justify-content: flex-start; }
+    .rpp-stepsbar img.rpp-stepsbar-ico { width: 30px; height: 30px; }
+    .rpp-stepsbar a.rpp-stepsbar-cell .rpp-stepsbar-n { top: 2px; left: 2px; width: 18px; height: 18px; font-size: 11px !important; box-shadow: 0 0 0 1.5px #fff; }
+    .rpp-stepsbar .rpp-stepsbar-label { font-size: 15px !important; overflow: hidden; text-overflow: clip; }
+  }
   /* Small phones (iPhone SE/mini): a smaller icon keeps "Financing" whole. */
-  @media (max-width: 389px) { .rpp-stepsbar.is-mobile img.rpp-stepsbar-ico { width: 24px; height: 24px; } .rpp-stepsbar.is-mobile a.rpp-stepsbar-cell { gap: 3px; padding: 4px 3px !important; } }
+  @media (max-width: 389px) { .rpp-stepsbar img.rpp-stepsbar-ico { width: 24px; height: 24px; } .rpp-stepsbar a.rpp-stepsbar-cell { gap: 3px; padding: 4px 3px !important; } }
   @media print { .rpp-stepsbar { display: none !important; } }
 `;
 

@@ -28,8 +28,8 @@ import guidesBandMobile from "@/assets/section-bands/guides-band-mobile.webp";
  *
  * index.css traps avoided: class prefixes rppbd- / rpptb- hold none of the
  * btn/cta/card/tile/section substrings; tab links carry .no-underline (main a
- * is underlined sitewide) and data-no-pulse (the current tab's bar would count
- * as a border for the click pulse); the nav is a div with role="navigation"
+ * is underlined sitewide) and are listed in PULSE_TARGETS so every tab pulses
+ * (Dec 26, 2026); the nav is a div with role="navigation"
  * because <nav> is styled as the site header; no uppercase/letter-spacing
  * (forced to 14px eyebrow text). The h1 uses its own class, not
  * rpp-hero-band-text, so the white band-title rules do not repaint it.
@@ -118,7 +118,7 @@ export function SectionTabs({ strip }: { strip: Strip }) {
     <div className="rpptb" role="navigation" aria-label={`More in ${strip.heading}`} data-nosnippet="true">
       <div className="rpptb-in" ref={row}>
         {strip.links.map((l) => (
-          <Link key={l.href} to={l.href} className="rpptb-link no-underline" data-no-pulse="" aria-current={l.current ? "page" : undefined}>
+          <Link key={l.href} to={l.href} className="rpptb-link no-underline" aria-current={l.current ? "page" : undefined}>
             {l.label}
           </Link>
         ))}

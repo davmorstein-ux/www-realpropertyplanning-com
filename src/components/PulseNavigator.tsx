@@ -148,6 +148,8 @@ export default function PulseNavigator({ preload }: { preload?: (path: string) =
       }, Math.round(ms * SETTLE));
     };
 
+    /* For the pulse audit script (scripts/audit-pulse): which element would pulse. */
+    (window as unknown as { __rppPulseHost?: typeof pulseHost }).__rppPulseHost = pulseHost;
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
   }, [navigate, preload]);

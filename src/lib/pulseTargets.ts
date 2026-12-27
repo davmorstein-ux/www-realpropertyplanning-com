@@ -44,6 +44,8 @@ export const PULSE_TARGETS: string[] = [
   "a.fc-cap",
   "button.fc-topic",
   "ul.hb-afh3-paths a",
+  /* Dec 26, 2026 audit: section tabs and the round-arrow back link now pulse too. */
+  "a.rpptb-link", "a.rpp-backlink",
   // Choice tiles that advance a guided tool (pulse only, never delayed: buttons)
   "button.mp-choice",
   "button.cgb-pick",
@@ -84,8 +86,11 @@ export const PULSE_SELECTOR = ["[data-pulse]", ...PULSE_TARGETS].join(", ");
    MIN_W x MIN_H on screen, and not a form, menu, accordion or toggle control.
    The class list above still wins (it covers choice tiles such as role=radio
    buttons that the shape rule would skip). */
-const MIN_W = 100;
-const MIN_H = 32;
+/* Dec 26, 2026 (David: "not all buttons pulse"; the Probate pill missed by a few pixels):
+   100px wide was too strict for short one-word pills. 56px still leaves out round arrows,
+   steppers and small toggles (44-48px). */
+const MIN_W = 50;
+const MIN_H = 26; /* Dec 26, 2026: 32 missed the 28-31px bordered jump links and DSHS buttons */
 const NEVER = [
   "header", "footer", "[data-no-pulse]",
   "input", "select", "textarea", "label", "option", "summary",

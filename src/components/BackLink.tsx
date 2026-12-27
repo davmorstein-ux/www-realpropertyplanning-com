@@ -62,7 +62,7 @@ type Props = { to: string; label: string; center?: boolean; className?: string; 
 export default function BackLink({ to, label, center = false, className, style }: Props) {
   const text = /^back to\b/i.test(label) ? label : `Back to ${label}`;
   const link = (
-    <Link to={to} className={`rpp-backlink${className ? ` ${className}` : ""}`} style={style} data-no-pulse>
+    <Link to={to} className={`rpp-backlink${className ? ` ${className}` : ""}`} style={style}>
       <span className="rpp-backlink-disc" aria-hidden="true">
         <svg viewBox="0 0 36 36" width="30" height="30">
           <path d={RPP_ARROW_PATH_LEFT} fill="none" stroke="currentColor" strokeWidth="4.8" strokeLinecap="round" strokeLinejoin="round" />
