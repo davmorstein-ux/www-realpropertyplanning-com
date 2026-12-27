@@ -141,7 +141,6 @@ main#main-content.hb div.hb-h1 span.hb-lead { display: inline-block; text-transf
 main#main-content.hb div.hb-h1 a.hb-topic { display: flex; align-items: center; gap: 10px; width: max-content; text-decoration: none !important; position: relative; padding: 7px 0; white-space: nowrap; font-size: clamp(22px, 6.4vw, 27px) !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; color: #3d3d3d !important; }
 main#main-content.hb div.hb-h1 span.hb-sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
 main#main-content.hb div.hb-h1 h1.hb-htitle { margin: 0 !important; padding: 0 !important; font-size: inherit !important; line-height: inherit !important; font-weight: inherit !important; letter-spacing: normal !important; color: inherit !important; text-align: inherit !important; max-width: none !important; }
-main#main-content.hb div.hb-h1 span.hb-cred { display: block; max-width: 30em; margin: 22px 0 0 0.2em; font-size: 14.5px !important; font-weight: 500 !important; line-height: 1.45 !important; letter-spacing: 0 !important; color: #57534e !important; }
 main#main-content.hb div.rpp-door-hero picture { position: relative; display: block; line-height: 0; margin: 26px 0 0; }
 /* Hero slides (Dec 17, 2026): the pictures share one box; .hb-rot carries the margin. */
 main#main-content.hb div.rpp-door-hero div.hb-rot { position: relative; margin: 26px 0 0; }
@@ -931,7 +930,6 @@ const RPPHomeV4 = () => {
               <Link to="/washington-probate-guide" className="hb-topic">{t("hero.topic3")}<RppArrow size={26} /></Link>
               </span>
             </span>
-            <span className="hb-cred">Founded by a Washington real estate broker and state-certified residential appraiser.</span>
           </div>
           </div>
           <HeroPictures rot={rot}>
