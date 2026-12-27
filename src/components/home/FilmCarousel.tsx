@@ -276,12 +276,12 @@ p.fc-prompt { grid-area: p; justify-self: center; max-width: none !important; wi
 a.fc-cap { grid-area: 1 / 1; display: block; text-align: center; text-decoration: none !important; text-wrap: balance; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
 a.fc-cap.fc-show { opacity: 1; visibility: visible; transition: opacity .35s ease; }
 a.fc-cap.fc-show.fc-wait { transition-delay: ${Math.round(SLIDE_MS * 0.45)}ms; }
-.fc-title { display: block; font-size: 21px !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.01em; color: #0D3A76 !important; }
+.fc-title { display: block; font-size: 21px !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.01em; color: #8F1A2B !important; }
 /* Larger, bolder and darker for easy reading, and kept narrow so it never crowds the topic lists (Dec 22, 2026). */
 .fc-line { display: block; max-width: 320px; margin: 6px auto 0; font-size: 18px !important; font-weight: 600 !important; line-height: 1.4 !important; color: #1c1917 !important; }
 .fc-line .fc-nb { white-space: nowrap; font: inherit !important; color: inherit !important; }
 .fc-go { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 16px !important; font-weight: 700 !important; color: #0D3A76 !important; }
-@media (hover: hover) { a.fc-cap:hover .fc-title { color: #8F1A2B !important; } }
+@media (hover: hover) { a.fc-cap:hover .fc-title { color: #6e1421 !important; } }
 a.fc-cap:focus-visible, a.fc-hit:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; border-radius: 6px; }
 /* Dec 23, 2026 polish (owner: the topics "look not as good as they should"): each topic is
    a rounded pill of the same width in two tidy columns, the one in the middle of the strip
@@ -312,7 +312,8 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
   .fc-capwrap a.fc-cap { text-align: left; text-wrap: pretty; }
   .fc-capwrap .fc-eyebrow { display: flex !important; align-items: center; gap: 9px; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: .16em !important; text-transform: uppercase; color: #5b6570 !important; }
   .fc-capwrap .fc-eyebrow::before { content: ""; flex: none; width: 6px; height: 10px; border-radius: 2px; background: #E3A35B; }
-  .fc-capwrap .fc-title { margin-top: 14px; font-size: 25px !important; font-weight: 700 !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; color: #0D3A76 !important; }
+  /* Dec 27, 2026 (David): garnet, matching the chosen topic's pill. */
+  .fc-capwrap .fc-title { margin-top: 14px; font-size: 25px !important; font-weight: 700 !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; color: #8F1A2B !important; }
   .fc-capwrap .fc-title::before { display: none !important; }
   .fc-capwrap .fc-line { max-width: none; margin: 8px 0 0 !important; font-size: 16px !important; font-weight: 500 !important; line-height: 1.5 !important; color: #4b5560 !important; }
   .fc-capwrap .fc-go { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px !important; padding-top: 12px; border-top: 1px solid #e4e0d8; color: #0D3A76 !important; }
@@ -321,7 +322,8 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
   .fc-capwrap a.fc-cap:focus-visible { outline-color: #8F1A2B; }
 }
 @media (min-width: 700px) and (hover: hover) {
-  .fc-capwrap a.fc-cap:hover .fc-title, .fc-capwrap a.fc-cap:hover .fc-go { color: #8F1A2B !important; }
+  .fc-capwrap a.fc-cap:hover .fc-go { color: #8F1A2B !important; }
+  .fc-capwrap a.fc-cap:hover .fc-title { color: #6e1421 !important; }
   .fc-capwrap a.fc-cap:hover .fc-go svg { transform: translateX(3px); }
 }
 @media (max-width: 699px) {
