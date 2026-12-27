@@ -47,7 +47,7 @@ export function HomeNewOnSite() {
       <div className="hn-grid">
         {items.map((n) => (
           <Link key={n.href} to={n.href} className="hn-item">
-            {n.img && <img src={n.img} alt="" width={96} height={128} loading="lazy" decoding="async" />}
+            {n.img && <img src={n.thumb ?? n.img} alt="" width={96} height={128} loading="lazy" decoding="async" />}
             <span>
               <span className="hn-tag">New · {fmt(n.date)}</span>
               <span className="hn-name">{n.title}</span>

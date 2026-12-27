@@ -123,7 +123,7 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
   }, []);
 
   /* Demo mode: type each question into the empty box's placeholder, erase it,
-     then the next; after the last the box is left blank. Starts when the box
+     then the next; it ends on the placeholder (never left blank). Starts when the box
      scrolls into view; stops for good once the visitor focuses or types.
      Reduced motion or no JS: the static placeholder. */
   const formRef = useRef<HTMLFormElement>(null);
@@ -134,22 +134,28 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
     const el = formRef.current;
     if (!el || typeof window === "undefined" || !("IntersectionObserver" in window)) return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const seq = [placeholder, ...examples];
+    const seq = [...examples, placeholder];
     const timers: number[] = [];
     const later = (fn: () => void, ms: number) => { timers.push(window.setTimeout(() => { if (!demoStop.current) fn(); }, ms)); };
     const io = new IntersectionObserver((entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       io.disconnect();
-      let t = 300;
-      seq.forEach((text) => {
+      // Dec 27, 2026 (homepage audit: the box looked empty): the box starts with its
+      // placeholder showing, erases it, types each example, then types the placeholder
+      // back and leaves it there.
+      let t = 1800;
+      for (let i = placeholder.length - 1; i >= 0; i--) { const n = i; later(() => setDemoPh(placeholder.slice(0, n)), t); t += 22; }
+      t += 450;
+      seq.forEach((text, k) => {
+        const last = k === seq.length - 1;
         for (let i = 0; i <= text.length; i++) { const n = i; later(() => setDemoPh(text.slice(0, n)), t); t += 55; }
+        if (last) return;
         t += 1700;
         for (let i = text.length - 1; i >= 0; i--) { const n = i; later(() => setDemoPh(text.slice(0, n)), t); t += 22; }
         t += 450;
       });
-      later(() => setDemoPh(""), t);
+      later(() => setDemoPh(null), t);
     }, { threshold: 0.6 });
-    setDemoPh("");
     io.observe(el);
     return () => { io.disconnect(); timers.forEach((x) => window.clearTimeout(x)); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
