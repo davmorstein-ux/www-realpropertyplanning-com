@@ -38,6 +38,12 @@ export const PULSE_TARGETS: string[] = [
   "a.rpp-afh-strip",
   "a.rpp-calcswitch-card",
   "a.rpp-calcs-item",
+  // Homepage (Dec 26, 2026): hero topic pills, film-strip topic buttons and chosen-topic
+  // panel, and the AFH Club tile's six path cubes
+  "a.hb-topic",
+  "a.fc-cap",
+  "button.fc-topic",
+  "ul.hb-afh3-paths a",
   // Choice tiles that advance a guided tool (pulse only, never delayed: buttons)
   "button.mp-choice",
   "button.cgb-pick",
