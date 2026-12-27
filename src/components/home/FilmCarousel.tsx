@@ -42,6 +42,8 @@ interface Frame {
   cta?: string; // the link row in the laptop panel; default "Read the guide"
   title: string;
   line: string;
+  /** Three short points shown under the line in the laptop panel (Dec 27, 2026). */
+  points?: string[];
   href: string;
   img?: string;
   srcSet?: string;
@@ -50,19 +52,19 @@ interface Frame {
 }
 
 const FRAMES: Frame[] = [
-  { key: "helpingParent", title: "I’m helping a parent", line: "Care, money and housing choices, one step at a time.", href: "/helping-an-aging-parent", img: tileHelpingSm, srcSet: `${tileHelpingSm} 640w, ${tileHelping} 1160w`, alt: "Adult daughter hugging her senior mother on a couch" },
-  { key: "handlingEstate", title: "I’m handling an estate", line: "What to do first after a loved one dies.", href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
-  { key: "planAhead", title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
-  { key: "needProfessional", cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
-  { key: "executor", cta: "Open the checklist", title: "I’m the executor", line: "A 10-step checklist for Washington executors.", href: "/resources/washington-executors-10-step-checklist", img: frameExecutor, alt: "A man at his kitchen table reading a letter, a laptop open beside him" },
-  { key: "inherited", title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
-  { key: "moreCare", title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
-  { key: "payForCare", title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
-  { key: "sellParentsHome", title: "Selling a parent’s home", line: "Using the house to pay for senior living.", href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
-  { key: "mortgage", title: "Behind on the mortgage", line: "Options and deadlines when foreclosure is close.", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
+  { key: "helpingParent", title: "I’m helping a parent", line: "Care, money and housing choices, one step at a time.", points: ["Staying safe at home", "Care and housing choices", "Money and legal papers"], href: "/helping-an-aging-parent", img: tileHelpingSm, srcSet: `${tileHelpingSm} 640w, ${tileHelping} 1160w`, alt: "Adult daughter hugging her senior mother on a couch" },
+  { key: "handlingEstate", title: "I’m handling an estate", line: "What to do first after a loved one dies.", points: ["First steps after a death", "Probate and who can act", "What to do with the house"], href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
+  { key: "planAhead", title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", points: ["Wills and powers of attorney", "Talking with your parents", "Deciding about the house"], href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
+  { key: "needProfessional", cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", points: ["Attorneys, appraisers and CPAs", "Move managers and estate sales", "You contact them directly"], href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
+  { key: "executor", cta: "Open the checklist", title: "I’m the executor", line: "A 10-step checklist for Washington executors.", points: ["Secure and insure the house", "Get a realistic value", "Sell as-is or fix it up"], href: "/resources/washington-executors-10-step-checklist", img: frameExecutor, alt: "A man at his kitchen table reading a letter, a laptop open beside him" },
+  { key: "inherited", title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", points: ["Keep, rent or sell", "What to weigh first", "Taxes on an inherited house"], href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
+  { key: "moreCare", title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", points: ["Help at home", "Assisted living and memory care", "Adult family homes"], href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
+  { key: "payForCare", title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", points: ["What Medicaid covers", "Does Medicaid count the house?", "WA Cares insurance"], href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
+  { key: "sellParentsHome", title: "Selling a parent’s home", line: "Using the house to pay for senior living.", points: ["Move first or sell first", "How far the sale will go", "Paying for care until it sells"], href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
+  { key: "mortgage", title: "Behind on the mortgage", line: "Options and deadlines when foreclosure is close.", points: ["Free help and deadlines", "Ways to keep the home", "Avoiding foreclosure scams"], href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
   /* Dec 25, 2026 (David): an 11th topic, so the list below can always leave out the one
      under Pause. Photo: iStock 2214611317, licensed by David. */
-  { key: "lotRent", title: "Priced out by rising lot rent", line: "Manufactured homes on rented land: rights, rent limits and options.", href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
+  { key: "lotRent", title: "Priced out by rising lot rent", line: "Manufactured homes on rented land: rights, rent limits and options.", points: ["Washington rent-increase rules", "The 55+ rule", "Selling or inheriting the home"], href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
 ];
 
 const N = FRAMES.length;
@@ -279,6 +281,7 @@ a.fc-cap.fc-show.fc-wait { transition-delay: ${Math.round(SLIDE_MS * 0.45)}ms; }
 .fc-title { display: block; font-size: 21px !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.01em; color: #8F1A2B !important; }
 /* Larger, bolder and darker for easy reading, and kept narrow so it never crowds the topic lists (Dec 22, 2026). */
 .fc-line { display: block; max-width: 320px; margin: 6px auto 0; font-size: 18px !important; font-weight: 600 !important; line-height: 1.4 !important; color: #1c1917 !important; }
+.fc-pts { display: none; }
 .fc-line .fc-nb { white-space: nowrap; font: inherit !important; color: inherit !important; }
 .fc-go { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 16px !important; font-weight: 700 !important; color: #0D3A76 !important; }
 @media (hover: hover) { a.fc-cap:hover .fc-title { color: #6e1421 !important; } }
@@ -316,6 +319,10 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
   .fc-capwrap .fc-title { margin-top: 14px; font-size: 25px !important; font-weight: 700 !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; color: #8F1A2B !important; }
   .fc-capwrap .fc-title::before { display: none !important; }
   .fc-capwrap .fc-line { max-width: none; margin: 8px 0 0 !important; font-size: 16px !important; font-weight: 500 !important; line-height: 1.5 !important; color: #4b5560 !important; }
+  /* What the guide covers: three short check-marked lines (Dec 27, 2026). Laptops and tablets only. */
+  .fc-capwrap .fc-pts { display: flex !important; flex-direction: column; gap: 7px; margin: 14px 0 0; }
+  .fc-capwrap .fc-pt { display: flex !important; align-items: center; gap: 10px; font-size: 15.5px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #1c1917 !important; }
+  .fc-capwrap .fc-pt::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; background: #8F1A2B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-4.9' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
   .fc-capwrap .fc-go { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px !important; padding-top: 12px; border-top: 1px solid #e4e0d8; color: #0D3A76 !important; }
   .fc-capwrap .fc-go .fc-gotext { font-size: 16px !important; font-weight: 700 !important; color: inherit !important; }
   .fc-capwrap .fc-go svg { transition: transform .2s ease; }
@@ -704,6 +711,11 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
                   <span className="fc-eyebrow" aria-hidden="true">Your topic</span>
                   <span className="fc-title">{f.title}<span className="fc-tarrow" aria-hidden="true" style={{ display: "none" }}><RppArrow size={24} /></span></span>
                   <span className="fc-line">{noBreak(f.line)}</span>
+                  {f.points && (
+                    <span className="fc-pts">
+                      {f.points.map((pt) => <span key={pt} className="fc-pt">{pt}</span>)}
+                    </span>
+                  )}
                   <span className="fc-go"><span className="fc-gotext">{f.cta ?? "Read the guide"}</span><RppArrow size={30} /></span>
                 </Link>
               );
