@@ -866,14 +866,15 @@ const HeroCaption = ({ rot, where }: { rot: HeroRot; where: "wide" | "narrow" })
   );
 };
 
-/* Scroll to the ask box, then put the cursor in its question field. */
+/* Scroll to the ask box and start its example questions typing at once (Dec 27, 2026:
+   it used to put the cursor in the box, which stopped the examples, so the box sat empty). */
 const jumpToAsk = (e: React.MouseEvent<HTMLAnchorElement>) => {
   const box = document.getElementById("rpp-ask");
   if (!box) return;
   e.preventDefault();
   const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-  window.setTimeout(() => box.querySelector<HTMLElement>(".rpp-ask-input")?.focus({ preventScroll: true }), reduce ? 0 : 650);
+  window.dispatchEvent(new Event("rpp-ask-restart"));
 };
 
 /* AFH Club's six paths (the same cubes and pages as on the AFH Club page). */

@@ -169,9 +169,21 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
       else if (!running) { clear(); setDemoPh(""); later(cycle, 300); }
     };
     document.addEventListener("visibilitychange", onVis);
+    /* Dec 27, 2026 (owner: typing took too long to start after "Ask a question"): whenever
+       the box comes into view, or the "Ask a question" link above jumps to it, the typing
+       starts over from the first question straight away. */
+    const restart = () => { if (demoStop.current) return; clear(); setDemoPh(""); later(cycle, 0); };
+    let wasIn = false;
+    const io = new IntersectionObserver((entries) => {
+      const isIn = entries.some((e) => e.isIntersecting);
+      if (isIn && !wasIn) restart();
+      wasIn = isIn;
+    }, { threshold: 0.4 });
+    io.observe(el);
+    window.addEventListener("rpp-ask-restart", restart);
     setDemoPh("");
-    later(cycle, 300);
-    return () => { document.removeEventListener("visibilitychange", onVis); clear(); };
+    later(cycle, 0);
+    return () => { document.removeEventListener("visibilitychange", onVis); window.removeEventListener("rpp-ask-restart", restart); io.disconnect(); clear(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [demo]);
 
