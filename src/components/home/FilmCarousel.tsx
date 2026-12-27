@@ -297,7 +297,7 @@ button.fc-topic { display: flex; align-items: center; gap: 10px; width: 100%; mi
 /* Dec 26, 2026 (David): the marker is a film sprocket hole (a small upright rounded
    rectangle, the shape along the strip) instead of a dot, here and on the chosen topic. */
 button.fc-topic::before { content: ""; flex: none; width: 6px; height: 10px; border-radius: 2px; background: #cfc8bc; transition: background .25s ease; }
-button.fc-topic.fc-now { background: #0D3A76 !important; border-color: #0D3A76 !important; color: #ffffff !important; box-shadow: 0 6px 14px -6px rgba(13,58,118,.55); }
+button.fc-topic.fc-now { background: #8F1A2B !important; border-color: #8F1A2B !important; color: #ffffff !important; box-shadow: 0 6px 14px -6px rgba(143,26,43,.55); }
 button.fc-topic.fc-now::before { background: #E3A35B; }
 @media (hover: hover) { button.fc-topic:not(.fc-now):hover { border-color: #8F1A2B !important; color: #8F1A2B !important; } button.fc-topic:not(.fc-now):hover::before { background: #8F1A2B; } }
 button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
@@ -341,12 +341,15 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
      arrow made three in a row. The title becomes a solid navy pill instead (the same navy the
      chosen topic used in the list), which reads as the chosen topic and as something to tap. */
   a.fc-cap .fc-tarrow { display: none !important; }
-  a.fc-cap .fc-title { display: inline-flex !important; align-items: center; justify-content: center; min-height: 46px; max-width: 100%; padding: 8px 20px !important; border-radius: 999px; background: #0D3A76 !important; color: #ffffff !important; font-size: 18.5px !important; line-height: 1.2 !important; text-align: center; box-shadow: 0 6px 14px -6px rgba(13,58,118,.55); }
-  a.fc-cap:active .fc-title { background: #142c52 !important; }
+  a.fc-cap .fc-title { display: inline-flex !important; align-items: center; justify-content: center; min-height: 46px; max-width: 100%; padding: 8px 20px !important; border-radius: 999px; background: #8F1A2B !important; color: #ffffff !important; font-size: 18.5px !important; line-height: 1.2 !important; text-align: center; box-shadow: 0 6px 14px -6px rgba(143,26,43,.55); }
+  /* Dec 27, 2026: garnet, matching the chosen topic in the list. */
+  a.fc-cap:active .fc-title { background: #6e1421 !important; }
   a.fc-cap .fc-line { margin-top: 8px !important; }
   .fc-list.fc-l, .fc-list.fc-r { display: contents; }
   .fc-l li { grid-column: 1; } .fc-r li { grid-column: 2; }
-  ${[1, 2, 3, 4, 5].map((n) => `.fc-list li:nth-child(${n}) { grid-row: ${n + 2}; }`).join(" ")}
+  ${[1, 2, 3, 4, 5, 6].map((n) => `.fc-list li:nth-child(${n}) { grid-row: ${n + 2}; }`).join(" ")}
+  /* The odd eleventh topic gets a full-width row of its own. */
+  .fc-l li:nth-child(6):last-child { grid-column: 1 / -1; }
   .fc-list li { display: flex !important; align-self: stretch !important; }
   button.fc-topic { min-height: 52px; height: 100%; padding: 6px 12px !important; border-radius: 14px; font-size: 15.5px !important; gap: 8px; }
 }
@@ -576,37 +579,17 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     setHov(null);
     spin(d);
   };
-  /* The ten topics in the list below (one of the eleven is always left out). While the strip
-     turns by itself the list holds still, so no button moves under a finger. Once the visitor
-     has stopped it (a tap, an arrow, a swipe or Pause), the topic under Pause is never also in
-     the list: the one just chosen leaves its spot and the one it replaced takes that spot. */
   /* The topic just tapped. While the strip turns to it, the list and the caption show only it,
      not each topic the strip passes on the way (which flickered like a short circuit). */
   const [picked, setPicked] = useState<number | null>(null);
-  /* Dec 26, 2026: on a computer with a mouse the swap also happens while the strip turns by
-     itself, so the topic in the middle is never in the list too. That is safe there: the
-     strip stops turning while the pointer is over it or the list, so no button moves under
-     the pointer. Touch screens keep the list still until the visitor first stops the strip. */
-  const mouseHolds = useRef(typeof window !== "undefined" && !!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches);
-  const shown = stopped || mouseHolds.current ? picked : active;
-  const [slots, setSlots] = useState<number[]>(() => FRAMES.map((_, k) => k).filter((k) => k !== START));
-  /* The strip reaches a far topic one frame at a time, so the swap waits until it has
-     settled; otherwise every frame it passed would shuffle the list. */
+  /* Dec 27, 2026 (homepage audit, David agreed): all eleven topics stay in the list in a
+     fixed order, so nothing moves or swaps places. The topic in the middle of the strip (or
+     the one just tapped, while the strip turns to it) is filled garnet. */
+  const shown = picked ?? active;
   useEffect(() => {
-    /* Dec 26, 2026 (David: the chosen pill stayed too long): the swap happens as soon as the
-       strip starts turning to the chosen topic, not after it has come to rest. A turn is one
-       continuous motion now, so there are no in-between topics to shuffle the list. */
-    if (!stopped && !mouseHolds.current) return;
-    const t = window.setTimeout(() => { setPicked(null); setSlots((s) => {
-      const p = s.indexOf(active);
-      if (p < 0) return s;
-      const missing = FRAMES.findIndex((_, k) => !s.includes(k));
-      const out = [...s];
-      out[p] = missing;
-      return out;
-    }); }, 0);
-    return () => window.clearTimeout(t);
-  }, [active, stopped]);
+    if (picked != null && active === picked) setPicked(null);
+  }, [active, picked]);
+  const LEFT_COUNT = Math.ceil(N / 2);
   const topic = (f: Frame, k: number) => (
     <li key={f.key}>
       <button type="button" className={`fc-topic${k === shown ? " fc-now" : ""}`} aria-pressed={k === shown} onClick={() => goTo(k)}>{f.title}</button>
@@ -701,7 +684,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
       <div className="fc-under">
         {prompt ? <p className="fc-prompt">{prompt}</p> : null}
         <ul className="fc-list fc-l" aria-label="Topics, first half">
-          {slots.slice(0, 5).map((k) => topic(FRAMES[k], k))}
+          {FRAMES.slice(0, LEFT_COUNT).map((f, k) => topic(f, k))}
         </ul>
           <div className="fc-capwrap">
             {FRAMES.map((f, k) => {
@@ -725,7 +708,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
             })}
           </div>
         <ul className="fc-list fc-r" aria-label="Topics, second half">
-          {slots.slice(5).map((k) => topic(FRAMES[k], k))}
+          {FRAMES.slice(LEFT_COUNT).map((f, n) => topic(f, n + LEFT_COUNT))}
         </ul>
       </div>
       <div className="fc-ctl">

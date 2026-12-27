@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
+import { withAuthor } from "@/lib/authorSchema";
 
 interface SEOHeadProps {
   title: string;
@@ -51,7 +52,8 @@ const SEOHead = ({
   const canonicalUrl = stripTrailingSlash(rawCanonical);
   const image = ogImage || DEFAULT_OG_IMAGE;
   const shouldNoIndex = noIndex ?? noindex ?? false;
-  const schema = schemaJson ?? jsonLd;
+  // Guides and articles always carry the credentialed author (src/lib/authorSchema.ts).
+  const schema = withAuthor(schemaJson ?? jsonLd, { path: location.pathname, title, description, url: canonicalUrl });
 
   return (
     <Helmet>
