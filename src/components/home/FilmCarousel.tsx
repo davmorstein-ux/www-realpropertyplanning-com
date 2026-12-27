@@ -593,7 +593,10 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   /* The strip reaches a far topic one frame at a time, so the swap waits until it has
      settled; otherwise every frame it passed would shuffle the list. */
   useEffect(() => {
-    if ((!stopped && !mouseHolds.current) || spinMs) return;
+    /* Dec 26, 2026 (David: the chosen pill stayed too long): the swap happens as soon as the
+       strip starts turning to the chosen topic, not after it has come to rest. A turn is one
+       continuous motion now, so there are no in-between topics to shuffle the list. */
+    if (!stopped && !mouseHolds.current) return;
     const t = window.setTimeout(() => { setPicked(null); setSlots((s) => {
       const p = s.indexOf(active);
       if (p < 0) return s;
@@ -601,9 +604,9 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
       const out = [...s];
       out[p] = missing;
       return out;
-    }); }, 150);
+    }); }, 0);
     return () => window.clearTimeout(t);
-  }, [active, stopped, spinMs]);
+  }, [active, stopped]);
   const topic = (f: Frame, k: number) => (
     <li key={f.key}>
       <button type="button" className={`fc-topic${k === shown ? " fc-now" : ""}`} aria-pressed={k === shown} onClick={() => goTo(k)}>{f.title}</button>
