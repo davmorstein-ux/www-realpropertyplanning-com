@@ -142,29 +142,27 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
     let running = false;
     const clear = () => { timers.forEach((x) => window.clearTimeout(x)); timers = []; };
     const later = (fn: () => void, ms: number) => { timers.push(window.setTimeout(() => { if (!demoStop.current) fn(); }, ms)); };
+    /* Dec 27, 2026 (owner: "too quick"): medium speed. Each of the three questions types
+       out at about 12 letters a second, stays up for 2.8 seconds, then clears quickly. */
+    const TYPE_MS = 85, HOLD_MS = 2800, ERASE_MS = 28, GAP_MS = 600, ROUND_PAUSE_MS = 1500;
     const cycle = () => {
       if (demoStop.current || !visible) { running = false; return; }
       running = true;
       let t = 0;
-      setDemoPh(seq[0]);
-      seq.forEach((text, k) => {
-        if (k > 0) {
-          for (let i = 0; i <= text.length; i++) { const n = i; later(() => setDemoPh(text.slice(0, n)), t); t += 55; }
-        }
-        t += k === 0 ? 1600 : 1900;
-        for (let i = text.length - 1; i >= 0; i--) { const n = i; later(() => setDemoPh(text.slice(0, n)), t); t += 20; }
-        t += 400;
+      setDemoPh("");
+      seq.forEach((text) => {
+        for (let i = 1; i <= text.length; i++) { const n = i; later(() => setDemoPh(text.slice(0, n)), t); t += TYPE_MS; }
+        t += HOLD_MS;
+        for (let i = text.length - 1; i >= 0; i--) { const n = i; later(() => setDemoPh(text.slice(0, n)), t); t += ERASE_MS; }
+        t += GAP_MS;
       });
-      // Back to the first question, typed out, then a pause before the next round.
-      const first = seq[0];
-      for (let i = 0; i <= first.length; i++) { const n = i; later(() => setDemoPh(first.slice(0, n)), t); t += 55; }
-      t += 2600;
+      t += ROUND_PAUSE_MS;
       later(cycle, t);
     };
     const io = new IntersectionObserver((entries) => {
       visible = entries.some((e) => e.isIntersecting);
-      if (visible && !running) { clear(); later(cycle, 500); }
-      if (!visible) { clear(); running = false; setDemoPh(seq[0]); }
+      if (visible && !running) { clear(); setDemoPh(""); later(cycle, 400); }
+      if (!visible) { clear(); running = false; setDemoPh(null); }
     }, { threshold: 0.5 });
     io.observe(el);
     return () => { io.disconnect(); clear(); };
@@ -272,7 +270,7 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
               loadData().catch(() => {});
               if (demo) { demoStop.current = true; setDemoPh(null); }
             }}
-            placeholder={ghostOn || (demo && demoStop.current) ? "" : placeholder}
+            placeholder={ghostOn ? "" : placeholder}
             aria-label="Your question"
           />
         ) : (
