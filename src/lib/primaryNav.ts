@@ -113,6 +113,9 @@ export const PRIMARY_NAV: PrimaryNavEntry[] = [
        2026; they are on the Senior Transitions page and its tabs). */
     strip: [
       { name: "Senior Transitions", href: "/senior-transitions" },
+      // Dec 26, 2026 (David): Planning Before a Crisis is a homepage topic pill, so it gets
+      // the section band and tabs like Senior Housing and Probate.
+      { name: "Planning Ahead, Before a Crisis", href: "/planning-before-a-crisis" },
       { name: "Understanding Housing & Care Options", href: "/understanding-housing-care-options" },
       { name: "Adult Family Home Directory", href: "/afh-club/homes" },
       { name: "Cost of Care Calculators", href: "/cost-of-care-calculator" },

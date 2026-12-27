@@ -113,7 +113,7 @@ const AFHManagementCompanies = () => {
 
             <div style={gs.warn}>
               <p style={{ ...gs.p, margin: 0 }}>
-                <strong>The line you cannot cross.</strong> If you give a manager so much that you are no longer running the home day to day, DSHS treats it as a change of ownership and may take action against the license (WAC 388-76-11055). "A management company can run the home for me" is exactly the arrangement the rules do not allow.
+                <strong>The line you cannot cross.</strong> A manager can do the work, but you must stay in charge. If the agreement hands the manager control of the home&rsquo;s daily operations and resident care, so that you are no longer the one responsible for running it, DSHS can treat that as a change of ownership and take action against the license (WAC 388-76-11055). &ldquo;A management company can run the home for me&rdquo; is exactly the arrangement the rules do not allow.
               </p>
             </div>
 

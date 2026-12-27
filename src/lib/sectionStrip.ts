@@ -64,13 +64,15 @@ export const CUSTOM_HEADER_ROUTES = [
 /** Short labels for the strip, by page href. */
 /** Menu items that never get a tab or a strip (owner-approved own layouts). */
 export const STRIP_SKIP = [
+  // "/planning-before-a-crisis" left this list Dec 26, 2026 (David): it is one of the three
+  // homepage topic pills, so it opens like the other two, with its section band and tabs.
   "/helping-an-aging-parent",
-  "/planning-before-a-crisis",
   "/estate-probate-inherited-property",
   "/building-your-professional-team",
 ];
 
 export const STRIP_LABELS: Record<string, string> = {
+  "/planning-before-a-crisis": "Planning Ahead",
   // Estate & Probate
   "/washington-probate-guide": "Probate Guide",
   "/executors": "Executors",
