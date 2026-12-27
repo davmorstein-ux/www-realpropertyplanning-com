@@ -206,8 +206,10 @@ main#main-content.hb section.hb-start { padding: 60px 0 50px !important; }
 main#main-content.hb section.hb-start h2.hb-h { text-align: center !important; font-size: clamp(23px, 6.9vw, 34px) !important; letter-spacing: -0.035em !important; margin: 0 0 32px !important; }
 /* Dec 22, 2026 (David): a line under the question. */
 main#main-content.hb section.hb-start h2.hb-h { margin-bottom: 14px !important; }
-main#main-content.hb section.hb-start p.hb-askjump { display: block; width: 100%; max-width: none !important; text-align: center !important; margin: 26px auto 0 !important; font-size: 17px !important; font-weight: 500 !important; line-height: 1.4 !important; color: #57534e !important; }
-main#main-content.hb section.hb-start p.hb-askjump a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700 !important; color: #0D3A76 !important; text-decoration: none !important; }
+/* Stacked on every screen (the question, then the link under it), in the page's dark text. */
+main#main-content.hb section.hb-start p.hb-askjump { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; max-width: none !important; text-align: center !important; margin: 28px auto 0 !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #1c1917 !important; }
+main#main-content.hb section.hb-start p.hb-askjump span.hb-askq { font-size: 18px !important; font-weight: 600 !important; color: #1c1917 !important; }
+main#main-content.hb section.hb-start p.hb-askjump a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 18px !important; font-weight: 700 !important; color: #0D3A76 !important; text-decoration: none !important; }
 @media (hover: hover) { main#main-content.hb section.hb-start p.hb-askjump a:hover { color: #8F1A2B !important; text-decoration: underline !important; text-underline-offset: 4px; } }
 main#main-content.hb section.hb-start p.hb-sub { display: block; width: 100%; max-width: none !important; text-align: center !important; margin: 0 auto 18px !important; font-size: 18px !important; font-weight: 500 !important; line-height: 1.35 !important; color: #57534e !important; }
 main#main-content.hb .hb-four { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 16px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
@@ -900,7 +902,7 @@ const RPPHomeV4 = () => {
             {/* Dec 26, 2026 (David): for anyone whose situation isn't among the topics, a short
                 link down to the "Ask a question" box (it scrolls there and puts the cursor in it). */}
             <p className="hb-askjump">
-              Don&rsquo;t see your situation?{" "}
+              <span className="hb-askq">Don&rsquo;t see your situation?</span>
               <a href="#rpp-ask" onClick={jumpToAsk}>Ask a question<RppArrow size={22} /></a>
             </p>
           </div>
