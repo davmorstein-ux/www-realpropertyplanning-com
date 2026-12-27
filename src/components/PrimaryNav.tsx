@@ -348,6 +348,33 @@ const PrimaryNav = () => {
            under the label) so visitors can see these items open a menu.
            The nav row's own top/bottom padding is trimmed in Header.tsx via
            .rpp-header-navrow. No backticks in this block. */
+        /* Dec 27, 2026 (homepage audit): one-line labels from 1024px (iPad held sideways and
+           small laptops), with tighter side padding so all six fit; they used to stack on two
+           lines until 1280px. Measured: the row ends at 992px of a 1000px row at 1024px wide.
+           951-1023px keeps the stacked labels. */
+        @media (min-width: 1024px) and (max-width: 1279px) {
+          html body header .rpp-primarynav .rpp-pn-trigger.rpp-pn-trigger {
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: 6px !important;
+            padding: 6px 9px !important;
+            min-height: 44px;
+          }
+          html body header .rpp-primarynav .rpp-pn-lines {
+            flex-direction: row !important;
+            gap: 0.32em;
+            min-height: 0 !important;
+            white-space: nowrap;
+          }
+          html body header .rpp-primarynav .rpp-pn-caret {
+            font-size: 11px !important;
+            margin-top: 0 !important;
+          }
+          html body header div.rpp-header-navrow.rpp-header-navrow {
+            padding-top: 2px !important;
+            padding-bottom: 0 !important;
+          }
+        }
         @media (min-width: 1280px) {
           html body header .rpp-primarynav .rpp-pn-trigger.rpp-pn-trigger {
             flex-direction: row !important;
