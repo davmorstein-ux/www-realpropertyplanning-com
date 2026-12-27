@@ -211,8 +211,15 @@ main#main-content.hb section.hb-start h2.hb-h { margin-bottom: 14px !important; 
 /* Stacked on every screen (the question, then the link under it), in the page's dark text. */
 main#main-content.hb section.hb-start p.hb-askjump { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; max-width: none !important; text-align: center !important; margin: 28px auto 0 !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #1c1917 !important; }
 main#main-content.hb section.hb-start p.hb-askjump span.hb-askq { font-size: 18px !important; font-weight: 600 !important; color: #1c1917 !important; }
-main#main-content.hb section.hb-start p.hb-askjump a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 18px !important; font-weight: 700 !important; color: #0D3A76 !important; text-decoration: none !important; }
-@media (hover: hover) { main#main-content.hb section.hb-start p.hb-askjump a:hover { color: #8F1A2B !important; text-decoration: underline !important; text-underline-offset: 4px; } }
+/* Dec 27, 2026 (owner: "Ask a question" needs to stand out on phones): a navy pill with
+   white words and the white arrow, the same navy as Get answer. */
+main#main-content.hb section.hb-start p.hb-askjump { gap: 10px; }
+main#main-content.hb section.hb-start p.hb-askjump a { display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 22px 0 26px !important; border-radius: 999px; background: #0D3A76 !important; box-shadow: 0 6px 14px -6px rgba(13,58,118,.55); font-size: 18px !important; font-weight: 700 !important; color: #ffffff !important; text-decoration: none !important; transition: background .2s ease; }
+main#main-content.hb section.hb-start p.hb-askjump a svg { color: #ffffff !important; }
+main#main-content.hb section.hb-start p.hb-askjump a svg circle { stroke: #ffffff !important; }
+main#main-content.hb section.hb-start p.hb-askjump a svg path { stroke: #ffffff !important; }
+main#main-content.hb section.hb-start p.hb-askjump a:active { background: #082A57 !important; }
+@media (hover: hover) { main#main-content.hb section.hb-start p.hb-askjump a:hover { background: #082A57 !important; color: #ffffff !important; } }
 main#main-content.hb section.hb-start p.hb-sub { display: block; width: 100%; max-width: none !important; text-align: center !important; margin: 0 auto 18px !important; font-size: 18px !important; font-weight: 500 !important; line-height: 1.35 !important; color: #57534e !important; }
 main#main-content.hb .hb-four { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 16px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
 main#main-content.hb .hb-four > li { margin: 0 !important; padding: 0 !important; list-style: none !important; }
