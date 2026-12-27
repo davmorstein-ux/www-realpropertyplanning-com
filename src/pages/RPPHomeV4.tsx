@@ -662,7 +662,7 @@ main#main-content.hb .hb-ask .rpp-ask + a.hb-plan, main#main-content.hb .hb-ask 
    wordmark, the spaced tagline and the copper rule. Laptops: words on the left over the green,
    the house on the right. Phones: the house as a band across the top, the words below. */
 main#main-content.hb a.hb-afh.hb-afh2 { display: block !important; position: relative; overflow: hidden; text-align: left; max-width: none !important; margin: 0 !important;
-  background: linear-gradient(to bottom, rgba(25,42,25,0) 0, rgba(25,42,25,0) 96px, #192A19 150px), url("/afh-club-hero-v2.webp") 74% 0 / auto 150px no-repeat, #192A19 !important;
+  background: linear-gradient(to bottom, rgba(25,42,25,0) 0, rgba(25,42,25,0) 96px, #192A19 150px), url("/afh-club-hero-v2.webp") 100% 0 / auto 150px no-repeat, #192A19 !important;
   border-radius: 22px !important; padding: 140px 24px 30px !important; }
 main#main-content.hb a.hb-afh2 span.hb-afh-name { display: flex; align-items: flex-end; justify-content: flex-start; font-size: 40px !important; font-weight: 500 !important; line-height: 1 !important; letter-spacing: 0.16em !important; color: #F3F0EA !important; }
 main#main-content.hb a.hb-afh2 span.hb-afh-name img { height: 1.08em !important; width: auto !important; margin: 0 0.06em 0 0 !important; }
@@ -672,16 +672,27 @@ main#main-content.hb a.hb-afh2 span.hb-afh-who { margin-top: 16px; font-size: 19
 main#main-content.hb a.hb-afh2 span.hb-afh-what { margin-top: 6px; max-width: 30em; font-size: 16px !important; color: #d5dccf !important; }
 main#main-content.hb a.hb-afh2 span.hb-pill { margin-top: 22px; background: #F3F0EA !important; color: #192A19 !important; }
 @media (hover: hover) { main#main-content.hb a.hb-afh2:hover span.hb-pill { background: #ffffff !important; } }
-@media (min-width: 761px) {
-  main#main-content.hb a.hb-afh.hb-afh2 { min-height: 330px; display: flex !important; flex-direction: column; justify-content: center; align-items: flex-start;
-    background: #192A19 !important; border-radius: 26px !important; padding: 44px 56px !important; }
+/* Tablets and small laptops (under 1200px) keep the phone layout (house across the top): a
+   narrower side panel would zoom into the garage. A little taller band there. */
+@media (min-width: 761px) and (max-width: 1199px) {
+  main#main-content.hb a.hb-afh.hb-afh2 { background: linear-gradient(to bottom, rgba(25,42,25,0) 0, rgba(25,42,25,0) 140px, #192A19 200px), url("/afh-club-hero-v2.webp") 100% 0 / auto 200px no-repeat, #192A19 !important; padding: 188px 40px 34px !important; max-width: 760px !important; margin: 0 auto !important; }
+}
+@media (min-width: 1200px) {
+  main#main-content.hb a.hb-afh.hb-afh2 { min-height: 290px; display: flex !important; flex-direction: column; justify-content: center; align-items: flex-start;
+    background: #192A19 !important; border-radius: 26px !important; padding: 34px 48px !important; }
   /* The photo fills the right part of the tile and melts into the green on its left edge. */
-  main#main-content.hb a.hb-afh2::before { content: ""; position: absolute; z-index: 0; top: 0; right: 0; bottom: 0; width: 54%;
-    background: linear-gradient(to right, #192A19 0%, rgba(25,42,25,.6) 14%, rgba(25,42,25,0) 34%), url("/afh-club-hero-v2.webp") 78% center / cover no-repeat; }
+  /* Dec 26, 2026 (David: the house looked cut off): the photo is drawn at the tile's full
+     height and pinned to the right, so the whole house shows, garage included; only the
+     green to its left is cropped, and that melts into the tile. */
+  main#main-content.hb a.hb-afh2::before { content: ""; position: absolute; z-index: 0; top: 0; right: 0; bottom: 0; width: 64%;
+    background: linear-gradient(to right, #192A19 0%, rgba(25,42,25,.55) 12%, rgba(25,42,25,0) 26%), url("/afh-club-hero-v2.webp") right center / auto 100% no-repeat; }
   main#main-content.hb a.hb-afh2 > span { position: relative; z-index: 1; }
-  main#main-content.hb a.hb-afh2 > span:first-child { max-width: 45%; }
-  main#main-content.hb a.hb-afh2 span.hb-afh-name { font-size: 54px !important; }
-  main#main-content.hb a.hb-afh2 span.hb-afh-tag { font-size: 12px !important; letter-spacing: 0.26em !important; }
+  main#main-content.hb a.hb-afh2 > span:first-child { max-width: 40%; }
+  main#main-content.hb a.hb-afh2 span.hb-afh-who { font-size: 18px !important; }
+  main#main-content.hb a.hb-afh2 span.hb-afh-what { font-size: 15px !important; }
+  main#main-content.hb a.hb-afh2 span.hb-pill { margin-top: 18px; }
+  main#main-content.hb a.hb-afh2 span.hb-afh-name { font-size: 46px !important; }
+  main#main-content.hb a.hb-afh2 span.hb-afh-tag { font-size: 11px !important; letter-spacing: 0.24em !important; }
   main#main-content.hb a.hb-afh2 span.hb-afh-rule { width: 100%; }
 }
 `;
