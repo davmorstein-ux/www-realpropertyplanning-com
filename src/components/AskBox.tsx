@@ -159,13 +159,19 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
       t += ROUND_PAUSE_MS;
       later(cycle, t);
     };
-    const io = new IntersectionObserver((entries) => {
-      visible = entries.some((e) => e.isIntersecting);
-      if (visible && !running) { clear(); setDemoPh(""); later(cycle, 400); }
-      if (!visible) { clear(); running = false; setDemoPh(null); }
-    }, { threshold: 0.5 });
-    io.observe(el);
-    return () => { io.disconnect(); clear(); };
+    /* Dec 27, 2026 (owner: "I see a question already typed in"): the typing runs all the
+       time from page load, not only once the box scrolls into view, so whenever someone
+       reaches the box a question is being typed letter by letter. It pauses only while the
+       browser tab is hidden. */
+    visible = true;
+    const onVis = () => {
+      if (document.hidden) { clear(); running = false; }
+      else if (!running) { clear(); setDemoPh(""); later(cycle, 300); }
+    };
+    document.addEventListener("visibilitychange", onVis);
+    setDemoPh("");
+    later(cycle, 300);
+    return () => { document.removeEventListener("visibilitychange", onVis); clear(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [demo]);
 
