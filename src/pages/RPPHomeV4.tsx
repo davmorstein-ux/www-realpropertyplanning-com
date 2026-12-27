@@ -1055,7 +1055,7 @@ const RPPHomeV4 = () => {
                 {AFH_PATHS.map((p) => (
                   <li key={p.label}>
                     <Link to={p.to} aria-label={`${p.label}: ${p.line}`}>
-                      <img src={`/afh-cube-${p.label.toLowerCase()}-v4-176.webp`} alt="" width={176} height={160} loading="lazy" decoding="async" />
+                      <img src={`/afh-cube-${p.label.toLowerCase()}-v5-176.webp`} alt="" width={176} height={160} loading="lazy" decoding="async" />
                       <span>{p.label}</span>
                     </Link>
                   </li>
