@@ -163,6 +163,11 @@ header.rpp-hdr-home .rpp-hdr-tools a.rpp-header-connect { margin-left: 8px; }
   header.rpp-hdr-home button.rpp-header-search-toggle.rpp-header-search-toggle:hover, header.rpp-hdr-home a.rpp-header-phone.rpp-header-phone:hover { color: #8F1A2B !important; background: #f5f5f4 !important; border-color: transparent !important; }
   header.rpp-hdr-home a.rpp-header-connect.rpp-header-connect:hover { background: #082A57 !important; border-color: #082A57 !important; }
 }
+header a.rpp-header-phone span.rpp-header-phone-num { display: none; }
+@media (min-width: 1100px) {
+  header a.rpp-header-phone.rpp-header-outline { width: auto !important; min-width: 44px !important; padding: 0 14px 0 12px !important; border-radius: 999px !important; gap: 8px; }
+  header a.rpp-header-phone span.rpp-header-phone-num { display: inline; font-family: 'DM Sans', 'DM Sans Fallback', sans-serif !important; font-size: 16px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: 0 !important; color: inherit !important; white-space: nowrap; }
+}
 header.rpp-hdr-home .rpp-pn-trigger.rpp-pn-trigger { text-transform: none !important; letter-spacing: 0 !important; font-size: 16px !important; }
 header.rpp-hdr-home .rpp-pn-trigger.rpp-pn-trigger span { text-transform: none !important; letter-spacing: 0 !important; }
 `;
@@ -695,8 +700,10 @@ const Header = () => {
                   style={{ ...RING_BUTTON, alignSelf: "center" }}
                   aria-label="Call Real Property Planning at (206) 900-3015"
                 >
-                  {/* Icon-only; the aria-label carries the number. */}
                   <PhoneGlyph size={19} />
+                  {/* Dec 27, 2026 (homepage audit, David): the number shows beside the icon on
+                      wider laptops, for visitors who would rather call. */}
+                  <span className="rpp-header-phone-num" aria-hidden="true">(206) 900-3015</span>
                 </a>
               </div>
             </div>
