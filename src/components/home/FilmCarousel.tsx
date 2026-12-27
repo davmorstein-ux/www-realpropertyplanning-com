@@ -42,6 +42,8 @@ interface Frame {
   cta?: string; // the link row in the laptop panel; default "Read the guide"
   title: string;
   line: string;
+  /** The visitor's own question, shown over the middle photo once it settles (Dec 27, 2026). */
+  ask?: string;
   /** Three short points shown under the line in the laptop panel (Dec 27, 2026). */
   points?: string[];
   href: string;
@@ -52,19 +54,19 @@ interface Frame {
 }
 
 const FRAMES: Frame[] = [
-  { key: "helpingParent", title: "I’m helping a parent", line: "Care, money and housing choices, one step at a time.", points: ["Staying safe at home", "Care and housing choices", "Money and legal papers"], href: "/helping-an-aging-parent", img: tileHelpingSm, srcSet: `${tileHelpingSm} 640w, ${tileHelping} 1160w`, alt: "Adult daughter hugging her senior mother on a couch" },
-  { key: "handlingEstate", title: "I’m handling an estate", line: "What to do first after a loved one dies.", points: ["First steps after a death", "Probate and who can act", "What to do with the house"], href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
-  { key: "planAhead", title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", points: ["Wills and powers of attorney", "Talking with your parents", "Deciding about the house"], href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
-  { key: "needProfessional", cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", points: ["Attorneys, appraisers and CPAs", "Move managers and estate sales", "You contact them directly"], href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
-  { key: "executor", cta: "Open the checklist", title: "I’m the executor", line: "A 10-step checklist for Washington executors.", points: ["Secure and insure the house", "Get a realistic value", "Sell as-is or fix it up"], href: "/resources/washington-executors-10-step-checklist", img: frameExecutor, alt: "A man at his kitchen table reading a letter, a laptop open beside him" },
-  { key: "inherited", title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", points: ["Keep, rent or sell", "What to weigh first", "Taxes on an inherited house"], href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
-  { key: "moreCare", title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", points: ["Help at home", "Assisted living and memory care", "Adult family homes"], href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
-  { key: "payForCare", title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", points: ["What Medicaid covers", "Does Medicaid count the house?", "WA Cares insurance"], href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
-  { key: "sellParentsHome", title: "Selling a parent’s home", line: "Using the house to pay for senior living.", points: ["Move first or sell first", "How far the sale will go", "Paying for care until it sells"], href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
-  { key: "mortgage", title: "Behind on the mortgage", line: "Options and deadlines when foreclosure is close.", points: ["Free help and deadlines", "Ways to keep the home", "Avoiding foreclosure scams"], href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
+  { key: "helpingParent", title: "I’m helping a parent", line: "Care, money and housing choices, one step at a time.", ask: "Mom needs more help. Where do we start?", points: ["Staying safe at home", "Care and housing choices", "Money and legal papers"], href: "/helping-an-aging-parent", img: tileHelpingSm, srcSet: `${tileHelpingSm} 640w, ${tileHelping} 1160w`, alt: "Adult daughter hugging her senior mother on a couch" },
+  { key: "handlingEstate", title: "I’m handling an estate", line: "What to do first after a loved one dies.", ask: "Dad passed. What do we do first?", points: ["First steps after a death", "Probate and who can act", "What to do with the house"], href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
+  { key: "planAhead", title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", ask: "Are our papers in order?", points: ["Wills and powers of attorney", "Talking with your parents", "Deciding about the house"], href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
+  { key: "needProfessional", cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", ask: "Who should I call for this?", points: ["Attorneys, appraisers and CPAs", "Move managers and estate sales", "You contact them directly"], href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
+  { key: "executor", cta: "Open the checklist", title: "I’m the executor", line: "A 10-step checklist for Washington executors.", ask: "I’m the executor. Now what?", points: ["Secure and insure the house", "Get a realistic value", "Sell as-is or fix it up"], href: "/resources/washington-executors-10-step-checklist", img: frameExecutor, alt: "A man at his kitchen table reading a letter, a laptop open beside him" },
+  { key: "inherited", title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", ask: "We inherited the house. Keep it or sell?", points: ["Keep, rent or sell", "What to weigh first", "Taxes on an inherited house"], href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
+  { key: "moreCare", title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", ask: "Is it time for assisted living?", points: ["Help at home", "Assisted living and memory care", "Adult family homes"], href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
+  { key: "payForCare", title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", ask: "How will we pay for Mom’s care?", points: ["What Medicaid covers", "Does Medicaid count the house?", "WA Cares insurance"], href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
+  { key: "sellParentsHome", title: "Selling a parent’s home", line: "Using the house to pay for senior living.", ask: "Should we sell the house to pay for care?", points: ["Move first or sell first", "How far the sale will go", "Paying for care until it sells"], href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
+  { key: "mortgage", title: "Behind on the mortgage", line: "Options and deadlines when foreclosure is close.", ask: "We’re behind on the mortgage. Is it too late?", points: ["Free help and deadlines", "Ways to keep the home", "Avoiding foreclosure scams"], href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
   /* Dec 25, 2026 (David): an 11th topic, so the list below can always leave out the one
      under Pause. Photo: iStock 2214611317, licensed by David. */
-  { key: "lotRent", title: "Priced out by rising lot rent", line: "Manufactured homes on rented land: rights, rent limits and options.", points: ["Washington rent-increase rules", "The 55+ rule", "Selling or inheriting the home"], href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
+  { key: "lotRent", title: "Priced out by rising lot rent", line: "Manufactured homes on rented land: rights, rent limits and options.", ask: "Our lot rent keeps going up. What can we do?", points: ["Washington rent-increase rules", "The 55+ rule", "Selling or inheriting the home"], href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
 ];
 
 const N = FRAMES.length;
@@ -261,6 +263,11 @@ const CSS = `
    each frame (Dec 22, 2026: the browser could not reliably tell which turned panel was
    under the mouse). */
 .fc-track { pointer-events: none; }
+.fc-asks { position: absolute; z-index: 2; pointer-events: none; top: calc(var(--ft) + 34px); left: calc(50% - var(--fw) / 2 + 4px); width: calc(var(--fw) - 8px); height: calc((var(--fw) - 8px) * 2 / 3); border-radius: 5px; overflow: hidden; }
+.fc-ask { position: absolute; left: 0; right: 0; bottom: 0; display: flex !important; align-items: flex-end; min-height: 55%; padding: 0 10px 9px; box-sizing: border-box; background: linear-gradient(180deg, rgba(10,8,6,0) 0%, rgba(10,8,6,.55) 45%, rgba(10,8,6,.82) 100%); opacity: 0; transform: translateY(6px); transition: opacity .45s ease, transform .45s ease; }
+.fc-ask.fc-ask-on { opacity: 1; transform: none; transition-delay: .15s; }
+.fc-root span.fc-ask-t { display: block; width: 100%; text-align: center; color: #ffffff !important; font-size: clamp(12.5px, calc(var(--fw) * 0.062), 17px) !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.005em; text-shadow: 0 1px 3px rgba(0,0,0,.6); text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) { .fc-ask { transition: none; transform: none; } }
 .fc-hits { position: absolute; left: 0; right: 0; top: var(--ft); height: calc((var(--fw) - 8px) * 2 / 3 + 72px); z-index: 3; }
 a.fc-hit { position: absolute; top: 0; height: 100%; left: calc(50% + var(--fw) * var(--hl)); width: calc(var(--fw) * var(--hw)); display: block; }
 /* One caption, under the middle: the lit frame's title, a short sentence and "Learn more".
@@ -667,6 +674,14 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
         <button type="button" className="fc-pin" onClick={() => setStopped((s) => !s)} aria-label={stopped ? "Start the topics turning" : "Stop the topics turning"}>
           {stopped ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
         </button>
+        {/* The visitor's question over the middle photo, once the strip has settled. */}
+        <div className="fc-asks" aria-hidden="true">
+          {FRAMES.map((f, k) => f.ask ? (
+            <span key={f.key} className={`fc-ask${k === active && !spinMs && !win ? " fc-ask-on" : ""}`}>
+              <span className="fc-ask-t">{f.ask}</span>
+            </span>
+          ) : null)}
+        </div>
         <div className="fc-hits">
           {cells.map(({ u, k, d }) => {
             const f = FRAMES[k];
