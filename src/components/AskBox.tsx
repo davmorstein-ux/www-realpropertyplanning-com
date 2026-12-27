@@ -122,44 +122,87 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /* Demo mode: type each question into the empty box's placeholder, erase it,
-     then the next; it ends on the placeholder (never left blank). Starts when the box
-     scrolls into view; stops for good once the visitor focuses or types.
-     Reduced motion or no JS: the static placeholder. */
+  /* Demo mode: example questions type out inside the empty box, one after another.
+     Dec 27, 2026 (owner: on his iPhone the box did not type): the typing is now drawn
+     in a layer over the box instead of through the box's placeholder, which iPhones do
+     not always repaint while it changes. It repeats for as long as the box is on screen
+     and stops for good once the visitor taps into the box or types. Typing text is not
+     movement, so it also runs with Reduce Motion on. No JS: the static placeholder. */
   const formRef = useRef<HTMLFormElement>(null);
   const [demoPh, setDemoPh] = useState<string | null>(null);
+  const [ghostBox, setGhostBox] = useState<React.CSSProperties | null>(null);
   const demoStop = useRef(false);
   useEffect(() => {
     if (!demo) return;
     const el = formRef.current;
     if (!el || typeof window === "undefined" || !("IntersectionObserver" in window)) return;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const seq = [...examples, placeholder];
-    const timers: number[] = [];
+    const seq = [placeholder, ...examples];
+    let timers: number[] = [];
+    let visible = false;
+    let running = false;
+    const clear = () => { timers.forEach((x) => window.clearTimeout(x)); timers = []; };
     const later = (fn: () => void, ms: number) => { timers.push(window.setTimeout(() => { if (!demoStop.current) fn(); }, ms)); };
-    const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      io.disconnect();
-      // Dec 27, 2026 (homepage audit: the box looked empty): the box starts with its
-      // placeholder showing, erases it, types each example, then types the placeholder
-      // back and leaves it there.
-      let t = 1800;
-      for (let i = placeholder.length - 1; i >= 0; i--) { const n = i; later(() => setDemoPh(placeholder.slice(0, n)), t); t += 22; }
-      t += 450;
+    const cycle = () => {
+      if (demoStop.current || !visible) { running = false; return; }
+      running = true;
+      let t = 0;
+      setDemoPh(seq[0]);
       seq.forEach((text, k) => {
-        const last = k === seq.length - 1;
-        for (let i = 0; i <= text.length; i++) { const n = i; later(() => setDemoPh(text.slice(0, n)), t); t += 55; }
-        if (last) return;
-        t += 1700;
-        for (let i = text.length - 1; i >= 0; i--) { const n = i; later(() => setDemoPh(text.slice(0, n)), t); t += 22; }
-        t += 450;
+        if (k > 0) {
+          for (let i = 0; i <= text.length; i++) { const n = i; later(() => setDemoPh(text.slice(0, n)), t); t += 55; }
+        }
+        t += k === 0 ? 1600 : 1900;
+        for (let i = text.length - 1; i >= 0; i--) { const n = i; later(() => setDemoPh(text.slice(0, n)), t); t += 20; }
+        t += 400;
       });
-      later(() => setDemoPh(null), t);
-    }, { threshold: 0.6 });
+      // Back to the first question, typed out, then a pause before the next round.
+      const first = seq[0];
+      for (let i = 0; i <= first.length; i++) { const n = i; later(() => setDemoPh(first.slice(0, n)), t); t += 55; }
+      t += 2600;
+      later(cycle, t);
+    };
+    const io = new IntersectionObserver((entries) => {
+      visible = entries.some((e) => e.isIntersecting);
+      if (visible && !running) { clear(); later(cycle, 500); }
+      if (!visible) { clear(); running = false; setDemoPh(seq[0]); }
+    }, { threshold: 0.5 });
     io.observe(el);
-    return () => { io.disconnect(); timers.forEach((x) => window.clearTimeout(x)); };
+    return () => { io.disconnect(); clear(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [demo]);
+
+  /* Line the typing layer up exactly over the text area of the box. */
+  useEffect(() => {
+    if (!demo) return;
+    const place = () => {
+      const ta = inputRef.current;
+      const form = formRef.current;
+      if (!ta || !form) return;
+      const cs = getComputedStyle(ta);
+      // A one-line box (the laptop layout): keep the typing on one line and let the
+      // start slide out of view, the way text does in a real one-line box.
+      const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.3;
+      const inner = ta.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const oneLine = inner < lh * 1.8;
+      setGhostBox({
+        whiteSpace: oneLine ? "nowrap" : "pre-wrap",
+        left: ta.offsetLeft, top: ta.offsetTop, width: ta.offsetWidth, height: ta.offsetHeight,
+        paddingTop: cs.paddingTop, paddingRight: cs.paddingRight, paddingBottom: cs.paddingBottom, paddingLeft: cs.paddingLeft,
+        fontSize: cs.fontSize, lineHeight: cs.lineHeight, borderWidth: cs.borderTopWidth,
+      });
+    };
+    place();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(place) : null;
+    if (inputRef.current) ro?.observe(inputRef.current);
+    if (formRef.current) ro?.observe(formRef.current);
+    document.fonts?.ready.then(place).catch(() => undefined);
+    return () => ro?.disconnect();
+  }, [demo]);
+  const ghostOn = demo && demoPh !== null && ghostBox !== null && q === "" && !demoStop.current;
+  const ghostRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (ghostRef.current) ghostRef.current.scrollLeft = ghostRef.current.scrollWidth;
+  }, [demoPh]);
 
   const run = async (text: string) => {
     const question = text.trim();
@@ -203,7 +246,7 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
         </>
       )}
       <form
-        className="rpp-ask-form"
+        className={`rpp-ask-form${demo ? " rpp-ask-demo" : ""}`}
         ref={formRef}
         role="search"
         aria-labelledby={`${id}-h`}
@@ -227,9 +270,9 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
             onChange={(e) => setQ(e.target.value)}
             onFocus={() => {
               loadData().catch(() => {});
-              if (demo) { demoStop.current = true; setDemoPh(""); }
+              if (demo) { demoStop.current = true; setDemoPh(null); }
             }}
-            placeholder={demo && demoPh !== null ? demoPh : placeholder}
+            placeholder={ghostOn || (demo && demoStop.current) ? "" : placeholder}
             aria-label="Your question"
           />
         ) : (
@@ -248,6 +291,11 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
             placeholder={demo && demoPh !== null ? demoPh : placeholder}
             aria-label="Your question"
           />
+        )}
+        {ghostOn && ghostBox && (
+          <span ref={ghostRef} className="rpp-ask-ghost" aria-hidden="true" style={ghostBox}>
+            {demoPh}<span className="rpp-ask-ghost-caret" />
+          </span>
         )}
         <button className="rpp-ask-send" type="submit" disabled={busy}>
           {busy ? "Looking…" : "Get answer"}
@@ -352,6 +400,10 @@ const CSS = `
 .rpp-ask .rpp-ask-headrow h2.rpp-ask-h.rpp-ask-h, .rpp-ask .rpp-ask-headrow p.rpp-ask-sub.rpp-ask-sub { margin: 0 !important; }
 .rpp-ask .rpp-ask-headrow p.rpp-ask-sub.rpp-ask-sub { font-size: 18px !important; color: #57534e !important; }
 .rpp-ask .rpp-ask-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.rpp-ask .rpp-ask-form.rpp-ask-demo { position: relative; }
+.rpp-ask span.rpp-ask-ghost { position: absolute; z-index: 1; display: block; box-sizing: border-box; border: 0 solid transparent; overflow: hidden; pointer-events: none; overflow-wrap: break-word; text-align: left; font-family: inherit !important; font-weight: 400 !important; color: #57534e !important; }
+.rpp-ask span.rpp-ask-ghost-caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; vertical-align: -0.15em; background: var(--ask); animation: rpp-ask-blink 1s steps(1) infinite; }
+@keyframes rpp-ask-blink { 50% { opacity: 0; } }
 .rpp-ask input.rpp-ask-input, .rpp-ask textarea.rpp-ask-input.rpp-ask-input { flex: 1 1 320px; min-width: 0; min-height: 52px; font-size: 18px; padding: 10px 16px; border: 2px solid #b9b2a6; border-radius: 10px; color: #1c1917; background: #fff; box-sizing: border-box; }
 .rpp-ask input.rpp-ask-input:focus, .rpp-ask textarea.rpp-ask-input:focus { outline: 3px solid color-mix(in srgb, var(--ask) 35%, transparent); border-color: var(--ask); }
 .rpp-ask button.rpp-ask-send { min-height: 52px; padding: 10px 24px; font-size: 18px; font-weight: 700; color: #fff; background: var(--ask); border: 0; border-radius: 10px; cursor: pointer; }
