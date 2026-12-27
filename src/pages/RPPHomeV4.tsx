@@ -656,6 +656,34 @@ main#main-content.hb a.hb-plan:focus-visible { outline: 3px solid var(--hb-red);
 main#main-content.hb .hb-ask .rpp-ask + a.hb-plan, main#main-content.hb .hb-ask a.hb-plan:first-of-type { margin-top: 28px; }
 @media (max-width: 699px) { main#main-content.hb a.hb-plan { gap: 12px; padding: 16px 14px 16px 12px; } main#main-content.hb a.hb-plan span.hb-plan-icon { width: 40px; height: 44px; } main#main-content.hb a.hb-plan span.hb-plan-icon svg { width: 34px; height: 34px; } main#main-content.hb a.hb-plan span.hb-plan-t { font-size: 19px !important; } }
 @media (prefers-reduced-motion: reduce) { main#main-content.hb * { transition: none !important; } }
+/* Dec 26, 2026 (David: make the AFH Club tile look like the AFH Club hero, darker and more
+   authoritative). The hero's own deep green and its photo (public/afh-club-hero-v2.webp,
+   which already fades from green on the left into the house on the right), the spaced
+   wordmark, the spaced tagline and the copper rule. Laptops: words on the left over the green,
+   the house on the right. Phones: the house as a band across the top, the words below. */
+main#main-content.hb a.hb-afh.hb-afh2 { display: block !important; position: relative; overflow: hidden; text-align: left; max-width: none !important; margin: 0 !important;
+  background: linear-gradient(to bottom, rgba(25,42,25,0) 0, rgba(25,42,25,0) 96px, #192A19 150px), url("/afh-club-hero-v2.webp") 74% 0 / auto 150px no-repeat, #192A19 !important;
+  border-radius: 22px !important; padding: 140px 24px 30px !important; }
+main#main-content.hb a.hb-afh2 span.hb-afh-name { display: flex; align-items: flex-end; justify-content: flex-start; font-size: 40px !important; font-weight: 500 !important; line-height: 1 !important; letter-spacing: 0.16em !important; color: #F3F0EA !important; }
+main#main-content.hb a.hb-afh2 span.hb-afh-name img { height: 1.08em !important; width: auto !important; margin: 0 0.06em 0 0 !important; }
+main#main-content.hb a.hb-afh2 span.hb-afh-tag { display: block; margin-top: 14px; font-size: 11.5px !important; font-weight: 600 !important; line-height: 1.6 !important; letter-spacing: 0.32em !important; text-transform: uppercase; color: #F3F0EA !important; }
+main#main-content.hb a.hb-afh2 span.hb-afh-rule { display: block; width: min(100%, 300px); height: 2px; margin: 16px 0 0; background: #C0703C; }
+main#main-content.hb a.hb-afh2 span.hb-afh-who { margin-top: 16px; font-size: 19px !important; font-weight: 600 !important; color: #F3F0EA !important; text-wrap: balance; }
+main#main-content.hb a.hb-afh2 span.hb-afh-what { margin-top: 6px; max-width: 30em; font-size: 16px !important; color: #d5dccf !important; }
+main#main-content.hb a.hb-afh2 span.hb-pill { margin-top: 22px; background: #F3F0EA !important; color: #192A19 !important; }
+@media (hover: hover) { main#main-content.hb a.hb-afh2:hover span.hb-pill { background: #ffffff !important; } }
+@media (min-width: 761px) {
+  main#main-content.hb a.hb-afh.hb-afh2 { min-height: 330px; display: flex !important; flex-direction: column; justify-content: center; align-items: flex-start;
+    background: #192A19 !important; border-radius: 26px !important; padding: 44px 56px !important; }
+  /* The photo fills the right part of the tile and melts into the green on its left edge. */
+  main#main-content.hb a.hb-afh2::before { content: ""; position: absolute; z-index: 0; top: 0; right: 0; bottom: 0; width: 54%;
+    background: linear-gradient(to right, #192A19 0%, rgba(25,42,25,.6) 14%, rgba(25,42,25,0) 34%), url("/afh-club-hero-v2.webp") 78% center / cover no-repeat; }
+  main#main-content.hb a.hb-afh2 > span { position: relative; z-index: 1; }
+  main#main-content.hb a.hb-afh2 > span:first-child { max-width: 45%; }
+  main#main-content.hb a.hb-afh2 span.hb-afh-name { font-size: 54px !important; }
+  main#main-content.hb a.hb-afh2 span.hb-afh-tag { font-size: 12px !important; letter-spacing: 0.26em !important; }
+  main#main-content.hb a.hb-afh2 span.hb-afh-rule { width: 100%; }
+}
 `;
 
 /* "What you'll find here" pointer (Dec 15, 2026, David's idea): a navy arrow, the
@@ -992,9 +1020,11 @@ const RPPHomeV4 = () => {
 
         <section className="hb-band">
           <div className="hb-wrap">
-            <Link to="/afh-club" data-pulse className="hb-afh rpp-dark-surface" aria-label="Explore AFH Club, for adult family home owners and buyers">
+            <Link to="/afh-club" data-pulse className="hb-afh hb-afh2 rpp-dark-surface" aria-label="Explore AFH Club, for adult family home owners and buyers">
               <span>
                 <span className="hb-afh-name"><img src={afhGlyph} alt="" width={200} height={194} loading="lazy" decoding="async" />FH Club</span>
+                <span className="hb-afh-tag">Washington State adult family home resource network</span>
+                <span className="hb-afh-rule" aria-hidden="true" />
                 <span className="hb-afh-who">For adult family home owners and buyers.</span>
                 {/* Dec 22, 2026 (owner): say what is inside. */}
                 <span className="hb-afh-what">Homes for sale, a directory of every licensed home in Washington, the monthly market report, calculators, professionals and the free AFH Club Handbook.</span>
