@@ -276,7 +276,7 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
               loadData().catch(() => {});
               if (demo) { demoStop.current = true; setDemoPh(null); }
             }}
-            placeholder={ghostOn ? "" : placeholder}
+            placeholder={demo ? "" : placeholder}
             aria-label="Your question"
           />
         ) : (
