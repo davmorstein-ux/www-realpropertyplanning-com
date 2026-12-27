@@ -45,7 +45,7 @@ export const PULSE_TARGETS: string[] = [
   "button.fc-topic",
   "ul.hb-afh3-paths a",
   /* Dec 26, 2026 audit: section tabs and the round-arrow back link now pulse too. */
-  "a.rpptb-link", "a.rpp-backlink",
+  "a.rpptb-link", "a.rpp-backlink", "a.rpptb-mlink",
   // Choice tiles that advance a guided tool (pulse only, never delayed: buttons)
   "button.mp-choice",
   "button.cgb-pick",

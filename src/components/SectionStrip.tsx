@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { sectionStripFor, stripInHeader, type BandPhoto, type SectionStrip as Strip } from "@/lib/sectionStrip";
 import { setFetchPriority } from "@/lib/imgPriority";
@@ -72,12 +72,32 @@ html body .rpptb a.rpptb-link.no-underline { display: inline-flex !important; al
 html body .rpptb a.rpptb-link.no-underline[aria-current="page"] { color: ${DOOR} !important; font-weight: 700 !important; border-bottom-color: ${DOOR}; }
 @media (hover: hover) { html body .rpptb a.rpptb-link.no-underline:not([aria-current="page"]):hover { color: ${DOOR} !important; } }
 html body .rpptb a.rpptb-link:focus-visible { outline: 3px solid ${INK}; outline-offset: 2px; }
-.rpptb .rpptb-fade { display: none; }
+.rpptb .rpptb-more, .rpptb .rpptb-list { display: none; }
+/* Phones (Dec 27, 2026, David: "the only way to know they are there is by swiping"):
+   no sideways scroll. The current tab first, then the tabs that fit, then a "More" button
+   that opens the full list. */
 @media (max-width: 767px) {
-  .rpptb .rpptb-in { flex-wrap: nowrap; justify-content: flex-start; column-gap: 24px; overflow-x: auto; padding: 0 44px 0 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-  .rpptb .rpptb-in::-webkit-scrollbar { display: none; }
+  .rpptb .rpptb-in { flex-wrap: nowrap; justify-content: flex-start; align-items: center; column-gap: 20px; overflow: hidden; padding: 0 12px 0 16px; }
   html body .rpptb a.rpptb-link.no-underline { flex: 0 0 auto; }
-  .rpptb .rpptb-fade { display: flex; position: absolute; top: 0; right: 0; bottom: 0; width: 52px; pointer-events: none; align-items: center; justify-content: flex-end; padding-right: 8px; box-sizing: border-box; background: linear-gradient(to right, rgba(255,255,255,0), #ffffff 70%); color: ${INK}; }
+  html body .rpptb a.rpptb-link.no-underline[aria-current="page"] { order: -1; }
+  html body .rpptb a.rpptb-link.no-underline.rpptb-off { display: none !important; }
+  html body .rpptb .rpptb-measure a.rpptb-link.no-underline.rpptb-off { display: inline-flex !important; }
+  html body .rpptb button.rpptb-more { display: inline-flex !important; align-items: center; gap: 6px; flex: 0 0 auto; margin-left: auto !important;
+    min-height: 36px; padding: 0 12px 0 14px !important; border: 1.5px solid ${INK} !important; border-radius: 999px !important; background: #ffffff !important;
+    color: ${INK} !important; font-family: 'DM Sans', 'DM Sans Fallback', sans-serif !important; font-size: 15px !important; font-weight: 700 !important;
+    line-height: 1 !important; cursor: pointer; box-shadow: none !important; white-space: nowrap; }
+  html body .rpptb button.rpptb-more.rpptb-allfit { display: none !important; }
+  html body .rpptb button.rpptb-more[aria-expanded="true"] { background: ${INK} !important; color: #ffffff !important; }
+  html body .rpptb button.rpptb-more svg { transition: transform .2s ease; }
+  html body .rpptb button.rpptb-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .rpptb .rpptb-list.rpptb-open { display: block; position: absolute; left: 0; right: 0; top: 100%; z-index: 40; background: #ffffff;
+    border-bottom: 1px solid #e2dccf; box-shadow: 0 14px 28px rgba(41,37,36,0.14); padding: 6px 0 10px; }
+  html body .rpptb .rpptb-list a.rpptb-mlink.no-underline { display: flex !important; align-items: center; justify-content: space-between; min-height: 50px; padding: 0 20px !important;
+    color: ${INK} !important; background: none !important; text-decoration: none !important; border-bottom: 1px solid #f0ebe1;
+    font-family: 'DM Sans', 'DM Sans Fallback', sans-serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.25 !important; }
+  html body .rpptb .rpptb-list a.rpptb-mlink.no-underline:last-child { border-bottom: 0; }
+  html body .rpptb .rpptb-list a.rpptb-mlink.no-underline[aria-current="page"] { color: ${DOOR} !important; font-weight: 700 !important; box-shadow: inset 4px 0 0 ${DOOR}; }
+  html body .rpptb .rpptb-list span.rpptb-here { font-size: 13px !important; font-weight: 600 !important; color: ${DOOR} !important; }
 }
 `;
 
@@ -104,30 +124,108 @@ export function SectionBand({ photo, title }: { photo: BandPhoto; title?: ReactN
     Always drawn straight after SectionBand, whose <style> block styles both. */
 export function SectionTabs({ strip }: { strip: Strip }) {
   const { pathname } = useLocation();
+  const box = useRef<HTMLDivElement>(null);
   const row = useRef<HTMLDivElement>(null);
-  /* Phones: if the current tab starts off-screen, scroll the row so it sits
-     near the left edge (scrollLeft only, so the page does not jump). */
-  useEffect(() => {
+  const more = useRef<HTMLButtonElement>(null);
+  /* Phones: how many tabs besides the current one fit before the More button.
+     Starts at 2 (what the first paint shows), then measured. Computers show every tab. */
+  const [fit, setFit] = useState(2);
+  const [open, setOpen] = useState(false);
+  const others = strip.links.filter((l) => !l.current);
+  const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+  useIso(() => {
     const el = row.current;
-    const cur = el?.querySelector<HTMLElement>('a[aria-current="page"]');
-    if (!el || !cur) return;
-    const fits = cur.offsetLeft + cur.offsetWidth <= el.clientWidth - 44;
-    el.scrollLeft = fits ? 0 : Math.max(0, cur.offsetLeft - 16);
-  }, [pathname]);
+    if (!el) return;
+    const measure = () => {
+      if (!window.matchMedia("(max-width: 767px)").matches) return;
+      const links = [...el.querySelectorAll<HTMLAnchorElement>("a.rpptb-link")];
+      // Measure every tab's natural width with all of them shown (a class on the row
+      // only, so React's own classes on the tabs are never touched).
+      el.classList.add("rpptb-measure");
+      const gap = 20;
+      const cs = getComputedStyle(el);
+      let room = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - (more.current?.offsetWidth ?? 90) - gap;
+      const cur = links.find((a) => a.getAttribute("aria-current") === "page");
+      if (cur) room -= cur.offsetWidth + gap;
+      let n = 0;
+      for (const a of links) {
+        if (a === cur) continue;
+        if (a.offsetWidth > room) break;
+        room -= a.offsetWidth + gap;
+        n += 1;
+      }
+      el.classList.remove("rpptb-measure");
+      el.scrollLeft = 0;
+      setFit(n);
+    };
+    measure();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    ro?.observe(el);
+    document.fonts?.ready.then(measure).catch(() => undefined);
+    return () => ro?.disconnect();
+  }, [pathname, strip.links.length]);
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: Event) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        more.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [open]);
+
+  const shownOthers = new Set(others.slice(0, fit).map((l) => l.href));
+  const listId = `rpptb-list-${strip.heading.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`;
   return (
-    <div className="rpptb" role="navigation" aria-label={`More in ${strip.heading}`} data-nosnippet="true">
+    <div className="rpptb" role="navigation" aria-label={`More in ${strip.heading}`} data-nosnippet="true" ref={box}>
       <div className="rpptb-in" ref={row}>
         {strip.links.map((l) => (
-          <Link key={l.href} to={l.href} className="rpptb-link no-underline" aria-current={l.current ? "page" : undefined}>
+          <Link
+            key={l.href}
+            to={l.href}
+            className={`rpptb-link no-underline${l.current || shownOthers.has(l.href) ? "" : " rpptb-off"}`}
+            aria-current={l.current ? "page" : undefined}
+          >
             {l.label}
           </Link>
         ))}
+        <button
+          type="button"
+          ref={more}
+          className={`rpptb-more${fit >= others.length ? " rpptb-allfit" : ""}`}
+          aria-expanded={open}
+          aria-controls={listId}
+          onClick={() => {
+            setOpen((v) => !v);
+            if (row.current) row.current.scrollLeft = 0;
+          }}
+        >
+          More
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
       </div>
-      <span className="rpptb-fade" aria-hidden="true">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M9 5l7 7-7 7" />
-        </svg>
-      </span>
+      <div id={listId} className={`rpptb-list${open ? " rpptb-open" : ""}`}>
+        {strip.links.map((l) => (
+          <Link key={l.href} to={l.href} className="rpptb-mlink no-underline" aria-current={l.current ? "page" : undefined}>
+            {l.label}
+            {l.current && <span className="rpptb-here">You are here</span>}
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }
