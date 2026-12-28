@@ -32,7 +32,8 @@ html body main .hn-founder p.hn-ftext { font-family: 'DM Sans', 'DM Sans Fallbac
 html body main .hn-founder p.hn-fname { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 16.5px !important; font-weight: 700 !important; line-height: 1.3 !important; color: #0D3A76 !important; margin: 10px 0 2px !important; }
 html body main .hn-founder p.hn-fcred { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 14.5px !important; line-height: 1.45 !important; color: #57534e !important; margin: 0 0 6px !important; }
 html body main .hn-founder a.hn-flink { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 16.5px !important; font-weight: 700 !important; color: #1B3A6B !important; text-decoration: none !important; min-height: 44px; }
-@media (max-width: 560px) { .hn-founder { flex-direction: column; text-align: center; } `;
+@media (max-width: 560px) { .hn-founder { flex-direction: column; text-align: center; } }
+`;
 
 const fmt = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 

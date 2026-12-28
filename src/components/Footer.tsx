@@ -22,22 +22,6 @@ footer.rpp-ftr-home.rpp-ftr-home { background-color: #ffffff !important; padding
 :is(footer.rpp-ftr-home, main#main-content.hb) .rpp-news-submit.rpp-news-submit { min-height: 54px; border-radius: 999px !important; padding: 12px 26px !important; font-size: 18px !important; font-weight: 600 !important; }
 :is(footer.rpp-ftr-home, main#main-content.hb) .rpp-news-fine.rpp-news-fine { font-size: 16px !important; }
 footer.rpp-ftr-home p.rpp-footer-news-other.rpp-footer-news-other { color: #1c1917 !important; font-size: 17px; }
-/* Dec 27, 2026 (homepage audit: the box was tall on laptops): on the homepage at laptop
-   width the box is wider and split in two. Words on the left; the row of pages, the email
-   box and the button on the right. Phones and the footer version are unchanged. */
-@media (min-width: 1000px) {
-  main#main-content.hb .rpp-footer-news, main#main-content.hb .rpp-footer-news .rpp-news.rpp-news { max-width: 1080px !important; }
-  main#main-content.hb .rpp-footer-news .rpp-news.rpp-news { padding: 40px 48px 36px; }
-  main#main-content.hb .rpp-footer-news .rpp-news form { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); column-gap: 52px; align-items: start; }
-  main#main-content.hb .rpp-footer-news .rpp-news-intro { display: contents; }
-  main#main-content.hb .rpp-footer-news .rpp-news-intro > p.rpp-news-eyebrow { grid-column: 1; grid-row: 1; margin: 0 0 14px !important; }
-  main#main-content.hb .rpp-footer-news .rpp-news-intro > div:not(.rpp-news-strip) { grid-column: 1; grid-row: 2 / 7; }
-  main#main-content.hb .rpp-footer-news .rpp-news-strip { grid-column: 2; grid-row: 1 / 3; --rpp-np-w: 92px; margin: 0 0 26px; }
-  main#main-content.hb .rpp-footer-news .rpp-news form > :not(.rpp-news-intro) { grid-column: 2; }
-  main#main-content.hb .rpp-footer-news .rpp-news-row { flex-wrap: wrap; gap: 10px; }
-  main#main-content.hb .rpp-footer-news .rpp-news-row > * { flex: 1 1 100% !important; width: 100% !important; max-width: none !important; }
-  main#main-content.hb .rpp-footer-news .rpp-news-row button { justify-content: center; }
-}
 footer.rpp-ftr-home p.rpp-footer-news-other.rpp-footer-news-other a { color: #0a5648 !important; }
 footer.rpp-ftr-home .rpp-footer-col-heading.rpp-footer-col-heading { color: #1c1917 !important; font-size: 17px !important; letter-spacing: 0 !important; text-transform: none !important; border-bottom: 0 !important; }
 footer.rpp-ftr-home .rpp-footer-link.rpp-footer-link, footer.rpp-ftr-home .rpp-footer-nap.rpp-footer-nap, footer.rpp-ftr-home .rpp-footer-tagline.rpp-footer-tagline { color: #44403c !important; }
@@ -89,15 +73,17 @@ export const HomeChecklistSignup = () => (
         </>
       }
       copy={{
-        eyebrow: "Free 7-step checklist · Planning for the family home",
-        heading: "Planning for Mom and Dad's house? Start here.",
-        body: "For adult children and parents who want to talk about the house before a move, an illness or an estate forces the question.",
+        /* Dec 28, 2026 (owner): newsletter first, the checklist as a free bonus, so someone
+           who only wants the newsletter sees this box is for them too. No big heading. */
+        eyebrow: "Free newsletter · plus a free checklist",
+        heading: "",
+        body: "What you'll receive: helpful articles on caring for an aging parent, inheriting a home and settling an estate.",
         benefits: [
+          "New guides and calculators as they are published, and what care costs in Washington",
           "The free 7-step Family Home Checklist, sent to your inbox right away",
           "A fill-in summary page to keep with your important papers",
-          "Occasional plain-English notes on probate, care costs and the family home",
         ],
-        cta: "Send me the free checklist",
+        cta: "Sign me up",
       }}
     />
   </div>

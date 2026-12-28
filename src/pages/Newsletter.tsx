@@ -79,9 +79,9 @@ const Newsletter = () => (
             source="newsletter-page:family"
             checklist
             copy={{
-              heading: "Sign up and get the free checklist",
-              body: "The 7-step checklist for Washington families arrives as soon as you sign up, then occasional plain-English notes. No sales pressure.",
-              cta: "Send me the checklist",
+              heading: "Sign up for the free newsletter",
+              body: "What you'll receive: helpful articles on caring for an aging parent, inheriting a home and settling an estate, plus the free 7-step checklist as soon as you sign up.",
+              cta: "Sign me up",
             }}
           />
         </div>

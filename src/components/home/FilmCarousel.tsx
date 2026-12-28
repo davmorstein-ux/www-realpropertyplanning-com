@@ -42,10 +42,6 @@ interface Frame {
   cta?: string; // the link row in the laptop panel; default "Read the guide"
   title: string;
   line: string;
-  /** The visitor's own question, shown over the middle photo once it settles (Dec 27, 2026). */
-  ask?: string;
-  /** Three short points shown under the line in the laptop panel (Dec 27, 2026). */
-  points?: string[];
   href: string;
   img?: string;
   srcSet?: string;
@@ -54,19 +50,19 @@ interface Frame {
 }
 
 const FRAMES: Frame[] = [
-  { key: "helpingParent", title: "I’m helping a parent", line: "Care, money and housing choices, one step at a time.", ask: "Mom needs more help. Where do we start?", points: ["Staying safe at home", "Care and housing choices", "Money and legal papers"], href: "/helping-an-aging-parent", img: tileHelpingSm, srcSet: `${tileHelpingSm} 640w, ${tileHelping} 1160w`, alt: "Adult daughter hugging her senior mother on a couch" },
-  { key: "handlingEstate", title: "I’m handling an estate", line: "What to do first after a loved one dies.", ask: "Dad passed. What do we do first?", points: ["First steps after a death", "Probate and who can act", "What to do with the house"], href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
-  { key: "planAhead", title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", ask: "Are our papers in order?", points: ["Wills and powers of attorney", "Talking with your parents", "Deciding about the house"], href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
-  { key: "needProfessional", cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", ask: "Who should I call for this?", points: ["Attorneys, appraisers and CPAs", "Move managers and estate sales", "You contact them directly"], href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
-  { key: "executor", cta: "Open the checklist", title: "I’m the executor", line: "A 10-step checklist for Washington executors.", ask: "I’m the executor. Now what?", points: ["Secure and insure the house", "Get a realistic value", "Sell as-is or fix it up"], href: "/resources/washington-executors-10-step-checklist", img: frameExecutor, alt: "A man at his kitchen table reading a letter, a laptop open beside him" },
-  { key: "inherited", title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", ask: "We inherited the house. Keep it or sell?", points: ["Keep, rent or sell", "What to weigh first", "Taxes on an inherited house"], href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
-  { key: "moreCare", title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", ask: "Is it time for assisted living?", points: ["Help at home", "Assisted living and memory care", "Adult family homes"], href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
-  { key: "payForCare", title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", ask: "How will we pay for Mom’s care?", points: ["What Medicaid covers", "Does Medicaid count the house?", "WA Cares insurance"], href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
-  { key: "sellParentsHome", title: "Selling a parent’s home", line: "Using the house to pay for senior living.", ask: "Should we sell the house to pay for care?", points: ["Move first or sell first", "How far the sale will go", "Paying for care until it sells"], href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
-  { key: "mortgage", title: "Behind on the mortgage", line: "Options and deadlines when foreclosure is close.", ask: "We’re behind on the mortgage. Is it too late?", points: ["Free help and deadlines", "Ways to keep the home", "Avoiding foreclosure scams"], href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
+  { key: "helpingParent", title: "I’m helping a parent", line: "Care, money and housing choices, one step at a time.", href: "/helping-an-aging-parent", img: tileHelpingSm, srcSet: `${tileHelpingSm} 640w, ${tileHelping} 1160w`, alt: "Adult daughter hugging her senior mother on a couch" },
+  { key: "handlingEstate", title: "I’m handling an estate", line: "What to do first after a loved one dies.", href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
+  { key: "planAhead", title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
+  { key: "needProfessional", cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
+  { key: "executor", cta: "Open the checklist", title: "I’m the executor", line: "A 10-step checklist for Washington executors.", href: "/resources/washington-executors-10-step-checklist", img: frameExecutor, alt: "A man at his kitchen table reading a letter, a laptop open beside him" },
+  { key: "inherited", title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
+  { key: "moreCare", title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
+  { key: "payForCare", title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
+  { key: "sellParentsHome", title: "Selling a parent’s home", line: "Using the house to pay for senior living.", href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
+  { key: "mortgage", title: "Behind on the mortgage", line: "Options and deadlines when foreclosure is close.", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
   /* Dec 25, 2026 (David): an 11th topic, so the list below can always leave out the one
      under Pause. Photo: iStock 2214611317, licensed by David. */
-  { key: "lotRent", title: "Priced out by rising lot rent", line: "Manufactured homes on rented land: rights, rent limits and options.", ask: "Our lot rent keeps going up. What can we do?", points: ["Washington rent-increase rules", "The 55+ rule", "Selling or inheriting the home"], href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
+  { key: "lotRent", title: "Priced out by rising lot rent", line: "Manufactured homes on rented land: rights, rent limits and options.", href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
 ];
 
 const N = FRAMES.length;
@@ -82,7 +78,7 @@ const SLIDE_MS = 1000; // one frame's slide
    middle and settles back, like a prize wheel coming to rest. */
 /* The swing past the middle (a tenth of a frame) and the slow drift back (Dec 25, 2026:
    David asked for a slower settle). */
-const OVER_FRAMES = 0.05; // halved Dec 25, 2026, and halved again Dec 27, 2026 (owner: still too far)
+const OVER_FRAMES = 0.1; // halved Dec 25, 2026: it overshot too far
 const OVER_BACK_MS = 1500;
 /* A gentle ease-in-out (sine-shaped): lower top speed than a sharper curve, so the turn reads
    as one calm glide. */
@@ -263,18 +259,6 @@ const CSS = `
    each frame (Dec 22, 2026: the browser could not reliably tell which turned panel was
    under the mouse). */
 .fc-track { pointer-events: none; }
-.fc-asks { position: absolute; z-index: 2; pointer-events: none; top: calc(var(--ft) + 34px); left: calc(50% - var(--fw) / 2 + 4px); width: calc(var(--fw) - 8px); height: calc((var(--fw) - 8px) * 2 / 3); border-radius: 5px; overflow: hidden; }
-.fc-ask { position: absolute; left: 0; right: 0; bottom: 0; display: flex !important; align-items: flex-end; min-height: 55%; padding: 0 10px 9px; box-sizing: border-box; background: linear-gradient(180deg, rgba(10,8,6,0) 0%, rgba(10,8,6,.55) 45%, rgba(10,8,6,.82) 100%); opacity: 0; transition: opacity .2s ease; }
-/* Dec 27, 2026 (owner: "fade up elegantly, not a jump"): the dark band fades in, then the
-   words rise a little and fade in just after it. Out is quick and plain. */
-.fc-ask.fc-ask-on { opacity: 1; transition: opacity 1.3s cubic-bezier(.45,.05,.55,.95); }
-.fc-root span.fc-ask-t { opacity: 0; transform: translateY(20px); transition: opacity .2s ease, transform .2s ease; }
-/* Dec 27, 2026 (owner, second time: still too quick): slower again, then a touch quicker. The band takes 1.3 s;
-   the words start 0.3 s later and take about 1.5 s, easing in and out so the change is gradual
-   from start to finish. */
-.fc-ask.fc-ask-on span.fc-ask-t { opacity: 1; transform: none; transition: opacity 1.45s cubic-bezier(.45,.05,.55,.95) .3s, transform 1.6s cubic-bezier(.25,.6,.3,1) .3s; }
-.fc-root span.fc-ask-t { display: block; width: 100%; text-align: center; color: #ffffff !important; font-size: clamp(12.5px, calc(var(--fw) * 0.062), 17px) !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.005em; text-shadow: 0 1px 3px rgba(0,0,0,.6); text-wrap: balance; }
-@media (prefers-reduced-motion: reduce) { .fc-root span.fc-ask-t { transform: none !important; } }
 .fc-hits { position: absolute; left: 0; right: 0; top: var(--ft); height: calc((var(--fw) - 8px) * 2 / 3 + 72px); z-index: 3; }
 a.fc-hit { position: absolute; top: 0; height: 100%; left: calc(50% + var(--fw) * var(--hl)); width: calc(var(--fw) * var(--hw)); display: block; }
 /* One caption, under the middle: the lit frame's title, a short sentence and "Learn more".
@@ -292,13 +276,12 @@ p.fc-prompt { grid-area: p; justify-self: center; max-width: none !important; wi
 a.fc-cap { grid-area: 1 / 1; display: block; text-align: center; text-decoration: none !important; text-wrap: balance; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
 a.fc-cap.fc-show { opacity: 1; visibility: visible; transition: opacity .35s ease; }
 a.fc-cap.fc-show.fc-wait { transition-delay: ${Math.round(SLIDE_MS * 0.45)}ms; }
-.fc-title { display: block; font-size: 21px !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.01em; color: #8F1A2B !important; }
+.fc-title { display: block; font-size: 21px !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.01em; color: #0D3A76 !important; }
 /* Larger, bolder and darker for easy reading, and kept narrow so it never crowds the topic lists (Dec 22, 2026). */
 .fc-line { display: block; max-width: 320px; margin: 6px auto 0; font-size: 18px !important; font-weight: 600 !important; line-height: 1.4 !important; color: #1c1917 !important; }
-.fc-pts { display: none; }
 .fc-line .fc-nb { white-space: nowrap; font: inherit !important; color: inherit !important; }
 .fc-go { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 16px !important; font-weight: 700 !important; color: #0D3A76 !important; }
-@media (hover: hover) { a.fc-cap:hover .fc-title { color: #6e1421 !important; } }
+@media (hover: hover) { a.fc-cap:hover .fc-title { color: #8F1A2B !important; } }
 a.fc-cap:focus-visible, a.fc-hit:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; border-radius: 6px; }
 /* Dec 23, 2026 polish (owner: the topics "look not as good as they should"): each topic is
    a rounded pill of the same width in two tidy columns, the one in the middle of the strip
@@ -314,9 +297,7 @@ button.fc-topic { display: flex; align-items: center; gap: 10px; width: 100%; mi
 /* Dec 26, 2026 (David): the marker is a film sprocket hole (a small upright rounded
    rectangle, the shape along the strip) instead of a dot, here and on the chosen topic. */
 button.fc-topic::before { content: ""; flex: none; width: 6px; height: 10px; border-radius: 2px; background: #cfc8bc; transition: background .25s ease; }
-/* Dec 27, 2026 (owner: the garnet pills did not look good): the chosen topic is a raised
-   navy button, in the style of the AFH Club button. */
-button.fc-topic.fc-now { position: relative; background: linear-gradient(180deg, #2a5ca3 0%, #12458a 38%, #0D3A76 62%, #0a2f61 100%) !important; border-color: #0a2f61 !important; color: #ffffff !important; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), inset 0 -2px 4px rgba(0,0,0,.18), 0 5px 0 #061f45, 0 12px 18px -6px rgba(6,31,69,.55); transform: translateY(-2px); text-shadow: 0 1px 1px rgba(0,0,0,.3); }
+button.fc-topic.fc-now { background: #0D3A76 !important; border-color: #0D3A76 !important; color: #ffffff !important; box-shadow: 0 6px 14px -6px rgba(13,58,118,.55); }
 button.fc-topic.fc-now::before { background: #E3A35B; }
 @media (hover: hover) { button.fc-topic:not(.fc-now):hover { border-color: #8F1A2B !important; color: #8F1A2B !important; } button.fc-topic:not(.fc-now):hover::before { background: #8F1A2B; } }
 button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
@@ -331,22 +312,16 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
   .fc-capwrap a.fc-cap { text-align: left; text-wrap: pretty; }
   .fc-capwrap .fc-eyebrow { display: flex !important; align-items: center; gap: 9px; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: .16em !important; text-transform: uppercase; color: #5b6570 !important; }
   .fc-capwrap .fc-eyebrow::before { content: ""; flex: none; width: 6px; height: 10px; border-radius: 2px; background: #E3A35B; }
-  /* Dec 27, 2026 (David): garnet, matching the chosen topic's pill. */
-  .fc-capwrap .fc-title { margin-top: 14px; font-size: 25px !important; font-weight: 700 !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; color: #8F1A2B !important; }
+  .fc-capwrap .fc-title { margin-top: 14px; font-size: 25px !important; font-weight: 700 !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; color: #0D3A76 !important; }
   .fc-capwrap .fc-title::before { display: none !important; }
   .fc-capwrap .fc-line { max-width: none; margin: 8px 0 0 !important; font-size: 16px !important; font-weight: 500 !important; line-height: 1.5 !important; color: #4b5560 !important; }
-  /* What the guide covers: three short check-marked lines (Dec 27, 2026). Laptops and tablets only. */
-  .fc-capwrap .fc-pts { display: flex !important; flex-direction: column; gap: 7px; margin: 14px 0 0; }
-  .fc-capwrap .fc-pt { display: flex !important; align-items: center; gap: 10px; font-size: 15.5px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #1c1917 !important; }
-  .fc-capwrap .fc-pt::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; background: #8F1A2B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.2 2.2 4.8-4.9' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; }
   .fc-capwrap .fc-go { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px !important; padding-top: 12px; border-top: 1px solid #e4e0d8; color: #0D3A76 !important; }
   .fc-capwrap .fc-go .fc-gotext { font-size: 16px !important; font-weight: 700 !important; color: inherit !important; }
   .fc-capwrap .fc-go svg { transition: transform .2s ease; }
   .fc-capwrap a.fc-cap:focus-visible { outline-color: #8F1A2B; }
 }
 @media (min-width: 700px) and (hover: hover) {
-  .fc-capwrap a.fc-cap:hover .fc-go { color: #8F1A2B !important; }
-  .fc-capwrap a.fc-cap:hover .fc-title { color: #6e1421 !important; }
+  .fc-capwrap a.fc-cap:hover .fc-title, .fc-capwrap a.fc-cap:hover .fc-go { color: #8F1A2B !important; }
   .fc-capwrap a.fc-cap:hover .fc-go svg { transform: translateX(3px); }
 }
 @media (max-width: 699px) {
@@ -366,15 +341,12 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
      arrow made three in a row. The title becomes a solid navy pill instead (the same navy the
      chosen topic used in the list), which reads as the chosen topic and as something to tap. */
   a.fc-cap .fc-tarrow { display: none !important; }
-  a.fc-cap .fc-title { display: inline-flex !important; align-items: center; justify-content: center; min-height: 46px; max-width: 100%; padding: 8px 20px !important; border-radius: 999px; background: linear-gradient(180deg, #2a5ca3 0%, #12458a 38%, #0D3A76 62%, #0a2f61 100%) !important; color: #ffffff !important; font-size: 18.5px !important; line-height: 1.2 !important; text-align: center; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), inset 0 -2px 4px rgba(0,0,0,.18), 0 5px 0 #061f45, 0 12px 18px -6px rgba(6,31,69,.55); margin-bottom: 5px; text-shadow: 0 1px 1px rgba(0,0,0,.3); transition: transform .12s ease, box-shadow .12s ease; }
-  /* Dec 27, 2026: garnet, matching the chosen topic in the list. */
-  a.fc-cap:active .fc-title { transform: translateY(4px); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.3), inset 0 -1px 3px rgba(0,0,0,.2), 0 1px 0 #061f45, 0 5px 10px -5px rgba(6,31,69,.5); }
+  a.fc-cap .fc-title { display: inline-flex !important; align-items: center; justify-content: center; min-height: 46px; max-width: 100%; padding: 8px 20px !important; border-radius: 999px; background: #0D3A76 !important; color: #ffffff !important; font-size: 18.5px !important; line-height: 1.2 !important; text-align: center; box-shadow: 0 6px 14px -6px rgba(13,58,118,.55); }
+  a.fc-cap:active .fc-title { background: #142c52 !important; }
   a.fc-cap .fc-line { margin-top: 8px !important; }
   .fc-list.fc-l, .fc-list.fc-r { display: contents; }
   .fc-l li { grid-column: 1; } .fc-r li { grid-column: 2; }
-  ${[1, 2, 3, 4, 5, 6].map((n) => `.fc-list li:nth-child(${n}) { grid-row: ${n + 2}; }`).join(" ")}
-  /* The odd eleventh topic gets a full-width row of its own. */
-  .fc-l li:nth-child(6):last-child { grid-column: 1 / -1; }
+  ${[1, 2, 3, 4, 5].map((n) => `.fc-list li:nth-child(${n}) { grid-row: ${n + 2}; }`).join(" ")}
   .fc-list li { display: flex !important; align-self: stretch !important; }
   button.fc-topic { min-height: 52px; height: 100%; padding: 6px 12px !important; border-radius: 14px; font-size: 15.5px !important; gap: 8px; }
 }
@@ -454,17 +426,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     return () => ro.disconnect();
   }, []);
 
-  /* True from the moment a turn reaches its frame (the slow drift back after a tap is too
-     small to see), so the photo's question shows at once (Dec 27, 2026). */
-  const [landed, setLanded] = useState(true);
-  const landT = useRef<number | undefined>(undefined);
-  const step = useCallback((d: number) => {
-    setLitNow(false);
-    setLanded(false);
-    window.clearTimeout(landT.current);
-    landT.current = window.setTimeout(() => setLanded(true), SLIDE_MS - 60);
-    setI((x) => x + d);
-  }, []);
+  const step = useCallback((d: number) => { setLitNow(false); setI((x) => x + d); }, []);
 
   /* Auto-advance. The middle photo shrinks back first, then the strip turns (Dec 22, 2026). */
   const [settle, setSettle] = useState(false);
@@ -511,8 +473,6 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     const dir = Math.sign(d);
     const T = 1300 + 380 * n; // one frame 1.7 s, five frames 3.2 s, then the drift back
     setLitNow(false);
-    setLanded(false);
-    window.clearTimeout(landT.current);
     setWin((w) => ({ lo: Math.min(w?.lo ?? Infinity, i - H, i + d - H), hi: Math.max(w?.hi ?? -Infinity, i + H, i + d + H) }));
     setSpinMs(T);
     /* Let the regrouping at the back paint first, then turn. Dec 26, 2026: on iPhone the two
@@ -522,7 +482,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     const turn = () => {
       setI(i + d);
       setNudge(-dir * OVER_FRAMES);
-      spinT.current.push(window.setTimeout(() => { setSpinMs(OVER_BACK_MS); setNudge(0); setLanded(true); }, T));
+      spinT.current.push(window.setTimeout(() => { setSpinMs(OVER_BACK_MS); setNudge(0); }, T));
       spinT.current.push(window.setTimeout(() => { setLitNow(true); setSpinMs(null); setWin(null); }, T + OVER_BACK_MS + 60));
     };
     spinT.current.push(window.setTimeout(() => {
@@ -616,17 +576,37 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     setHov(null);
     spin(d);
   };
+  /* The ten topics in the list below (one of the eleven is always left out). While the strip
+     turns by itself the list holds still, so no button moves under a finger. Once the visitor
+     has stopped it (a tap, an arrow, a swipe or Pause), the topic under Pause is never also in
+     the list: the one just chosen leaves its spot and the one it replaced takes that spot. */
   /* The topic just tapped. While the strip turns to it, the list and the caption show only it,
      not each topic the strip passes on the way (which flickered like a short circuit). */
   const [picked, setPicked] = useState<number | null>(null);
-  /* Dec 27, 2026 (homepage audit, David agreed): all eleven topics stay in the list in a
-     fixed order, so nothing moves or swaps places. The topic in the middle of the strip (or
-     the one just tapped, while the strip turns to it) is filled garnet. */
-  const shown = picked ?? active;
+  /* Dec 26, 2026: on a computer with a mouse the swap also happens while the strip turns by
+     itself, so the topic in the middle is never in the list too. That is safe there: the
+     strip stops turning while the pointer is over it or the list, so no button moves under
+     the pointer. Touch screens keep the list still until the visitor first stops the strip. */
+  const mouseHolds = useRef(typeof window !== "undefined" && !!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches);
+  const shown = stopped || mouseHolds.current ? picked : active;
+  const [slots, setSlots] = useState<number[]>(() => FRAMES.map((_, k) => k).filter((k) => k !== START));
+  /* The strip reaches a far topic one frame at a time, so the swap waits until it has
+     settled; otherwise every frame it passed would shuffle the list. */
   useEffect(() => {
-    if (picked != null && active === picked) setPicked(null);
-  }, [active, picked]);
-  const LEFT_COUNT = Math.ceil(N / 2);
+    /* Dec 26, 2026 (David: the chosen pill stayed too long): the swap happens as soon as the
+       strip starts turning to the chosen topic, not after it has come to rest. A turn is one
+       continuous motion now, so there are no in-between topics to shuffle the list. */
+    if (!stopped && !mouseHolds.current) return;
+    const t = window.setTimeout(() => { setPicked(null); setSlots((s) => {
+      const p = s.indexOf(active);
+      if (p < 0) return s;
+      const missing = FRAMES.findIndex((_, k) => !s.includes(k));
+      const out = [...s];
+      out[p] = missing;
+      return out;
+    }); }, 0);
+    return () => window.clearTimeout(t);
+  }, [active, stopped]);
   const topic = (f: Frame, k: number) => (
     <li key={f.key}>
       <button type="button" className={`fc-topic${k === shown ? " fc-now" : ""}`} aria-pressed={k === shown} onClick={() => goTo(k)}>{f.title}</button>
@@ -695,14 +675,6 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
         <button type="button" className="fc-pin" onClick={() => setStopped((s) => !s)} aria-label={stopped ? "Start the topics turning" : "Stop the topics turning"}>
           {stopped ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
         </button>
-        {/* The visitor's question over the middle photo, once the strip has settled. */}
-        <div className="fc-asks" aria-hidden="true">
-          {FRAMES.map((f, k) => f.ask ? (
-            <span key={f.key} className={`fc-ask${k === active && landed && !settle ? " fc-ask-on" : ""}`}>
-              <span className="fc-ask-t">{f.ask}</span>
-            </span>
-          ) : null)}
-        </div>
         <div className="fc-hits">
           {cells.map(({ u, k, d }) => {
             const f = FRAMES[k];
@@ -729,7 +701,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
       <div className="fc-under">
         {prompt ? <p className="fc-prompt">{prompt}</p> : null}
         <ul className="fc-list fc-l" aria-label="Topics, first half">
-          {FRAMES.slice(0, LEFT_COUNT).map((f, k) => topic(f, k))}
+          {slots.slice(0, 5).map((k) => topic(FRAMES[k], k))}
         </ul>
           <div className="fc-capwrap">
             {FRAMES.map((f, k) => {
@@ -747,18 +719,13 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
                   <span className="fc-eyebrow" aria-hidden="true">Your topic</span>
                   <span className="fc-title">{f.title}<span className="fc-tarrow" aria-hidden="true" style={{ display: "none" }}><RppArrow size={24} /></span></span>
                   <span className="fc-line">{noBreak(f.line)}</span>
-                  {f.points && (
-                    <span className="fc-pts">
-                      {f.points.map((pt) => <span key={pt} className="fc-pt">{pt}</span>)}
-                    </span>
-                  )}
                   <span className="fc-go"><span className="fc-gotext">{f.cta ?? "Read the guide"}</span><RppArrow size={30} /></span>
                 </Link>
               );
             })}
           </div>
         <ul className="fc-list fc-r" aria-label="Topics, second half">
-          {FRAMES.slice(LEFT_COUNT).map((f, n) => topic(f, n + LEFT_COUNT))}
+          {slots.slice(5).map((k) => topic(FRAMES[k], k))}
         </ul>
       </div>
       <div className="fc-ctl">
