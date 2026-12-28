@@ -264,8 +264,8 @@ const CSS = `
    under the mouse). */
 .fc-track { pointer-events: none; }
 .fc-asks { position: absolute; z-index: 2; pointer-events: none; top: calc(var(--ft) + 34px); left: calc(50% - var(--fw) / 2 + 4px); width: calc(var(--fw) - 8px); height: calc((var(--fw) - 8px) * 2 / 3); border-radius: 5px; overflow: hidden; }
-.fc-ask { position: absolute; left: 0; right: 0; bottom: 0; display: flex !important; align-items: flex-end; min-height: 55%; padding: 0 10px 9px; box-sizing: border-box; background: linear-gradient(180deg, rgba(10,8,6,0) 0%, rgba(10,8,6,.55) 45%, rgba(10,8,6,.82) 100%); opacity: 0; transform: translateY(6px); transition: opacity .45s ease, transform .45s ease; }
-.fc-ask.fc-ask-on { opacity: 1; transform: none; transition-delay: .15s; }
+.fc-ask { position: absolute; left: 0; right: 0; bottom: 0; display: flex !important; align-items: flex-end; min-height: 55%; padding: 0 10px 9px; box-sizing: border-box; background: linear-gradient(180deg, rgba(10,8,6,0) 0%, rgba(10,8,6,.55) 45%, rgba(10,8,6,.82) 100%); opacity: 0; transform: translateY(4px); transition: opacity .15s ease, transform .15s ease; }
+.fc-ask.fc-ask-on { opacity: 1; transform: none; transition: opacity .25s ease, transform .25s ease; }
 .fc-root span.fc-ask-t { display: block; width: 100%; text-align: center; color: #ffffff !important; font-size: clamp(12.5px, calc(var(--fw) * 0.062), 17px) !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.005em; text-shadow: 0 1px 3px rgba(0,0,0,.6); text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) { .fc-ask { transition: none; transform: none; } }
 .fc-hits { position: absolute; left: 0; right: 0; top: var(--ft); height: calc((var(--fw) - 8px) * 2 / 3 + 72px); z-index: 3; }
@@ -445,7 +445,17 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     return () => ro.disconnect();
   }, []);
 
-  const step = useCallback((d: number) => { setLitNow(false); setI((x) => x + d); }, []);
+  /* True from the moment a turn reaches its frame (the slow drift back after a tap is too
+     small to see), so the photo's question shows at once (Dec 27, 2026). */
+  const [landed, setLanded] = useState(true);
+  const landT = useRef<number | undefined>(undefined);
+  const step = useCallback((d: number) => {
+    setLitNow(false);
+    setLanded(false);
+    window.clearTimeout(landT.current);
+    landT.current = window.setTimeout(() => setLanded(true), SLIDE_MS - 60);
+    setI((x) => x + d);
+  }, []);
 
   /* Auto-advance. The middle photo shrinks back first, then the strip turns (Dec 22, 2026). */
   const [settle, setSettle] = useState(false);
@@ -492,6 +502,8 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     const dir = Math.sign(d);
     const T = 1300 + 380 * n; // one frame 1.7 s, five frames 3.2 s, then the drift back
     setLitNow(false);
+    setLanded(false);
+    window.clearTimeout(landT.current);
     setWin((w) => ({ lo: Math.min(w?.lo ?? Infinity, i - H, i + d - H), hi: Math.max(w?.hi ?? -Infinity, i + H, i + d + H) }));
     setSpinMs(T);
     /* Let the regrouping at the back paint first, then turn. Dec 26, 2026: on iPhone the two
@@ -501,7 +513,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     const turn = () => {
       setI(i + d);
       setNudge(-dir * OVER_FRAMES);
-      spinT.current.push(window.setTimeout(() => { setSpinMs(OVER_BACK_MS); setNudge(0); }, T));
+      spinT.current.push(window.setTimeout(() => { setSpinMs(OVER_BACK_MS); setNudge(0); setLanded(true); }, T));
       spinT.current.push(window.setTimeout(() => { setLitNow(true); setSpinMs(null); setWin(null); }, T + OVER_BACK_MS + 60));
     };
     spinT.current.push(window.setTimeout(() => {
@@ -677,7 +689,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
         {/* The visitor's question over the middle photo, once the strip has settled. */}
         <div className="fc-asks" aria-hidden="true">
           {FRAMES.map((f, k) => f.ask ? (
-            <span key={f.key} className={`fc-ask${k === active && !spinMs && !win ? " fc-ask-on" : ""}`}>
+            <span key={f.key} className={`fc-ask${k === active && landed && !settle ? " fc-ask-on" : ""}`}>
               <span className="fc-ask-t">{f.ask}</span>
             </span>
           ) : null)}
