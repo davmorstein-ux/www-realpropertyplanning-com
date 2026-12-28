@@ -375,7 +375,7 @@ const ShareYourExperience = () => {
                     disabled={isSubmitting || !turnstileToken || !consent}
                     className="w-full text-lg font-bold py-7"
                   >
-                    {isSubmitting ? "Sending…" : "Deliver"}
+                    {isSubmitting ? "Sending…" : "Send my story"}
                   </Button>
 
                   <p className="text-muted-foreground text-[15px] text-center leading-relaxed">

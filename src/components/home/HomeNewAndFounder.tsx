@@ -31,8 +31,11 @@ html body main .hn-more a { display: inline-flex; align-items: center; gap: 6px;
 html body main .hn-founder p.hn-ftext { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 17px !important; line-height: 1.6 !important; color: #1c1917 !important; margin: 0 !important; }
 html body main .hn-founder p.hn-fname { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 16.5px !important; font-weight: 700 !important; line-height: 1.3 !important; color: #0D3A76 !important; margin: 10px 0 2px !important; }
 html body main .hn-founder p.hn-fcred { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 14.5px !important; line-height: 1.45 !important; color: #57534e !important; margin: 0 0 6px !important; }
+html body main .hn-founder span.hn-flinks { display: flex; flex-wrap: wrap; align-items: center; column-gap: 28px; row-gap: 0; }
+html body main .hn-founder span.hn-fask { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: inherit; column-gap: 8px; }
+html body main .hn-founder span.hn-faskq { font-size: 16.5px !important; font-weight: 500 !important; color: #44403c !important; }
 html body main .hn-founder a.hn-flink { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 16.5px !important; font-weight: 700 !important; color: #1B3A6B !important; text-decoration: none !important; min-height: 44px; }
-@media (max-width: 560px) { .hn-founder { flex-direction: column; text-align: center; } }
+@media (max-width: 560px) { .hn-founder { flex-direction: column; text-align: center; } html body main .hn-founder span.hn-flinks { flex-direction: column; align-items: center; } html body main .hn-founder span.hn-fask { flex-direction: column; row-gap: 0; margin-top: 6px; } }
 `;
 
 const fmt = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
@@ -76,7 +79,11 @@ export function HomeFounder() {
           </p>
           <p className="hn-fname">{HUB_FOUNDER_NAME}</p>
           <p className="hn-fcred">Founder · Certified Residential Appraiser, {FEATURED_APPRAISER.firm} · Broker, {FEATURED_BROKER.brokerage}</p>
-          <Link to="/about" className="hn-flink">About the founder <RppArrow size={24} /></Link>
+          <span className="hn-flinks">
+            <Link to="/about" className="hn-flink">About the founder <RppArrow size={24} /></Link>
+            {/* Dec 27, 2026: the homepage's way in to the testimonial form. */}
+            <span className="hn-fask"><span className="hn-faskq">Has this site helped you?</span> <Link to="/share-your-experience" className="hn-flink">Share your experience <RppArrow size={24} /></Link></span>
+          </span>
         </div>
       </div>
     </div>
