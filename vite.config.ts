@@ -1609,6 +1609,13 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
     quickAnswerQ: "How does owning a manufactured home on rented land work in Washington State?",
     quickAnswerA: "In a manufactured home community, the owner usually owns the home but rents the land. Since May 7, 2025, Washington State limits lot rent increases to 5% in any 12-month period (RCW 59.20.370), with exemptions in RCW 59.20.380, including a one-time increase not subject to the cap after a home is sold. Sellers must give the community 15 days' notice to transfer the rental agreement, and the community can refuse a buyer in writing (RCW 59.20.073).",
   },
+  "/articles/scams-after-a-death": {
+    title: "Scams That Target Families After a Death: Warning Signs and What to Do (WA)",
+    description: "How scammers find grieving families, the most common scams after a death, warning signs, what to do if money already went out, and where to report in Washington State.",
+    h1: "Scams That Target Families After a Death",
+    quickAnswerQ: "How do scammers target families after a death?",
+    quickAnswerA: "Scammers read obituaries and probate notices, then call, text or email the family posing as a bank, a debt collector, a government agency or an insurer, pushing for money or a code right away. No one has to pay someone else's debt after they die unless it was shared or state law requires it. Hang up, and call the organization back at a number you look up yourself. In Washington State, report exploitation of an older or vulnerable adult to Adult Protective Services at 1-877-734-6277.",
+  },
   "/articles/silver-tsunami": {
     title: "The Silver Tsunami: Aging America's Housing & Care Shift",
     description: "How the Silver Tsunami — millions of Baby Boomers turning 65 — is reshaping housing, retirement, caregiving, and senior support across America.",

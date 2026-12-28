@@ -5,6 +5,7 @@ import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 import RppArrow, { RppChevron } from "@/components/RppArrow";
 const ARTICLES = [
+  { title: "Scams That Target Families After a Death", href: "/articles/scams-after-a-death", img: "/scams-after-a-death-cover.webp" },
   { title: "Priced Out of Retirement", href: "/articles/priced-out-of-retirement", img: "/priced-out-of-retirement-cover.webp" },
   { title: "Owning a Manufactured Home on Rented Land", href: "/articles/manufactured-home-on-rented-land", img: "/manufactured-home-on-rented-land-cover.webp" },
   { title: "The Silver Tsunami", href: "/articles/silver-tsunami", img: "/The_Silver_Tsunami.webp" },

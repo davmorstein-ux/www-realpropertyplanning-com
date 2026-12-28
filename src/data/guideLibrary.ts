@@ -75,6 +75,7 @@ export const GUIDE_LIBRARY: GuideGroup[] = [
       { title: "Who Has Authority to Sell Probate Property in Washington?", href: "/guides/who-has-authority-sell-probate-property-washington" },
       { title: "What Does Probate Cost in Washington State?", href: "/guides/probate-costs-washington" },
       { title: "Who Pays a Parent's Debts After They Die in Washington State?", href: "/guides/debts-after-death-washington" },
+      { title: "Scams That Target Families After a Death", href: "/articles/scams-after-a-death" },
       { title: "Can a Will Be Challenged in Washington State?", href: "/guides/contest-will-washington" },
     ],
   },
@@ -233,6 +234,14 @@ export const GUIDE_LIBRARY: GuideGroup[] = [
    were about 150 KB each for a 96px picture). Make one for each new entry. */
 export interface NewGuide { title: string; href: string; date: string; blurb: string; img?: string; thumb?: string }
 export const NEW_GUIDES: NewGuide[] = [
+  {
+    title: "Scams That Target Families After a Death",
+    href: "/articles/scams-after-a-death",
+    date: "2026-12-28",
+    blurb: "How scammers find grieving families, the warning signs, and what to do before anyone pays.",
+    img: "/scams-after-a-death-cover.webp",
+    thumb: "/scams-after-a-death-cover-thumb.webp",
+  },
   {
     title: "Priced Out of Retirement",
     href: "/articles/priced-out-of-retirement",

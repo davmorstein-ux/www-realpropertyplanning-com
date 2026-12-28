@@ -31,6 +31,13 @@ const actionLinkStyle: CSSProperties = {
 
 const ARTICLES: { title: string; href: string; minutes: number; listenMinutes?: number; img: string; description: string }[] = [
   {
+    title: "Scams That Target Families After a Death",
+    href: "/articles/scams-after-a-death",
+    minutes: 8,
+    img: "/scams-after-a-death-cover.webp",
+    description: "How scammers find grieving families, the warning signs, and what to do before anyone pays.",
+  },
+  {
     title: "Priced Out of Retirement",
     href: "/articles/priced-out-of-retirement",
     minutes: 19,
