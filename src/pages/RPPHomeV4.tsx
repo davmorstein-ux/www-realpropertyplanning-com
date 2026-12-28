@@ -694,7 +694,8 @@ main#main-content.hb div.hb-afh3 ul.hb-afh3-paths li { margin: 0 !important; pad
 main#main-content.hb div.hb-afh3 ul.hb-afh3-paths li::before { content: none !important; }
 main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px 6px; border-radius: 14px; text-decoration: none !important; transition: background .2s ease, transform .2s ease; }
 main#main-content.hb div.hb-afh3 ul.hb-afh3-paths img { width: 72px !important; height: auto !important; display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
-main#main-content.hb div.hb-afh3 ul.hb-afh3-paths span { font-size: 14.5px !important; font-weight: 600 !important; line-height: 1.2 !important; color: #F3F0EA !important; }
+/* Dec 27, 2026 (owner: the words were tiny): 17px on phones, 19px on laptops. */
+main#main-content.hb div.hb-afh3 ul.hb-afh3-paths span { font-size: 17px !important; font-weight: 700 !important; line-height: 1.2 !important; color: #F3F0EA !important; }
 @media (hover: hover) {
   main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a:hover { background: rgba(243,240,234,.08); transform: translateY(-2px); }
   main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a:hover span { text-decoration: underline; text-underline-offset: 3px; }
@@ -707,6 +708,7 @@ main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a:focus-visible { outline: 3px
   main#main-content.hb div.hb-afh3 span.hb-afh-tag { font-size: 11px !important; letter-spacing: 0.22em !important; }
   main#main-content.hb div.hb-afh3 ul.hb-afh3-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 14px; }
   main#main-content.hb div.hb-afh3 ul.hb-afh3-paths img { width: 84px !important; }
+  main#main-content.hb div.hb-afh3 ul.hb-afh3-paths span { font-size: 19px !important; }
 }
 `;
 
