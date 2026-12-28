@@ -89,15 +89,17 @@ export const HomeChecklistSignup = () => (
         </>
       }
       copy={{
-        eyebrow: "Free 7-step checklist · Planning for the family home",
-        heading: "Planning for Mom and Dad's house? Start here.",
-        body: "For adult children and parents who want to talk about the house before a move, an illness or an estate forces the question.",
+        /* Dec 28, 2026 (owner): newsletter first, the checklist as a free bonus, so someone
+           who only wants the newsletter sees this box is for them too. */
+        eyebrow: "Free newsletter · plus a free checklist",
+        heading: "Plain-English help for your family, in your inbox.",
+        body: "Occasional notes for families with an aging parent, an inherited home or an estate to settle. No sales pressure.",
         benefits: [
+          "New guides and calculators as they are published, and what care costs in Washington",
           "The free 7-step Family Home Checklist, sent to your inbox right away",
           "A fill-in summary page to keep with your important papers",
-          "Occasional plain-English notes on probate, care costs and the family home",
         ],
-        cta: "Send me the free checklist",
+        cta: "Sign me up",
       }}
     />
   </div>

@@ -6,6 +6,8 @@ import Footer, { HomeChecklistSignup } from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import AskBox from "@/components/AskBox";
 import { HomeNewOnSite, HomeFounder } from "@/components/home/HomeNewAndFounder";
+import { HOMEPAGE_CALCULATOR_CLAIM } from "@/data/calculatorIndex";
+import { HOMEPAGE_GUIDE_CLAIM } from "@/data/guideLibrary";
 import HomeTileIntro from "@/components/HomeTileIntro";
 import RppArrow from "@/components/RppArrow";
 import FilmCarousel from "@/components/home/FilmCarousel";
@@ -211,6 +213,13 @@ main#main-content.hb section.hb-start p.hb-askjump { display: flex; flex-directi
 main#main-content.hb section.hb-start p.hb-askjump span.hb-askq { font-size: 18px !important; font-weight: 600 !important; color: #1c1917 !important; }
 /* Dec 27, 2026 (owner: "Ask a question" needs to stand out on phones): a navy pill with
    white words and the white arrow, the same navy as Get answer. */
+main#main-content.hb ul.hb-have { list-style: none !important; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 900px; margin: 26px auto 0 !important; padding: 0 16px !important; }
+main#main-content.hb ul.hb-have li { margin: 0 !important; padding: 0 !important; }
+main#main-content.hb ul.hb-have li::before { content: none !important; }
+main#main-content.hb ul.hb-have a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 13px !important; border: 1.5px solid #d6d0c4; border-radius: 999px; background: #ffffff !important; color: #1c1917 !important; font-size: 16px !important; font-weight: 600 !important; line-height: 1 !important; text-decoration: none !important; white-space: nowrap; transition: border-color .2s ease; }
+main#main-content.hb ul.hb-have a svg { width: 20px; height: 20px; flex: none; color: #8F1A2B; }
+main#main-content.hb ul.hb-have a b { font-weight: 800 !important; color: #8F1A2B !important; margin-right: -3px; }
+@media (hover: hover) { main#main-content.hb ul.hb-have a:hover { border-color: #0D3A76; } }
 main#main-content.hb section.hb-ask p.hb-asklead { max-width: none !important; margin: 0 auto 2px !important; text-align: center !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #57534e !important; }
 /* Dec 27, 2026: bold navy question above a raised navy pill (the AFH Club button's style,
    in navy; the owner preferred it to the garnet blend), with a chat bubble and the arrow. */
@@ -947,6 +956,15 @@ const RPPHomeV4 = () => {
         {/* Dec 24, 2026 (test version): newest articles, from NEW_GUIDES. */}
         <section className="hb-band">
           <HomeNewOnSite />
+          {/* Dec 28, 2026 (owner): what is on the site, as one compact row (the old "What you'll
+              find here" section in small form). The figures come from the data files, so they
+              grow with the site. */}
+          <ul className="hb-have" aria-label="What is on the site">
+            <li><Link to="/guides-and-resources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></svg><b>{HOMEPAGE_GUIDE_CLAIM}+</b> free guides</Link></li>
+            <li><Link to="/calculators"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="2" /><path d="M8 6.5h8v3H8z" /><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5v1.5" strokeWidth="2.4" /></svg><b>{HOMEPAGE_CALCULATOR_CLAIM}+</b> calculators</Link></li>
+            <li><Link to="/newsletter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" /><path d="M3 6.5l9 6.5 9-6.5" /></svg>Free newsletter</Link></li>
+            <li><Link to="/featured-professionals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 21a7.5 7.5 0 0 1 15 0" /></svg>Licensed professionals</Link></li>
+          </ul>
         </section>
 
 
