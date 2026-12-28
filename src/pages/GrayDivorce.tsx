@@ -208,7 +208,7 @@ const GrayDivorce = () => {
                 Going Through a Gray Divorce? Let's Talk.
               </h2>
               <p className="text-primary-foreground/90 text-lg md:text-xl leading-[1.7] mb-10 max-w-2xl mx-auto">
-                For a home valuation, help selling the family home, or an explanation of your options, the featured broker and appraiser are available for a no-pressure conversation through their own practices.
+                For a home valuation, help selling the family home, or an explanation of your options, the featured broker and appraiser are available for a conversation through their own practices.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link to="/contact">

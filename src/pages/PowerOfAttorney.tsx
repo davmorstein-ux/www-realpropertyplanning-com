@@ -287,7 +287,7 @@ const PowerOfAttorney = () => {
                 Not Sure Where to Start?
               </h2>
               <p className="text-primary-foreground/90 text-lg leading-relaxed mb-8">
-                A short conversation is usually the fastest way to sort out the next step. There is no obligation: it is a practical talk about your situation and what makes sense next.
+                A short conversation is usually the fastest way to sort out the next step. It is a practical talk about your situation and what makes sense next.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a href={`tel:${FEATURED_BROKER.phoneTel}`} className="rpp-poa-call no-underline inline-flex items-center justify-center gap-2 bg-white hover:bg-[#eef2f8] text-[#1B3A6B] font-semibold px-8 py-4 rounded-lg text-lg transition-colors">

@@ -2116,7 +2116,7 @@ export function getToneCTABody(cityName: string, tone?: CommunityTone): string {
       return `Reach out to discuss your property and what the process looks like from here.`;
     case "smalltown":
     case "rural":
-      return `Contact ${FEATURED_BROKER.name} to discuss your situation — no pressure, no obligation.`;
+      return `Contact ${FEATURED_BROKER.name} to discuss your situation.`;
     default:
       return `Schedule a consultation to discuss your ${cityName} property situation.`;
   }
@@ -3386,7 +3386,7 @@ const deepCTABodies: Record<CommunityTone, string[]> = {
     "Reach out for a conversation about your property and what the path forward looks like.",
   ],
   urban: [
-    `Contact ${FEATURED_BROKER.name} to discuss your {city} property situation — no obligation, no pressure.`,
+    `Contact ${FEATURED_BROKER.name} to discuss your {city} property situation.`,
     "Schedule a consultation to get clear, practical guidance for your property decision.",
     `Reach out to discuss your situation and learn how ${FEATURED_BROKER.role} can help.`,
   ],
@@ -3401,14 +3401,14 @@ const deepCTABodies: Record<CommunityTone, string[]> = {
     "Schedule a conversation about your property and what the process looks like from here.",
   ],
   smalltown: [
-    `Contact ${FEATURED_BROKER.name} to discuss your situation — no pressure, no obligation.`,
+    `Contact ${FEATURED_BROKER.name} to discuss your situation.`,
     "Reach out for an honest conversation about your property and your options.",
     `${FEATURED_BROKER.Role} provides steady, experienced guidance for families in {city}.`,
   ],
   military: [
     "Schedule a consultation to discuss your property situation and timeline.",
     `${FEATURED_BROKER.Role} provides clear, practical guidance that works within your schedule.`,
-    `Contact ${FEATURED_BROKER.name} to discuss your property — straightforward guidance, no pressure.`,
+    `Contact ${FEATURED_BROKER.name} to discuss your property and your options.`,
   ],
   rural: [
     `Contact ${FEATURED_BROKER.name} to discuss your property — honest guidance based on actual property evaluation.`,

@@ -159,7 +159,7 @@ const ForAttorneysHowItWorks = () => (
             </p>
             <blockquote className="p-6 md:p-8 rounded-xl border-l-4 border-[#6b84ad] bg-[#FAF7EE]">
               <p className="text-[#39332d] text-xl md:text-2xl leading-[1.8] font-serif italic">
-                &ldquo;For the house, I&rsquo;d like to introduce you to a licensed real estate broker who handles homes tied to estates, trusts, and family transitions across Washington State. I found them through Real Property Planning, a free resource for families in situations like yours. The broker is experienced in working with families during difficult times and will handle the property side from start to finish: assessing the home, coordinating any preparation, pricing it and managing the sale. I will be kept informed along the way, and you will have one steady point of contact. There is no pressure and no rush.&rdquo;
+                &ldquo;For the house, I&rsquo;d like to introduce you to a licensed real estate broker who handles homes tied to estates, trusts, and family transitions across Washington State. I found them through Real Property Planning, a free resource for families in situations like yours. The broker is experienced in working with families during difficult times and will handle the property side from start to finish: assessing the home, coordinating any preparation, pricing it and managing the sale. I will be kept informed along the way, and you will have one steady point of contact.&rdquo;
               </p>
             </blockquote>
           </div>

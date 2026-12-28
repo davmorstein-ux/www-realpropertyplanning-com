@@ -573,7 +573,7 @@ export const homepageFaqSchema = {
       name: "How do I get started?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: `Start with the free guides. To talk with ${FEATURED_BROKER.role}, call ${FEATURED_BROKER.phone}; questions about the site go to info@realpropertyplanning.com. There's no pressure — just a calm, honest conversation about your situation.`,
+        text: `Start with the free guides. To talk with ${FEATURED_BROKER.role}, call ${FEATURED_BROKER.phone}; questions about the site go to info@realpropertyplanning.com. It is a practical conversation about your situation.`,
       },
     },
     {
@@ -597,7 +597,7 @@ export const homepageFaqSchema = {
       name: `Is there a cost to consult with ${FEATURED_BROKER.role}?`,
       acceptedAnswer: {
         "@type": "Answer",
-        text: `Real Property Planning's guides are free. An initial consultation with ${FEATURED_BROKER.role} is free and carries no obligation. Call ${FEATURED_BROKER.phone} to get started.`,
+        text: `Real Property Planning's guides are free. An initial consultation with ${FEATURED_BROKER.role} is free. Call ${FEATURED_BROKER.phone} to get started.`,
       },
     },
   ],

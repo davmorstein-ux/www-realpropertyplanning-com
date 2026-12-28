@@ -29,7 +29,7 @@ const tiles = [
   },
   {
     title: "Get Guidance Early",
-    text: "Delays cost money. Carrying costs accumulate, conditions can deteriorate, and tax planning opportunities can be lost. An early, no-pressure conversation can help sort out the options before these costs build up.",
+    text: "Delays cost money. Carrying costs accumulate, conditions can deteriorate, and tax planning opportunities can be lost. An early conversation can help sort out the options before these costs build up.",
   },
 ];
 

@@ -490,7 +490,7 @@ const AgingInPlaceStayingHomeSafely = () => {
         </section>
 
         {/* Removed: a navy CTA band reading "Want to talk it through first? /
-            A calm, no-pressure conversation can often clarify the very next
+            A short conversation can often clarify the very next
             step." with a "Start the Conversation" button.
 
             Same reasoning as the line cut from EstateProbateInheritedProperty.

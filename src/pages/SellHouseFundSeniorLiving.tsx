@@ -291,7 +291,7 @@ const SellHouseFundSeniorLiving = () => {
                 Ready to Talk?
               </h2>
               <p className="text-primary-foreground/90 text-base md:text-lg leading-relaxed mb-8">
-                Most families start with a single question. {FEATURED_BROKER.Role} can take it, with no obligation.
+                Most families start with a single question. {FEATURED_BROKER.Role} can take it.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a href={`tel:${FEATURED_BROKER.phoneTel}`}>
