@@ -175,17 +175,17 @@ const CSS = `
 .fc-root { isolation: isolate; transform: translateZ(0); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 /* The strip is a drum: frames are flat panels around a cylinder that turns. Each frame's
    place on the drum comes from its distance from the middle (--d), worked out in JS. */
-/* Dec 28, 2026: frames narrowed about 13% (owner asked to try a shorter strip), so the
-   strip is about 13% shorter. */
+/* Dec 28, 2026 (owner: keep the frames as wide, just shorter): photos are a wider 1.8:1 crop
+   instead of 3:2 (--ar), so the strip is about 8% shorter at the same width. */
 /* The width units (cqw) measure .fc-root, so the strip and its own height agree. */
-.fc-view { position: relative; --vis: 4.95; --fw: calc(100cqw / var(--vis)); --hole-h: clamp(11px, calc(var(--fw) * 0.074), 19px); --ft: calc(var(--fw) * .1);
-  height: calc(var(--ft) + (var(--fw) - 8px) * 2 / 3 + 72px + 22px); perspective: calc(var(--fw) * 4.2);
+.fc-view { position: relative; --ar: .56; --vis: 4.3; --fw: calc(100cqw / var(--vis)); --hole-h: clamp(11px, calc(var(--fw) * 0.074), 19px); --ft: calc(var(--fw) * .1);
+  height: calc(var(--ft) + (var(--fw) - 8px) * var(--ar) + 72px + 22px); perspective: calc(var(--fw) * 4.2);
   /* Eye a little above the strip, so the back of the roll peeks over the front. */
   perspective-origin: 50% calc(var(--ft) - var(--fw) * .13); }
-@media (max-width: 999px) { .fc-view { --vis: 3.45; } }
-@media (max-width: 699px) { .fc-view { --vis: 1.95; } }
+@media (max-width: 999px) { .fc-view { --vis: 3; } }
+@media (max-width: 699px) { .fc-view { --vis: 1.7; } }
 .fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
-.fc-item, .fc-back { position: absolute; top: var(--ft); left: 50%; width: var(--fw); height: calc((var(--fw) - 8px) * 2 / 3 + 72px); margin: 0 0 0 calc(var(--fw) / -2) !important; padding: 0 !important; list-style: none;
+.fc-item, .fc-back { position: absolute; top: var(--ft); left: 50%; width: var(--fw); height: calc((var(--fw) - 8px) * var(--ar) + 72px); margin: 0 0 0 calc(var(--fw) / -2) !important; padding: 0 !important; list-style: none;
   transform-style: preserve-3d; transform: scale(1); transform-origin: calc(50% + var(--fw) * var(--ox)) 50% calc(var(--fw) * var(--oz));
   --dim: .22; transition: transform .35s ease, opacity ${SLIDE_MS}ms ease, --dim .35s ease; opacity: var(--op); }
 /* The lit frame: the one the mouse is over, otherwise the middle one. It grows and
@@ -255,7 +255,7 @@ const CSS = `
    grew over the sprocket holes. Pin the sizes, scaled to the frame width. */
 .fc-root span.fc-num, .fc-root span.fc-num span { font-size: clamp(6px, calc(var(--fw) * 0.045), 9px) !important; line-height: 1 !important; font-weight: 700 !important; }
 .fc-root span.fc-num b { font-size: clamp(7.5px, calc(var(--fw) * 0.055), 11px) !important; line-height: 1 !important; }
-.fc-photo { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 5px; background: #f7f4ef; }
+.fc-photo { display: block; aspect-ratio: 1 / .56; overflow: hidden; border-radius: 5px; background: #f7f4ef; }
 .fc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .fc-ph { display: flex; height: 100%; align-items: center; justify-content: center; color: #8F1A2B; }
 .fc-ph svg { width: 34%; height: 34%; }
@@ -263,7 +263,7 @@ const CSS = `
    each frame (Dec 22, 2026: the browser could not reliably tell which turned panel was
    under the mouse). */
 .fc-track { pointer-events: none; }
-.fc-hits { position: absolute; left: 0; right: 0; top: var(--ft); height: calc((var(--fw) - 8px) * 2 / 3 + 72px); z-index: 3; }
+.fc-hits { position: absolute; left: 0; right: 0; top: var(--ft); height: calc((var(--fw) - 8px) * var(--ar) + 72px); z-index: 3; }
 a.fc-hit { position: absolute; top: 0; height: 100%; left: calc(50% + var(--fw) * var(--hl)); width: calc(var(--fw) * var(--hw)); display: block; }
 /* One caption, under the middle: the lit frame's title, a short sentence and "Learn more".
    It fades from one topic to the next instead of sliding (Dec 22, 2026). */
@@ -357,9 +357,9 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
 }
 
 /* A soft shadow under the drum so it floats, as the old strip did. */
-.fc-view::after { content: ""; position: absolute; left: 8%; right: 8%; top: calc(var(--ft) + (var(--fw) - 8px) * 2 / 3 + 72px - 6px); height: 26px; pointer-events: none;
+.fc-view::after { content: ""; position: absolute; left: 8%; right: 8%; top: calc(var(--ft) + (var(--fw) - 8px) * var(--ar) + 72px - 6px); height: 26px; pointer-events: none;
   background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.30), rgba(0,0,0,0) 70%); filter: blur(2px); }
-.fc-asks { position: absolute; z-index: 2; pointer-events: none; top: calc(var(--ft) + 34px); left: calc(50% - var(--fw) / 2 + 4px); width: calc(var(--fw) - 8px); height: calc((var(--fw) - 8px) * 2 / 3); border-radius: 5px; overflow: hidden; }
+.fc-asks { position: absolute; z-index: 2; pointer-events: none; top: calc(var(--ft) + 34px); left: calc(50% - var(--fw) / 2 + 4px); width: calc(var(--fw) - 8px); height: calc((var(--fw) - 8px) * var(--ar)); border-radius: 5px; overflow: hidden; }
 .fc-ask { position: absolute; left: 0; right: 0; bottom: 0; display: flex !important; align-items: flex-end; min-height: 55%; padding: 0 10px 9px; box-sizing: border-box; background: linear-gradient(180deg, rgba(10,8,6,0) 0%, rgba(10,8,6,.55) 45%, rgba(10,8,6,.82) 100%); opacity: 0; transition: opacity .2s ease; }
 /* Dec 27, 2026 (owner: "fade up elegantly, not a jump"): the dark band fades in, then the
    words rise a little and fade in just after it. Out is quick and plain. */
