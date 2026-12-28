@@ -264,10 +264,14 @@ const CSS = `
    under the mouse). */
 .fc-track { pointer-events: none; }
 .fc-asks { position: absolute; z-index: 2; pointer-events: none; top: calc(var(--ft) + 34px); left: calc(50% - var(--fw) / 2 + 4px); width: calc(var(--fw) - 8px); height: calc((var(--fw) - 8px) * 2 / 3); border-radius: 5px; overflow: hidden; }
-.fc-ask { position: absolute; left: 0; right: 0; bottom: 0; display: flex !important; align-items: flex-end; min-height: 55%; padding: 0 10px 9px; box-sizing: border-box; background: linear-gradient(180deg, rgba(10,8,6,0) 0%, rgba(10,8,6,.55) 45%, rgba(10,8,6,.82) 100%); opacity: 0; transform: translateY(4px); transition: opacity .15s ease, transform .15s ease; }
-.fc-ask.fc-ask-on { opacity: 1; transform: none; transition: opacity .25s ease, transform .25s ease; }
+.fc-ask { position: absolute; left: 0; right: 0; bottom: 0; display: flex !important; align-items: flex-end; min-height: 55%; padding: 0 10px 9px; box-sizing: border-box; background: linear-gradient(180deg, rgba(10,8,6,0) 0%, rgba(10,8,6,.55) 45%, rgba(10,8,6,.82) 100%); opacity: 0; transition: opacity .2s ease; }
+/* Dec 27, 2026 (owner: "fade up elegantly, not a jump"): the dark band fades in, then the
+   words rise a little and fade in just after it. Out is quick and plain. */
+.fc-ask.fc-ask-on { opacity: 1; transition: opacity .9s ease; }
+.fc-root span.fc-ask-t { opacity: 0; transform: translateY(18px); transition: opacity .2s ease, transform .2s ease; }
+.fc-ask.fc-ask-on span.fc-ask-t { opacity: 1; transform: none; transition: opacity 1s ease .2s, transform 1.1s cubic-bezier(.2,.7,.3,1) .2s; }
 .fc-root span.fc-ask-t { display: block; width: 100%; text-align: center; color: #ffffff !important; font-size: clamp(12.5px, calc(var(--fw) * 0.062), 17px) !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.005em; text-shadow: 0 1px 3px rgba(0,0,0,.6); text-wrap: balance; }
-@media (prefers-reduced-motion: reduce) { .fc-ask { transition: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fc-root span.fc-ask-t { transform: none !important; } }
 .fc-hits { position: absolute; left: 0; right: 0; top: var(--ft); height: calc((var(--fw) - 8px) * 2 / 3 + 72px); z-index: 3; }
 a.fc-hit { position: absolute; top: 0; height: 100%; left: calc(50% + var(--fw) * var(--hl)); width: calc(var(--fw) * var(--hw)); display: block; }
 /* One caption, under the middle: the lit frame's title, a short sentence and "Learn more".
