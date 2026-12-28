@@ -213,7 +213,7 @@ main#main-content.hb section.hb-start p.hb-askjump { display: flex; flex-directi
 main#main-content.hb section.hb-start p.hb-askjump span.hb-askq { font-size: 18px !important; font-weight: 600 !important; color: #1c1917 !important; }
 /* Dec 27, 2026 (owner: "Ask a question" needs to stand out on phones): a navy pill with
    white words and the white arrow, the same navy as Get answer. */
-main#main-content.hb section.hb-start p.hb-askjump { gap: 10px; }
+main#main-content.hb section.hb-ask p.hb-asklead { max-width: none !important; margin: 0 auto 2px !important; text-align: center !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #57534e !important; }
 /* Dec 27, 2026 (owner's design): bold navy question above a pill that runs from navy to
    garnet, with a thin white inner ring, a chat bubble and the circled arrow. */
 main#main-content.hb section.hb-offers p.hb-share { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: none !important; margin: 38px auto 0 !important; text-align: center !important; }
@@ -900,16 +900,6 @@ const HeroCaption = ({ rot, where }: { rot: HeroRot; where: "wide" | "narrow" })
   );
 };
 
-/* Scroll to the ask box and start its example questions typing at once (Dec 27, 2026:
-   it used to put the cursor in the box, which stopped the examples, so the box sat empty). */
-const jumpToAsk = (e: React.MouseEvent<HTMLAnchorElement>) => {
-  const box = document.getElementById("rpp-ask");
-  if (!box) return;
-  e.preventDefault();
-  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-  window.dispatchEvent(new Event("rpp-ask-restart"));
-};
 
 /* AFH Club's six paths (the same cubes and pages as on the AFH Club page). */
 const AFH_PATHS = [
@@ -985,27 +975,16 @@ const RPPHomeV4 = () => {
             <FilmCarousel prompt="Select the topic that best fits your situation." />
             {/* Dec 26, 2026 (David): for anyone whose situation isn't among the topics, a short
                 link down to the "Ask a question" box (it scrolls there and puts the cursor in it). */}
-            <p className="hb-askjump">
-              <span className="hb-askq">Don&rsquo;t see your situation?</span>
-              <a href="#rpp-ask" onClick={jumpToAsk}>Ask a question<RppArrow size={22} /></a>
-            </p>
           </div>
         </section>
 
-        {/* Dec 22, 2026 (David): the family-home checklist moved up, right under the film strip. */}
-        <section className="hb-band hb-news">
-          <div className="hb-wrap">
-            <HomeChecklistSignup />
-          </div>
-        </section>
-
-        {/* Dec 24, 2026 (test version): newest articles, from NEW_GUIDES. */}
-        <section className="hb-band">
-          <HomeNewOnSite />
-        </section>
-
+        {/* Dec 27, 2026 (homepage review): the ask box moved up, right under the film strip, so
+            "Don't see your situation? Ask a question" lands on it at once. */}
         <section id="rpp-ask" className="hb-band hb-ask">
           <div className="hb-wrap">
+            {/* With the box right under the topics, the old "Ask a question" button above it
+                only repeated the heading; its lead-in line now sits over the heading. */}
+            <p className="hb-asklead">Don&rsquo;t see your situation?</p>
             <AskBox demo accent="#8F1A2B" titleEnd="." />
             <Link to="/my-plan" className="hb-plan">
               <span className="hb-plan-icon" aria-hidden="true"><ClipboardCheck strokeWidth={1.6} /></span>
@@ -1035,6 +1014,18 @@ const RPPHomeV4 = () => {
             </Link>
           </div>
         </section>
+        {/* Dec 22, 2026 (David): the family-home checklist moved up, right under the film strip. */}
+        <section className="hb-band hb-news">
+          <div className="hb-wrap">
+            <HomeChecklistSignup />
+          </div>
+        </section>
+
+        {/* Dec 24, 2026 (test version): newest articles, from NEW_GUIDES. */}
+        <section className="hb-band">
+          <HomeNewOnSite />
+        </section>
+
 
         {/* The two figures come from their data files, each with a test that
             fails if the site holds fewer than the homepage claims. */}
