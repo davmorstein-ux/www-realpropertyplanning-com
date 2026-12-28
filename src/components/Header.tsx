@@ -151,17 +151,22 @@ header.rpp-hdr-home button.rpp-header-search-toggle svg, header.rpp-hdr-home a.r
    Navy matched to his sample and the logo blue. AFH Club stays green. */
 header.rpp-hdr-home a.rpp-header-connect.rpp-header-connect { background: #0D3A76 !important; border-color: #0D3A76 !important; color: #ffffff !important; order: 3; gap: 9px; padding: 0 22px 0 18px !important; }
 header.rpp-hdr-home a.rpp-header-connect svg.rpp-connect-arrow { width: 17px; height: 17px; flex: none; fill: currentColor; }
+/* Dec 28, 2026 (owner): Get Connected is a small raised pill (glossy face, darker edge),
+   like the homepage buttons; AFH Club's green one is raised the same way. */
+header.rpp-hdr-home a.rpp-header-connect.rpp-header-connect { background: linear-gradient(180deg, #2a5ca3 0%, #12458a 38%, #0D3A76 62%, #0a2f61 100%) !important; border-color: #0a2f61 !important; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), inset 0 -2px 4px rgba(0,0,0,.18), 0 4px 0 #061f45, 0 9px 14px -6px rgba(6,31,69,.5) !important; text-shadow: 0 1px 1px rgba(0,0,0,.3); transition: transform .12s ease, box-shadow .12s ease, filter .2s ease; }
+header.rpp-hdr-home a.rpp-header-connect.rpp-header-connect:active { transform: translateY(3px); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.3), inset 0 -1px 3px rgba(0,0,0,.2), 0 1px 0 #061f45, 0 4px 8px -4px rgba(6,31,69,.45) !important; }
+header.rpp-hdr-home.rpp-hdr-afh a.rpp-header-connect.rpp-header-connect { background: linear-gradient(180deg, #1d8270 0%, #0d6656 40%, #0a5648 62%, #07433a 100%) !important; border-color: #07433a !important; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.3), inset 0 -2px 4px rgba(0,0,0,.18), 0 4px 0 #032c25, 0 9px 14px -6px rgba(3,44,37,.5) !important; }
+header.rpp-hdr-home.rpp-hdr-afh a.rpp-header-connect.rpp-header-connect:active { box-shadow: inset 0 1.5px 0 rgba(255,255,255,.25), inset 0 -1px 3px rgba(0,0,0,.2), 0 1px 0 #032c25, 0 4px 8px -4px rgba(3,44,37,.45) !important; }
 /* Menu symbol (Dec 10, 2026, David's drawing without its ring): three longer,
    thicker, rounded lines in dark navy. */
 header.rpp-hdr-home button.wf-trigger > span { width: 27px !important; height: 20px !important; }
 header.rpp-hdr-home button.wf-trigger > span > span { height: 3px !important; border-radius: 3px !important; background: #0a2140 !important; box-shadow: none !important; }
 header.rpp-hdr-home .rpp-hdr-tools { gap: 6px !important; }
-header.rpp-hdr-home.rpp-hdr-afh a.rpp-header-connect.rpp-header-connect { background: #0a5648 !important; border-color: #0a5648 !important; }
-@media (hover: hover) { header.rpp-hdr-home.rpp-hdr-afh a.rpp-header-connect.rpp-header-connect:hover { background: #073f35 !important; border-color: #073f35 !important; } }
+@media (hover: hover) { header.rpp-hdr-home.rpp-hdr-afh a.rpp-header-connect.rpp-header-connect:hover { filter: brightness(1.1); } }
 header.rpp-hdr-home .rpp-hdr-tools a.rpp-header-connect { margin-left: 8px; }
 @media (hover: hover) {
   header.rpp-hdr-home button.rpp-header-search-toggle.rpp-header-search-toggle:hover, header.rpp-hdr-home a.rpp-header-phone.rpp-header-phone:hover { color: #8F1A2B !important; background: #f5f5f4 !important; border-color: transparent !important; }
-  header.rpp-hdr-home a.rpp-header-connect.rpp-header-connect:hover { background: #082A57 !important; border-color: #082A57 !important; }
+  header.rpp-hdr-home a.rpp-header-connect.rpp-header-connect:hover { filter: brightness(1.1); }
 }
 header a.rpp-header-phone span.rpp-header-phone-num { display: none; }
 @media (min-width: 1100px) {
