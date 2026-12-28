@@ -355,14 +355,18 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
 /* A soft shadow under the drum so it floats, as the old strip did. */
 .fc-view::after { content: ""; position: absolute; left: 8%; right: 8%; top: calc(var(--ft) + (var(--fw) - 8px) * 2 / 3 + 72px - 6px); height: 26px; pointer-events: none;
   background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.30), rgba(0,0,0,0) 70%); filter: blur(2px); }
-.fc-arrow { position: absolute; top: var(--fc-arrow-top, 30%); z-index: 5; display: flex !important; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0 !important; border-radius: 50%; border: 1.5px solid #0D3A76 !important; background: #fff !important; color: #0D3A76 !important; box-shadow: 0 2px 8px rgba(0,0,0,.12); cursor: pointer; }
-.fc-arrow svg { width: 26px; height: 26px; }
-/* Dec 26, 2026 (David): on hover or press the arrow's inner ring fills navy and the chevron
-   turns white, so it reads as a button. */
-.fc-arrow svg circle, .fc-arrow svg path { transition: fill .18s ease, stroke .18s ease; }
-@media (hover: hover) { .fc-arrow:hover svg circle { fill: #0D3A76; } .fc-arrow:hover svg path { stroke: #ffffff; } }
-.fc-arrow:active svg circle, .fc-arrow:focus-visible svg circle { fill: #0D3A76; }
-.fc-arrow:active svg path, .fc-arrow:focus-visible svg path { stroke: #ffffff; }
+.fc-arrow { position: absolute; top: var(--fc-arrow-top, 30%); z-index: 5; display: flex !important; align-items: center; justify-content: center; width: 50px; height: 50px; padding: 0 !important; border-radius: 50%; cursor: pointer;
+  /* Dec 28, 2026 (owner): raised navy, like the pills: glossy face, darker edge below,
+     white chevron; presses down when tapped. */
+  border: 0 !important; color: #ffffff !important;
+  background: radial-gradient(120% 90% at 50% 15%, #2f63ad 0%, #12458a 45%, #0D3A76 70%, #0a2f61 100%) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), inset 0 -2px 4px rgba(0,0,0,.2), 0 4px 0 #061f45, 0 9px 14px -6px rgba(6,31,69,.55);
+  transition: transform .12s ease, box-shadow .12s ease, filter .2s ease; }
+.fc-arrow svg { width: 30px; height: 30px; }
+.fc-arrow svg circle { display: none; }
+.fc-arrow svg path { stroke: #ffffff !important; stroke-width: 2.6; }
+@media (hover: hover) { .fc-arrow:hover { filter: brightness(1.12); } }
+.fc-arrow:active { transform: translateY(3px); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.3), inset 0 -1px 3px rgba(0,0,0,.2), 0 1px 0 #061f45, 0 4px 8px -4px rgba(6,31,69,.5); }
 .fc-prev { left: 2px; } .fc-prev svg { transform: scaleX(-1); }
 .fc-next { right: 2px; }
 .fc-ctl { display: flex; justify-content: center; margin-top: 2px; }
