@@ -173,13 +173,15 @@ const CSS = `
 .fc-root { isolation: isolate; transform: translateZ(0); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 /* The strip is a drum: frames are flat panels around a cylinder that turns. Each frame's
    place on the drum comes from its distance from the middle (--d), worked out in JS. */
+/* Dec 28, 2026: frames narrowed about 13% (owner asked to try a shorter strip), so the
+   strip is about 13% shorter. */
 /* The width units (cqw) measure .fc-root, so the strip and its own height agree. */
-.fc-view { position: relative; --vis: 4.3; --fw: calc(100cqw / var(--vis)); --hole-h: clamp(11px, calc(var(--fw) * 0.074), 19px); --ft: calc(var(--fw) * .1);
+.fc-view { position: relative; --vis: 4.95; --fw: calc(100cqw / var(--vis)); --hole-h: clamp(11px, calc(var(--fw) * 0.074), 19px); --ft: calc(var(--fw) * .1);
   height: calc(var(--ft) + (var(--fw) - 8px) * 2 / 3 + 72px + 22px); perspective: calc(var(--fw) * 4.2);
   /* Eye a little above the strip, so the back of the roll peeks over the front. */
   perspective-origin: 50% calc(var(--ft) - var(--fw) * .13); }
-@media (max-width: 999px) { .fc-view { --vis: 3; } }
-@media (max-width: 699px) { .fc-view { --vis: 1.7; } }
+@media (max-width: 999px) { .fc-view { --vis: 3.45; } }
+@media (max-width: 699px) { .fc-view { --vis: 1.95; } }
 .fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
 .fc-item, .fc-back { position: absolute; top: var(--ft); left: 50%; width: var(--fw); height: calc((var(--fw) - 8px) * 2 / 3 + 72px); margin: 0 0 0 calc(var(--fw) / -2) !important; padding: 0 !important; list-style: none;
   transform-style: preserve-3d; transform: scale(1); transform-origin: calc(50% + var(--fw) * var(--ox)) 50% calc(var(--fw) * var(--oz));
