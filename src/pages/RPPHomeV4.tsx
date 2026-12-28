@@ -687,8 +687,11 @@ main#main-content.hb div.hb-afh3 span.hb-afh-name img { height: 1.08em !importan
 main#main-content.hb div.hb-afh3 span.hb-afh-tag { display: block; margin-top: 14px; font-size: 11.5px !important; font-weight: 600 !important; line-height: 1.6 !important; letter-spacing: 0.3em !important; text-transform: uppercase; color: #F3F0EA !important; }
 main#main-content.hb div.hb-afh3 span.hb-afh-rule { display: block; width: 100%; max-width: 360px; height: 2px; margin: 16px 0 0; background: #C0703C; }
 main#main-content.hb div.hb-afh3 span.hb-afh-who { display: block; margin-top: 16px; font-size: 19px !important; font-weight: 600 !important; line-height: 1.4 !important; color: #F3F0EA !important; }
-main#main-content.hb div.hb-afh3 a.hb-pill { margin-top: 20px; background: #F3F0EA !important; color: #192A19 !important; }
-@media (hover: hover) { main#main-content.hb div.hb-afh3 a.hb-pill:hover { background: #ffffff !important; } }
+/* Dec 27, 2026 (owner): the pill's edge is made of the six path colours, from the cubes. */
+main#main-content.hb div.hb-afh3 a.hb-pill { margin-top: 20px; border: 3px solid transparent !important; color: #192A19 !important;
+  background: linear-gradient(#F3F0EA, #F3F0EA) padding-box, conic-gradient(from 200deg, #E5383F, #F4B21B, #1BB7A6, #4DBA2B, #2A80E6, #A54CDA, #E5383F) border-box !important;
+  box-shadow: 0 6px 16px -8px rgba(0,0,0,.45); }
+@media (hover: hover) { main#main-content.hb div.hb-afh3 a.hb-pill:hover { background: linear-gradient(#ffffff, #ffffff) padding-box, conic-gradient(from 200deg, #E5383F, #F4B21B, #1BB7A6, #4DBA2B, #2A80E6, #A54CDA, #E5383F) border-box !important; } }
 main#main-content.hb div.hb-afh3 ul.hb-afh3-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; margin: 0 !important; padding: 0 !important; list-style: none !important; }
 main#main-content.hb div.hb-afh3 ul.hb-afh3-paths li { margin: 0 !important; padding: 0 !important; list-style: none !important; }
 main#main-content.hb div.hb-afh3 ul.hb-afh3-paths li::before { content: none !important; }
