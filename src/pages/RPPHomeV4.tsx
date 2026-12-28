@@ -299,6 +299,14 @@ main#main-content.hb .hb-nums span.hb-fig { display: flex; align-items: center; 
 main#main-content.hb .hb-nums span.hb-fig svg { width: 52px; height: 52px; }
 main#main-content.hb .hb-nums span.hb-what span.hb-n, main#main-content.hb .hb-nums span.hb-what span.hb-n span.hb-count { font-weight: 700 !important; color: var(--hb-red) !important; }
 main#main-content.hb .hb-nums span.hb-what { margin-top: 8px; font-size: 18px !important; font-weight: 500 !important; line-height: 1.35 !important; color: #1c1917 !important; }
+/* Dec 28, 2026 (owner): "Get answer" and "Sign me up" are raised navy buttons, matching the
+   chosen-topic pill and the AFH Club button. */
+main#main-content.hb .hb-ask button.rpp-ask-send, main#main-content.hb section.hb-news button.rpp-news-submit { background: linear-gradient(180deg, #2a5ca3 0%, #12458a 38%, #0D3A76 62%, #0a2f61 100%) !important; border: 0 !important; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), inset 0 -2px 4px rgba(0,0,0,.18), 0 5px 0 #061f45, 0 12px 18px -6px rgba(6,31,69,.55) !important; margin-bottom: 5px; text-shadow: 0 1px 1px rgba(0,0,0,.3); transition: transform .12s ease, box-shadow .12s ease, filter .2s ease !important; }
+main#main-content.hb .hb-ask button.rpp-ask-send:active, main#main-content.hb section.hb-news button.rpp-news-submit:active { transform: translateY(4px); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.3), inset 0 -1px 3px rgba(0,0,0,.2), 0 1px 0 #061f45, 0 5px 10px -5px rgba(6,31,69,.5) !important; }
+@media (hover: hover) { main#main-content.hb .hb-ask button.rpp-ask-send:hover, main#main-content.hb section.hb-news button.rpp-news-submit:hover { filter: brightness(1.1); background: linear-gradient(180deg, #2a5ca3 0%, #12458a 38%, #0D3A76 62%, #0a2f61 100%) !important; } }
+main#main-content.hb p.hb-shareline { max-width: none !important; margin: 18px auto 0 !important; text-align: center !important; font-size: 17px !important; line-height: 1.5 !important; color: #44403c !important; }
+main#main-content.hb p.hb-shareline a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700 !important; color: #0D3A76 !important; text-decoration: none !important; }
+@media (hover: hover) { main#main-content.hb p.hb-shareline a:hover { color: #8F1A2B !important; } }
 /* Dec 28, 2026 (owner): each label sits in a thin pill with the site's circled arrow, so the
    four read as things to tap. Thin and light on purpose; navy outline when pressed or hovered. */
 main#main-content.hb .hb-nums span.hb-what { display: inline-flex !important; align-items: center; gap: 7px; max-width: 100%; margin-top: 12px; padding: 7px 9px 7px 15px !important; border: 1px solid #d3cdc0; border-radius: 999px; background: #ffffff; font-size: 16.5px !important; font-weight: 600 !important; line-height: 1.2 !important; text-align: center; transition: border-color .2s ease, box-shadow .2s ease; }
@@ -1054,6 +1062,8 @@ const RPPHomeV4 = () => {
         {/* Dec 24, 2026 (test version): who is behind the site. */}
         <section className="hb-band">
           <HomeFounder />
+          {/* Dec 28, 2026 (owner): one quiet line to the testimonial form. */}
+          <p className="hb-shareline">Has this site helped you? <Link to="/share-your-experience">Share your experience <RppArrow size={22} /></Link></p>
         </section>
 
         <section className="hb-band">

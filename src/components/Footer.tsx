@@ -79,7 +79,7 @@ export const HomeChecklistSignup = () => (
         heading: "",
         body: "What you'll receive: helpful articles on the property, money and care decisions families face as parents age.",
         benefits: [
-          "New guides and calculators as they are published, and what care costs in Washington",
+          "New guides and calculators as they're published",
           "The free 7-step Family Home Checklist, sent to your inbox right away",
           "A fill-in summary page to keep with your important papers",
         ],
