@@ -355,18 +355,19 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
 /* A soft shadow under the drum so it floats, as the old strip did. */
 .fc-view::after { content: ""; position: absolute; left: 8%; right: 8%; top: calc(var(--ft) + (var(--fw) - 8px) * 2 / 3 + 72px - 6px); height: 26px; pointer-events: none;
   background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.30), rgba(0,0,0,0) 70%); filter: blur(2px); }
-.fc-arrow { position: absolute; top: var(--fc-arrow-top, 30%); z-index: 5; display: flex !important; align-items: center; justify-content: center; width: 50px; height: 50px; padding: 0 !important; border-radius: 50%; cursor: pointer;
-  /* Dec 28, 2026 (owner): raised navy, like the pills: glossy face, darker edge below,
-     white chevron; presses down when tapped. */
-  border: 0 !important; color: #ffffff !important;
-  background: radial-gradient(120% 90% at 50% 15%, #2f63ad 0%, #12458a 45%, #0D3A76 70%, #0a2f61 100%) !important;
-  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), inset 0 -2px 4px rgba(0,0,0,.2), 0 4px 0 #061f45, 0 9px 14px -6px rgba(6,31,69,.55);
-  transition: transform .12s ease, box-shadow .12s ease, filter .2s ease; }
-.fc-arrow svg { width: 30px; height: 30px; }
+.fc-arrow { position: absolute; top: var(--fc-arrow-top, 30%); z-index: 5; display: flex !important; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0 !important; border-radius: 50%; cursor: pointer;
+  /* Dec 28, 2026 (owner: the solid navy ones looked too heavy): a light, raised white
+     button. Pearl-white face, hairline navy ring, a thin pale edge below and a soft
+     shadow; a fine navy chevron. Fills navy on hover or press. */
+  border: 1px solid rgba(13,58,118,.55) !important; color: #0D3A76 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f7f6f3 55%, #ebe8e1 100%) !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 3px 0 #d9d4c9, 0 8px 14px -6px rgba(28,25,23,.28);
+  transition: transform .12s ease, box-shadow .12s ease, background .2s ease, color .2s ease, border-color .2s ease; }
+.fc-arrow svg { width: 26px; height: 26px; }
 .fc-arrow svg circle { display: none; }
-.fc-arrow svg path { stroke: #ffffff !important; stroke-width: 2.6; }
-@media (hover: hover) { .fc-arrow:hover { filter: brightness(1.12); } }
-.fc-arrow:active { transform: translateY(3px); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.3), inset 0 -1px 3px rgba(0,0,0,.2), 0 1px 0 #061f45, 0 4px 8px -4px rgba(6,31,69,.5); }
+.fc-arrow svg path { stroke: currentColor !important; stroke-width: 1.9; }
+@media (hover: hover) { .fc-arrow:hover { background: linear-gradient(180deg, #1f5299 0%, #0D3A76 60%, #0a2f61 100%) !important; border-color: #0a2f61 !important; color: #ffffff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 3px 0 #061f45, 0 8px 14px -6px rgba(6,31,69,.45); } }
+.fc-arrow:active { transform: translateY(2px); box-shadow: inset 0 1px 0 #ffffff, 0 1px 0 #d9d4c9, 0 4px 8px -4px rgba(28,25,23,.25); }
 .fc-prev { left: 2px; } .fc-prev svg { transform: scaleX(-1); }
 .fc-next { right: 2px; }
 .fc-ctl { display: flex; justify-content: center; margin-top: 2px; }
