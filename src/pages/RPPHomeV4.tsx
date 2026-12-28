@@ -214,6 +214,14 @@ main#main-content.hb section.hb-start p.hb-askjump span.hb-askq { font-size: 18p
 /* Dec 27, 2026 (owner: "Ask a question" needs to stand out on phones): a navy pill with
    white words and the white arrow, the same navy as Get answer. */
 main#main-content.hb section.hb-start p.hb-askjump { gap: 10px; }
+main#main-content.hb section.hb-offers p.hb-share { display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: none !important; margin: 34px auto 0 !important; text-align: center !important; }
+main#main-content.hb section.hb-offers p.hb-share span.hb-shareq { font-size: 18px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #1c1917 !important; }
+main#main-content.hb section.hb-offers p.hb-share a.hb-sharego { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 20px 0 22px !important; border-radius: 999px; background: #8F1A2B !important; box-shadow: 0 8px 18px -8px rgba(143,26,43,.6); font-size: 18px !important; font-weight: 700 !important; line-height: 1 !important; color: #ffffff !important; text-decoration: none !important; transition: background .2s ease, transform .2s ease; }
+main#main-content.hb section.hb-offers p.hb-share a.hb-sharego svg { color: #ffffff !important; flex: none; }
+main#main-content.hb section.hb-offers p.hb-share a.hb-sharego svg.hb-share-ic { width: 22px; height: 22px; }
+main#main-content.hb section.hb-offers p.hb-share a.hb-sharego svg circle, main#main-content.hb section.hb-offers p.hb-share a.hb-sharego svg path { stroke: #ffffff !important; }
+main#main-content.hb section.hb-offers p.hb-share a.hb-sharego:active { background: #6e1421 !important; }
+@media (hover: hover) { main#main-content.hb section.hb-offers p.hb-share a.hb-sharego:hover { background: #6e1421 !important; transform: translateY(-1px); } }
 main#main-content.hb section.hb-start p.hb-askjump a { display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 22px 0 26px !important; border-radius: 999px; background: #0D3A76 !important; box-shadow: 0 6px 14px -6px rgba(13,58,118,.55); font-size: 18px !important; font-weight: 700 !important; color: #ffffff !important; text-decoration: none !important; transition: background .2s ease; }
 main#main-content.hb section.hb-start p.hb-askjump a svg { color: #ffffff !important; }
 main#main-content.hb section.hb-start p.hb-askjump a svg circle { stroke: #ffffff !important; }
@@ -1037,6 +1045,16 @@ const RPPHomeV4 = () => {
               </li>
               <li className="hb-pointer-slot" aria-hidden="true"><OfferPointer listRef={offersRef} /></li>
             </ul>
+            {/* Dec 27, 2026 (owner): the homepage's way in to the testimonial form, a garnet pill
+                under the four icons. */}
+            <p className="hb-share">
+              <span className="hb-shareq">Has this site helped you?</span>
+              <Link to="/share-your-experience" className="hb-sharego">
+                <svg className="hb-share-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.6A8.5 8.5 0 1 1 21 12z" /><path d="M8.5 11h7M8.5 14h4.5" /></svg>
+                Share your experience
+                <RppArrow size={24} />
+              </Link>
+            </p>
           </div>
         </section>
 
