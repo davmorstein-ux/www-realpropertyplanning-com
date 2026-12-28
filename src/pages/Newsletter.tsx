@@ -80,7 +80,7 @@ const Newsletter = () => (
             checklist
             copy={{
               heading: "Sign up for the free newsletter",
-              body: "What you'll receive: helpful articles on caring for an aging parent, inheriting a home and settling an estate, plus the free 7-step checklist as soon as you sign up.",
+              body: "What you'll receive: helpful articles on the property, money and care decisions families face as parents age, plus the free 7-step checklist as soon as you sign up.",
               cta: "Sign me up",
             }}
           />

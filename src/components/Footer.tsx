@@ -77,7 +77,7 @@ export const HomeChecklistSignup = () => (
            who only wants the newsletter sees this box is for them too. No big heading. */
         eyebrow: "Free newsletter · plus a free checklist",
         heading: "",
-        body: "What you'll receive: helpful articles on caring for an aging parent, inheriting a home and settling an estate.",
+        body: "What you'll receive: helpful articles on the property, money and care decisions families face as parents age.",
         benefits: [
           "New guides and calculators as they are published, and what care costs in Washington",
           "The free 7-step Family Home Checklist, sent to your inbox right away",
