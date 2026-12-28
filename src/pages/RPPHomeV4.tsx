@@ -1042,7 +1042,7 @@ const RPPHomeV4 = () => {
                   <span className="hb-fig" aria-hidden="true">
                     <svg className="hb-pro" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="3.6" /><path d="M4.8 20c.8-3.7 3.7-5.8 7.2-5.8s6.4 2.1 7.2 5.8" /><g className="hb-wave"><path d="M17.2 15.6 20.3 10.9" /><circle cx="20.9" cy="9.9" r="1.15" /></g></svg>
                   </span>
-                  <span className="hb-what"><span className="hb-wl">Licensed professionals</span></span>
+                  <span className="hb-what"><span className="hb-wl">Professionals</span></span>
                 </Link>
               </li>
               <li className="hb-pointer-slot" aria-hidden="true"><OfferPointer listRef={offersRef} /></li>
