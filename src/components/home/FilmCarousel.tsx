@@ -47,22 +47,24 @@ interface Frame {
   srcSet?: string;
   alt: string;
   pos?: string;
+  /** The visitor's own question, shown over the middle photo once it settles (Dec 27, 2026). */
+  ask?: string;
 }
 
 const FRAMES: Frame[] = [
-  { key: "helpingParent", title: "I’m helping a parent", line: "Care, money and housing choices, one step at a time.", href: "/helping-an-aging-parent", img: tileHelpingSm, srcSet: `${tileHelpingSm} 640w, ${tileHelping} 1160w`, alt: "Adult daughter hugging her senior mother on a couch" },
-  { key: "handlingEstate", title: "I’m handling an estate", line: "What to do first after a loved one dies.", href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
-  { key: "planAhead", title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
-  { key: "needProfessional", cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
-  { key: "executor", cta: "Open the checklist", title: "I’m the executor", line: "A 10-step checklist for Washington executors.", href: "/resources/washington-executors-10-step-checklist", img: frameExecutor, alt: "A man at his kitchen table reading a letter, a laptop open beside him" },
-  { key: "inherited", title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
-  { key: "moreCare", title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
-  { key: "payForCare", title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
-  { key: "sellParentsHome", title: "Selling a parent’s home", line: "Using the house to pay for senior living.", href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
-  { key: "mortgage", title: "Behind on the mortgage", line: "Options and deadlines when foreclosure is close.", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
+  { key: "helpingParent", title: "I’m helping a parent", line: "Care, money and housing choices, one step at a time.", ask: "Mom needs more help. Where do we start?", href: "/helping-an-aging-parent", img: tileHelpingSm, srcSet: `${tileHelpingSm} 640w, ${tileHelping} 1160w`, alt: "Adult daughter hugging her senior mother on a couch" },
+  { key: "handlingEstate", title: "I’m handling an estate", line: "What to do first after a loved one dies.", ask: "Dad passed. What do we do first?", href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
+  { key: "planAhead", title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", ask: "Are our papers in order?", href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
+  { key: "needProfessional", cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", ask: "Who should I call for this?", href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
+  { key: "executor", cta: "Open the checklist", title: "I’m the executor", line: "A 10-step checklist for Washington executors.", ask: "I’m the executor. Now what?", href: "/resources/washington-executors-10-step-checklist", img: frameExecutor, alt: "A man at his kitchen table reading a letter, a laptop open beside him" },
+  { key: "inherited", title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", ask: "We inherited the house. Keep it or sell?", href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
+  { key: "moreCare", title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", ask: "Is it time for assisted living?", href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
+  { key: "payForCare", title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", ask: "How will we pay for Mom’s care?", href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
+  { key: "sellParentsHome", title: "Selling a parent’s home", line: "Using the house to pay for senior living.", ask: "Should we sell the house to pay for care?", href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
+  { key: "mortgage", title: "Behind on the mortgage", line: "Options and deadlines when foreclosure is close.", ask: "We’re behind on the mortgage. Is it too late?", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
   /* Dec 25, 2026 (David): an 11th topic, so the list below can always leave out the one
      under Pause. Photo: iStock 2214611317, licensed by David. */
-  { key: "lotRent", title: "Priced out by rising lot rent", line: "Manufactured homes on rented land: rights, rent limits and options.", href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
+  { key: "lotRent", title: "Priced out by rising lot rent", line: "Manufactured homes on rented land: rights, rent limits and options.", ask: "Our lot rent keeps going up. What can we do?", href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
 ];
 
 const N = FRAMES.length;
@@ -357,6 +359,18 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
 /* A soft shadow under the drum so it floats, as the old strip did. */
 .fc-view::after { content: ""; position: absolute; left: 8%; right: 8%; top: calc(var(--ft) + (var(--fw) - 8px) * 2 / 3 + 72px - 6px); height: 26px; pointer-events: none;
   background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.30), rgba(0,0,0,0) 70%); filter: blur(2px); }
+.fc-asks { position: absolute; z-index: 2; pointer-events: none; top: calc(var(--ft) + 34px); left: calc(50% - var(--fw) / 2 + 4px); width: calc(var(--fw) - 8px); height: calc((var(--fw) - 8px) * 2 / 3); border-radius: 5px; overflow: hidden; }
+.fc-ask { position: absolute; left: 0; right: 0; bottom: 0; display: flex !important; align-items: flex-end; min-height: 55%; padding: 0 10px 9px; box-sizing: border-box; background: linear-gradient(180deg, rgba(10,8,6,0) 0%, rgba(10,8,6,.55) 45%, rgba(10,8,6,.82) 100%); opacity: 0; transition: opacity .2s ease; }
+/* Dec 27, 2026 (owner: "fade up elegantly, not a jump"): the dark band fades in, then the
+   words rise a little and fade in just after it. Out is quick and plain. */
+.fc-ask.fc-ask-on { opacity: 1; transition: opacity 1.3s cubic-bezier(.45,.05,.55,.95); }
+.fc-root span.fc-ask-t { opacity: 0; transform: translateY(20px); transition: opacity .2s ease, transform .2s ease; }
+/* Dec 27, 2026 (owner, second time: still too quick): slower again, then a touch quicker. The band takes 1.3 s;
+   the words start 0.3 s later and take about 1.5 s, easing in and out so the change is gradual
+   from start to finish. */
+.fc-ask.fc-ask-on span.fc-ask-t { opacity: 1; transform: none; transition: opacity 1.45s cubic-bezier(.45,.05,.55,.95) .3s, transform 1.6s cubic-bezier(.25,.6,.3,1) .3s; }
+.fc-root span.fc-ask-t { display: block; width: 100%; text-align: center; color: #ffffff !important; font-size: clamp(12.5px, calc(var(--fw) * 0.062), 17px) !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.005em; text-shadow: 0 1px 3px rgba(0,0,0,.6); text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) { .fc-root span.fc-ask-t { transform: none !important; } }
 .fc-arrow { position: absolute; top: var(--fc-arrow-top, 30%); z-index: 5; display: flex !important; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0 !important; border-radius: 50%; cursor: pointer;
   /* Dec 28, 2026 (owner: the solid navy ones looked too heavy): a light, raised white
      button. Pearl-white face, hairline navy ring, a thin pale edge below and a soft
@@ -434,7 +448,17 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     return () => ro.disconnect();
   }, []);
 
-  const step = useCallback((d: number) => { setLitNow(false); setI((x) => x + d); }, []);
+  /* True from the moment a turn reaches its frame, so the photo's question fades up at once
+     (Dec 27, 2026; restored Dec 28). */
+  const [landed, setLanded] = useState(true);
+  const landT = useRef<number | undefined>(undefined);
+  const step = useCallback((d: number) => {
+    setLitNow(false);
+    setLanded(false);
+    window.clearTimeout(landT.current);
+    landT.current = window.setTimeout(() => setLanded(true), SLIDE_MS - 60);
+    setI((x) => x + d);
+  }, []);
 
   /* Auto-advance. The middle photo shrinks back first, then the strip turns (Dec 22, 2026). */
   const [settle, setSettle] = useState(false);
@@ -481,6 +505,8 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     const dir = Math.sign(d);
     const T = 1300 + 380 * n; // one frame 1.7 s, five frames 3.2 s, then the drift back
     setLitNow(false);
+    setLanded(false);
+    window.clearTimeout(landT.current);
     setWin((w) => ({ lo: Math.min(w?.lo ?? Infinity, i - H, i + d - H), hi: Math.max(w?.hi ?? -Infinity, i + H, i + d + H) }));
     setSpinMs(T);
     /* Let the regrouping at the back paint first, then turn. Dec 26, 2026: on iPhone the two
@@ -490,7 +516,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     const turn = () => {
       setI(i + d);
       setNudge(-dir * OVER_FRAMES);
-      spinT.current.push(window.setTimeout(() => { setSpinMs(OVER_BACK_MS); setNudge(0); }, T));
+      spinT.current.push(window.setTimeout(() => { setSpinMs(OVER_BACK_MS); setNudge(0); setLanded(true); }, T));
       spinT.current.push(window.setTimeout(() => { setLitNow(true); setSpinMs(null); setWin(null); }, T + OVER_BACK_MS + 60));
     };
     spinT.current.push(window.setTimeout(() => {
@@ -683,6 +709,14 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
         <button type="button" className="fc-pin" onClick={() => setStopped((s) => !s)} aria-label={stopped ? "Start the topics turning" : "Stop the topics turning"}>
           {stopped ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
         </button>
+        {/* The visitor's question over the middle photo, once the strip has settled. */}
+        <div className="fc-asks" aria-hidden="true">
+          {FRAMES.map((f, k) => f.ask ? (
+            <span key={f.key} className={`fc-ask${k === active && landed && !settle ? " fc-ask-on" : ""}`}>
+              <span className="fc-ask-t">{f.ask}</span>
+            </span>
+          ) : null)}
+        </div>
         <div className="fc-hits">
           {cells.map(({ u, k, d }) => {
             const f = FRAMES[k];
