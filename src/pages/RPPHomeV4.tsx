@@ -10,8 +10,6 @@ import HomeTileIntro from "@/components/HomeTileIntro";
 import RppArrow from "@/components/RppArrow";
 import FilmCarousel from "@/components/home/FilmCarousel";
 import { ArrowRight, Calculator, ClipboardCheck, HandHeart, KeyRound, Scale, Stethoscope } from "lucide-react";
-import { HOMEPAGE_CALCULATOR_CLAIM } from "@/data/calculatorIndex";
-import { HOMEPAGE_GUIDE_CLAIM } from "@/data/guideLibrary";
 import field1200 from "@/assets/hero/hero-care-1200.webp"; /* iStock 1684211965 (licensed Dec 17, 2026) */
 import field1800 from "@/assets/hero/hero-care-1800.webp"; /* iStock 1684211965 (licensed Dec 17, 2026) */
 import field2400 from "@/assets/hero/hero-care-2400.webp"; /* iStock 1684211965 (licensed Dec 17, 2026) */
@@ -216,16 +214,16 @@ main#main-content.hb section.hb-start p.hb-askjump span.hb-askq { font-size: 18p
 main#main-content.hb section.hb-ask p.hb-asklead { max-width: none !important; margin: 0 auto 2px !important; text-align: center !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #57534e !important; }
 /* Dec 27, 2026: bold navy question above a raised navy pill (the AFH Club button's style,
    in navy; the owner preferred it to the garnet blend), with a chat bubble and the arrow. */
-main#main-content.hb section.hb-offers p.hb-share { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: none !important; margin: 38px auto 0 !important; text-align: center !important; }
-main#main-content.hb section.hb-offers p.hb-share span.hb-shareq { font-size: clamp(22px, 5.6vw, 28px) !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; color: #0a1f44 !important; }
-main#main-content.hb section.hb-offers p.hb-share a.hb-sharego { position: relative; display: inline-flex; align-items: center; gap: 14px; min-height: 62px; margin-bottom: 6px; padding: 0 18px 0 24px !important; border-radius: 999px; background: linear-gradient(180deg, #2a5ca3 0%, #12458a 38%, #0D3A76 62%, #0a2f61 100%) !important; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), inset 0 -2px 4px rgba(0,0,0,.18), 0 5px 0 #061f45, 0 12px 18px -6px rgba(6,31,69,.55); font-size: clamp(18px, 4.8vw, 21px) !important; font-weight: 700 !important; line-height: 1 !important; color: #ffffff !important; text-decoration: none !important; text-shadow: 0 1px 1px rgba(0,0,0,.3); transition: transform .12s ease, box-shadow .12s ease, filter .2s ease; }
-main#main-content.hb section.hb-offers p.hb-share a.hb-sharego::after { content: ""; position: absolute; left: 22px; right: 22px; top: 3px; height: 40%; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0)); pointer-events: none; }
-main#main-content.hb section.hb-offers p.hb-share a.hb-sharego svg { color: #ffffff !important; flex: none; }
-main#main-content.hb section.hb-offers p.hb-share a.hb-sharego svg.hb-share-ic { width: 30px; height: 30px; }
-main#main-content.hb section.hb-offers p.hb-share a.hb-sharego svg circle, main#main-content.hb section.hb-offers p.hb-share a.hb-sharego svg path { stroke: #ffffff !important; }
-main#main-content.hb section.hb-offers p.hb-share a.hb-sharego svg.hb-share-ic circle { fill: #ffffff !important; stroke: none !important; }
-main#main-content.hb section.hb-offers p.hb-share a.hb-sharego:active { transform: translateY(4px); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.3), inset 0 -1px 3px rgba(0,0,0,.2), 0 1px 0 #061f45, 0 5px 10px -5px rgba(6,31,69,.5); }
-@media (hover: hover) { main#main-content.hb section.hb-offers p.hb-share a.hb-sharego:hover { filter: brightness(1.1); } }
+main#main-content.hb p.hb-share { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: none !important; margin: 26px auto 0 !important; text-align: center !important; }
+main#main-content.hb p.hb-share span.hb-shareq { font-size: clamp(22px, 5.6vw, 28px) !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; color: #0a1f44 !important; }
+main#main-content.hb p.hb-share a.hb-sharego { position: relative; display: inline-flex; align-items: center; gap: 14px; min-height: 62px; margin-bottom: 6px; padding: 0 18px 0 24px !important; border-radius: 999px; background: linear-gradient(180deg, #2a5ca3 0%, #12458a 38%, #0D3A76 62%, #0a2f61 100%) !important; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), inset 0 -2px 4px rgba(0,0,0,.18), 0 5px 0 #061f45, 0 12px 18px -6px rgba(6,31,69,.55); font-size: clamp(18px, 4.8vw, 21px) !important; font-weight: 700 !important; line-height: 1 !important; color: #ffffff !important; text-decoration: none !important; text-shadow: 0 1px 1px rgba(0,0,0,.3); transition: transform .12s ease, box-shadow .12s ease, filter .2s ease; }
+main#main-content.hb p.hb-share a.hb-sharego::after { content: ""; position: absolute; left: 22px; right: 22px; top: 3px; height: 40%; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0)); pointer-events: none; }
+main#main-content.hb p.hb-share a.hb-sharego svg { color: #ffffff !important; flex: none; }
+main#main-content.hb p.hb-share a.hb-sharego svg.hb-share-ic { width: 30px; height: 30px; }
+main#main-content.hb p.hb-share a.hb-sharego svg circle, main#main-content.hb p.hb-share a.hb-sharego svg path { stroke: #ffffff !important; }
+main#main-content.hb p.hb-share a.hb-sharego svg.hb-share-ic circle { fill: #ffffff !important; stroke: none !important; }
+main#main-content.hb p.hb-share a.hb-sharego:active { transform: translateY(4px); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.3), inset 0 -1px 3px rgba(0,0,0,.2), 0 1px 0 #061f45, 0 5px 10px -5px rgba(6,31,69,.5); }
+@media (hover: hover) { main#main-content.hb p.hb-share a.hb-sharego:hover { filter: brightness(1.1); } }
 main#main-content.hb section.hb-start p.hb-askjump a { display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 22px 0 26px !important; border-radius: 999px; background: #0D3A76 !important; box-shadow: 0 6px 14px -6px rgba(13,58,118,.55); font-size: 18px !important; font-weight: 700 !important; color: #ffffff !important; text-decoration: none !important; transition: background .2s ease; }
 main#main-content.hb section.hb-start p.hb-askjump a svg { color: #ffffff !important; }
 main#main-content.hb section.hb-start p.hb-askjump a svg circle { stroke: #ffffff !important; }
@@ -725,80 +723,6 @@ main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a:focus-visible { outline: 3px
 }
 `;
 
-/* "What you'll find here" pointer (Dec 15, 2026, David's idea): a navy arrow, the
-   same shape as the Get Connected arrow, rests on the first figure. When the
-   row comes into view it glides to each figure in turn (0.9 s move, 0.8 s
-   pause; shortened Dec 16, 2026 at David's request). Dec 16: the guides count up
-   from 0 as the row comes into view (the page's HTML keeps the real figures);
-   the calculators count when the pointer lands, the envelope opens, the person waves
-   (each only when the pointer reaches it); on laptops a hovered number pops and stays on the last. Decoration only: hidden from screen readers,
-   never takes clicks, and absent for people who ask for reduced motion. */
-const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> }) => {
-  const ptr = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const list = listRef.current, el = ptr.current;
-    if (!list || !el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.style.display = "none"; return; }
-    let idx = 0, started = false;
-    const timers: number[] = [];
-    const place = (i: number) => {
-      const figs = list.querySelectorAll<HTMLElement>("span.hb-fig");
-      const f = figs[i]; if (!f) return;
-      list.querySelectorAll(":scope > li").forEach((li, n) => li.classList.toggle("hb-here", n === i));
-      const lr = list.getBoundingClientRect(), fr = f.getBoundingClientRect();
-      const inner = f.querySelector("svg") ? f.querySelector("svg")!.getBoundingClientRect() : (() => { const r = document.createRange(); r.selectNodeContents(f); return r.getBoundingClientRect(); })();
-      /* Dec 18, 2026: the tip rests on the icon's lower right, clear of the label below it. */
-      el.style.transform = `translate(${Math.round(inner.right - lr.left - 12)}px, ${Math.round(inner.bottom - lr.top - 24)}px)`;
-    };
-    el.style.transition = "none";
-    place(0);
-    el.style.opacity = "1";
-    /* Count a figure up from 0. The guides count as the row comes into view (the
-       pointer starts there); the calculators wait at 0 until the pointer lands. */
-    const counters = Array.from(list.querySelectorAll<HTMLElement>("span.hb-count"));
-    const countUp = (c: HTMLElement | undefined) => {
-      if (!c) return;
-      const to = Number(c.dataset.to) || 0; const t0 = performance.now(), dur = 1000;
-      const tick = (now: number) => { const k = Math.min(1, (now - t0) / dur); c.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-    };
-    const run = () => {
-      if (started) return; started = true;
-      /* Tell the checklist box below when this row is finished, so its pages wait
-         (Dec 17, 2026, David: too much motion at once). */
-      (window as unknown as { __rppOffers?: string }).__rppOffers = "running";
-      counters.slice(1).forEach((c) => { c.textContent = "0"; });
-      countUp(counters[0]);
-      el.style.transition = "transform 0.9s cubic-bezier(0.45, 0, 0.25, 1)";
-      const step = (i: number, wait: number) => {
-        timers.push(window.setTimeout(() => {
-          idx = i; place(i);
-          if (i === 1) timers.push(window.setTimeout(() => countUp(counters[1]), 850));
-          if (i < 3) step(i + 1, 900 + 800);
-          /* The professional's wave starts 1.15s after the pointer lands and runs 1.2s. */
-          else timers.push(window.setTimeout(() => {
-            (window as unknown as { __rppOffers?: string; __rppOffersAt?: number }).__rppOffers = "done";
-            (window as unknown as { __rppOffersAt?: number }).__rppOffersAt = performance.now();
-            window.dispatchEvent(new Event("rpp-offers-done"));
-            /* Fade the pointer away so it doesn't sit there like a stray mouse cursor. */
-            if (ptr.current) { ptr.current.style.transition = "opacity .7s ease"; ptr.current.style.opacity = "0"; }
-          }, 2350));
-        }, wait));
-      };
-      step(1, 800);
-    };
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { run(); io.disconnect(); } }, { threshold: 0.6 });
-    io.observe(list);
-    const onResize = () => { const t = el.style.transition; el.style.transition = "none"; place(idx); void el.offsetWidth; el.style.transition = t; };
-    window.addEventListener("resize", onResize);
-    return () => { io.disconnect(); timers.forEach(clearTimeout); window.removeEventListener("resize", onResize); };
-  }, [listRef]);
-  return (
-    <span ref={ptr} className="hb-pointer" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><path d="M2.5 11.2 21.5 3.5 13.8 22.5 11.6 13.6z" /></svg>
-    </span>
-  );
-};
 
 /* HERO SLIDES (Dec 17, 2026, David, TEST): the hero photo becomes four slides that
    cross-fade, one per former "Popular guides" item, each with a caption that links to
@@ -914,7 +838,6 @@ const AFH_PATHS = [
 const RPPHomeV4 = () => {
   const rot = useHeroRotation();
   const { t } = useTranslation();
-  const offersRef = useRef<HTMLUListElement>(null);
   /* Dec 15, 2026 (David): no comma drawn after the script "Life" (it looked
      cluttered; the change of font, colour and tilt already makes the pause).
      The comma stays in the heading text for screen readers and search. */
@@ -1027,36 +950,14 @@ const RPPHomeV4 = () => {
         </section>
 
 
-        {/* The two figures come from their data files, each with a test that
-            fails if the site holds fewer than the homepage claims. */}
-        <section className="hb-band hb-offers">
+
+
+        {/* Dec 24, 2026 (test version): who is behind the site. */}
+        <section className="hb-band">
+          <HomeFounder />
           <div className="hb-wrap">
-            {/* Heading added Dec 14, 2026 (David: the figures had nothing above them
-                saying what they describe). Neutral voice, no "we". */}
-            <h2 className="hb-h" id="hb-offers-h">What you&rsquo;ll find here.</h2>
-            <ul className="hb-nums" aria-labelledby="hb-offers-h" ref={offersRef}>
-              <li><Link to="/guides-and-resources"><span className="hb-fig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></svg></span><span className="hb-what"><span className="hb-n"><span className="hb-count" data-to={HOMEPAGE_GUIDE_CLAIM}>{HOMEPAGE_GUIDE_CLAIM}</span>+</span> free guides</span></Link></li>
-              <li><Link to="/calculators"><span className="hb-fig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4.5" y="2.5" width="15" height="19" rx="2" /><path d="M8 6.5h8v3H8z" /><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5v1.5" strokeWidth="2.2" /></svg></span><span className="hb-what"><span className="hb-n"><span className="hb-count" data-to={HOMEPAGE_CALCULATOR_CLAIM}>{HOMEPAGE_CALCULATOR_CLAIM}</span>+</span> calculators</span></Link></li>
-              <li>
-                <Link to="/newsletter">
-                  <span className="hb-fig" aria-hidden="true">
-                    <svg className="hb-env" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2" /><path className="hb-env-flap" d="M3.5 7l8.5 6 8.5-6" /><g className="hb-env-letter"><rect x="6.5" y="7" width="11" height="8.5" rx="0.8" fill="#ffffff" /><path d="M9 10h6M9 12.6h4" /></g></svg>
-                  </span>
-                  <span className="hb-what">Free newsletter</span>
-                </Link>
-              </li>
-              <li>
-                <Link to="/featured-professionals">
-                  <span className="hb-fig" aria-hidden="true">
-                    <svg className="hb-pro" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="3.6" /><path d="M4.8 20c.8-3.7 3.7-5.8 7.2-5.8s6.4 2.1 7.2 5.8" /><g className="hb-wave"><path d="M17.2 15.6 20.3 10.9" /><circle cx="20.9" cy="9.9" r="1.15" /></g></svg>
-                  </span>
-                  <span className="hb-what">Licensed professionals</span>
-                </Link>
-              </li>
-              <li className="hb-pointer-slot" aria-hidden="true"><OfferPointer listRef={offersRef} /></li>
-            </ul>
-            {/* Dec 27, 2026 (owner): the homepage's way in to the testimonial form, a garnet pill
-                under the four icons. */}
+            {/* Dec 27, 2026 (owner): the homepage's way in to the testimonial form, a raised navy pill,
+                right under the founder's note (moved Dec 27, 2026 when the figures row was removed). */}
             <p className="hb-share">
               <span className="hb-shareq">Has this site helped you?</span>
               <Link to="/share-your-experience" className="hb-sharego">
@@ -1066,12 +967,6 @@ const RPPHomeV4 = () => {
               </Link>
             </p>
           </div>
-        </section>
-
-
-        {/* Dec 24, 2026 (test version): who is behind the site. */}
-        <section className="hb-band">
-          <HomeFounder />
         </section>
 
         <section className="hb-band">
