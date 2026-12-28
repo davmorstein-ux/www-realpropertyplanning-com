@@ -696,6 +696,9 @@ main#main-content.hb div.hb-afh3 a.hb-pill { position: relative; margin: 0 !impo
   text-shadow: 0 1px 0 rgba(255,255,255,.8); transition: transform .12s ease, box-shadow .12s ease, background .2s ease; }
 main#main-content.hb div.hb-afh3 span.hb-pill3d { position: relative; isolation: isolate; display: inline-block; margin: 20px 0 8px; border-radius: 999px; }
 main#main-content.hb div.hb-afh3 span.hb-pill3d::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 6px; bottom: -7px; border-radius: 999px; background: conic-gradient(from 200deg, #E5383F, #F4B21B, #1BB7A6, #4DBA2B, #2A80E6, #A54CDA, #E5383F); filter: brightness(.62) saturate(1.1); transition: bottom .12s ease; pointer-events: none; }
+/* Dec 27, 2026 (owner: "more elegant"): spaced capitals, in the style of the AFH Club
+   tagline above it. */
+main#main-content.hb div.hb-afh3 a.hb-pill { font-size: 15px !important; font-weight: 600 !important; letter-spacing: 0.16em !important; text-transform: uppercase; padding: 14px 30px 14px 34px !important; color: #1f2d1f !important; }
 main#main-content.hb div.hb-afh3 a.hb-pill::after { content: ""; position: absolute; left: 14px; right: 14px; top: 3px; height: 42%; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,0)); pointer-events: none; }
 main#main-content.hb div.hb-afh3 a.hb-pill:active { transform: translateY(4px); box-shadow: inset 0 2px 0 rgba(255,255,255,.9), inset 0 -2px 5px rgba(120,105,80,.2), 0 6px 12px -6px rgba(0,0,0,.55) !important; }
 @media (hover: hover) { main#main-content.hb div.hb-afh3 a.hb-pill:hover { transform: translateY(-1px); background: linear-gradient(180deg, #ffffff 0%, #FBF9F4 45%, #ECE7DC 100%) padding-box, conic-gradient(from 200deg, #E5383F, #F4B21B, #1BB7A6, #4DBA2B, #2A80E6, #A54CDA, #E5383F) border-box !important; } }
