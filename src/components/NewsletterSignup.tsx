@@ -62,11 +62,6 @@ export type NewsletterList = "family" | "afh" | "pros";
    success (CHECKLIST_DONE below), so the promise in the heading is kept. */
 const CHECKLIST_LINE = "the 7-step checklist for Washington families: who can sign, how the home is owned, and when to sell";
 
-/* Dec 17, 2026 (David: "big decisions" was too vague for someone skimming): the
-   family-checklist boxes say what it is in a small label above the headline, and
-   the headline names whose house it is. The label is what the PDF's own title says. */
-const FAMILY_EYEBROW = "Free 7-step checklist · Planning for the family home";
-const FAMILY_HEADING = "Planning for Mom and Dad's house? Start here.";
 
 /* Each half of the label stays on one line, so a narrow box breaks it at the dot
    ("The family home ·" / "Free 7-step checklist") and never mid-phrase. */
@@ -83,17 +78,28 @@ const PAGE_TILTS = ["2deg", "-1.5deg", "2.5deg", "-2deg", "1.5deg", "-1deg"];
    copies of its own cover. */
 const NEWSLETTER_PAGES = [newsletterPage1, newsletterPage2, newsletterPage3, newsletterPage4, newsletterPage5, newsletterPage6];
 
+/* Dec 28, 2026 (owner): the family newsletter box, the same words as on the homepage.
+   On guide pages the checklist download appears as soon as the reader signs up. */
+const NEWS_EYEBROW = "Free newsletter · plus a free checklist";
+const NEWS_BODY = "What you'll receive: helpful articles on the property, money and care decisions families face as parents age.";
+const NEWS_BENEFITS = [
+  "New guides and calculators as they're published",
+  "The free 7-step Family Home Checklist, yours as soon as you sign up",
+  "A fill-in summary page to keep with your important papers",
+];
+
 const COPY: Record<Variant, { heading: string; body: string; cta: string; eyebrow?: string; benefits?: string[] }> = {
   general: {
-    eyebrow: FAMILY_EYEBROW,
-    heading: FAMILY_HEADING,
-    body: "Who can sign, how the home is owned, and when to sell. You'll also get occasional plain-English notes on inherited homes, probate, senior moves and the cost of care. Unsubscribe any time.",
-    cta: "Send me the checklist",
+    eyebrow: NEWS_EYEBROW,
+    heading: "",
+    body: NEWS_BODY,
+    benefits: NEWS_BENEFITS,
+    cta: "Sign me up",
   },
   /* Probate pages hand over the probate checklist, not the family one (Dec 14, 2026). */
   probate: {
     heading: "Handling an estate with a house? Start with the checklist",
-    body: "Get the free probate checklist for Washington executors and heirs: protecting the house, how it was owned, the deadlines, and a page to fill in for the attorney. You'll also get occasional Washington notes on probate and inherited homes. Unsubscribe any time.",
+    body: "Get the free probate checklist for Washington executors and heirs: protecting the house, how it was owned, the deadlines, and a page to fill in for the attorney. You'll also receive the free newsletter: helpful articles on probate, inherited homes and the decisions families face as parents age. Unsubscribe any time.",
     cta: "Send me the checklist",
   },
   senior: {
@@ -101,13 +107,15 @@ const COPY: Record<Variant, { heading: string; body: string; cta: string; eyebro
     body: `Get ${CHECKLIST_LINE}. You'll also get occasional notes on downsizing, senior living decisions and preparing a longtime home for sale. Unsubscribe any time.`,
     cta: "Send me the checklist",
   },
+  /* Dec 28, 2026 (owner): the box at the end of every guide matches the homepage box:
+     newsletter first, the checklist as a free bonus, and no "No sales pressure" (to a
+     reader, mentioning sales pressure suggests someone is about to sell them something). */
   footer: {
-    /* Warmer headline (Oct 31, 2026, after an outside review: the box read as
-       a plain form). The free checklist is now named in the body and shown. */
-    eyebrow: FAMILY_EYEBROW,
-    heading: FAMILY_HEADING,
-    body: "Who can sign, how the home is owned, and when to sell. Plus the occasional Real Property Planning newsletter. No sales pressure. Unsubscribe any time.",
-    cta: "Send me the checklist",
+    eyebrow: NEWS_EYEBROW,
+    heading: "",
+    body: NEWS_BODY,
+    benefits: NEWS_BENEFITS,
+    cta: "Sign me up",
   },
   afh: {
     heading: "New AFH listings and DSHS changes, by email",
