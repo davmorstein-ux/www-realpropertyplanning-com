@@ -311,7 +311,9 @@ button.fc-topic { display: flex; align-items: center; gap: 10px; width: 100%; mi
 /* Dec 26, 2026 (David): the marker is a film sprocket hole (a small upright rounded
    rectangle, the shape along the strip) instead of a dot, here and on the chosen topic. */
 button.fc-topic::before { content: ""; flex: none; width: 6px; height: 10px; border-radius: 2px; background: #cfc8bc; transition: background .25s ease; }
-button.fc-topic.fc-now { background: #8F1A2B !important; border-color: #8F1A2B !important; color: #ffffff !important; box-shadow: 0 6px 14px -6px rgba(143,26,43,.55); }
+/* Dec 27, 2026 (owner: the garnet pills did not look good): the chosen topic is a raised
+   navy button, in the style of the AFH Club button. */
+button.fc-topic.fc-now { position: relative; background: linear-gradient(180deg, #2a5ca3 0%, #12458a 38%, #0D3A76 62%, #0a2f61 100%) !important; border-color: #0a2f61 !important; color: #ffffff !important; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), inset 0 -2px 4px rgba(0,0,0,.18), 0 5px 0 #061f45, 0 12px 18px -6px rgba(6,31,69,.55); transform: translateY(-2px); text-shadow: 0 1px 1px rgba(0,0,0,.3); }
 button.fc-topic.fc-now::before { background: #E3A35B; }
 @media (hover: hover) { button.fc-topic:not(.fc-now):hover { border-color: #8F1A2B !important; color: #8F1A2B !important; } button.fc-topic:not(.fc-now):hover::before { background: #8F1A2B; } }
 button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
@@ -361,9 +363,9 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
      arrow made three in a row. The title becomes a solid navy pill instead (the same navy the
      chosen topic used in the list), which reads as the chosen topic and as something to tap. */
   a.fc-cap .fc-tarrow { display: none !important; }
-  a.fc-cap .fc-title { display: inline-flex !important; align-items: center; justify-content: center; min-height: 46px; max-width: 100%; padding: 8px 20px !important; border-radius: 999px; background: #8F1A2B !important; color: #ffffff !important; font-size: 18.5px !important; line-height: 1.2 !important; text-align: center; box-shadow: 0 6px 14px -6px rgba(143,26,43,.55); }
+  a.fc-cap .fc-title { display: inline-flex !important; align-items: center; justify-content: center; min-height: 46px; max-width: 100%; padding: 8px 20px !important; border-radius: 999px; background: linear-gradient(180deg, #2a5ca3 0%, #12458a 38%, #0D3A76 62%, #0a2f61 100%) !important; color: #ffffff !important; font-size: 18.5px !important; line-height: 1.2 !important; text-align: center; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), inset 0 -2px 4px rgba(0,0,0,.18), 0 5px 0 #061f45, 0 12px 18px -6px rgba(6,31,69,.55); margin-bottom: 5px; text-shadow: 0 1px 1px rgba(0,0,0,.3); transition: transform .12s ease, box-shadow .12s ease; }
   /* Dec 27, 2026: garnet, matching the chosen topic in the list. */
-  a.fc-cap:active .fc-title { background: #6e1421 !important; }
+  a.fc-cap:active .fc-title { transform: translateY(4px); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.3), inset 0 -1px 3px rgba(0,0,0,.2), 0 1px 0 #061f45, 0 5px 10px -5px rgba(6,31,69,.5); }
   a.fc-cap .fc-line { margin-top: 8px !important; }
   .fc-list.fc-l, .fc-list.fc-r { display: contents; }
   .fc-l li { grid-column: 1; } .fc-r li { grid-column: 2; }
