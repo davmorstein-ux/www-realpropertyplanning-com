@@ -572,7 +572,7 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
               ))}
               </div>
               <div>
-                <p className="rpp-news-heading">{copy.heading}</p>
+                {copy.heading && <p className="rpp-news-heading">{copy.heading}</p>}
                 <p className="rpp-news-body">{copy.body}</p>
                 {copy.benefits && (
                   <ul className="rpp-news-perks">
@@ -589,7 +589,7 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
           ) : (
             <>
               {copy.eyebrow && <p className="rpp-news-eyebrow">{eyebrowText(copy.eyebrow)}</p>}
-              <p className="rpp-news-heading">{copy.heading}</p>
+              {copy.heading && <p className="rpp-news-heading">{copy.heading}</p>}
               <p className="rpp-news-body">{copy.body}</p>
             </>
           )}

@@ -92,7 +92,8 @@ export const HomeChecklistSignup = () => (
         /* Dec 28, 2026 (owner): newsletter first, the checklist as a free bonus, so someone
            who only wants the newsletter sees this box is for them too. */
         eyebrow: "Free newsletter · plus a free checklist",
-        heading: "Plain-English help for your family, in your inbox.",
+        // No big heading (owner, Dec 28, 2026): the small heading and the line below say it.
+        heading: "",
         body: "What you'll receive: helpful articles on caring for an aging parent, inheriting a home and settling an estate.",
         benefits: [
           "New guides and calculators as they are published, and what care costs in Washington",
