@@ -299,6 +299,14 @@ main#main-content.hb .hb-nums span.hb-fig { display: flex; align-items: center; 
 main#main-content.hb .hb-nums span.hb-fig svg { width: 52px; height: 52px; }
 main#main-content.hb .hb-nums span.hb-what span.hb-n, main#main-content.hb .hb-nums span.hb-what span.hb-n span.hb-count { font-weight: 700 !important; color: var(--hb-red) !important; }
 main#main-content.hb .hb-nums span.hb-what { margin-top: 8px; font-size: 18px !important; font-weight: 500 !important; line-height: 1.35 !important; color: #1c1917 !important; }
+/* Dec 28, 2026 (owner): each label sits in a thin pill with the site's circled arrow, so the
+   four read as things to tap. Thin and light on purpose; navy outline when pressed or hovered. */
+main#main-content.hb .hb-nums span.hb-what { display: inline-flex !important; align-items: center; gap: 7px; max-width: 100%; margin-top: 12px; padding: 7px 9px 7px 15px !important; border: 1px solid #d3cdc0; border-radius: 999px; background: #ffffff; font-size: 16.5px !important; font-weight: 600 !important; line-height: 1.2 !important; text-align: center; transition: border-color .2s ease, box-shadow .2s ease; }
+main#main-content.hb .hb-nums span.hb-what > span.hb-wl { display: block; min-width: 0; font-size: inherit !important; font-weight: 600 !important; line-height: inherit !important; color: inherit !important; }
+main#main-content.hb .hb-nums span.hb-what::after { content: ""; flex: none; width: 22px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230D3A76' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M10.5 8l4 4-4 4'/%3E%3C/svg%3E") center / 22px no-repeat; }
+main#main-content.hb .hb-nums a:active span.hb-what { border-color: #0D3A76; box-shadow: 0 0 0 1px #0D3A76; }
+@media (hover: hover) { main#main-content.hb .hb-nums a:hover span.hb-what { border-color: #0D3A76; } }
+@media (max-width: 420px) { main#main-content.hb .hb-nums span.hb-what { font-size: 15px !important; padding: 7px 7px 7px 12px !important; gap: 5px; border-radius: 22px; } main#main-content.hb .hb-nums span.hb-what::after { width: 20px; height: 20px; background-size: 20px; } }
 
 /* AFH CLUB: its own audience, its own green. */
 main#main-content.hb a.hb-afh { display: flex !important; flex-direction: column; align-items: center; gap: 24px; text-align: center; background: #0a5648 !important; border: 0 !important; border-radius: 24px !important; padding: 38px 22px !important; box-shadow: none !important; }
@@ -1019,14 +1027,14 @@ const RPPHomeV4 = () => {
                 saying what they describe). Neutral voice, no "we". */}
             <h2 className="hb-h" id="hb-offers-h">What you&rsquo;ll find here.</h2>
             <ul className="hb-nums" aria-labelledby="hb-offers-h" ref={offersRef}>
-              <li><Link to="/guides-and-resources"><span className="hb-fig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></svg></span><span className="hb-what"><span className="hb-n"><span className="hb-count" data-to={HOMEPAGE_GUIDE_CLAIM}>{HOMEPAGE_GUIDE_CLAIM}</span>+</span> free guides</span></Link></li>
-              <li><Link to="/calculators"><span className="hb-fig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4.5" y="2.5" width="15" height="19" rx="2" /><path d="M8 6.5h8v3H8z" /><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5v1.5" strokeWidth="2.2" /></svg></span><span className="hb-what"><span className="hb-n"><span className="hb-count" data-to={HOMEPAGE_CALCULATOR_CLAIM}>{HOMEPAGE_CALCULATOR_CLAIM}</span>+</span> calculators</span></Link></li>
+              <li><Link to="/guides-and-resources"><span className="hb-fig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></svg></span><span className="hb-what"><span className="hb-wl"><span className="hb-n"><span className="hb-count" data-to={HOMEPAGE_GUIDE_CLAIM}>{HOMEPAGE_GUIDE_CLAIM}</span>+</span> free guides</span></span></Link></li>
+              <li><Link to="/calculators"><span className="hb-fig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4.5" y="2.5" width="15" height="19" rx="2" /><path d="M8 6.5h8v3H8z" /><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5v1.5" strokeWidth="2.2" /></svg></span><span className="hb-what"><span className="hb-wl"><span className="hb-n"><span className="hb-count" data-to={HOMEPAGE_CALCULATOR_CLAIM}>{HOMEPAGE_CALCULATOR_CLAIM}</span>+</span> calculators</span></span></Link></li>
               <li>
                 <Link to="/newsletter">
                   <span className="hb-fig" aria-hidden="true">
                     <svg className="hb-env" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2" /><path className="hb-env-flap" d="M3.5 7l8.5 6 8.5-6" /><g className="hb-env-letter"><rect x="6.5" y="7" width="11" height="8.5" rx="0.8" fill="#ffffff" /><path d="M9 10h6M9 12.6h4" /></g></svg>
                   </span>
-                  <span className="hb-what">Free newsletter</span>
+                  <span className="hb-what"><span className="hb-wl">Free newsletter</span></span>
                 </Link>
               </li>
               <li>
@@ -1034,7 +1042,7 @@ const RPPHomeV4 = () => {
                   <span className="hb-fig" aria-hidden="true">
                     <svg className="hb-pro" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="3.6" /><path d="M4.8 20c.8-3.7 3.7-5.8 7.2-5.8s6.4 2.1 7.2 5.8" /><g className="hb-wave"><path d="M17.2 15.6 20.3 10.9" /><circle cx="20.9" cy="9.9" r="1.15" /></g></svg>
                   </span>
-                  <span className="hb-what">Licensed professionals</span>
+                  <span className="hb-what"><span className="hb-wl">Licensed professionals</span></span>
                 </Link>
               </li>
               <li className="hb-pointer-slot" aria-hidden="true"><OfferPointer listRef={offersRef} /></li>
