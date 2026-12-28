@@ -414,9 +414,24 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
 }
 `;
 
+/* Dec 28, 2026 (owner): the list of ten only changes when a visitor opens the topic in the
+   middle. That choice is kept for the visit, so on coming back the chosen topic is still in
+   the middle (strip stopped) and a different topic has taken its old place in the list. */
+const MEMO_KEY = "rpp-film-choice";
+type Memo = { center: number; slots: number[] };
+function readMemo(): Memo | null {
+  try {
+    const m = JSON.parse(window.sessionStorage.getItem(MEMO_KEY) || "null") as Memo | null;
+    if (m && Number.isInteger(m.center) && m.center >= 0 && m.center < N && Array.isArray(m.slots) && m.slots.length === N - 1 && new Set(m.slots).size === N - 1 && m.slots.every((k) => Number.isInteger(k) && k >= 0 && k < N)) return m;
+  } catch { /* storage unavailable */ }
+  return null;
+}
+
 export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
-  const [i, setI] = useState(START); // the frame in the middle, counted without wrapping (it keeps growing)
-  const [stopped, setStopped] = useState(false); // stopped for good (arrow, swipe, pause, reduced motion)
+  const [memo] = useState<Memo | null>(() => (typeof window === "undefined" ? null : readMemo()));
+  const begin = memo?.center ?? START;
+  const [i, setI] = useState(begin); // the frame in the middle, counted without wrapping (it keeps growing)
+  const [stopped, setStopped] = useState(!!memo); // stopped for good (arrow, swipe, pause, reduced motion)
   const [hold, setHold] = useState(false); // paused while hovered, focused or off screen
   const [inView, setInView] = useState(false);
   const root = useRef<HTMLDivElement | null>(null);
@@ -534,7 +549,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
      worth of pattern). It reads nothing from the page, so it can't disturb the front's motion
      (Dec 26, 2026: reading the front's position every frame stopped iPhones animating it). */
   const back = useRef<HTMLLIElement | null>(null);
-  const seg = useRef({ from: START, to: START, start: 0, dur: 1, ease: EASE_SLIDE }); // starts where the strip starts (Dec 26, 2026: it began at -START, so the holes spun on arrival)
+  const seg = useRef({ from: begin, to: begin, start: 0, dur: 1, ease: EASE_SLIDE }); // starts where the strip starts (Dec 26, 2026: it began at -START, so the holes spun on arrival)
   const posAt = (now: number) => {
     const g = seg.current;
     const t = Math.min(1, (now - g.start) / g.dur);
@@ -578,10 +593,13 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
      visitor can read its caption. A click on the middle one pulses its photo twice, then
      opens its page (Dec 22, 2026). Ctrl/Cmd-click and middle-click still open a new tab. */
   const choose = (e: React.MouseEvent, k: number, href: string) => {
+    const d = dist(k);
+    /* Opening the middle topic: keep the choice first, because the sitewide pulse may already
+       have taken over the click (and will open the page itself). */
+    if (d === 0 && e.button === 0) remember();
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if (chosen) return;
-    const d = dist(k);
     setStopped(true);
     setHov(null);
     if (d !== 0) { lockHover(e); setPicked(k); spin(d); return; }
@@ -610,37 +628,24 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     setHov(null);
     spin(d);
   };
-  /* The ten topics in the list below (one of the eleven is always left out). While the strip
-     turns by itself the list holds still, so no button moves under a finger. Once the visitor
-     has stopped it (a tap, an arrow, a swipe or Pause), the topic under Pause is never also in
-     the list: the one just chosen leaves its spot and the one it replaced takes that spot. */
+  /* The ten topics in the list below (one of the eleven is always left out). The list holds
+     still while the strip turns, and when a topic is tapped it stays in its place, shown as the
+     chosen one. It changes only when the visitor opens the middle topic (see remember). */
   /* The topic just tapped. While the strip turns to it, the list and the caption show only it,
      not each topic the strip passes on the way (which flickered like a short circuit). */
   const [picked, setPicked] = useState<number | null>(null);
-  /* Dec 26, 2026: on a computer with a mouse the swap also happens while the strip turns by
-     itself, so the topic in the middle is never in the list too. That is safe there: the
-     strip stops turning while the pointer is over it or the list, so no button moves under
-     the pointer. Touch screens keep the list still until the visitor first stops the strip. */
-  const mouseHolds = useRef(typeof window !== "undefined" && !!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches);
-  const shown = stopped || mouseHolds.current ? picked : active;
-  const [slots, setSlots] = useState<number[]>(() => FRAMES.map((_, k) => k).filter((k) => k !== START));
-  /* The strip reaches a far topic one frame at a time, so the swap waits until it has
-     settled; otherwise every frame it passed would shuffle the list. */
-  useEffect(() => {
-    /* Dec 26, 2026 (David: the chosen pill stayed too long): the swap happens as soon as the
-       strip starts turning to the chosen topic, not after it has come to rest. A turn is one
-       continuous motion now, so there are no in-between topics to shuffle the list. */
-    if (!stopped && !mouseHolds.current) return;
-    const t = window.setTimeout(() => { setPicked(null); setSlots((s) => {
-      const p = s.indexOf(active);
-      if (p < 0) return s;
-      const missing = FRAMES.findIndex((_, k) => !s.includes(k));
-      const out = [...s];
-      out[p] = missing;
-      return out;
-    }); }, 0);
-    return () => window.clearTimeout(t);
-  }, [active, stopped]);
+  const shown = picked ?? active;
+  const [slots] = useState<number[]>(() => memo?.slots ?? FRAMES.map((_, k) => k).filter((k) => k !== START));
+  /* Once the strip has turned to a tapped topic, the tap is done. */
+  useEffect(() => { setPicked((p) => (p === active ? null : p)); }, [active]);
+  /* Called as the visitor opens the middle topic: if it is in the list, the topic left out
+     takes its place there, and both are kept for when the visitor comes back. */
+  function remember() {
+    const out = [...slots];
+    const p = out.indexOf(active);
+    if (p >= 0) out[p] = FRAMES.findIndex((_, k) => !slots.includes(k));
+    try { window.sessionStorage.setItem(MEMO_KEY, JSON.stringify({ center: active, slots: out })); } catch { /* storage unavailable */ }
+  }
   const topic = (f: Frame, k: number) => (
     <li key={f.key}>
       <button type="button" className={`fc-topic${k === shown ? " fc-now" : ""}`} aria-pressed={k === shown} onClick={() => goTo(k)}>{f.title}</button>
