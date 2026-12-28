@@ -26,7 +26,8 @@ import afhGlyph from "@/assets/perf/afh-club-glyph.webp";
  * src/lib/afhQuickLinks.ts, which vite.config.ts also reads for the static HTML.
  * <nav> is styled as the site header by index.css, so this is a div with
  * role="navigation". Class prefix "afhq-" avoids index.css substring traps.
- * On phones the row scrolls sideways and centres the current page's link.
+ * On phones (Dec 28, 2026, owner: links were cut off) nothing scrolls: the logo and the
+ * Newsletter button share the first line and all seven links wrap onto the lines below.
  */
 const GREEN = "#192A19";
 const CREAM = "#F3F0EA";
@@ -35,12 +36,12 @@ const CSS = `
 /* Newsletter button (Dec 22, 2026, owner: easy to see right away on every AFH Club
    page): a separate amber pill pinned at the right end of the bar, outside the
    scrolling row, so on phones it stays in view while the links scroll beside it. */
-.afhq .afhq-bar { max-width: 1360px; margin: 0 auto; display: flex; align-items: center; padding-right: 12px; }
+.afhq .afhq-bar { max-width: 1360px; margin: 0 auto; display: flex; align-items: center; padding-right: 12px; padding-left: 16px; }
 .afhq a.afhq-news { flex: 0 0 auto; display: inline-flex !important; align-items: center; gap: 7px; height: 36px !important; margin: 8px 0 8px 10px; padding: 0 14px !important; border-radius: 999px; background: #E3A35B; color: ${GREEN} !important; font-family: 'DM Sans', 'DM Sans Fallback', sans-serif !important; font-size: 15px !important; font-weight: 700 !important; text-decoration: none !important; white-space: nowrap; box-shadow: 0 0 0 2px rgba(243,240,234,.18); }
 .afhq a.afhq-news svg { width: 17px; height: 17px; }
 .afhq a.afhq-news[aria-current="page"] { background: ${CREAM}; }
 @media (hover: hover) { .afhq a.afhq-news:hover { background: #ecb571; } }
-.afhq .afhq-in { flex: 1 1 auto; min-width: 0; max-width: 1240px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; gap: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.afhq .afhq-in { flex: 1 1 auto; min-width: 0; max-width: 1240px; margin: 0 auto; padding: 0 16px 0 0; display: flex; align-items: center; gap: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .afhq .afhq-in::-webkit-scrollbar { display: none; }
 .afhq a.afhq-brand { flex: 0 0 auto; display: inline-flex !important; align-items: center; gap: 8px; height: auto !important; margin-right: 6px; padding: 0 16px 0 0 !important; border-right: 1px solid rgba(243,240,234,0.35); text-decoration: none !important; }
 .afhq a.afhq-brand img { height: 26px; width: auto; display: block; }
@@ -52,6 +53,25 @@ const CSS = `
 .afhq a:focus-visible { outline: 2px solid ${CREAM}; outline-offset: 2px; }
 @media (max-width: 640px) { .afhq .afhq-bar { padding-right: 8px; } .afhq a.afhq-news { padding: 0 11px !important; font-size: 14px !important; margin-left: 6px; } }
 @media (max-width: 640px) { .afhq a.afhq-brand span { font-size: 16px !important; } .afhq a.afhq-link { font-size: 14px !important; padding: 0 10px !important; } .afhq span.afhq-sep { margin: 0 3px; } }
+/* Phones: no sideways scrolling. Logo left and Newsletter right on the first line, then all
+   seven links wrap, centred, on the lines below. */
+@media (max-width: 1240px) {
+  .afhq .afhq-bar { flex-wrap: wrap; padding: 6px 10px 10px 14px; row-gap: 2px; }
+  .afhq a.afhq-brand { border-right: 0; margin-right: 0; padding: 0 !important; }
+  .afhq a.afhq-news { margin: 4px 0 4px auto; }
+  .afhq .afhq-in { flex: 1 1 100%; order: 3; flex-wrap: wrap; justify-content: center; gap: 6px; overflow: visible; padding: 8px 0 0; margin: 2px 0 0; border-top: 1px solid rgba(243,240,234,0.18); }
+  .afhq span.afhq-sep { display: none; }
+  .afhq a.afhq-link { height: 32px !important; margin: 0; padding: 0 11px !important; border: 1px solid rgba(243,240,234,0.3); }
+  .afhq a.afhq-link[aria-current="page"] { border-color: ${CREAM}; }
+}
+/* Phones: a little tighter so the seven fit on three lines. */
+@media (max-width: 640px) { .afhq .afhq-in { gap: 5px; } .afhq a.afhq-link { padding: 0 9px !important; } }
+/* Laptops 1241-1440px: slightly tighter so all seven fit beside the logo and Newsletter. */
+@media (min-width: 1241px) and (max-width: 1440px) {
+  .afhq a.afhq-link { padding: 0 7px !important; font-size: 14.5px !important; }
+  .afhq span.afhq-sep { margin: 0 2px; }
+  .afhq a.afhq-brand span { letter-spacing: 0.12em; }
+}
 /* Breathing room between the bar and the page (see comment above). */
 .afhq ~ #main-content > *:first-child { padding-top: 28px !important; }
 @media (max-width: 640px) { .afhq ~ #main-content > *:first-child { padding-top: 20px !important; } }
@@ -74,11 +94,11 @@ export default function AFHClubQuickLinks() {
     <div className="afhq" role="navigation" aria-label="AFH Club pages">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="afhq-bar">
+      <Link to="/afh-club" className="afhq-brand" aria-label="AFH Club home">
+        <img src={afhGlyph} alt="" width={200} height={194} />
+        <span aria-hidden="true">AFH Club</span>
+      </Link>
       <div className="afhq-in" ref={row}>
-        <Link to="/afh-club" className="afhq-brand" aria-label="AFH Club home">
-          <img src={afhGlyph} alt="" width={200} height={194} />
-          <span aria-hidden="true">AFH Club</span>
-        </Link>
         {AFH_QUICK_LINKS.map((l, i) => {
           const active = isActiveQuickLink(l, pathname);
           return (
