@@ -756,29 +756,17 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
     el.style.opacity = "1";
     /* Count a figure up from 0. The guides count as the row comes into view (the
        pointer starts there); the calculators wait at 0 until the pointer lands. */
-    const counters = Array.from(list.querySelectorAll<HTMLElement>("span.hb-count"));
-    /* Dec 28, 2026 (David saw the screen jump here): hold each figure at its final
-       width while it counts, so a pill never re-wraps and pushes the page down. */
-    const lockWidths = () => counters.forEach((c) => { const w = Math.ceil(c.getBoundingClientRect().width); c.style.setProperty("display", "inline-block", "important"); c.style.setProperty("text-align", "right", "important"); c.style.setProperty("min-width", `${w}px`, "important"); });
-    const countUp = (c: HTMLElement | undefined) => {
-      if (!c) return;
-      const to = Number(c.dataset.to) || 0; const t0 = performance.now(), dur = 1000;
-      const tick = (now: number) => { const k = Math.min(1, (now - t0) / dur); c.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-    };
     const run = () => {
       if (started) return; started = true;
       /* Tell the checklist box below when this row is finished, so its pages wait
          (Dec 17, 2026, David: too much motion at once). */
       (window as unknown as { __rppOffers?: string }).__rppOffers = "running";
-      lockWidths();
-      counters.slice(1).forEach((c) => { c.textContent = "0"; });
-      countUp(counters[0]);
+      /* Dec 28, 2026 (David): the count-up made his iPhone screen glitch, so the
+         figures now simply show their final numbers. */
       el.style.transition = "transform 0.9s cubic-bezier(0.45, 0, 0.25, 1)";
       const step = (i: number, wait: number) => {
         timers.push(window.setTimeout(() => {
           idx = i; place(i);
-          if (i === 1) timers.push(window.setTimeout(() => countUp(counters[1]), 850));
           if (i < 3) step(i + 1, 900 + 800);
           /* The professional's wave starts 1.15s after the pointer lands and runs 1.2s. */
           else timers.push(window.setTimeout(() => {
