@@ -821,12 +821,12 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
          figures now simply show their final numbers. */
       const items = list.querySelectorAll(":scope > li");
       items[0]?.classList.add("hb-flip");
-      el.style.transition = "transform 1.6s cubic-bezier(0.45, 0, 0.25, 1)";
+      el.style.transition = "transform 1.15s cubic-bezier(0.45, 0, 0.25, 1)";
       const step = (i: number, wait: number) => {
         timers.push(window.setTimeout(() => {
           idx = i; place(i);
-          if (i === 1) timers.push(window.setTimeout(() => items[1]?.classList.add("hb-press"), 1500));
-          if (i < 3) step(i + 1, 1600 + 1800);
+          if (i === 1) timers.push(window.setTimeout(() => items[1]?.classList.add("hb-press"), 1100));
+          if (i < 3) step(i + 1, 1150 + 1600);
           /* The professional's wave starts 1.15s after the pointer lands and runs 1.2s. */
           else timers.push(window.setTimeout(() => {
             (window as unknown as { __rppOffers?: string; __rppOffersAt?: number }).__rppOffers = "done";

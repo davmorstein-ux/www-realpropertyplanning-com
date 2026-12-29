@@ -277,8 +277,8 @@ a.fc-hit { position: absolute; top: 0; height: 100%; left: calc(50% + var(--fw) 
 p.fc-prompt { grid-area: p; justify-self: center; max-width: none !important; width: auto; margin: 6px auto 18px !important; text-align: center !important; font-size: 20px !important; font-weight: 700 !important; line-height: 1.3 !important; color: #1c1917 !important; }
 /* The chosen topic's title starts with the same gold marker as its button in the list. */
 .fc-title::before { content: ""; display: inline-block; flex: none; width: 6px; height: 11px; margin-right: 10px; border-radius: 2px; background: #E3A35B; vertical-align: 1px; }
-a.fc-cap { grid-area: 1 / 1; display: block; text-align: center; text-decoration: none !important; text-wrap: balance; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
-a.fc-cap.fc-show { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+a.fc-cap { grid-area: 1 / 1; display: block; text-align: center; text-decoration: none !important; text-wrap: balance; opacity: 0; visibility: hidden; transition: opacity 1s cubic-bezier(.45,.05,.55,.95), visibility 0s 1s; }
+a.fc-cap.fc-show { opacity: 1; visibility: visible; transition: opacity 1s cubic-bezier(.45,.05,.55,.95); }
 a.fc-cap.fc-show.fc-wait { transition-delay: ${Math.round(SLIDE_MS * 0.45)}ms; }
 .fc-title { display: block; font-size: 21px !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.01em; color: #0D3A76 !important; }
 /* Larger, bolder and darker for easy reading, and kept narrow so it never crowds the topic lists (Dec 22, 2026). */
@@ -365,11 +365,11 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
 .fc-view::after { content: ""; position: absolute; left: 8%; right: 8%; top: calc(var(--ft) + (var(--fw) - 8px) * var(--ar) + 72px - 6px); height: 26px; pointer-events: none;
   background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.30), rgba(0,0,0,0) 70%); filter: blur(2px); }
 .fc-asks { position: absolute; z-index: 2; pointer-events: none; top: calc(var(--ft) + 34px); left: calc(50% - var(--fw) / 2 + 4px); width: calc(var(--fw) - 8px); height: calc((var(--fw) - 8px) * var(--ar)); border-radius: 5px; overflow: hidden; }
-.fc-ask { position: absolute; left: 0; right: 0; bottom: 0; display: flex !important; align-items: flex-end; min-height: 55%; padding: 0 10px 9px; box-sizing: border-box; background: linear-gradient(180deg, rgba(10,8,6,0) 0%, rgba(10,8,6,.55) 45%, rgba(10,8,6,.82) 100%); opacity: 0; transition: opacity .2s ease; }
+.fc-ask { position: absolute; left: 0; right: 0; bottom: 0; display: flex !important; align-items: flex-end; min-height: 55%; padding: 0 10px 9px; box-sizing: border-box; background: linear-gradient(180deg, rgba(10,8,6,0) 0%, rgba(10,8,6,.55) 45%, rgba(10,8,6,.82) 100%); opacity: 0; transition: opacity 1.2s cubic-bezier(.45,.05,.55,.95); }
 /* Dec 27, 2026 (owner: "fade up elegantly, not a jump"): the dark band fades in, then the
    words rise a little and fade in just after it. Out is quick and plain. */
 .fc-ask.fc-ask-on { opacity: 1; transition: opacity 1.3s cubic-bezier(.45,.05,.55,.95); }
-.fc-root span.fc-ask-t { opacity: 0; transform: translateY(20px); transition: opacity .2s ease, transform .2s ease; }
+.fc-root span.fc-ask-t { opacity: 0; transform: translateY(20px); transition: opacity 1.1s cubic-bezier(.45,.05,.55,.95), transform 0s 1.2s; }
 /* Dec 27, 2026 (owner, second time: still too quick): slower again, then a touch quicker. The band takes 1.3 s;
    the words start 0.3 s later and take about 1.5 s, easing in and out so the change is gradual
    from start to finish. */
@@ -486,7 +486,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   useEffect(() => {
     if (stopped || hold || !inView) return;
     const wait = first.current ? FIRST_MS : HOLD_MS + SLIDE_MS;
-    const t = setTimeout(() => setSettle(true), wait - 380);
+    const t = setTimeout(() => setSettle(true), wait - 1000); // Dec 29, 2026: the question fades out fully before the strip moves
     const u = setTimeout(() => { first.current = false; setSettle(false); step(1); }, wait);
     return () => { clearTimeout(t); clearTimeout(u); setSettle(false); };
   }, [i, stopped, hold, inView, step]);
