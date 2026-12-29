@@ -75,7 +75,7 @@ export const HomeChecklistSignup = () => (
       copy={{
         /* Dec 28, 2026 (owner): newsletter first, the checklist as a free bonus, so someone
            who only wants the newsletter sees this box is for them too. No big heading. */
-        eyebrow: "Free newsletter · plus a free checklist",
+        eyebrow: "Get the Real Property Planning newsletter and free 7-step planning checklist",
         heading: "",
         body: "What you'll receive: helpful articles on the property, money and care decisions families face as parents age.",
         benefits: [

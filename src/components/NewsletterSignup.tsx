@@ -66,7 +66,7 @@ const CHECKLIST_LINE = "the 7-step checklist for Washington families: who can si
 /* Each half of the label stays on one line, so a narrow box breaks it at the dot
    ("The family home ·" / "Free 7-step checklist") and never mid-phrase. */
 const eyebrowText = (label: string) =>
-  label.split(" · ").map((part) => part.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).join(" · ");
+  !label.includes(" · ") ? label : label.split(" · ").map((part) => part.replace(/ /g, "\u00a0").replace(/-/g, "\u2011")).join(" · ");
 
 /* The pages that slide out from behind the checklist (Dec 17, 2026, David: "all pages
    should be the same size and look like this image", one colour, "Free PDF" on the
@@ -80,7 +80,8 @@ const NEWSLETTER_PAGES = [newsletterPage1, newsletterPage2, newsletterPage3, new
 
 /* Dec 28, 2026 (owner): the family newsletter box, the same words as on the homepage.
    On guide pages the checklist download appears as soon as the reader signs up. */
-const NEWS_EYEBROW = "Free newsletter · plus a free checklist";
+/* Dec 29, 2026 (owner): a stronger, plain invitation in place of the small capitals label. */
+const NEWS_EYEBROW = "Get the Real Property Planning newsletter and free 7-step planning checklist";
 const NEWS_BODY = "What you'll receive: helpful articles on the property, money and care decisions families face as parents age.";
 const NEWS_BENEFITS = [
   "New guides and calculators as they're published",
@@ -404,6 +405,18 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
           color: var(--rpp-news-accent) !important;
           margin: 0 0 8px !important;
         }
+        html body p.rpp-news-eyebrow.rpp-news-eyebrow.rpp-news-lead {
+          font-size: 23px !important;
+          font-weight: 800 !important;
+          font-style: italic !important;
+          line-height: 1.25 !important;
+          letter-spacing: -0.005em !important;
+          text-transform: none !important;
+          color: #8F1A2B !important;
+          text-wrap: balance;
+          text-align: center !important;
+          margin: 0 auto 12px !important;
+        }
         .rpp-news-heading.rpp-news-heading {
           font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important;
           font-size: 24px !important;
@@ -560,7 +573,7 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         <form onSubmit={handleSubmit} noValidate>
           {checklistDone || emailOnly ? (
             <div className="rpp-news-intro">
-              {copy.eyebrow && <p className="rpp-news-eyebrow">{eyebrowText(copy.eyebrow)}</p>}
+              {copy.eyebrow && <p className={`rpp-news-eyebrow${copy.eyebrow.includes(" · ") ? "" : " rpp-news-lead"}`}>{eyebrowText(copy.eyebrow)}</p>}
               <div ref={coverRef} className={`rpp-news-strip${coverAnim}`}>
               {(() => { const inner = (<>
                 <img src={pdfCover} alt="" width={300} height={388} loading="lazy" decoding="async" />
@@ -596,7 +609,7 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
             </div>
           ) : (
             <>
-              {copy.eyebrow && <p className="rpp-news-eyebrow">{eyebrowText(copy.eyebrow)}</p>}
+              {copy.eyebrow && <p className={`rpp-news-eyebrow${copy.eyebrow.includes(" · ") ? "" : " rpp-news-lead"}`}>{eyebrowText(copy.eyebrow)}</p>}
               {copy.heading && <p className="rpp-news-heading">{copy.heading}</p>}
               <p className="rpp-news-body">{copy.body}</p>
             </>
