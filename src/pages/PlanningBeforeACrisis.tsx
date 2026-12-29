@@ -79,6 +79,11 @@ const PlanningBeforeACrisis = () => {
             thinking through" heading and the RoadmapDropdown list. */}
         <section className="py-10 md:py-14 bg-cream">
           <div className="container px-5 md:px-8">
+            {/* Dec 29, 2026 (owner): the homepage "Estate planning" pill lands here, so say up front
+                this is education, not legal services. */}
+            <p style={{ maxWidth: "38em", margin: "0 auto 22px", textAlign: "center", fontSize: 17, lineHeight: 1.5, color: "#44403c" }}>
+              General education to help you plan ahead and prepare for a conversation with an attorney. Real Property Planning does not prepare wills, trusts or other legal documents.
+            </p>
             <p className="apf-ask">Where would you like to start?</p>
             <SimpleHubChoices choices={PLAN_HUB_CHOICES} notSure={PLAN_NOT_SURE} />
             <JourneyShortcuts lead="Looking for a quick answer?" questions="plan-ahead" style={{ margin: "32px auto 0" }} />

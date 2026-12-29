@@ -712,6 +712,31 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
   main#main-content.hb h1.hb-h1 a.hb-topic { padding: 0 clamp(13px, 1.6vw, 20px) !important; font-size: clamp(15.5px, 1.45vw, 18px) !important; }
   main#main-content.hb h1.hb-h1 span.hb-topicrow { gap: 8px; flex-wrap: nowrap; }
 }
+/* Dec 29, 2026 (owner's hero review): four topics in two even rows of two at every size,
+   so no pill shrinks or spills over; the gap above "Washington State" is about 28% smaller
+   and its letters a little closer. */
+main#main-content.hb h1.hb-h1 span.hb-topicrow { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px !important; flex-wrap: initial; }
+main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic { width: auto; justify-content: center; white-space: nowrap; }
+main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 20px; }
+main#main-content.hb h1.hb-h1 span.hb-lead { letter-spacing: 0.13em !important; }
+@media (min-width: 700px) {
+  main#main-content.hb h1.hb-h1 span.hb-topicrow { display: inline-grid !important; grid-template-columns: repeat(2, 1fr); }
+  main#main-content.hb h1.hb-h1 a.hb-topic { padding: 0 22px !important; font-size: 18px !important; }
+}
+@media (min-width: 1280px) { main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 40px; } }
+@media (max-width: 699px) {
+  main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 22px; }
+  main#main-content.hb h1.hb-h1 span.hb-lead { margin-bottom: 16px !important; letter-spacing: 0.15em !important; }
+  main#main-content.hb h1.hb-h1 span.hb-topicrow { margin-top: 0; gap: 8px !important; }
+  main#main-content.hb h1.hb-h1 a.hb-topic { padding: 0 10px !important; }
+}
+/* The question under the photo: its link is now a plain outlined button (no arrow), matching
+   "Ask a question" further down. */
+main#main-content.hb a.hb-cap-link span.hb-cap-sub { align-self: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 5px solid #0D3A76; border-radius: 999px; background: #ffffff; color: #0D3A76 !important; text-decoration: none !important; box-shadow: 0 6px 14px -8px rgba(13,58,118,.45); }
+main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { display: none !important; }
+@media (hover: hover) { main#main-content.hb a.hb-cap-link:hover span.hb-cap-sub { background: #eef3fa; text-decoration: none !important; } }
+main#main-content.hb a.hb-cap-link:focus-visible { outline: none; }
+main#main-content.hb a.hb-cap-link:focus-visible span.hb-cap-sub { outline: 3px solid #8F1A2B; outline-offset: 3px; }
 @media (min-width: 700px) and (hover: hover) {
   main#main-content.hb h1.hb-h1 a.hb-topic:hover { background: #0D3A76; border-color: #0D3A76; color: #ffffff !important; }
 }
@@ -875,7 +900,7 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
    on top of it in the same box. Every 5.5s with a 2.2s fade (David, Dec 17: shorter, slower fade); a pause button and dots; no auto-advance for
    reduced motion. Captions are close to the old guide titles, not verbatim. */
 const HERO_SLIDES: { caption: string; sub: string; href: string; img?: string; imgSm?: string; alt?: string; pos?: string }[] = [
-  { caption: "Mom or Dad needs more care?", sub: "Compare housing and care options", href: "/understanding-housing-care-options" },
+  { caption: "Is it time for more care?", sub: "Explore housing and care options", href: "/understanding-housing-care-options" },
   { caption: "I’m the executor. Where do I start?", sub: "The executor’s 10-step checklist", href: "/resources/washington-executors-10-step-checklist", img: slideExecutor, imgSm: slideExecutorSm, alt: "A man in a green shirt reading a letter at his kitchen table, a laptop open beside him", pos: "38% 30%" },
   { caption: "The house has to go through probate.", sub: "How a probate sale works", href: "/guides/how-probate-real-estate-works", img: slideProbate, imgSm: slideProbateSm, alt: "A brick craftsman bungalow with a small Home for Sale sign in the front yard", pos: "18% 35%" },
   { caption: "We inherited a house. What do we do?", sub: "Your options, step by step", href: "/guides/inherited-house-washington", img: slideInherited, imgSm: slideInheritedSm, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it", pos: "60% 0%" },
@@ -1025,7 +1050,9 @@ const RPPHomeV4 = () => {
               {/* Dec 23, 2026: the three topics became links (they looked like links and did nothing). */}
               <span className="hb-topicrow">
               <Link to="/planning-before-a-crisis" className="hb-topic">{t("hero.topic1")}<RppArrow size={26} /><span className="hb-sr">, </span></Link>
-              <Link to="/understanding-housing-care-options" className="hb-topic">{t("hero.topic2")}<RppArrow size={26} /><span className="hb-sr"> and </span></Link>
+              <Link to="/understanding-housing-care-options" className="hb-topic">{t("hero.topic2")}<RppArrow size={26} /><span className="hb-sr">, </span></Link>
+              {/* Dec 29, 2026 (owner): inherited homes, since many inherit a house without probate. */}
+              <Link to="/guides/inherited-house-washington" className="hb-topic">{t("hero.topic4", "Inherited homes")}<RppArrow size={26} /><span className="hb-sr"> and </span></Link>
               <Link to="/washington-probate-guide" className="hb-topic">{t("hero.topic3")}<RppArrow size={26} /></Link>
               </span>
             </span>
