@@ -138,7 +138,7 @@ const ScamsAfterADeath = () => {
                 How scammers find grieving families, what the calls and emails sound like, and what to do before anyone pays or shares a password.
               </p>
 
-              <h2 className={h2Class}>A conversation at the gym</h2>
+              <h2 className={h2Class}>An Unexpected Call After a Loss</h2>
               <p className={pClass}>
                 A few weeks ago I was talking with two friends at my gym, twin brothers whose father had recently passed away. One of them told me about a call he got. The caller said he was from their father's bank, and that there had been two suspicious attempts to withdraw money from the account.
               </p>
