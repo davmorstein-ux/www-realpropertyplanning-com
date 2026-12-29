@@ -81,7 +81,7 @@ const SLIDE_MS = 2000; // one frame's slide (Dec 29, 2026: slowed from 1s, which
 /* The swing past the middle (a tenth of a frame) and the slow drift back (Dec 25, 2026:
    David asked for a slower settle). */
 const OVER_FRAMES = 0.1; // halved Dec 25, 2026: it overshot too far
-const OVER_BACK_MS = 1500;
+const OVER_BACK_MS = 1100; // extra time in the single motion for the swing back
 /* A gentle ease-in-out (sine-shaped): lower top speed than a sharper curve, so the turn reads
    as one calm glide. */
 const GLIDE = "cubic-bezier(.37,0,.63,1)";
@@ -103,6 +103,23 @@ const bezier = (x1: number, y1: number, x2: number, y2: number) => (t: number) =
   return ((ay * u + by) * u + cy) * u;
 };
 const EASE_GLIDE = bezier(0.37, 0, 0.63, 1);
+/* Dec 29, 2026 (owner): a tap's turn is ONE continuous motion that swings just past the middle
+   and flows straight back, with no stop at the far point. The curve's second handle rises above
+   1, so the strip passes the target and returns in the same movement. y2 is worked out per turn
+   so the swing past is about OVER_FRAMES of a frame whatever the distance. */
+const SPIN_X1 = 0.33, SPIN_X2 = 0.3;
+const spinY2 = (n: number) => {
+  const want = 1 + OVER_FRAMES / Math.max(1, n);
+  let lo = 1, hi = 3;
+  for (let k = 0; k < 30; k++) {
+    const y2 = (lo + hi) / 2;
+    const f = bezier(SPIN_X1, 0, SPIN_X2, y2);
+    let m = 0;
+    for (let t = 0.5; t <= 1; t += 0.005) m = Math.max(m, f(t));
+    if (m > want) hi = y2; else lo = y2;
+  }
+  return (lo + hi) / 2;
+};
 const EASE_SLIDE = bezier(0.45, 0.05, 0.35, 1);
 /* Each frame is a flat panel on a drum; ALPHA is the angle between neighbouring frames.
    With radius W / (2 tan(ALPHA/2)) the frames' edges touch, so the strip reads as one roll. */
@@ -202,7 +219,7 @@ const CSS = `
 @keyframes fc-pulse { 0%, 50%, 100% { filter: brightness(1); } 22%, 72% { filter: brightness(1.3); } }
 .fc-going .fc-item.fc-on .fc-photo { animation: fc-pulse .9s ease-in-out both; }
 .fc-going .fc-item.fc-on { --dim: 0; }
-.fc-spin .fc-sl { transition-duration: var(--spd) !important; transition-timing-function: ${GLIDE} !important; }
+.fc-spin .fc-sl { transition-duration: var(--spd) !important; transition-timing-function: var(--spc, ${GLIDE}) !important; }
 .fc-link { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
 /* Each slice sits on the drum by turning round its axis (move to the axis, turn, move out to
    the rim), so while the strip turns every slice travels along the circle and the film never
@@ -543,29 +560,30 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   const [win, setWin] = useState<{ lo: number; hi: number } | null>(null);
   /* How far past its place every frame is carried, in frames: the strip glides a little past
      the middle, then this eases back to 0 and the strip drifts home. */
-  const [nudge, setNudge] = useState(0);
+  const [nudge] = useState(0);
+  const [spinCurve, setSpinCurve] = useState<{ y2: number } | null>(null);
   const [litNow, setLitNow] = useState(false);
   const spin = (d: number) => {
     spinT.current.forEach((t) => window.clearTimeout(t));
     spinT.current = [];
     const n = Math.abs(d);
     if (n === 0) return;
-    const dir = Math.sign(d);
     const T = 1300 + 380 * n; // one frame 1.7 s, five frames 3.2 s, then the drift back
     setLitNow(false);
     setLanded(false);
     window.clearTimeout(landT.current);
     setWin((w) => ({ lo: Math.min(w?.lo ?? Infinity, i - H, i + d - H), hi: Math.max(w?.hi ?? -Infinity, i + H, i + d + H) }));
-    setSpinMs(T);
+    const y2 = spinY2(n);
+    setSpinCurve({ y2 });
+    setSpinMs(T + OVER_BACK_MS);
     /* Let the regrouping at the back paint first, then turn. Dec 26, 2026: on iPhone the two
        steps could land in one paint, and then the regrouped frames slid the long way round,
        across the front, through the others. So: make the browser take in the regrouping now
        (reading the layout forces it), then wait for two painted frames before turning. */
     const turn = () => {
       setI(i + d);
-      setNudge(-dir * OVER_FRAMES);
-      spinT.current.push(window.setTimeout(() => { setSpinMs(OVER_BACK_MS); setNudge(0); setLanded(true); }, T));
-      spinT.current.push(window.setTimeout(() => { setLitNow(true); setSpinMs(null); setWin(null); }, T + OVER_BACK_MS + 60));
+      spinT.current.push(window.setTimeout(() => { setLanded(true); }, T));
+      spinT.current.push(window.setTimeout(() => { setLitNow(true); setSpinMs(null); setSpinCurve(null); setWin(null); }, T + OVER_BACK_MS + 60));
     };
     spinT.current.push(window.setTimeout(() => {
       void root.current?.offsetHeight;
@@ -592,7 +610,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     const now = performance.now();
     const P = i - nudge;
     if (P === seg.current.to) return;
-    seg.current = { from: posAt(now), to: P, start: now, dur: spinMs ?? SLIDE_MS, ease: spinMs ? EASE_GLIDE : EASE_SLIDE };
+    seg.current = { from: posAt(now), to: P, start: now, dur: spinMs ?? SLIDE_MS, ease: spinMs ? (spinCurve ? bezier(SPIN_X1, 0, SPIN_X2, spinCurve.y2) : EASE_GLIDE) : EASE_SLIDE };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [i, nudge]);
   useEffect(() => {
@@ -700,7 +718,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     <div
       ref={root}
       className={`fc-root${going ? " fc-going" : ""}${spinMs ? " fc-spin" : ""}${litNow ? " fc-litnow" : ""}`}
-      style={{ "--spd": `${spinMs ?? 1000}ms` } as React.CSSProperties}
+      style={{ "--spd": `${spinMs ?? 1000}ms`, ...(spinCurve ? { "--spc": `cubic-bezier(${SPIN_X1},0,${SPIN_X2},${spinCurve.y2.toFixed(4)})` } : {}) } as React.CSSProperties}
       role="region"
       aria-roledescription="carousel"
       aria-label="Topics"
