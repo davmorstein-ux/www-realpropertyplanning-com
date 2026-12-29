@@ -340,8 +340,8 @@ main#main-content.hb .hb-nums span.hb-what { margin-top: 8px; font-size: 18px !i
 main#main-content.hb .hb-ask button.rpp-ask-send, main#main-content.hb section.hb-news button.rpp-news-submit { background: linear-gradient(180deg, #2a5ca3 0%, #12458a 38%, #0D3A76 62%, #0a2f61 100%) !important; border: 0 !important; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), inset 0 -2px 4px rgba(0,0,0,.18), 0 5px 0 #061f45, 0 12px 18px -6px rgba(6,31,69,.55) !important; margin-bottom: 5px; text-shadow: 0 1px 1px rgba(0,0,0,.3); transition: transform .12s ease, box-shadow .12s ease, filter .2s ease !important; }
 main#main-content.hb .hb-ask button.rpp-ask-send:active, main#main-content.hb section.hb-news button.rpp-news-submit:active { transform: translateY(4px); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.3), inset 0 -1px 3px rgba(0,0,0,.2), 0 1px 0 #061f45, 0 5px 10px -5px rgba(6,31,69,.5) !important; }
 @media (hover: hover) { main#main-content.hb .hb-ask button.rpp-ask-send:hover, main#main-content.hb section.hb-news button.rpp-news-submit:hover { filter: brightness(1.1); background: linear-gradient(180deg, #2a5ca3 0%, #12458a 38%, #0D3A76 62%, #0a2f61 100%) !important; } }
-main#main-content.hb .hb-ripple { margin: 64px auto 8px; max-width: 980px; border-radius: 18px; overflow: hidden; background: #ffffff; border: 1px solid #e3eef1; box-shadow: 0 14px 30px -22px rgba(20,70,85,.45); }
-main#main-content.hb img.hb-ripple-img { display: block; width: 100%; height: 190px; object-fit: cover; object-position: 38% 50%; }
+main#main-content.hb .hb-ripple { margin: 64px auto 8px; max-width: 980px; border-radius: 18px; overflow: hidden; background: #ffffff; border: 1px solid #dde8f1; box-shadow: 0 14px 30px -22px rgba(23,103,156,.4); }
+main#main-content.hb img.hb-ripple-img { display: block; width: 100%; height: 215px; object-fit: cover; object-position: 50% 15%; }
 main#main-content.hb .hb-ripple-text { padding: 22px 20px 26px; text-align: center; }
 main#main-content.hb h2.hb-ripple-h { margin: 0 !important; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: 30px !important; font-weight: 600 !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; color: #14313a !important; }
 main#main-content.hb p.hb-ripple-p { max-width: 30em !important; margin: 12px auto 18px !important; font-size: 18px !important; font-weight: 500 !important; line-height: 1.5 !important; color: #292524 !important; text-wrap: pretty; }
@@ -355,17 +355,17 @@ main#main-content.hb .hb-ripple p.hb-sharewrap { margin: 0 !important; }
 }
 main#main-content.hb p.hb-shareline { max-width: none !important; margin: 72px auto 14px !important; text-align: center !important; font-size: 25px !important; line-height: 1.3 !important; font-weight: 700 !important; color: #292524 !important; }
 main#main-content.hb p.hb-sharewrap { max-width: none !important; margin: 0 auto 8px !important; text-align: center !important; }
-main#main-content.hb a.hb-sharepill { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 14px 0 22px !important; border-radius: 999px; background: #ffffff !important; border: 5px solid #2c7a8f; box-shadow: 0 6px 14px -8px rgba(20,70,85,.45); font-size: 17px !important; font-weight: 700 !important; color: #2c7a8f !important; text-decoration: none !important; transition: transform .12s ease, box-shadow .12s ease, filter .2s ease; }
+main#main-content.hb a.hb-sharepill { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 14px 0 22px !important; border-radius: 999px; background: #ffffff !important; border: 5px solid #17679c; box-shadow: 0 6px 14px -8px rgba(23,103,156,.4); font-size: 17px !important; font-weight: 700 !important; color: #17679c !important; text-decoration: none !important; transition: transform .12s ease, box-shadow .12s ease, filter .2s ease; }
 @property --hb-glint { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 main#main-content.hb a.hb-sharepill { position: relative; }
-main#main-content.hb a.hb-sharepill svg, main#main-content.hb a.hb-sharepill svg * { color: #2c7a8f !important; stroke: #2c7a8f !important; }
+main#main-content.hb a.hb-sharepill svg, main#main-content.hb a.hb-sharepill svg * { color: #17679c !important; stroke: #17679c !important; }
 /* The glint runs along the teal outline itself. */
 main#main-content.hb a.hb-sharepill::after { content: ""; position: absolute; inset: -5px; border-radius: inherit; padding: 5px; pointer-events: none; opacity: 0;
   background: conic-gradient(from var(--hb-glint), rgba(255,255,255,0) 0deg, rgba(255,255,255,.95) 14deg, rgba(255,255,255,0) 32deg, rgba(255,255,255,0) 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 @keyframes hb-glint { 0% { --hb-glint: -20deg; opacity: 0; } 2% { opacity: 1; } 92% { opacity: 1; } 100% { --hb-glint: 340deg; opacity: 0; } }
-@media (hover: hover) { main#main-content.hb a.hb-sharepill:hover { background: #eef7f6 !important; color: #2c7a8f !important; } }
-main#main-content.hb a.hb-sharepill:active { transform: translateY(2px); box-shadow: 0 2px 6px -4px rgba(20,70,85,.45); }
+@media (hover: hover) { main#main-content.hb a.hb-sharepill:hover { background: #eef5fb !important; color: #17679c !important; } }
+main#main-content.hb a.hb-sharepill:active { transform: translateY(2px); box-shadow: 0 2px 6px -4px rgba(23,103,156,.4); }
 /* Dec 28, 2026 (owner): each label sits in a thin pill with the site's circled arrow, so the
    four read as things to tap. Thin and light on purpose; navy outline when pressed or hovered. */
 main#main-content.hb .hb-nums span.hb-what { display: inline-flex !important; align-items: center; gap: 7px; max-width: 100%; margin-top: 12px; padding: 7px 9px 7px 15px !important; border: 1px solid #d3cdc0; border-radius: 999px; background: #ffffff; font-size: 16.5px !important; font-weight: 600 !important; line-height: 1.2 !important; text-align: center; transition: border-color .2s ease, box-shadow .2s ease; }
@@ -1131,9 +1131,9 @@ const RPPHomeV4 = () => {
             {/* Dec 28, 2026 (David): the testimonial link moved up under the offer pills so people
                 see it, as a raised teal pill (not navy or garnet). */}
             {/* Dec 29, 2026 (owner's concept): a drop and its ripples, "One experience. Many lives
-                touched." Photo: iStock 1133350536. Real text, so it stays sharp on phones. */}
+                touched." Photo: iStock 1330811086. Real text, so it stays sharp on phones. */}
             <div className="hb-ripple">
-              <img className="hb-ripple-img" src="/share-ripple.webp" alt="A single drop of water above spreading ripples" width={612} height={359} loading="lazy" decoding="async" />
+              <img className="hb-ripple-img" src="/share-ripple.webp" alt="Drops of water falling into calm blue water, sending out ripples" width={612} height={359} loading="lazy" decoding="async" />
               <div className="hb-ripple-text">
                 <h2 className="hb-ripple-h">One experience.<br />Many lives touched.</h2>
                 <p className="hb-ripple-p">What made a difference for you could make a difference for someone else.</p>
