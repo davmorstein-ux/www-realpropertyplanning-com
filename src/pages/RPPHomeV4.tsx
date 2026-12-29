@@ -781,11 +781,16 @@ const SharePill = () => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    /* Dec 29, 2026 (David): wait until the waving professional above has finished. */
+    let seen = false, done = !!(window as unknown as { __rppOffersDone?: boolean }).__rppOffersDone, fired = false;
+    const go = () => { if (seen && done && !fired) { fired = true; window.setTimeout(() => el.classList.add("hb-glint"), 400); } };
+    const onDone = () => { done = true; go(); };
+    window.addEventListener("rpp-offers-done", onDone);
     const io = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting)) { window.setTimeout(() => el.classList.add("hb-glint"), 400); io.disconnect(); }
+      if (es.some((e) => e.isIntersecting)) { seen = true; io.disconnect(); go(); }
     }, { threshold: 1 });
     io.observe(el);
-    return () => io.disconnect();
+    return () => { io.disconnect(); window.removeEventListener("rpp-offers-done", onDone); };
   }, []);
   return <Link ref={ref} to="/share-your-experience" className="hb-sharepill">Share your experience <RppArrow size={22} /></Link>;
 };
@@ -826,6 +831,8 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
         timers.push(window.setTimeout(() => {
           idx = i; place(i);
           if (i === 1) timers.push(window.setTimeout(() => items[1]?.classList.add("hb-press"), 1100));
+          /* The professional's wave ends about 2.4s after the pointer lands; then the share pill may glint. */
+          if (i === 3) timers.push(window.setTimeout(() => { (window as unknown as { __rppOffersDone?: boolean }).__rppOffersDone = true; window.dispatchEvent(new Event("rpp-offers-done")); }, 2600));
           if (i < 3) step(i + 1, 1150 + 1600);
           /* The professional's wave starts 1.15s after the pointer lands and runs 1.2s. */
           else timers.push(window.setTimeout(() => {
