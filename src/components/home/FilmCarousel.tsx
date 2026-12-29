@@ -212,6 +212,12 @@ const CSS = `
   transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1), --a0 ${SLIDE_MS}ms ease, --a1 ${SLIDE_MS}ms ease; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .fc-sl::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: linear-gradient(90deg, rgba(0,0,0,calc(var(--a0) + var(--dim))) 1px, rgba(0,0,0,calc(var(--a1) + var(--dim))) calc(100% - 1px)); }
+/* Dec 29, 2026 (owner): a tapped topic's photo lights the instant it is chosen and stays fully
+   lit all the way round, with none of the side shading, until it settles in the middle. */
+.fc-sl::after { transition: opacity .25s ease; }
+.fc-item.fc-lit .fc-sl::after { opacity: 0; }
+.fc-item.fc-lit.fc-on .fc-sl::after { transition-delay: ${SLIDE_MS - 150}ms; }
+.fc-spin .fc-item.fc-lit .fc-sl::after, .fc-litnow .fc-item.fc-lit .fc-sl::after { transition-delay: 0ms !important; }
 .fc-sl > .fc-frame { position: absolute; top: 0; left: calc(var(--fw) / ${SLICES} * var(--m) * -1 + 1px); width: var(--fw); height: 100%; box-sizing: border-box; }
 .fc-item::before, .fc-back::before { content: none !important; }
 .fc-item.fc-jump .fc-sl { transition: none !important; }
