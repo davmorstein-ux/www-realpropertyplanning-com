@@ -402,9 +402,9 @@ button.fc-topic.fc-now::before, .fc-title::before { background: #0D3A76 !importa
   background: linear-gradient(180deg, #ffffff 0%, #f7f6f3 55%, #ebe8e1 100%) !important;
   box-shadow: inset 0 1px 0 #ffffff, 0 3px 0 #d9d4c9, 0 8px 14px -6px rgba(28,25,23,.28);
   transition: transform .12s ease, box-shadow .12s ease, background .2s ease, color .2s ease, border-color .2s ease; }
-.fc-arrow svg { width: 26px; height: 26px; }
+.fc-arrow svg { width: 28px; height: 28px; }
 .fc-arrow svg circle { display: none; }
-.fc-arrow svg path { stroke: currentColor !important; stroke-width: 1.9; }
+.fc-arrow svg path { stroke: currentColor !important; stroke-width: 3.2; } /* Dec 29, 2026: thicker so the chevrons are easier to see */
 @media (hover: hover) { .fc-arrow:hover { background: linear-gradient(180deg, #1f5299 0%, #0D3A76 60%, #0a2f61 100%) !important; border-color: #0a2f61 !important; color: #ffffff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 3px 0 #061f45, 0 8px 14px -6px rgba(6,31,69,.45); } }
 .fc-arrow:active { transform: translateY(2px); box-shadow: inset 0 1px 0 #ffffff, 0 1px 0 #d9d4c9, 0 4px 8px -4px rgba(28,25,23,.25); }
 .fc-prev { left: 2px; } .fc-prev svg { transform: scaleX(-1); }
