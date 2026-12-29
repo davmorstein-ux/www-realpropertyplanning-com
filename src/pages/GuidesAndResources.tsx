@@ -36,7 +36,7 @@ const LIBRARY_CSS = `
   /* Oct 28, 2026 (David: visitors may not realise there is a searchable list below the
      carousel). A search box that filters the list as you type, and on phones a single
      "Jump to a topic" dropdown in place of nine tall topic buttons. */
-  .rpp-lib-find { max-width: 760px; margin: 0 auto 18px; }
+  .rpp-lib-find { max-width: 760px; margin: 0 auto 28px; }
   .rpp-lib-find label.rpp-lib-find-label { display: block; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 15px !important; font-weight: 700 !important; color: #142c52; margin: 0 0 6px; }
   .rpp-lib-find .rpp-lib-find-box { position: relative; }
   .rpp-lib-find .rpp-lib-find-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #1B3A6B; pointer-events: none; }
@@ -84,6 +84,13 @@ const LIBRARY_CSS = `
   html body main .rpp-lib-grphead span.rpp-lib-grpcount { font-weight: 500 !important; }
   html body main a.rpp-lib-row span { font-weight: 600 !important; }
   html body main a.rpp-lib-newitem span.rpp-lib-newtag, html body main a.rpp-lib-newitem span.rpp-lib-newtitle { font-weight: 700 !important; }
+  .rpp-lib-view { display: flex; justify-content: center; gap: 0; margin: 14px auto 0; }
+  button.rpp-lib-viewbtn.rpp-lib-viewbtn { min-height: 44px; min-width: 120px; padding: 8px 18px; border: 1px solid #b8b2ab; background: #fff; color: #142c52; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 16px !important; font-weight: 600; cursor: pointer; }
+  button.rpp-lib-viewbtn.rpp-lib-viewbtn:first-child { border-radius: 999px 0 0 999px; border-right: 0; }
+  button.rpp-lib-viewbtn.rpp-lib-viewbtn:last-child { border-radius: 0 999px 999px 0; }
+  button.rpp-lib-viewbtn.rpp-lib-viewbtn[aria-pressed="true"] { background: #1B3A6B; border-color: #1B3A6B; color: #fff; }
+  .rpp-lib-az { max-width: 900px; margin: 0 auto; }
+  html body main h2.rpp-lib-azletter.rpp-lib-azletter { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 22px !important; font-weight: 700 !important; color: #8F1A2B !important; margin: 22px 0 4px !important; padding-bottom: 4px; border-bottom: 2px solid #8F1A2B; line-height: 1.2 !important; }
   .rpp-lib-pro { background: #f7f4ef; padding: 32px 24px; text-align: center; }
   /* Keep the longer title on one line on small phones (360px wide). */
   @media (max-width: 389px) {
@@ -140,6 +147,7 @@ const GuidesAndResources = () => {
   const [situation, setSituation] = useState<string | null>(null);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [all, setAll] = useState<Record<string, boolean>>({});
+  const [view, setView] = useState<"topic" | "az">("topic");
   const q = query.trim();
   const sitGroups = situation ? LIBRARY_SITUATIONS.find((x) => x.label === situation)?.groups ?? [] : null;
   const shown = useMemo(
@@ -149,7 +157,27 @@ const GuidesAndResources = () => {
         .map((c) => ({ ...c, articles: q ? c.articles.filter((a) => matches(q, a.title, c.label)) : c.articles })),
     [q, situation],
   );
-  const hits = shown.reduce((n, c) => n + c.articles.length, 0);
+  /* A–Z view (Dec 28, 2026): every guide that is showing, once, sorted by title
+     with a leading "A", "An" or "The" ignored, under letter headings. */
+  const azList = useMemo(() => {
+    const seen = new Set<string>();
+    const rows: { title: string; href: string; key: string }[] = [];
+    shown.forEach((c) => c.articles.forEach((a) => {
+      if (seen.has(a.href)) return;
+      seen.add(a.href);
+      rows.push({ title: a.title, href: a.href, key: a.title.replace(/^(the|an|a)\s+/i, "").replace(/^[^A-Za-z0-9]+/, "") });
+    }));
+    rows.sort((x, y) => x.key.localeCompare(y.key, "en", { sensitivity: "base" }));
+    const groups: { letter: string; rows: typeof rows }[] = [];
+    rows.forEach((r) => {
+      const ch = r.key.charAt(0).toUpperCase();
+      const letter = /[A-Z]/.test(ch) ? ch : "#";
+      const last = groups[groups.length - 1];
+      if (last && last.letter === letter) last.rows.push(r); else groups.push({ letter, rows: [r] });
+    });
+    return groups;
+  }, [shown]);
+  const hits = view === "az" ? azList.reduce((n, g) => n + g.rows.length, 0) : shown.reduce((n, c) => n + c.articles.length, 0);
   /* Searching or picking a situation opens every group that is showing. */
   const isOpen = (id: string, i: number) => (q || situation ? true : open[id] ?? i === 0);
   return (
@@ -180,23 +208,6 @@ const GuidesAndResources = () => {
             professional" line moved to the end of the page, so the list starts sooner. */}
         <div style={{ background: "#fff", padding: "30px 20px 12px" }}>
           <style dangerouslySetInnerHTML={{ __html: LIBRARY_CSS }} />
-
-          {NEW_GUIDES.length > 0 && (
-            <div className="rpp-lib-newwrap">
-              <p className="rpp-lib-kicker" style={{ display: "flex", alignItems: "center", gap: 6 }}><Sparkles size={18} strokeWidth={1.75} style={{ stroke: "#8F1A2B" }} aria-hidden="true" /> New on the site</p>
-              <div className="rpp-lib-newgrid">
-                {NEW_GUIDES.map((n) => (
-                  <Link key={n.href} to={n.href} className="rpp-lib-newitem">
-                    <span className="rpp-lib-newtag">
-                      New · {new Date(n.date + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
-                    </span>
-                    <span className="rpp-lib-newtitle">{n.title}</span>
-                    <span className="rpp-lib-newblurb">{n.blurb}</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
 
           <p className="rpp-lib-count">
             <strong>{GUIDE_COUNT} guides and articles</strong> for Washington families, executors, and trustees.
@@ -232,7 +243,28 @@ const GuidesAndResources = () => {
                 </>
               )}
             </p>
+            <div className="rpp-lib-view" role="group" aria-label="How to list the guides">
+              <button type="button" data-nav-button className="rpp-lib-viewbtn" aria-pressed={view === "topic"} onClick={() => setView("topic")}>By topic</button>
+              <button type="button" data-nav-button className="rpp-lib-viewbtn" aria-pressed={view === "az"} onClick={() => setView("az")}>A–Z</button>
+            </div>
           </div>
+
+          {NEW_GUIDES.length > 0 && (
+            <div className="rpp-lib-newwrap">
+              <p className="rpp-lib-kicker" style={{ display: "flex", alignItems: "center", gap: 6 }}><Sparkles size={18} strokeWidth={1.75} style={{ stroke: "#8F1A2B" }} aria-hidden="true" /> New on the site</p>
+              <div className="rpp-lib-newgrid">
+                {NEW_GUIDES.map((n) => (
+                  <Link key={n.href} to={n.href} className="rpp-lib-newitem">
+                    <span className="rpp-lib-newtag">
+                      New · {new Date(n.date + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+                    </span>
+                    <span className="rpp-lib-newtitle">{n.title}</span>
+                    <span className="rpp-lib-newblurb">{n.blurb}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="rpp-lib-sits">
             <p className="rpp-lib-kicker" id="rpp-lib-sits-label">What's going on?</p>
@@ -260,7 +292,26 @@ const GuidesAndResources = () => {
 
         {/* Topic groups: open and close; four titles, then "Show all" */}
         <div style={{ background: "#fff", padding: "8px 20px 48px" }}>
-          {shown.map((cat, i) => {
+          {view === "az" && (
+            <div className="rpp-lib-az">
+              {azList.map((g) => (
+                <div key={g.letter} className="rpp-lib-azgrp">
+                  <h2 className="rpp-lib-azletter">{g.letter}</h2>
+                  <ul className="rpp-lib-rows">
+                    {g.rows.map((a) => (
+                      <li key={a.href}>
+                        <Link to={a.href} className="rpp-lib-row">
+                          <span>{a.title}</span>
+                          <ChevronRight size={20} aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
+          {view === "topic" && shown.map((cat, i) => {
             if (cat.articles.length === 0) return null;
             const expanded = isOpen(cat.id, i);
             const full = q || situation || all[cat.id];
