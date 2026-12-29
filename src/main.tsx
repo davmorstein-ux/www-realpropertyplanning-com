@@ -8,12 +8,16 @@ import "./i18n/config";
 import { recoverFromChunkError } from "./lib/chunkRecovery";
 import { initSiteTracking } from "./lib/siteTracking";
 import { keepAppFresh } from "./lib/appFreshness";
+import { initButtonIcons } from "./lib/buttonIcons";
 
 /* Phone/email taps, contact-button clicks, calculator use: see src/lib/siteTracking.ts. */
 initSiteTracking();
 
 /* Home-screen app: reload to the newest version when it comes back after a while. */
 keepAppFresh();
+
+/* Buttons that already look like buttons carry no arrow (Dec 29, 2026 site rule); see src/lib/buttonIcons.ts. */
+initButtonIcons();
 
 /* After a new deploy, an old tab can still reference code files that no longer
    exist. Reload to the fresh build every time this happens (guarded against a

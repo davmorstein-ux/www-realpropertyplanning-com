@@ -7032,3 +7032,28 @@ html body main a.interior-tile.interior-tile.interior-tile, html body main a.rpp
 html body main p.rpp-news-body.rpp-news-body.rpp-news-body,
 html body footer p.rpp-news-body.rpp-news-body.rpp-news-body,
 html body p.rpp-news-body.rpp-news-body.rpp-news-body { color: #1c1917 !important; font-weight: 500 !important; opacity: 1 !important; }
+
+/* ============================================================
+   Dec 29, 2026 SITE RULE (owner): if an element already looks like a button, it needs no
+   icon to say so. Icons stay where they show direction, navigation or a change of state
+   (cards, text links, Next/Back, film strip arrows, menu and FAQ chevrons, "Get answer").
+   src/lib/buttonIcons.ts tags button-like hosts; these rules drop their arrows. Every
+   clickable thing keeps a visible keyboard focus ring.
+   ============================================================ */
+.rpp-noicon-svg svg.rpp-arrow { display: none !important; }
+.rpp-noicon-after::after { content: none !important; display: none !important; }
+/* Known buttons, hidden in CSS too so the arrow never flashes before the script runs. */
+main#main-content.hb a.hb-sharepill svg.rpp-arrow,
+main#main-content.hb section.hb-start p.hb-askjump a svg.rpp-arrow { display: none !important; }
+main#main-content.hb a.hb-sharepill { padding: 0 24px !important; }
+main#main-content.hb section.hb-start p.hb-askjump a { padding: 0 22px !important; }
+main#main-content.hb .hb-nums span.hb-what::after { content: none !important; display: none !important; }
+main#main-content.hb .hb-nums span.hb-what { padding-right: 16px !important; }
+header a.rpp-header-connect svg.rpp-connect-arrow { display: none !important; }
+header.rpp-hdr-home a.rpp-header-connect.rpp-header-connect { padding: 0 20px !important; }
+:where(a, button, summary, [role="button"], input[type="submit"]):focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; }
+.rpp-news-submit svg.rpp-news-go { display: none !important; }
+/* Generous touch areas (Dec 29, 2026 rule): the section strip's "More" button and the AFH
+   county pills were 36–40px tall on phones; 44px is the comfortable minimum. */
+button.rpptb-more.rpptb-more, a.rpp-county-pill.rpp-county-pill { min-height: 44px !important; }
+svg.rpp-noicon-hide { display: none !important; }
