@@ -337,6 +337,13 @@ main#main-content.hb .hb-ask button.rpp-ask-send:active, main#main-content.hb se
 main#main-content.hb p.hb-shareline { max-width: none !important; margin: 72px auto 14px !important; text-align: center !important; font-size: 25px !important; line-height: 1.3 !important; font-weight: 700 !important; color: #292524 !important; }
 main#main-content.hb p.hb-sharewrap { max-width: none !important; margin: 0 auto 8px !important; text-align: center !important; }
 main#main-content.hb a.hb-sharepill { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 14px 0 22px !important; border-radius: 999px; background: linear-gradient(180deg, #3a9c95 0%, #23807a 38%, #1b6f6a 62%, #145a56 100%) !important; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), inset 0 -2px 4px rgba(0,0,0,.18), 0 4px 0 #0c3f3c, 0 9px 14px -6px rgba(12,63,60,.5); font-size: 17px !important; font-weight: 700 !important; color: #ffffff !important; text-decoration: none !important; text-shadow: 0 1px 1px rgba(0,0,0,.3); transition: transform .12s ease, box-shadow .12s ease, filter .2s ease; }
+@property --hb-glint { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+main#main-content.hb a.hb-sharepill { position: relative; }
+main#main-content.hb a.hb-sharepill::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; opacity: 0;
+  background: conic-gradient(from var(--hb-glint), rgba(255,255,255,0) 0deg, rgba(255,255,255,.95) 14deg, rgba(255,255,255,0) 32deg, rgba(255,255,255,0) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+@keyframes hb-glint { 0% { --hb-glint: -20deg; opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { --hb-glint: 340deg; opacity: 0; } }
+main#main-content.hb a.hb-sharepill.hb-glint::after { animation: hb-glint 3.2s ease-in-out 1 both; }
 @media (hover: hover) { main#main-content.hb a.hb-sharepill:hover { filter: brightness(1.08); color: #ffffff !important; } }
 main#main-content.hb a.hb-sharepill:active { transform: translateY(3px); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.3), inset 0 -1px 3px rgba(0,0,0,.18), 0 1px 0 #0c3f3c, 0 4px 8px -4px rgba(12,63,60,.5); }
 /* Dec 28, 2026 (owner): each label sits in a thin pill with the site's circled arrow, so the
@@ -760,6 +767,23 @@ main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a:focus-visible { outline: 3px
    the calculators count when the pointer lands, the envelope opens, the person waves
    (each only when the pointer reaches it); on laptops a hovered number pops and stays on the last. Decoration only: hidden from screen readers,
    never takes clicks, and absent for people who ask for reduced motion. */
+/* Dec 29, 2026 (David): a soft glint travels once, clockwise, around the edge of the
+   teal "Share your experience" pill when it first scrolls into view. */
+const SharePill = () => {
+  const ref = useRef<HTMLAnchorElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { window.setTimeout(() => el.classList.add("hb-glint"), 400); io.disconnect(); }
+    }, { threshold: 1 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <Link ref={ref} to="/share-your-experience" className="hb-sharepill">Share your experience <RppArrow size={22} /></Link>;
+};
+
 const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> }) => {
   const ptr = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -1085,7 +1109,7 @@ const RPPHomeV4 = () => {
             {/* Dec 28, 2026 (David): the testimonial link moved up under the offer pills so people
                 see it, as a raised teal pill (not navy or garnet). */}
             <p className="hb-shareline">Has this site helped you?</p>
-            <p className="hb-sharewrap"><Link to="/share-your-experience" className="hb-sharepill">Share your experience <RppArrow size={22} /></Link></p>
+            <p className="hb-sharewrap"><SharePill /></p>
           </div>
         </section>
 
