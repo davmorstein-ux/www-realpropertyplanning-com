@@ -348,7 +348,7 @@ main#main-content.hb a.hb-sharepill { position: relative; }
 main#main-content.hb a.hb-sharepill::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; opacity: 0;
   background: conic-gradient(from var(--hb-glint), rgba(255,255,255,0) 0deg, rgba(255,255,255,.95) 14deg, rgba(255,255,255,0) 32deg, rgba(255,255,255,0) 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-@keyframes hb-glint { 0% { --hb-glint: -20deg; opacity: 0; } 6% { opacity: 1; } 92% { opacity: 1; } 100% { --hb-glint: 340deg; opacity: 0; } }
+@keyframes hb-glint { 0% { --hb-glint: -20deg; opacity: 0; } 2% { opacity: 1; } 92% { opacity: 1; } 100% { --hb-glint: 340deg; opacity: 0; } }
 main#main-content.hb a.hb-sharepill.hb-glint::after { animation: hb-glint 10s cubic-bezier(.45,.05,.55,.95) 1 both; }
 @media (hover: hover) { main#main-content.hb a.hb-sharepill:hover { filter: brightness(1.08); color: #ffffff !important; } }
 main#main-content.hb a.hb-sharepill:active { transform: translateY(3px); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.3), inset 0 -1px 3px rgba(0,0,0,.18), 0 1px 0 #0c3f3c, 0 4px 8px -4px rgba(12,63,60,.5); }
@@ -783,7 +783,7 @@ const SharePill = () => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     /* Dec 29, 2026 (David): wait until the waving professional above has finished. */
     let seen = false, done = !!(window as unknown as { __rppOffersDone?: boolean }).__rppOffersDone, fired = false;
-    const go = () => { if (seen && done && !fired) { fired = true; window.setTimeout(() => el.classList.add("hb-glint"), 400); } };
+    const go = () => { if (seen && done && !fired) { fired = true; el.classList.add("hb-glint"); } };
     const onDone = () => { done = true; go(); };
     window.addEventListener("rpp-offers-done", onDone);
     const io = new IntersectionObserver((es) => {
@@ -826,14 +826,19 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
          figures now simply show their final numbers. */
       const items = list.querySelectorAll(":scope > li");
       items[0]?.classList.add("hb-flip");
-      el.style.transition = "transform 1.15s cubic-bezier(0.45, 0, 0.25, 1)";
+      el.style.transition = "transform 0.75s cubic-bezier(0.45, 0, 0.25, 1)";
       const step = (i: number, wait: number) => {
         timers.push(window.setTimeout(() => {
           idx = i; place(i);
-          if (i === 1) timers.push(window.setTimeout(() => items[1]?.classList.add("hb-press"), 1100));
+          if (i === 1) timers.push(window.setTimeout(() => items[1]?.classList.add("hb-press"), 700));
           /* The professional's wave ends about 2.4s after the pointer lands; then the share pill may glint. */
-          if (i === 3) timers.push(window.setTimeout(() => { (window as unknown as { __rppOffersDone?: boolean }).__rppOffersDone = true; window.dispatchEvent(new Event("rpp-offers-done")); }, 2600));
-          if (i < 3) step(i + 1, 1150 + 1600);
+          if (i === 3) {
+            let sent = false;
+            const done = () => { if (sent) return; sent = true; (window as unknown as { __rppOffersDone?: boolean }).__rppOffersDone = true; window.dispatchEvent(new Event("rpp-offers-done")); };
+            items[3]?.querySelector(".hb-wave")?.addEventListener("animationend", done, { once: true });
+            timers.push(window.setTimeout(done, 3200)); // in case the wave never runs
+          }
+          if (i < 3) step(i + 1, 750 + 1500);
           /* The professional's wave starts 1.15s after the pointer lands and runs 1.2s. */
           else timers.push(window.setTimeout(() => {
             (window as unknown as { __rppOffers?: string; __rppOffersAt?: number }).__rppOffers = "done";
