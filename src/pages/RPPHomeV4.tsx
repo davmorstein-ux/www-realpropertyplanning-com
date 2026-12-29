@@ -827,29 +827,35 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
       const items = list.querySelectorAll(":scope > li");
       items[0]?.classList.add("hb-flip");
       el.style.transition = "transform 0.75s cubic-bezier(0.45, 0, 0.25, 1)";
-      const step = (i: number, wait: number) => {
-        timers.push(window.setTimeout(() => {
-          idx = i; place(i);
-          if (i === 1) timers.push(window.setTimeout(() => items[1]?.classList.add("hb-press"), 700));
-          /* The professional's wave ends about 2.4s after the pointer lands; then the share pill may glint. */
-          if (i === 3) {
-            let sent = false;
-            const done = () => { if (sent) return; sent = true; (window as unknown as { __rppOffersDone?: boolean }).__rppOffersDone = true; window.dispatchEvent(new Event("rpp-offers-done")); };
-            items[3]?.querySelector(".hb-wave")?.addEventListener("animationend", done, { once: true });
-            timers.push(window.setTimeout(done, 3200)); // in case the wave never runs
-          }
-          if (i < 3) step(i + 1, 750 + 1500);
-          /* The professional's wave starts 1.15s after the pointer lands and runs 1.2s. */
-          else timers.push(window.setTimeout(() => {
-            (window as unknown as { __rppOffers?: string; __rppOffersAt?: number }).__rppOffers = "done";
-            (window as unknown as { __rppOffersAt?: number }).__rppOffersAt = performance.now();
-            window.dispatchEvent(new Event("rpp-offers-done"));
-            /* Fade the pointer away so it doesn't sit there like a stray mouse cursor. */
-            if (ptr.current) { ptr.current.style.transition = "opacity .7s ease"; ptr.current.style.opacity = "0"; }
-          }, 3400));
-        }, wait));
+      /* Dec 29, 2026 (David): the pointer moves on as soon as each icon's animation ends
+         (pages flipping, keys blinking, envelope opening, the wave), with a backstop timer. */
+      const whenDone = (sel: string, kind: "animationend" | "transitionend", backstop: number, next: () => void, pause = 150) => {
+        let fired = false;
+        const go = () => { if (fired) return; fired = true; if (pause) timers.push(window.setTimeout(next, pause)); else next(); };
+        const target = list.querySelector(sel);
+        target?.addEventListener(kind, (e) => { if (kind === "transitionend" && (e as TransitionEvent).propertyName !== "transform") return; go(); });
+        timers.push(window.setTimeout(go, backstop));
       };
-      step(1, 3000);
+      const finish = () => {
+        (window as unknown as { __rppOffers?: string; __rppOffersDone?: boolean; __rppOffersAt?: number }).__rppOffers = "done";
+        (window as unknown as { __rppOffersDone?: boolean }).__rppOffersDone = true;
+        (window as unknown as { __rppOffersAt?: number }).__rppOffersAt = performance.now();
+        window.dispatchEvent(new Event("rpp-offers-done"));
+        /* Fade the pointer away so it doesn't sit there like a stray mouse cursor. */
+        if (ptr.current) { ptr.current.style.transition = "opacity .7s ease"; ptr.current.style.opacity = "0"; }
+      };
+      const step = (i: number) => {
+        idx = i; place(i);
+        if (i === 1) {
+          timers.push(window.setTimeout(() => items[1]?.classList.add("hb-press"), 700));
+          whenDone("li.hb-press .hb-k6, li:nth-child(2) .hb-k6", "animationend", 2600, () => step(2));
+        } else if (i === 2) {
+          whenDone("li:nth-child(3) .hb-env-letter", "transitionend", 2200, () => step(3));
+        } else {
+          whenDone("li:nth-child(4) .hb-wave", "animationend", 3200, finish, 0);
+        }
+      };
+      whenDone("li:nth-child(1) .hb-leaf6", "animationend", 3800, () => step(1));
     };
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { run(); io.disconnect(); } }, { threshold: 0.6 });
     io.observe(list);
