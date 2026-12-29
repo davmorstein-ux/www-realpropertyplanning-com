@@ -53,18 +53,18 @@ interface Frame {
 
 const FRAMES: Frame[] = [
   { key: "helpingParent", title: "I’m helping a parent", line: "Care, money and housing choices, one step at a time.", ask: "Mom needs more help. Where do we start?", href: "/helping-an-aging-parent", img: tileHelpingSm, srcSet: `${tileHelpingSm} 640w, ${tileHelping} 1160w`, alt: "Adult daughter hugging her senior mother on a couch" },
-  { key: "handlingEstate", title: "I’m handling an estate", line: "What to do first after a loved one dies.", ask: "Dad passed. What do we do first?", href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
+  { key: "handlingEstate", title: "I’m handling an estate", line: "For anyone helping after a death: first steps, probate and the house.", ask: "Dad passed. What do we do first?", href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
   { key: "planAhead", title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", ask: "Are our papers in order?", href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
   { key: "needProfessional", cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", ask: "Who should I call for this?", href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
-  { key: "executor", cta: "Open the checklist", title: "I’m the executor", line: "A 10-step checklist for Washington executors.", ask: "I’m the executor. Now what?", href: "/resources/washington-executors-10-step-checklist", img: frameExecutor, alt: "A man at his kitchen table reading a letter, a laptop open beside him" },
+  { key: "executor", cta: "Open the checklist", title: "I’m the executor", line: "Named in the will or appointed by the court? A 10-step checklist of your duties.", ask: "I’m the executor. Now what?", href: "/resources/washington-executors-10-step-checklist", img: frameExecutor, alt: "A man at his kitchen table reading a letter, a laptop open beside him" },
   { key: "inherited", title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", ask: "We inherited the house. Keep it or sell?", href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
   { key: "moreCare", title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", ask: "Is it time for assisted living?", href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
   { key: "payForCare", title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", ask: "How will we pay for Mom’s care?", href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
-  { key: "sellParentsHome", title: "Selling a parent’s home", line: "Using the house to pay for senior living.", ask: "Should we sell the house to pay for care?", href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
-  { key: "mortgage", title: "Behind on the mortgage", line: "Options and deadlines when foreclosure is close.", ask: "We’re behind on the mortgage. Is it too late?", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
+  { key: "sellParentsHome", title: "I’m selling a parent’s home", line: "Using the house to pay for senior living.", ask: "Should we sell the house to pay for care?", href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
+  { key: "mortgage", title: "I’m behind on my mortgage", line: "Options and deadlines when foreclosure is close.", ask: "We’re behind on the mortgage. Is it too late?", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
   /* Dec 25, 2026 (David): an 11th topic, so the list below can always leave out the one
      under Pause. Photo: iStock 2214611317, licensed by David. */
-  { key: "lotRent", title: "Priced out by rising lot rent", line: "Manufactured homes on rented land: rights, rent limits and options.", ask: "Our lot rent keeps going up. What can we do?", href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
+  { key: "lotRent", title: "My lot rent keeps rising", line: "Manufactured homes on rented land: rights, rent limits and options.", ask: "Our lot rent keeps going up. What can we do?", href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
 ];
 
 const N = FRAMES.length;
@@ -187,7 +187,7 @@ const CSS = `
 .fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
 .fc-item, .fc-back { position: absolute; top: var(--ft); left: 50%; width: var(--fw); height: calc((var(--fw) - 8px) * var(--ar) + 72px); margin: 0 0 0 calc(var(--fw) / -2) !important; padding: 0 !important; list-style: none;
   transform-style: preserve-3d; transform: scale(1); transform-origin: calc(50% + var(--fw) * var(--ox)) 50% calc(var(--fw) * var(--oz));
-  --dim: .22; transition: transform .35s ease, opacity ${SLIDE_MS}ms ease, --dim .35s ease; opacity: var(--op); }
+  --dim: .14; transition: transform .35s ease, opacity ${SLIDE_MS}ms ease, --dim .35s ease; opacity: var(--op); }
 /* The lit frame: the one the mouse is over, otherwise the middle one. It grows and
    brightens; the others stay a little dimmer (Dec 22, 2026). */
 /* The lit frame only brightens; nothing grows, so no lines or gaps show at its edges
@@ -331,6 +331,15 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
   .fc-capwrap .fc-go svg { transition: transform .2s ease; }
   .fc-capwrap a.fc-cap:focus-visible { outline-color: #8F1A2B; }
 }
+/* Dec 29, 2026 (owner's film strip review): readable for older eyes. Unselected pills get a
+   medium-gray outline (about 3:1 on white, was a faint beige); the marker is gray, and navy on the
+   chosen topic; the generic "YOUR TOPIC" label is gone (the headline names the topic). */
+button.fc-topic { border-color: #8a857f !important; }
+button.fc-topic::before { background: #8a857f; }
+button.fc-topic.fc-now::before, .fc-title::before { background: #0D3A76 !important; }
+.fc-capwrap .fc-eyebrow { display: none !important; }
+.fc-capwrap .fc-title { margin-top: 0 !important; }
+.fc-pause { font-weight: 700 !important; }
 /* Dec 29, 2026 (owner): on tablets the three columns squeezed the topic labels until longer ones
    ran past their pills. From 700 to 1199px the topic card sits on its own row and the ten topics
    sit in two full-width columns below it. */
@@ -389,7 +398,7 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
   /* Dec 28, 2026 (owner: the solid navy ones looked too heavy): a light, raised white
      button. Pearl-white face, hairline navy ring, a thin pale edge below and a soft
      shadow; a fine navy chevron. Fills navy on hover or press. */
-  border: 1px solid rgba(13,58,118,.55) !important; color: #0D3A76 !important;
+  border: 2px solid #0D3A76 !important; color: #0D3A76 !important;
   background: linear-gradient(180deg, #ffffff 0%, #f7f6f3 55%, #ebe8e1 100%) !important;
   box-shadow: inset 0 1px 0 #ffffff, 0 3px 0 #d9d4c9, 0 8px 14px -6px rgba(28,25,23,.28);
   transition: transform .12s ease, box-shadow .12s ease, background .2s ease, color .2s ease, border-color .2s ease; }
@@ -401,8 +410,8 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
 .fc-prev { left: 2px; } .fc-prev svg { transform: scaleX(-1); }
 .fc-next { right: 2px; }
 .fc-ctl { display: flex; justify-content: center; margin-top: 2px; }
-.fc-pause { display: inline-flex !important; align-items: center; gap: 6px; height: 40px; padding: 0 12px !important; border: 0 !important; background: transparent !important; color: #57534e !important; font-size: 14px !important; font-weight: 600 !important; cursor: pointer; border-radius: 8px; }
-.fc-pause svg { width: 16px; height: 16px; }
+.fc-pause { display: inline-flex !important; align-items: center; gap: 6px; height: 44px; padding: 0 12px !important; border: 0 !important; background: transparent !important; color: #252525 !important; font-size: 16px !important; font-weight: 600 !important; cursor: pointer; border-radius: 8px; }
+.fc-pause svg { width: 18px; height: 18px; }
 .fc-pin { display: none !important; }
 .fc-arrow:focus-visible, .fc-pause:focus-visible, .fc-pin:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
 @media (max-width: 699px) {
@@ -780,7 +789,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
                   <span className="fc-eyebrow" aria-hidden="true">Your topic</span>
                   <span className="fc-title">{f.title}<span className="fc-tarrow" aria-hidden="true" style={{ display: "none" }}><RppArrow size={24} /></span></span>
                   <span className="fc-line">{noBreak(f.line)}</span>
-                  <span className="fc-go"><span className="fc-gotext">{f.cta ?? "Read the guide"}</span><RppArrow size={30} /></span>
+                  <span className="fc-go"><span className="fc-gotext">{f.cta ?? "Read the guide"}</span><svg className="fc-chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span>
                 </Link>
               );
             })}
