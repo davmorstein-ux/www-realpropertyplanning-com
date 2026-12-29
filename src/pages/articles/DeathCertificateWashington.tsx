@@ -17,6 +17,7 @@ import { Link } from "react-router-dom";
  * first-person voice (the one place the site speaks as "I"). Fees and times were checked
  * Dec 28, 2026 against DOH, King, Snohomish, Tacoma-Pierce and Kitsap pages and
  * RCW 70.58A.200; recheck them when this page is reviewed.
+ * Cover photo: iStock 2179567203, licensed by the owner.
  */
 
 const sectionBase = "py-14 md:py-20";
@@ -89,7 +90,7 @@ const DeathCertificateWashington = () => {
         <section className={sectionBase + " bg-background"}>
           <div className={contentWrap}>
             <article className={proseWrap}>
-              <ArticleCover src="/death-certificate-washington-cover.webp" alt="Cover art: How to Obtain a Death Certificate in Washington State" width={930} height={1240} />
+              <ArticleCover src="/death-certificate-washington-cover.webp" alt="Cover art: How to Obtain a Death Certificate in Washington State, a woman sorting papers and envelopes at her dining table" width={930} height={1240} />
               <p className={leadClass}>
                 Where to get certified copies, what they cost, and how many your family may actually need.
               </p>
