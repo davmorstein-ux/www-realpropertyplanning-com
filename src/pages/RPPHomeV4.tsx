@@ -319,7 +319,7 @@ main#main-content.hb .hb-nums li.hb-here svg.hb-env .hb-env-letter { opacity: 1;
 main#main-content.hb .hb-nums span.hb-num { display: inline-block; }
 @keyframes hb-pop { 0% { transform: scale(1); } 40% { transform: scale(1.12) translateY(-3px); } 70% { transform: scale(0.98); } 100% { transform: scale(1); } }
 main#main-content.hb svg.hb-pro { overflow: visible; }
-main#main-content.hb svg.hb-pro .hb-wave { opacity: 0; transform-box: view-box; transform-origin: 17.2px 15.6px; transform: rotate(75deg); transition: transform 0.3s ease, opacity 0.2s ease; }
+main#main-content.hb svg.hb-pro .hb-wave { opacity: 0; transform-box: view-box; transform-origin: 17.5px 15.3px; transform: rotate(75deg); transition: transform 0.3s ease, opacity 0.2s ease; }
 @keyframes hb-wave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-22deg); } 75% { transform: rotate(14deg); } }
 main#main-content.hb .hb-nums li.hb-here svg.hb-pro .hb-wave { opacity: 1; transform: rotate(0deg); transition-delay: 0.8s; animation: hb-wave 0.6s ease-in-out 1.15s 2; }
 @media (hover: hover) {
@@ -1148,7 +1148,7 @@ const RPPHomeV4 = () => {
               <li>
                 <Link to="/featured-professionals">
                   <span className="hb-fig" aria-hidden="true">
-                    <svg className="hb-pro" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="3.6" /><path d="M4.8 20c.8-3.7 3.7-5.8 7.2-5.8s6.4 2.1 7.2 5.8" /><g className="hb-wave"><path d="M17.2 15.6 20.3 10.9" /><circle cx="20.9" cy="9.9" r="1.15" /></g></svg>
+                    <svg className="hb-pro" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="7" r="3.9" /><path d="M4.3 20.6C4.7 15.6 7.9 12.9 12 12.9s7.3 2.7 7.7 7.7" /><path d="M10.5 14.2h3l-.75 1.3.85 4.8L12 22.2l-1.6-1.9.85-4.8z" fill="currentColor" stroke="none" /><g className="hb-wave"><path d="M17.5 15.3 20.6 10.7" /><circle cx="21.1" cy="9.7" r="1.15" /></g></svg>
                   </span>
                   <span className="hb-what"><span className="hb-wl">Professionals</span></span>
                 </Link>
