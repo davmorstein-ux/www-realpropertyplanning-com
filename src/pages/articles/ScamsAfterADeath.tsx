@@ -143,7 +143,7 @@ const ScamsAfterADeath = () => {
                 A few weeks ago I was talking with two friends at my gym, twin brothers whose father had recently passed away. One of them told me about a call he got. The caller said he was from their father's bank, and that there had been two suspicious attempts to withdraw money from the account.
               </p>
               <p className={pClass}>
-                It sounded urgent and believable. But something felt off, so he hung up and called the bank himself. The call had not come from the bank. It was a scammer, trying to get him to give out the information needed to get into his father's account.
+                It sounded urgent and believable. The bank's real phone number even showed on his screen, as if the bank itself were calling. But something felt off, so he hung up and called the bank himself. The call had not come from the bank. It was a scammer, trying to get him to give out the information needed to get into his father's account.
               </p>
               <p className={pClass}>
                 He did exactly the right thing. Not everyone does, especially in the first weeks after a death. In more than 20 years of estate sales and probate cases, I have seen families targeted again and again, often within days of losing someone. That conversation is why I wrote this.
@@ -213,7 +213,7 @@ const ScamsAfterADeath = () => {
                 <li><strong>A familiar name on caller ID.</strong> Caller ID can be faked, so it proves nothing.</li>
               </ul>
               <p className={answerClass}>
-                <strong>Quiz answer 2: false.</strong> A scammer can make caller ID show a bank's name and number.
+                <strong>Quiz answer 2: false.</strong> A scammer can make caller ID show a bank's name and its real phone number. That is exactly what happened in the call at the top of this article.
               </p>
 
               <hr className={hrClass} />
