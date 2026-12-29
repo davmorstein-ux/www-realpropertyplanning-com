@@ -85,10 +85,10 @@ const LIBRARY_CSS = `
   html body main a.rpp-lib-row span { font-weight: 600 !important; }
   html body main a.rpp-lib-newitem span.rpp-lib-newtag, html body main a.rpp-lib-newitem span.rpp-lib-newtitle { font-weight: 700 !important; }
   .rpp-lib-view { display: flex; justify-content: center; gap: 0; margin: 14px auto 0; }
-  button.rpp-lib-viewbtn.rpp-lib-viewbtn { min-height: 44px; min-width: 120px; padding: 8px 18px; border: 1px solid #b8b2ab; background: #fff; color: #142c52; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 16px !important; font-weight: 600; cursor: pointer; }
-  button.rpp-lib-viewbtn.rpp-lib-viewbtn:first-child { border-radius: 999px 0 0 999px; border-right: 0; }
-  button.rpp-lib-viewbtn.rpp-lib-viewbtn:last-child { border-radius: 0 999px 999px 0; }
-  button.rpp-lib-viewbtn.rpp-lib-viewbtn[aria-pressed="true"] { background: #1B3A6B; border-color: #1B3A6B; color: #fff; }
+  button.rpp-lib-viewopt.rpp-lib-viewopt { min-height: 44px; min-width: 120px; padding: 8px 18px; border: 1px solid #b8b2ab; background: #fff; color: #142c52; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 16px !important; font-weight: 600; cursor: pointer; }
+  button.rpp-lib-viewopt.rpp-lib-viewopt:first-child { border-radius: 999px 0 0 999px; border-right: 0; }
+  button.rpp-lib-viewopt.rpp-lib-viewopt:last-child { border-radius: 0 999px 999px 0; }
+  button.rpp-lib-viewopt.rpp-lib-viewopt[aria-pressed="true"] { background: #1B3A6B; border-color: #1B3A6B; color: #fff; }
   .rpp-lib-az { max-width: 900px; margin: 0 auto; }
   html body main h2.rpp-lib-azletter.rpp-lib-azletter { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 22px !important; font-weight: 700 !important; color: #8F1A2B !important; margin: 22px 0 4px !important; padding-bottom: 4px; border-bottom: 2px solid #8F1A2B; line-height: 1.2 !important; }
   .rpp-lib-pro { background: #f7f4ef; padding: 32px 24px; text-align: center; }
@@ -244,8 +244,8 @@ const GuidesAndResources = () => {
               )}
             </p>
             <div className="rpp-lib-view" role="group" aria-label="How to list the guides">
-              <button type="button" data-nav-button className="rpp-lib-viewbtn" aria-pressed={view === "topic"} onClick={() => setView("topic")}>By topic</button>
-              <button type="button" data-nav-button className="rpp-lib-viewbtn" aria-pressed={view === "az"} onClick={() => setView("az")}>A–Z</button>
+              <button type="button" data-nav-button className="rpp-lib-viewopt" aria-pressed={view === "topic"} onClick={() => setView("topic")}>By topic</button>
+              <button type="button" data-nav-button className="rpp-lib-viewopt" aria-pressed={view === "az"} onClick={() => setView("az")}>A–Z</button>
             </div>
           </div>
 
