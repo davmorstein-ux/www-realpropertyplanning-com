@@ -1133,7 +1133,7 @@ const RPPHomeV4 = () => {
             {/* Dec 29, 2026 (owner's concept): a drop and its ripples, "One experience. Many lives
                 touched." Photo: iStock 1330811086. Real text, so it stays sharp on phones. */}
             <div className="hb-ripple">
-              <img className="hb-ripple-img" src="/share-ripple.webp" alt="Drops of water falling into calm blue water, sending out ripples" width={612} height={359} loading="lazy" decoding="async" />
+              <img className="hb-ripple-img" src="/share-ripple.webp" srcSet="/share-ripple-800.webp 800w, /share-ripple.webp 1400w" sizes="(min-width: 760px) 460px, 100vw" alt="Drops of water falling into calm blue water, sending out ripples" width={1400} height={824} loading="lazy" decoding="async" />
               <div className="hb-ripple-text">
                 <h2 className="hb-ripple-h">One experience.<br />Many lives touched.</h2>
                 <p className="hb-ripple-p">What made a difference for you could make a difference for someone else.</p>
