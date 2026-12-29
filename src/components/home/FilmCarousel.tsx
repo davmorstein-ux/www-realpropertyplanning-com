@@ -71,10 +71,10 @@ const N = FRAMES.length;
 const H = Math.floor(N / 2); // farthest distance either way round the loop (works for odd N)
 const START = 2; // the middle frame on first view ("I'm planning ahead", with the other original three around it)
 /* The middle frame stays still this long, time to read its caption (Dec 22, 2026). */
-const HOLD_MS = 4200;
+const HOLD_MS = 6000;
 /* The first turn comes sooner, so visitors see at once that the strip moves. */
-const FIRST_MS = 1800;
-const SLIDE_MS = 1000; // one frame's slide
+const FIRST_MS = 2600;
+const SLIDE_MS = 1500; // one frame's slide (Dec 29, 2026: slowed from 1s, which looked jerky)
 /* Dec 25, 2026 (David: a tap made the strip race to its frame, which felt rigid and
    stressful). Slower and calmer: the strip may lag behind the tap, and it eases past the
    middle and settles back, like a prize wheel coming to rest. */
@@ -297,12 +297,17 @@ a.fc-cap:focus-visible, a.fc-hit:focus-visible { outline: 3px solid #8F1A2B; out
 .fc-list li::before { content: none !important; }
 button.fc-topic { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 18px !important; border: 1px solid #ddd6cb !important; border-radius: 999px; background: #ffffff !important; text-align: left; cursor: pointer;
   font-size: 18px !important; font-weight: 600 !important; line-height: 1.25 !important; color: #0D3A76 !important; box-shadow: 0 1px 2px rgba(28,25,23,.06);
-  transition: background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  transition: color .7s ease, border-color .7s ease, box-shadow .7s ease, transform .7s ease, text-shadow .7s ease; position: relative; isolation: isolate; }
+/* Dec 29, 2026 (David: the topic change looked jerky). A gradient can't fade, so the navy face is a
+   layer that fades in and out under the words, at the same pace as the words change colour. */
+button.fc-topic::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .7s ease;
+  background: linear-gradient(180deg, #2a5ca3 0%, #12458a 38%, #0D3A76 62%, #0a2f61 100%); }
+button.fc-topic.fc-now::after { opacity: 1; }
 /* Dec 26, 2026 (David): the marker is a film sprocket hole (a small upright rounded
    rectangle, the shape along the strip) instead of a dot, here and on the chosen topic. */
-button.fc-topic::before { content: ""; flex: none; width: 6px; height: 10px; border-radius: 2px; background: #cfc8bc; transition: background .25s ease; }
+button.fc-topic::before { content: ""; flex: none; width: 6px; height: 10px; border-radius: 2px; background: #cfc8bc; transition: background .7s ease; }
 /* Dec 28, 2026 (owner): the chosen topic is a raised navy button, like the AFH Club button. */
-button.fc-topic.fc-now { position: relative; background: linear-gradient(180deg, #2a5ca3 0%, #12458a 38%, #0D3A76 62%, #0a2f61 100%) !important; border-color: #0a2f61 !important; color: #ffffff !important; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), inset 0 -2px 4px rgba(0,0,0,.18), 0 5px 0 #061f45, 0 12px 18px -6px rgba(6,31,69,.55); transform: translateY(-2px); text-shadow: 0 1px 1px rgba(0,0,0,.3); }
+button.fc-topic.fc-now { position: relative; background: #ffffff !important; border-color: #0a2f61 !important; color: #ffffff !important; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), inset 0 -2px 4px rgba(0,0,0,.18), 0 5px 0 #061f45, 0 12px 18px -6px rgba(6,31,69,.55); transform: translateY(-2px); text-shadow: 0 1px 1px rgba(0,0,0,.3); }
 button.fc-topic.fc-now::before { background: #E3A35B; }
 @media (hover: hover) { button.fc-topic:not(.fc-now):hover { border-color: #8F1A2B !important; color: #8F1A2B !important; } button.fc-topic:not(.fc-now):hover::before { background: #8F1A2B; } }
 button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
