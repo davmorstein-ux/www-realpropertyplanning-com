@@ -343,9 +343,10 @@ main#main-content.hb .hb-ask button.rpp-ask-send:active, main#main-content.hb se
 main#main-content.hb .hb-ripple { margin: 64px auto 8px; max-width: 980px; border-radius: 18px; overflow: hidden; background: #ffffff; border: 1px solid #e3eef1; box-shadow: 0 14px 30px -22px rgba(20,70,85,.45); }
 main#main-content.hb img.hb-ripple-img { display: block; width: 100%; height: 190px; object-fit: cover; object-position: 38% 50%; }
 main#main-content.hb .hb-ripple-text { padding: 22px 20px 26px; text-align: center; }
-main#main-content.hb h2.hb-ripple-h { margin: 0 !important; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: 30px !important; font-weight: 700 !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; color: #14313a !important; }
+main#main-content.hb h2.hb-ripple-h { margin: 0 !important; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: 30px !important; font-weight: 600 !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; color: #14313a !important; }
 main#main-content.hb p.hb-ripple-p { max-width: 30em !important; margin: 12px auto 18px !important; font-size: 18px !important; font-weight: 500 !important; line-height: 1.5 !important; color: #292524 !important; text-wrap: pretty; }
 main#main-content.hb .hb-ripple p.hb-sharewrap { margin: 0 !important; }
+@media (max-width: 480px) { main#main-content.hb .hb-ripple a.hb-sharepill { white-space: nowrap; font-size: 15.5px !important; padding: 0 10px 0 16px !important; gap: 6px; } main#main-content.hb .hb-ripple-text { padding-left: 14px; padding-right: 14px; } }
 @media (min-width: 760px) {
   main#main-content.hb .hb-ripple { display: grid; grid-template-columns: 46% 1fr; align-items: center; }
   main#main-content.hb img.hb-ripple-img { height: 100%; min-height: 300px; -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent 100%); mask-image: linear-gradient(90deg, #000 70%, transparent 100%); }
@@ -806,7 +807,7 @@ const SharePill = () => {
     io.observe(el);
     return () => { io.disconnect(); window.removeEventListener("rpp-offers-done", onDone); };
   }, []);
-  return <Link ref={ref} to="/share-your-experience" className="hb-sharepill">Share your experience <RppArrow size={22} /></Link>;
+  return <Link ref={ref} to="/share-your-experience" className="hb-sharepill">Share how this site helped you <RppArrow size={22} /></Link>;
 };
 
 const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> }) => {
@@ -1152,7 +1153,7 @@ const RPPHomeV4 = () => {
               <img className="hb-ripple-img" src="/share-ripple.webp" alt="A single drop of water above spreading ripples" width={612} height={359} loading="lazy" decoding="async" />
               <div className="hb-ripple-text">
                 <h2 className="hb-ripple-h">One experience.<br />Many lives touched.</h2>
-                <p className="hb-ripple-p">If this site helped you find answers, direction or peace of mind, a few words from you could help another family find theirs.</p>
+                <p className="hb-ripple-p">What made a difference for you could make a difference for someone else.</p>
                 <p className="hb-sharewrap"><SharePill /></p>
               </div>
             </div>
