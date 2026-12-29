@@ -207,6 +207,7 @@ const WillsTrustsOtherOptions = lazy(() => import("./pages/articles/WillsTrustsO
 const PricedOutOfRetirement = lazy(() => import("./pages/articles/PricedOutOfRetirement"));
 const ManufacturedHomeRentedLand = lazy(() => import("./pages/articles/ManufacturedHomeRentedLand"));
 const ScamsAfterADeath = lazy(() => import("./pages/articles/ScamsAfterADeath"));
+const DeathCertificateWashington = lazy(() => import("./pages/articles/DeathCertificateWashington"));
 const ArticlesIndex = lazy(() => import("./pages/Articles"));
 const AFHClub = lazy(() => import("./pages/AFHClub"));
 const AFHGettingStarted = lazy(() => import("./pages/AFHGettingStarted"));
@@ -644,6 +645,7 @@ export const AppRoutes = () => (
       <Route path="/articles/priced-out-of-retirement" element={<PricedOutOfRetirement />} />
       <Route path="/articles/manufactured-home-on-rented-land" element={<ManufacturedHomeRentedLand />} />
       <Route path="/articles/scams-after-a-death" element={<ScamsAfterADeath />} />
+      <Route path="/articles/death-certificate-washington" element={<DeathCertificateWashington />} />
 
       {/* ══════════════════════════════════════════════════════════
           REDIRECTS — Phase 2a SEO consolidation

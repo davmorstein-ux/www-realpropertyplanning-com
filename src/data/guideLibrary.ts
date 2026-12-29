@@ -76,6 +76,7 @@ export const GUIDE_LIBRARY: GuideGroup[] = [
       { title: "What Does Probate Cost in Washington State?", href: "/guides/probate-costs-washington" },
       { title: "Who Pays a Parent's Debts After They Die in Washington State?", href: "/guides/debts-after-death-washington" },
       { title: "Scams That Target Families After a Death", href: "/articles/scams-after-a-death" },
+      { title: "How to Obtain a Death Certificate in Washington State", href: "/articles/death-certificate-washington" },
       { title: "Can a Will Be Challenged in Washington State?", href: "/guides/contest-will-washington" },
     ],
   },
@@ -234,6 +235,14 @@ export const GUIDE_LIBRARY: GuideGroup[] = [
    were about 150 KB each for a 96px picture). Make one for each new entry. */
 export interface NewGuide { title: string; href: string; date: string; blurb: string; img?: string; thumb?: string }
 export const NEW_GUIDES: NewGuide[] = [
+  {
+    title: "How to Obtain a Death Certificate in Washington State",
+    href: "/articles/death-certificate-washington",
+    date: "2026-12-28",
+    blurb: "Where to order, long form or short form, what it costs and how many copies to get.",
+    img: "/death-certificate-washington-cover.webp",
+    thumb: "/death-certificate-washington-cover-thumb.webp",
+  },
   {
     title: "Scams That Target Families After a Death",
     href: "/articles/scams-after-a-death",

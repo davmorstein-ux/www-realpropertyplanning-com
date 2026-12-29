@@ -249,7 +249,7 @@ const ScamsAfterADeath = () => {
                 <li><strong>Watch for new accounts.</strong> Calls about an account opened after the death are a sign of identity theft. Report it at {ext("https://www.identitytheft.gov", "IdentityTheft.gov")} and to the local police.</li>
               </ol>
               <p className={pClass}>
-                Which death certificate to send matters too. Washington State's {ext("https://doh.wa.gov/licenses-permits-and-certificates/vital-records/ordering-vital-record/death-record", "long form shows the Social Security number and cause of death")}. The short form leaves both out, and it is often enough for real estate and probate.
+                Which death certificate to send matters too. Washington State's {ext("https://doh.wa.gov/licenses-permits-and-certificates/vital-records/ordering-vital-record/death-record", "long form shows the Social Security number and cause of death")}. The short form leaves both out, and it is often enough for real estate and probate. See <Link to="/articles/death-certificate-washington" className={inlineLink}>how to obtain a death certificate in Washington State</Link>.
               </p>
 
               <hr className={hrClass} />

@@ -31,6 +31,13 @@ const actionLinkStyle: CSSProperties = {
 
 const ARTICLES: { title: string; href: string; minutes: number; listenMinutes?: number; img: string; description: string }[] = [
   {
+    title: "How to Obtain a Death Certificate in Washington State",
+    href: "/articles/death-certificate-washington",
+    minutes: 9,
+    img: "/death-certificate-washington-cover.webp",
+    description: "Where to order, long form or short form, what it costs and how many copies to get.",
+  },
+  {
     title: "Scams That Target Families After a Death",
     href: "/articles/scams-after-a-death",
     minutes: 8,

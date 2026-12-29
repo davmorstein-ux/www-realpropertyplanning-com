@@ -1609,6 +1609,13 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
     quickAnswerQ: "How does owning a manufactured home on rented land work in Washington State?",
     quickAnswerA: "In a manufactured home community, the owner usually owns the home but rents the land. Since May 7, 2025, Washington State limits lot rent increases to 5% in any 12-month period (RCW 59.20.370), with exemptions in RCW 59.20.380, including a one-time increase not subject to the cap after a home is sold. Sellers must give the community 15 days' notice to transfer the rental agreement, and the community can refuse a buyer in writing (RCW 59.20.073).",
   },
+  "/articles/death-certificate-washington": {
+    title: "How to Get a Death Certificate in Washington State: Cost, Copies, Long vs Short Form",
+    description: "Where to get certified death certificates in Washington State, long form vs short form, who can order, what they cost, how many to order and how long they take.",
+    h1: "How to Obtain a Death Certificate in Washington State",
+    quickAnswerQ: "How do you get a death certificate in Washington State?",
+    quickAnswerA: "For a recent death, the funeral home or cremation provider usually arranges the first certified copies. Eligible family members and legal representatives can also order from a local health department (often same day in person) or from the Washington State Department of Health by mail or through VitalChek. The state fee is $25 per certified copy, long form or short form, plus any local or shipping fees. The short form leaves out the cause of death and Social Security number and is often enough for real estate and probate.",
+  },
   "/articles/scams-after-a-death": {
     title: "Scams That Target Families After a Death: Warning Signs and What to Do (WA)",
     description: "How scammers find grieving families, the most common scams after a death, warning signs, what to do if money already went out, and where to report in Washington State.",
