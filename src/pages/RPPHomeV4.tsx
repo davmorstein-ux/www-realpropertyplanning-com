@@ -272,6 +272,32 @@ main#main-content.hb ul.hb-nums > li.hb-pointer-slot { position: absolute !impor
 main#main-content.hb span.hb-pointer { position: absolute; left: 0; top: 0; z-index: 2; display: block; width: 30px; height: 30px; opacity: 0; pointer-events: none; color: #0D3A76; filter: drop-shadow(0 2px 3px rgba(13, 58, 118, 0.28)); }
 /* Newsletter envelope (Dec 16, 2026, David): the flap flips open and a letter rises
    when the pointer lands on it (or on hover), and closes when the pointer moves on. */
+/* Dec 28, 2026 (David): pages flip in the book, and the calculator keys blink as if
+   pressed, in place of counting the numbers up (which re-wrapped the pills). */
+main#main-content.hb svg .hb-leaf { opacity: 0; transform-box: view-box; transform-origin: 12px 12px; }
+@keyframes hb-leaf { 0% { opacity: 1; transform: scaleX(1); } 85% { opacity: 1; } 100% { opacity: 0; transform: scaleX(-1); } }
+main#main-content.hb .hb-nums li.hb-flip svg .hb-leaf1 { animation: hb-leaf .55s ease-in-out .1s 1 both; }
+main#main-content.hb .hb-nums li.hb-flip svg .hb-leaf2 { animation: hb-leaf .55s ease-in-out .4s 1 both; }
+main#main-content.hb .hb-nums li.hb-flip svg .hb-leaf3 { animation: hb-leaf .55s ease-in-out .7s 1 both; }
+@keyframes hb-key { 0%, 100% { opacity: 1; } 45%, 60% { opacity: 0; } }
+main#main-content.hb .hb-nums li.hb-press svg .hb-k1 { animation: hb-key .2s linear .05s 3; }
+main#main-content.hb .hb-nums li.hb-press svg .hb-k5 { animation: hb-key .2s linear .25s 2; }
+main#main-content.hb .hb-nums li.hb-press svg .hb-k3 { animation: hb-key .2s linear .4s 3; }
+main#main-content.hb .hb-nums li.hb-press svg .hb-k4 { animation: hb-key .2s linear .15s 2; }
+main#main-content.hb .hb-nums li.hb-press svg .hb-k2 { animation: hb-key .2s linear .55s 2; }
+main#main-content.hb .hb-nums li.hb-press svg .hb-k6 { animation: hb-key .2s linear .85s 2; }
+@media (hover: hover) {
+  main#main-content.hb .hb-nums a:hover svg .hb-leaf1 { animation: hb-leaf .55s ease-in-out .05s 1 both; }
+  main#main-content.hb .hb-nums a:hover svg .hb-leaf2 { animation: hb-leaf .55s ease-in-out .35s 1 both; }
+  main#main-content.hb .hb-nums a:hover svg .hb-leaf3 { animation: hb-leaf .55s ease-in-out .65s 1 both; }
+  main#main-content.hb .hb-nums a:hover svg .hb-k1 { animation: hb-key .2s linear 0s 3; }
+  main#main-content.hb .hb-nums a:hover svg .hb-k5 { animation: hb-key .2s linear .2s 2; }
+  main#main-content.hb .hb-nums a:hover svg .hb-k3 { animation: hb-key .2s linear .35s 3; }
+  main#main-content.hb .hb-nums a:hover svg .hb-k4 { animation: hb-key .2s linear .1s 2; }
+  main#main-content.hb .hb-nums a:hover svg .hb-k2 { animation: hb-key .2s linear .5s 2; }
+  main#main-content.hb .hb-nums a:hover svg .hb-k6 { animation: hb-key .2s linear .8s 2; }
+}
+@media (prefers-reduced-motion: reduce) { main#main-content.hb svg .hb-leaf, main#main-content.hb svg .hb-key { animation: none !important; } }
 main#main-content.hb svg.hb-env { overflow: visible; }
 main#main-content.hb svg.hb-env .hb-env-flap { transform-box: view-box; transform-origin: 12px 6.2px; transition: transform 0.35s ease 0s; }
 main#main-content.hb svg.hb-env .hb-env-letter { opacity: 0; transform: translateY(4px); transition: transform 0.35s ease 0s, opacity 0.2s ease 0s; }
@@ -763,10 +789,13 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
       (window as unknown as { __rppOffers?: string }).__rppOffers = "running";
       /* Dec 28, 2026 (David): the count-up made his iPhone screen glitch, so the
          figures now simply show their final numbers. */
+      const items = list.querySelectorAll(":scope > li");
+      items[0]?.classList.add("hb-flip");
       el.style.transition = "transform 0.9s cubic-bezier(0.45, 0, 0.25, 1)";
       const step = (i: number, wait: number) => {
         timers.push(window.setTimeout(() => {
           idx = i; place(i);
+          if (i === 1) timers.push(window.setTimeout(() => items[1]?.classList.add("hb-press"), 750));
           if (i < 3) step(i + 1, 900 + 800);
           /* The professional's wave starts 1.15s after the pointer lands and runs 1.2s. */
           else timers.push(window.setTimeout(() => {
@@ -1033,8 +1062,8 @@ const RPPHomeV4 = () => {
                 saying what they describe). Neutral voice, no "we". */}
             <h2 className="hb-h" id="hb-offers-h">What you&rsquo;ll find here.</h2>
             <ul className="hb-nums" aria-labelledby="hb-offers-h" ref={offersRef}>
-              <li><Link to="/guides-and-resources"><span className="hb-fig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /></svg></span><span className="hb-what"><span className="hb-wl"><span className="hb-n"><span className="hb-count" data-to={HOMEPAGE_GUIDE_CLAIM}>{HOMEPAGE_GUIDE_CLAIM}</span>+</span> free guides</span></span></Link></li>
-              <li><Link to="/calculators"><span className="hb-fig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4.5" y="2.5" width="15" height="19" rx="2" /><path d="M8 6.5h8v3H8z" /><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5v1.5" strokeWidth="2.2" /></svg></span><span className="hb-what"><span className="hb-wl"><span className="hb-n"><span className="hb-count" data-to={HOMEPAGE_CALCULATOR_CLAIM}>{HOMEPAGE_CALCULATOR_CLAIM}</span>+</span> calculators</span></span></Link></li>
+              <li><Link to="/guides-and-resources"><span className="hb-fig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /><path className="hb-leaf hb-leaf1" d="M12 8a4 4 0 0 1 4-4h6v14h-7a3 3 0 0 0-3 3z" fill="#ffffff" /><path className="hb-leaf hb-leaf2" d="M12 8a4 4 0 0 1 4-4h6v14h-7a3 3 0 0 0-3 3z" fill="#ffffff" /><path className="hb-leaf hb-leaf3" d="M12 8a4 4 0 0 1 4-4h6v14h-7a3 3 0 0 0-3 3z" fill="#ffffff" /></svg></span><span className="hb-what"><span className="hb-wl"><span className="hb-n"><span className="hb-count" data-to={HOMEPAGE_GUIDE_CLAIM}>{HOMEPAGE_GUIDE_CLAIM}</span>+</span> free guides</span></span></Link></li>
+              <li><Link to="/calculators"><span className="hb-fig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4.5" y="2.5" width="15" height="19" rx="2" /><path d="M8 6.5h8v3H8z" /><g strokeWidth="2.2"><path className="hb-key hb-k1" d="M8.5 13h.01" /><path className="hb-key hb-k2" d="M12 13h.01" /><path className="hb-key hb-k3" d="M15.5 13h.01" /><path className="hb-key hb-k4" d="M8.5 16.5h.01" /><path className="hb-key hb-k5" d="M12 16.5h.01" /><path className="hb-key hb-k6" d="M15.5 16.5v1.5" /></g></svg></span><span className="hb-what"><span className="hb-wl"><span className="hb-n"><span className="hb-count" data-to={HOMEPAGE_CALCULATOR_CLAIM}>{HOMEPAGE_CALCULATOR_CLAIM}</span>+</span> calculators</span></span></Link></li>
               <li>
                 <Link to="/newsletter">
                   <span className="hb-fig" aria-hidden="true">
