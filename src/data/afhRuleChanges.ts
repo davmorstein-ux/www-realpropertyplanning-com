@@ -66,6 +66,22 @@ const W26_17_004 = { label: "WSR 26-17-004 (filed Aug 5, 2026)", href: WSR("26",
 const W23_12_075 = { label: "WSR 23-12-075 (filed June 6, 2023)", href: "https://lawfilesext.leg.wa.gov/Law/WSRPDF/2023/13/23-12-075.pdf" };
 
 export const RULE_CHANGES: RuleChange[] = [
+  /* ---------------- 2027 ---------------- */
+  {
+    id: "additional-home-operator",
+    topic: "Applying for another home: DSHS looks at who controls it",
+    category: "Licensing",
+    kind: "Rule (WAC)",
+    effective: "2027-01-03",
+    effectiveNote: "Takes effect January 3, 2027",
+    before: "The 24-month wait for a second home, the 12-month wait for a third, and the enforcement-history checks were written around the \"applicant\" for the new license.",
+    after: "They now apply to the \"operator\": anyone who, directly or indirectly, has the power to direct a home's management, operation or policies, whether through ownership, voting control, an agreement, a contract or otherwise. The waiting periods themselves are unchanged.",
+    affects: "Anyone who already operates an AFH and applies for another, including through a new company, a partner or a management agreement.",
+    impact: "Setting up a new entity or applicant does not reset the clock. Before committing to buy or open another home, confirm whose licensing and enforcement history DSHS will count.",
+    citation: { label: "WAC 388-76-10037", href: WAC("388-76-10037") },
+    filing: { label: "WSR 27-01-004 (filed Dec 3, 2026)", href: "https://www.dshs.wa.gov/media/25703/download?inline=" },
+    verified: "2026-12-28",
+  },
   /* ---------------- 2026 ---------------- */
   {
     id: "interior-doors-27",
