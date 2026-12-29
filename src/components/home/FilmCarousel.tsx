@@ -331,6 +331,14 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
   .fc-capwrap .fc-go svg { transition: transform .2s ease; }
   .fc-capwrap a.fc-cap:focus-visible { outline-color: #8F1A2B; }
 }
+/* Dec 29, 2026 (owner): on tablets the three columns squeezed the topic labels until longer ones
+   ran past their pills. From 700 to 1199px the topic card sits on its own row and the ten topics
+   sit in two full-width columns below it. */
+@media (min-width: 700px) and (max-width: 1199px) {
+  .fc-under { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "p p" "c c" "l r"; gap: 0 16px; padding: 0 16px; }
+  .fc-capwrap { justify-self: center; width: 100%; max-width: 560px; margin-bottom: 22px !important; }
+  .fc-list.fc-l, .fc-list.fc-r { justify-self: stretch; max-width: none; }
+}
 @media (min-width: 700px) and (hover: hover) {
   .fc-capwrap a.fc-cap:hover .fc-title, .fc-capwrap a.fc-cap:hover .fc-go { color: #8F1A2B !important; }
   .fc-capwrap a.fc-cap:hover .fc-go svg { transform: translateX(3px); }
