@@ -117,6 +117,7 @@ export const GUIDE_LIBRARY: GuideGroup[] = [
     label: "Wills, powers of attorney & planning ahead",
     landing: { href: "/planning-before-a-crisis", label: "Start here: planning before a crisis" },
     pieces: [
+      { title: "Do You Have a Will? What Families in Washington State Should Know", href: "/articles/do-you-have-a-will" },
       { title: "Estate Planning & Powers of Attorney", href: "/estate-planning-powers-of-attorney" },
       { title: "Family Member or Trust Company? Choosing a Trustee in Washington State", href: "/guides/choosing-a-trustee-washington" },
       { title: "How to Pass Real Estate to Your Children", href: "/articles/wills-trusts-other-options" },
@@ -235,6 +236,14 @@ export const GUIDE_LIBRARY: GuideGroup[] = [
    were about 150 KB each for a 96px picture). Make one for each new entry. */
 export interface NewGuide { title: string; href: string; date: string; blurb: string; img?: string; thumb?: string }
 export const NEW_GUIDES: NewGuide[] = [
+  {
+    title: "Do You Have a Will?",
+    href: "/articles/do-you-have-a-will",
+    date: "2026-12-28",
+    blurb: "What a will does and can't do in Washington State, what happens without one, and what it costs.",
+    img: "/do-you-have-a-will-cover.webp",
+    thumb: "/do-you-have-a-will-cover-thumb.webp",
+  },
   {
     title: "How to Obtain a Death Certificate in Washington State",
     href: "/articles/death-certificate-washington",

@@ -31,6 +31,13 @@ const actionLinkStyle: CSSProperties = {
 
 const ARTICLES: { title: string; href: string; minutes: number; listenMinutes?: number; img: string; description: string }[] = [
   {
+    title: "Do You Have a Will?",
+    href: "/articles/do-you-have-a-will",
+    minutes: 10,
+    img: "/do-you-have-a-will-cover.webp",
+    description: "What a will does and can't do in Washington State, what happens without one, and what it costs.",
+  },
+  {
     title: "How to Obtain a Death Certificate in Washington State",
     href: "/articles/death-certificate-washington",
     minutes: 9,

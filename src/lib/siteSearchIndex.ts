@@ -59,6 +59,7 @@ export const siteSearchIndex: SearchEntry[] = [
   { path: "/senior-living/adult-family-homes", label: "Adult Family Homes" },
   { path: "/articles/affordable-senior-housing", label: "Affordable Senior Housing" },
   { path: "/articles/priced-out-of-retirement", label: "Priced Out of Retirement (manufactured homes, space rent, lot rent, mobile home parks)" },
+  { path: "/articles/do-you-have-a-will", label: "Do You Have a Will? (dying without a will, intestate, what a will costs, will vs trust, living will)" },
   { path: "/articles/death-certificate-washington", label: "How to Obtain a Death Certificate in Washington State (cost, copies, long form, short form, where to order)" },
   { path: "/articles/scams-after-a-death", label: "Scams That Target Families After a Death (fake bank calls, debt collectors, wire fraud, identity theft, where to report)" },
   { path: "/articles/manufactured-home-on-rented-land", label: "Owning a Manufactured Home on Rented Land (lot rent, mobile home park, selling, inheriting)" },
