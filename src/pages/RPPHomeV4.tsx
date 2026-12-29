@@ -757,6 +757,9 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
     /* Count a figure up from 0. The guides count as the row comes into view (the
        pointer starts there); the calculators wait at 0 until the pointer lands. */
     const counters = Array.from(list.querySelectorAll<HTMLElement>("span.hb-count"));
+    /* Dec 28, 2026 (David saw the screen jump here): hold each figure at its final
+       width while it counts, so a pill never re-wraps and pushes the page down. */
+    const lockWidths = () => counters.forEach((c) => { const w = Math.ceil(c.getBoundingClientRect().width); c.style.setProperty("display", "inline-block", "important"); c.style.setProperty("text-align", "right", "important"); c.style.setProperty("min-width", `${w}px`, "important"); });
     const countUp = (c: HTMLElement | undefined) => {
       if (!c) return;
       const to = Number(c.dataset.to) || 0; const t0 = performance.now(), dur = 1000;
@@ -768,6 +771,7 @@ const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> 
       /* Tell the checklist box below when this row is finished, so its pages wait
          (Dec 17, 2026, David: too much motion at once). */
       (window as unknown as { __rppOffers?: string }).__rppOffers = "running";
+      lockWidths();
       counters.slice(1).forEach((c) => { c.textContent = "0"; });
       countUp(counters[0]);
       el.style.transition = "transform 0.9s cubic-bezier(0.45, 0, 0.25, 1)";
