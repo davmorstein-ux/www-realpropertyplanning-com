@@ -308,7 +308,7 @@ button.fc-topic.fc-now::after { opacity: 0; }
 button.fc-topic::before { content: ""; flex: none; width: 6px; height: 10px; border-radius: 2px; background: #cfc8bc; transition: background 1.2s ease; }
 /* Dec 28, 2026 (owner): the chosen topic is a raised navy button, like the AFH Club button. */
 /* Dec 29, 2026 (owner): the chosen topic is white with navy words and a navy outline, lighter than the filled navy. */
-button.fc-topic.fc-now { position: relative; background: #ffffff !important; border-color: #0D3A76 !important; color: #0D3A76 !important; box-shadow: 0 0 0 1px #0D3A76, 0 6px 14px -8px rgba(13,58,118,.45); }
+button.fc-topic.fc-now { position: relative; background: #ffffff !important; border-color: #0D3A76 !important; color: #0D3A76 !important; box-shadow: inset 0 0 0 2px #0D3A76, 0 6px 14px -8px rgba(13,58,118,.45); }
 button.fc-topic.fc-now::before { background: #E3A35B; }
 @media (hover: hover) { button.fc-topic:not(.fc-now):hover { border-color: #8F1A2B !important; color: #8F1A2B !important; } button.fc-topic:not(.fc-now):hover::before { background: #8F1A2B; } }
 button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
@@ -352,7 +352,7 @@ button.fc-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px;
      arrow made three in a row. The title becomes a solid navy pill instead (the same navy the
      chosen topic used in the list), which reads as the chosen topic and as something to tap. */
   a.fc-cap .fc-tarrow { display: none !important; }
-  a.fc-cap .fc-title { display: inline-flex !important; align-items: center; justify-content: center; min-height: 46px; max-width: 100%; padding: 8px 20px !important; border-radius: 999px; background: #ffffff !important; border: 2px solid #0D3A76; color: #0D3A76 !important; font-size: 18.5px !important; line-height: 1.2 !important; text-align: center; box-shadow: 0 6px 14px -8px rgba(13,58,118,.45); margin-bottom: 5px; transition: transform .12s ease, box-shadow .12s ease; }
+  a.fc-cap .fc-title { display: inline-flex !important; align-items: center; justify-content: center; min-height: 46px; max-width: 100%; padding: 8px 20px !important; border-radius: 999px; background: #ffffff !important; border: 3px solid #0D3A76; color: #0D3A76 !important; font-size: 18.5px !important; line-height: 1.2 !important; text-align: center; box-shadow: 0 6px 14px -8px rgba(13,58,118,.45); margin-bottom: 5px; transition: transform .12s ease, box-shadow .12s ease; }
   a.fc-cap:active .fc-title { transform: translateY(2px); box-shadow: 0 2px 6px -4px rgba(13,58,118,.45); }
   a.fc-cap .fc-line { margin-top: 8px !important; }
   .fc-list.fc-l, .fc-list.fc-r { display: contents; }
