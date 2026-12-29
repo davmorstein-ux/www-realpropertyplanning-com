@@ -187,17 +187,17 @@ const CSS = `
 .fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
 .fc-item, .fc-back { position: absolute; top: var(--ft); left: 50%; width: var(--fw); height: calc((var(--fw) - 8px) * var(--ar) + 72px); margin: 0 0 0 calc(var(--fw) / -2) !important; padding: 0 !important; list-style: none;
   transform-style: preserve-3d; transform: scale(1); transform-origin: calc(50% + var(--fw) * var(--ox)) 50% calc(var(--fw) * var(--oz));
-  --dim: .55; /* Dec 29, 2026 (owner): side photos clearly darker, only the chosen one bright */ transition: transform .35s ease, opacity ${SLIDE_MS}ms ease, --dim .35s ease; opacity: var(--op); }
+  --dim: .55; /* Dec 29, 2026 (owner): side photos clearly darker, only the chosen one bright */ transition: transform .35s ease, opacity ${SLIDE_MS}ms ease, --dim 1.2s cubic-bezier(.45,.05,.55,.95); opacity: var(--op); }
 /* The lit frame: the one the mouse is over, otherwise the middle one. It grows and
    brightens; the others stay a little dimmer (Dec 22, 2026). */
 /* The lit frame only brightens; nothing grows, so no lines or gaps show at its edges
    (Dec 22, 2026). The others stay a little dimmer. */
 .fc-item.fc-lit { --dim: 0; }
-.fc-item.fc-lit.fc-on { transition-delay: ${SLIDE_MS - 150}ms; }
+.fc-item.fc-lit.fc-on { transition-delay: ${Math.round(SLIDE_MS * 0.45)}ms; }
 /* After a tap's turn, the frame lights the moment the strip comes to rest (Dec 26, 2026). */
-.fc-litnow .fc-item.fc-lit.fc-on { transition-delay: 0ms !important; transition-duration: 250ms !important; }
+.fc-litnow .fc-item.fc-lit.fc-on { transition-delay: 0ms !important; }
 /* Dec 26, 2026: during a tap's turn, the chosen frame lights at once and travels in lit. */
-.fc-spin .fc-item.fc-lit.fc-on { transition-delay: 0ms !important; transition-duration: 250ms !important; }
+.fc-spin .fc-item.fc-lit.fc-on { transition-delay: 0ms !important; }
 /* Chosen: once it reaches the middle its photo flashes brighter, then its page opens. */
 @keyframes fc-pulse { 0%, 50%, 100% { filter: brightness(1); } 22%, 72% { filter: brightness(1.3); } }
 .fc-going .fc-item.fc-on .fc-photo { animation: fc-pulse .9s ease-in-out both; }
@@ -214,9 +214,9 @@ const CSS = `
   background: linear-gradient(90deg, rgba(0,0,0,calc(var(--a0) + var(--dim))) 1px, rgba(0,0,0,calc(var(--a1) + var(--dim))) calc(100% - 1px)); }
 /* Dec 29, 2026 (owner): a tapped topic's photo lights the instant it is chosen and stays fully
    lit all the way round, with none of the side shading, until it settles in the middle. */
-.fc-sl::after { transition: opacity .25s ease; }
+.fc-sl::after { transition: opacity 1.2s cubic-bezier(.45,.05,.55,.95); } /* Dec 29, 2026: slow, calm fades */
 .fc-item.fc-lit .fc-sl::after { opacity: 0; }
-.fc-item.fc-lit.fc-on .fc-sl::after { transition-delay: ${SLIDE_MS - 150}ms; }
+.fc-item.fc-lit.fc-on .fc-sl::after { transition-delay: ${Math.round(SLIDE_MS * 0.45)}ms; }
 .fc-spin .fc-item.fc-lit .fc-sl::after, .fc-litnow .fc-item.fc-lit .fc-sl::after { transition-delay: 0ms !important; }
 .fc-sl > .fc-frame { position: absolute; top: 0; left: calc(var(--fw) / ${SLICES} * var(--m) * -1 + 1px); width: var(--fw); height: 100%; box-sizing: border-box; }
 .fc-item::before, .fc-back::before { content: none !important; }
