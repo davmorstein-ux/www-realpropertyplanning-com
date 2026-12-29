@@ -245,11 +245,11 @@ const GuidesAndResources = () => {
             </p>
             <div className="rpp-lib-view" role="group" aria-label="How to list the guides">
               <button type="button" data-nav-button className="rpp-lib-viewopt" aria-pressed={view === "topic"} onClick={() => setView("topic")}>By topic</button>
-              <button type="button" data-nav-button className="rpp-lib-viewopt" aria-pressed={view === "az"} onClick={() => setView("az")}>A–Z</button>
+              <button type="button" data-nav-button className="rpp-lib-viewopt" aria-pressed={view === "az"} onClick={() => { setView("az"); setSituation(null); }}>A–Z</button>
             </div>
           </div>
 
-          {NEW_GUIDES.length > 0 && (
+          {NEW_GUIDES.length > 0 && view === "topic" && !q && (
             <div className="rpp-lib-newwrap">
               <p className="rpp-lib-kicker" style={{ display: "flex", alignItems: "center", gap: 6 }}><Sparkles size={18} strokeWidth={1.75} style={{ stroke: "#8F1A2B" }} aria-hidden="true" /> New on the site</p>
               <div className="rpp-lib-newgrid">
@@ -266,6 +266,7 @@ const GuidesAndResources = () => {
             </div>
           )}
 
+          {view === "topic" && (
           <div className="rpp-lib-sits">
             <p className="rpp-lib-kicker" id="rpp-lib-sits-label">What's going on?</p>
             <div className="rpp-lib-sitlist" role="group" aria-labelledby="rpp-lib-sits-label">
@@ -288,6 +289,7 @@ const GuidesAndResources = () => {
               )}
             </div>
           </div>
+          )}
         </div>
 
         {/* Topic groups: open and close; four titles, then "Show all" */}
