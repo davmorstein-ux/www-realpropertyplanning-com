@@ -187,7 +187,7 @@ const CSS = `
 .fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
 .fc-item, .fc-back { position: absolute; top: var(--ft); left: 50%; width: var(--fw); height: calc((var(--fw) - 8px) * var(--ar) + 72px); margin: 0 0 0 calc(var(--fw) / -2) !important; padding: 0 !important; list-style: none;
   transform-style: preserve-3d; transform: scale(1); transform-origin: calc(50% + var(--fw) * var(--ox)) 50% calc(var(--fw) * var(--oz));
-  --dim: .14; transition: transform .35s ease, opacity ${SLIDE_MS}ms ease, --dim .35s ease; opacity: var(--op); }
+  --dim: .55; /* Dec 29, 2026 (owner): side photos clearly darker, only the chosen one bright */ transition: transform .35s ease, opacity ${SLIDE_MS}ms ease, --dim .35s ease; opacity: var(--op); }
 /* The lit frame: the one the mouse is over, otherwise the middle one. It grows and
    brightens; the others stay a little dimmer (Dec 22, 2026). */
 /* The lit frame only brightens; nothing grows, so no lines or gaps show at its edges
@@ -338,6 +338,10 @@ button.fc-topic { border-color: #8a857f !important; }
 button.fc-topic::before { background: #8a857f; }
 button.fc-topic.fc-now::before, .fc-title::before { background: #0D3A76 !important; }
 .fc-capwrap .fc-eyebrow { display: none !important; }
+/* Dec 29, 2026 (owner): the small sprocket markers are gone from the topic pills and the topic
+   name under the strip; the outline alone shows the chosen topic. */
+button.fc-topic::before, .fc-title::before { display: none !important; content: none !important; }
+button.fc-topic { padding-left: 20px !important; }
 .fc-capwrap .fc-title { margin-top: 0 !important; }
 .fc-pause { font-weight: 700 !important; }
 /* Dec 29, 2026 (owner): on tablets the three columns squeezed the topic labels until longer ones
