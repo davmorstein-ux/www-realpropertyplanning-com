@@ -72,7 +72,7 @@ export function HomeFounder() {
         <div>
           {/* The founder's own words (Dec 26, 2026). Signed, so written as "I". */}
           <p className="hn-ftext">
-            In more than 20 years as a Washington real estate broker and appraiser, I&rsquo;ve worked through estate sales and probate cases, seen clients pass away while under contract, and watched older homeowners be taken advantage of. I built Real Property Planning to share what I&rsquo;ve learned, free, with older adults and the families who care for them. If you can&rsquo;t find your answer here, please ask.
+            In more than 20 years as a Washington real estate broker and appraiser, I&rsquo;ve worked through estate sales and probate cases, seen clients pass away while under contract, and watched older homeowners be taken advantage of. I built Real Property Planning to share what I&rsquo;ve learned with older adults and the families who care for them. If you can&rsquo;t find your answer here, please ask.
           </p>
           <p className="hn-fname">{HUB_FOUNDER_NAME}</p>
           <p className="hn-fcred">Founder · Certified Residential Appraiser, {FEATURED_APPRAISER.firm} · Broker, {FEATURED_BROKER.brokerage}</p>

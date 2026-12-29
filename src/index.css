@@ -7017,3 +7017,12 @@ html body main a.interior-tile.interior-tile.interior-tile, html body main a.rpp
 @media (hover: hover) {
   html body main a.interior-tile.interior-tile.interior-tile:hover, html body main a.rpp-itile.rpp-itile.rpp-itile.rpp-itile:hover { border-color: #8F1A2B !important; box-shadow: 0 6px 16px rgba(28, 25, 23, .08) !important; transform: translateY(-2px); }
 }
+
+/* Dec 28, 2026 (David: some pages slid side to side on his phone). Long button
+   labels such as an email address could be wider than a phone screen and push
+   the whole page wider. On phones, let them wrap and never exceed the screen. */
+@media (max-width: 640px) {
+  main button.whitespace-nowrap,
+  main a > button { white-space: normal; max-width: 100%; height: auto; text-align: center; }
+  main a:has(> button) { max-width: 100%; }
+}

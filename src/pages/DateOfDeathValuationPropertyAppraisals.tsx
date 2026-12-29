@@ -232,7 +232,7 @@ const DateOfDeathValuationPropertyAppraisals = () => {
               </p>
             </div>
 
-            <div className="max-w-6xl mx-auto" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "16px" }}>
+            <div className="max-w-6xl mx-auto" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "16px" }}>
               {pathways.map((p) => (
                 <Link
                   key={p.letter}
@@ -282,7 +282,7 @@ const DateOfDeathValuationPropertyAppraisals = () => {
                   valuation.
                 </p>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "16px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "16px" }}>
                 {continueJourney.map((c) => (
                   <Link
                     key={c.href + c.title}
