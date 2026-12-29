@@ -19,6 +19,7 @@ import { Link } from "react-router-dom";
  * 11.20.010 (duty to deliver a will). The cost range comes from published flat fees
  * ($450 simple will to $3,000+ will-based plan); firms are not named on purpose, since
  * the site lists only professionals the owner has met.
+ * Cover photo: iStock 2202636633, licensed by the owner.
  */
 
 const sectionBase = "py-14 md:py-20";
@@ -105,7 +106,7 @@ const DoYouHaveAWill = () => {
         <section className={sectionBase + " bg-background"}>
           <div className={contentWrap}>
             <article className={proseWrap}>
-              <ArticleCover src="/do-you-have-a-will-cover.webp" alt="Cover art: Do You Have a Will? What families in Washington State should know" width={930} height={1240} />
+              <ArticleCover src="/do-you-have-a-will-cover.webp" alt="Cover art: Do You Have a Will?, an older couple signing papers at their kitchen table" width={930} height={1240} />
               <p className={leadClass}>
                 What a will does, what it cannot do, what it costs, and why planning now can make life easier for the people you leave behind.
               </p>
