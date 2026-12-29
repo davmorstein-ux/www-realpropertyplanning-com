@@ -17,7 +17,7 @@ const HOME_FOOTER_CSS = `
 footer.rpp-ftr-home.rpp-ftr-home { background-color: #ffffff !important; padding-top: 2rem !important; }
 :is(footer.rpp-ftr-home, main#main-content.hb) .rpp-footer-news .rpp-news.rpp-news { --rpp-news-accent: #0D3A76 !important; --rpp-news-accent-hover: #082A57 !important; background: #ffffff; border: 1px solid #d6d3d1; border-radius: 26px; padding: 40px 44px; }
 :is(footer.rpp-ftr-home, main#main-content.hb) .rpp-footer-news .rpp-news-heading.rpp-news-heading.rpp-news-heading { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: 32px !important; font-weight: 700 !important; line-height: 1.12 !important; letter-spacing: -0.03em !important; color: #1c1917 !important; text-wrap: balance; }
-:is(footer.rpp-ftr-home, main#main-content.hb) .rpp-news-body.rpp-news-body { font-size: 19px !important; line-height: 1.5 !important; color: #44403c !important; }
+:is(footer.rpp-ftr-home, main#main-content.hb) .rpp-news-body.rpp-news-body { font-size: 19px !important; line-height: 1.5 !important; color: #1c1917 !important; font-weight: 500 !important; }
 :is(footer.rpp-ftr-home, main#main-content.hb) .rpp-news-input.rpp-news-input { min-height: 54px; border: 1.5px solid #78716c !important; border-radius: 999px !important; padding: 12px 22px !important; font-size: 18px !important; }
 :is(footer.rpp-ftr-home, main#main-content.hb) .rpp-news-submit.rpp-news-submit { min-height: 54px; border-radius: 999px !important; padding: 12px 26px !important; font-size: 18px !important; font-weight: 600 !important; }
 :is(footer.rpp-ftr-home, main#main-content.hb) .rpp-news-fine.rpp-news-fine { font-size: 16px !important; }

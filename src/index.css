@@ -7026,3 +7026,9 @@ html body main a.interior-tile.interior-tile.interior-tile, html body main a.rpp
   main a > button { white-space: normal; max-width: 100%; height: auto; text-align: center; }
   main a:has(> button) { max-width: 100%; }
 }
+
+/* Dec 29, 2026 (owner): the newsletter box's "What you'll receive" line was too light to read
+   comfortably; near-black and a touch heavier, everywhere the box appears. */
+html body main p.rpp-news-body.rpp-news-body.rpp-news-body,
+html body footer p.rpp-news-body.rpp-news-body.rpp-news-body,
+html body p.rpp-news-body.rpp-news-body.rpp-news-body { color: #1c1917 !important; font-weight: 500 !important; opacity: 1 !important; }

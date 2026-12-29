@@ -71,7 +71,7 @@ const N = FRAMES.length;
 const H = Math.floor(N / 2); // farthest distance either way round the loop (works for odd N)
 const START = 2; // the middle frame on first view ("I'm planning ahead", with the other original three around it)
 /* The middle frame stays still this long, time to read its caption (Dec 22, 2026). */
-const HOLD_MS = 9000;
+const HOLD_MS = 5000;
 /* The first turn comes sooner, so visitors see at once that the strip moves. */
 const FIRST_MS = 2600;
 const SLIDE_MS = 2000; // one frame's slide (Dec 29, 2026: slowed from 1s, which looked jerky)
