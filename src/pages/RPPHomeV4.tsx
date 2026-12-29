@@ -364,7 +364,6 @@ main#main-content.hb a.hb-sharepill::after { content: ""; position: absolute; in
   background: conic-gradient(from var(--hb-glint), rgba(255,255,255,0) 0deg, rgba(255,255,255,.95) 14deg, rgba(255,255,255,0) 32deg, rgba(255,255,255,0) 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 @keyframes hb-glint { 0% { --hb-glint: -20deg; opacity: 0; } 2% { opacity: 1; } 92% { opacity: 1; } 100% { --hb-glint: 340deg; opacity: 0; } }
-main#main-content.hb a.hb-sharepill.hb-glint::after { animation: hb-glint 8s linear 1 both; }
 @media (hover: hover) { main#main-content.hb a.hb-sharepill:hover { background: #eef7f6 !important; color: #2c7a8f !important; } }
 main#main-content.hb a.hb-sharepill:active { transform: translateY(2px); box-shadow: 0 2px 6px -4px rgba(20,70,85,.45); }
 /* Dec 28, 2026 (owner): each label sits in a thin pill with the site's circled arrow, so the
@@ -790,25 +789,9 @@ main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a:focus-visible { outline: 3px
    never takes clicks, and absent for people who ask for reduced motion. */
 /* Dec 29, 2026 (David): a soft glint travels once, clockwise, around the edge of the
    teal "Share your experience" pill when it first scrolls into view. */
-const SharePill = () => {
-  const ref = useRef<HTMLAnchorElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    /* Dec 29, 2026 (David): wait until the waving professional above has finished. */
-    let seen = false, done = !!(window as unknown as { __rppOffersDone?: boolean }).__rppOffersDone, fired = false;
-    const go = () => { if (seen && done && !fired) { fired = true; el.classList.add("hb-glint"); } };
-    const onDone = () => { done = true; go(); };
-    window.addEventListener("rpp-offers-done", onDone);
-    const io = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting)) { seen = true; io.disconnect(); go(); }
-    }, { threshold: 1 });
-    io.observe(el);
-    return () => { io.disconnect(); window.removeEventListener("rpp-offers-done", onDone); };
-  }, []);
-  return <Link ref={ref} to="/share-your-experience" className="hb-sharepill">Share how this site helped you <RppArrow size={22} /></Link>;
-};
+const SharePill = () => (
+  <Link to="/share-your-experience" className="hb-sharepill">Share how this site helped you <RppArrow size={22} /></Link>
+);
 
 const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> }) => {
   const ptr = useRef<HTMLSpanElement>(null);
