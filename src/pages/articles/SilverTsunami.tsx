@@ -192,6 +192,12 @@ const SilverTsunami = () => {
                 Unfortunately, these conversations are often postponed until a health issue, the loss of a spouse or another unexpected event makes them necessary.
               </p>
               <p className={pClass}>
+                When my mother began showing signs of dementia, my siblings and I didn't recognize them until later on. Looking back, I'm not sure whether we were in denial or simply didn't know what signs to look for.
+              </p>
+              <p className={pClass}>
+                This is another reason why I believe it's important for families to start having conversations about aging and future care before a situation arises that requires immediate decisions.
+              </p>
+              <p className={pClass}>
                 Meeting with an estate planning attorney, a financial planner familiar with senior housing costs, a senior living advisor or an Aging Life Care Manager can help families better understand their options.
               </p>
               <p className={pClass}>
