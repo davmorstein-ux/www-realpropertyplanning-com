@@ -675,6 +675,14 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
      opens its page (Dec 22, 2026). Ctrl/Cmd-click and middle-click still open a new tab. */
   const choose = (e: React.MouseEvent, k: number, href: string) => {
     const d = dist(k);
+    /* Dec 29, 2026 (review: "visitors cannot accidentally open a different guide because the
+       topic changed immediately before clicking"). A click on the card within a moment of the
+       strip changing it by itself only stops the strip on that topic; a second click opens it. */
+    if (e.button === 0 && !stopped && performance.now() - autoAt.current < 1500) {
+      e.preventDefault();
+      setStopped(true);
+      return;
+    }
     /* Opening the middle topic: keep the choice first, because the sitewide pulse may already
        have taken over the click (and will open the page itself). */
     if (d === 0 && e.button === 0) remember();
@@ -701,6 +709,8 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   };
 
   const active = ((i % N) + N) % N;
+  const autoAt = useRef(-1e9); // when the strip last changed topic by itself
+  useEffect(() => { if (!stopped) autoAt.current = performance.now(); }, [active]); // eslint-disable-line react-hooks/exhaustive-deps
   /* A topic in the list turns the strip, the shortest way, until that topic is in the middle. */
   const goTo = (k: number) => {
     const d = dist(k);
