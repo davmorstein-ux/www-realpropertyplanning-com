@@ -1617,9 +1617,9 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
     quickAnswerA: "For a recent death, the funeral home or cremation provider usually arranges the first certified copies. Eligible family members and legal representatives can also order from a local health department (often same day in person) or from the Washington State Department of Health by mail or through VitalChek. The state fee is $25 per certified copy, long form or short form, plus any local or shipping fees. The short form leaves out the cause of death and Social Security number and is often enough for real estate and probate.",
   },
   "/articles/do-you-have-a-will": {
-    title: "Do You Have a Will? What Families in Washington State Should Know (WA)",
+    title: "What Is a Will? What Families in Washington State Should Know (WA)",
     description: "What a will does and cannot do in Washington State, what happens without one, what makes it valid, what it typically costs, and how it differs from a trust or living will.",
-    h1: "Do You Have a Will?",
+    h1: "What Is a Will?",
     quickAnswerQ: "What happens in Washington State if you die without a will?",
     quickAnswerA: "Washington State law decides who inherits (RCW 11.04.015). A surviving spouse or registered domestic partner receives all of the deceased person's share of community property, but only half of the separate property when there are children, or three-quarters when there are no children but a parent, brother or sister survives. A will lets you choose who inherits and who handles the estate; it must be signed by someone 18 or older and witnessed by two competent witnesses (RCW 11.12.020).",
   },

@@ -707,7 +707,7 @@ export function realEstateListingsPageSchema(
 /**
  * The About page (Dec 29, 2026, founder brief): a ProfilePage about the founder, whose Person
  * node is the featured broker's (same @id, so engines merge them), named as the hub's founder.
- * Only memberships the site already shows are listed; no award until its details are confirmed.
+ * Only memberships and the award the page itself shows are listed (award confirmed by the owner, Dec 29, 2026).
  */
 export const aboutProfileSchema = {
   "@context": "https://schema.org",
@@ -722,6 +722,7 @@ export const aboutProfileSchema = {
       image: `${SITE_URL}/founder-portrait-3x.webp`,
       description:
         "Founder of Real Property Planning. Washington State licensed real estate broker and certified residential appraiser with more than 20 years in real estate, with a background in construction and contracting, residential appraisal, real estate brokerage, e-commerce and business ownership.",
+      award: "Best Real Estate Agent 2026, National Association of Senior Advocates",
       memberOf: [
         ...featuredProfessionalPerson.memberOf,
         { "@type": "Organization", name: "Friends of King County Collaborative Law", url: "https://www.kingcountycollaborativelaw.org" },

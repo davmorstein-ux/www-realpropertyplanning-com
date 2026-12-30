@@ -22,7 +22,7 @@ const AFFILIATIONS = [
   { name: "Aging Life Care Association (ALCA)", kind: "Corporate Partner", href: "https://www.aginglifecare.org", src: alcaLogo, alt: "Aging Life Care Association Corporate Partner logo", blend: true },
   { name: "National Association of Estate Planners & Councils (NAEPC)", kind: "Member", href: "https://www.naepc.org", src: naepcLogo, alt: "National Association of Estate Planners & Councils logo", blend: true },
   { name: "Friends of King County Collaborative Law", kind: "Affiliation", href: "https://www.kingcountycollaborativelaw.org", src: kccLogo, alt: "Friends of King County Collaborative Law logo", blend: true },
-  { name: "National Association of Senior Advocates", kind: "Recognition", href: "https://www.naosa.org", src: naosaBadge, alt: "National Association of Senior Advocates Best Real Estate Agent 2026 award badge", blend: true },
+  { name: "National Association of Senior Advocates", kind: "Award: Best Real Estate Agent 2026", href: "https://www.naosa.org", src: naosaBadge, alt: "National Association of Senior Advocates Best Real Estate Agent 2026 award badge", blend: true },
 ];
 
 const ABOUT_FOUNDER_CSS = `

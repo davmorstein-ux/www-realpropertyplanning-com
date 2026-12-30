@@ -827,10 +827,12 @@ main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a { display: flex; flex-direct
 main#main-content.hb div.hb-afh3 ul.hb-afh3-paths img { width: 72px !important; height: auto !important; display: block; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
 main#main-content.hb div.hb-afh3 ul.hb-afh3-paths span { font-size: 14.5px !important; font-weight: 600 !important; line-height: 1.2 !important; color: #F3F0EA !important; }
 @media (hover: hover) {
-  main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a:hover { background: rgba(243,240,234,.08); transform: translateY(-2px); }
+  main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a:hover { background: #192A19 !important; transform: translateY(-2px); }
   main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a:hover span { text-decoration: underline; text-underline-offset: 3px; }
 }
 main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a:focus-visible { outline: 3px solid #E3A35B; outline-offset: 2px; }
+/* Dec 29, 2026 (owner): no lighter box behind an icon when it is hovered, tapped or clicked; the box is the panel's own colour. */
+main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a, main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a:active, main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a:focus, main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a:visited { background: #192A19 !important; box-shadow: none !important; -webkit-tap-highlight-color: transparent; }
 @media (min-width: 761px) { main#main-content.hb div.hb-afh3 { max-width: 760px; margin: 0 auto; padding: 38px 44px 34px; } }
 @media (min-width: 1100px) {
   main#main-content.hb div.hb-afh3 { max-width: none; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 40px; padding: 40px 48px; border-radius: 26px; }

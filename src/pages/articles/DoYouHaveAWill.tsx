@@ -79,7 +79,7 @@ const relatedResources = [
 ];
 
 const jsonLd = articleSchema({
-  headline: "Do You Have a Will? What Families in Washington State Should Know",
+  headline: "What Is a Will? What Families in Washington State Should Know",
   description:
     "What a will does and cannot do in Washington State, what happens without one, what makes a will valid, what it typically costs, and how it differs from a trust or a living will.",
   url: "/articles/do-you-have-a-will",
@@ -93,7 +93,7 @@ const DoYouHaveAWill = () => {
     <div className="min-h-screen bg-background">
       <SEOHead
         ogType="article"
-        title="Do You Have a Will? What Families in Washington State Should Know (WA)"
+        title="What Is a Will? What Families in Washington State Should Know (WA)"
         description="What a will does and cannot do in Washington State, what happens without one, what makes it valid, what it typically costs, and how it differs from a trust or living will."
         jsonLd={jsonLd}
         ogImage="https://realpropertyplanning.com/do-you-have-a-will-cover.webp"
@@ -101,12 +101,12 @@ const DoYouHaveAWill = () => {
       <style>{TABLE_CSS}</style>
       <Header />
       <main id="main-content">
-        <HeroBandTitle as="h1">{"Do You Have a Will?"}</HeroBandTitle>
+        <HeroBandTitle as="h1">{"What Is a Will?"}</HeroBandTitle>
 
         <section className={sectionBase + " bg-background"}>
           <div className={contentWrap}>
             <article className={proseWrap}>
-              <ArticleCover src="/do-you-have-a-will-cover.webp" alt="Cover art: Do You Have a Will?, an older couple signing papers at their kitchen table" width={930} height={1240} />
+              <ArticleCover src="/do-you-have-a-will-cover.webp" alt="Cover art: What Is a Will?, an older couple signing papers at their kitchen table" width={930} height={1240} />
               <p className={leadClass}>
                 What a will does, what it cannot do, what it costs, and why planning now can make life easier for the people you leave behind.
               </p>

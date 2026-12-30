@@ -31,7 +31,7 @@ const actionLinkStyle: CSSProperties = {
 
 const ARTICLES: { title: string; href: string; minutes: number; listenMinutes?: number; img: string; description: string }[] = [
   {
-    title: "Do You Have a Will?",
+    title: "What Is a Will?",
     href: "/articles/do-you-have-a-will",
     minutes: 10,
     img: "/do-you-have-a-will-cover.webp",

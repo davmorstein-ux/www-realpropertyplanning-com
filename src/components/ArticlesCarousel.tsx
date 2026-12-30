@@ -5,7 +5,7 @@ import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 import RppArrow, { RppChevron } from "@/components/RppArrow";
 const ARTICLES = [
-  { title: "Do You Have a Will?", href: "/articles/do-you-have-a-will", img: "/do-you-have-a-will-cover.webp" },
+  { title: "What Is a Will?", href: "/articles/do-you-have-a-will", img: "/do-you-have-a-will-cover.webp" },
   { title: "How to Obtain a Death Certificate", href: "/articles/death-certificate-washington", img: "/death-certificate-washington-cover.webp" },
   { title: "Scams That Target Families After a Death", href: "/articles/scams-after-a-death", img: "/scams-after-a-death-cover.webp" },
   { title: "Priced Out of Retirement", href: "/articles/priced-out-of-retirement", img: "/priced-out-of-retirement-cover.webp" },
