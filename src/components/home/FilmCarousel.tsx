@@ -170,6 +170,7 @@ const slice = (d: number, m: number): React.CSSProperties => {
     "--tx": (R * Math.sin(phi)).toFixed(4),
     "--tz": (R * (Math.cos(phi) - 1)).toFixed(4),
     "--ry": `${((phi * 180) / Math.PI).toFixed(2)}deg`,
+    "--sh": Math.min(0.62, 0.1 * (phi / ALPHA) ** 2).toFixed(3),
     /* Slices past the side face away from the eye, and the browser hides them (backface). */
     "--m": m,
   } as React.CSSProperties;
@@ -178,15 +179,6 @@ const slice = (d: number, m: number): React.CSSProperties => {
 /* The back of the roll: plain film seen from inside, from one side of the drum round the
    back to the other. Seen from slightly above, a band of it shows over the front frames, so
    the strip reads as a real loop of film (Dec 22, 2026). It does not turn: it has no photos. */
-/* The shading toward the sides of the drum as one still gradient, placed where each angle
-   appears on screen (0.1 x frames-from-middle squared, up to .62, as before). */
-const SHADE_BG = (() => {
-  const st: string[] = [];
-  for (let q = 3.2; q > 0; q -= 0.2) st.push(`rgba(0,0,0,${Math.min(0.62, 0.1 * q * q).toFixed(3)}) calc(50% - var(--fw) * ${projected(q).x.toFixed(4)})`);
-  st.push("rgba(0,0,0,0) 50%");
-  for (let q = 0.2; q <= 3.21; q += 0.2) st.push(`rgba(0,0,0,${Math.min(0.62, 0.1 * q * q).toFixed(3)}) calc(50% + var(--fw) * ${projected(q).x.toFixed(4)})`);
-  return `linear-gradient(90deg, ${st.join(", ")})`;
-})();
 const BACK_STEP = ALPHA / SLICES;
 /* Seen from in front, the drum's outline is where a line from the eye just touches it,
    short of the sides (about 67 degrees round): from there on the inside of the film shows. */
@@ -248,8 +240,7 @@ const CSS = `
 /* Dec 29, 2026 (owner's iPhone recording: the turn looked like a time lapse with frames
    missing). The darkening used to be a gradient on every slice, redrawn on every frame of a
    turn. Now each slice's dimming is a plain dark layer whose opacity fades (the graphics chip
-   does that without redrawing), and the shading toward the sides is one still layer over the
-   whole strip (.fc-shade). */
+   does that without redrawing), and the shading toward the sides is a second plain layer per slice (below). */
 .fc-sl::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #000; opacity: .55; }
 /* Dec 29, 2026 (owner): a tapped topic's photo lights the instant it is chosen and stays fully
    lit all the way round, with none of the side shading, until it settles in the middle. */
@@ -257,7 +248,12 @@ const CSS = `
 .fc-item.fc-lit .fc-sl::after { opacity: 0; }
 .fc-item.fc-lit.fc-on .fc-sl::after { transition-delay: ${Math.round(SLIDE_MS * 0.45)}ms; }
 .fc-spin .fc-item.fc-lit .fc-sl::after, .fc-litnow .fc-item.fc-lit .fc-sl::after { transition-delay: 0ms !important; }
-.fc-shade { position: absolute; left: 0; right: 0; top: var(--ft); height: calc((var(--fw) - 8px) * var(--ar) + 72px); pointer-events: none; z-index: 3; }
+/* Dec 29, 2026: the shading toward the drum's sides is a dark layer on each slice whose
+   opacity (set from the slice's angle) changes along with the slice's turn, again without any
+   redrawing. (A single overlay was tried first; on wide screens it showed as a grey box.) */
+.fc-sl::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #000; opacity: var(--sh, 0); transition: opacity ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1); }
+.fc-spin .fc-sl::before { transition-duration: var(--spd) !important; transition-timing-function: var(--spc, ${GLIDE}) !important; }
+.fc-item.fc-jump .fc-sl::before { transition: none !important; }
 .fc-sl > .fc-frame { position: absolute; top: 0; left: calc(var(--fw) / ${SLICES} * var(--m) * -1 + 1px); width: var(--fw); height: 100%; box-sizing: border-box; }
 .fc-item::before, .fc-back::before { content: none !important; }
 .fc-item.fc-jump .fc-sl { transition: none !important; }
@@ -788,7 +784,6 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
             );
           })}
         </ul>
-        <div className="fc-shade" aria-hidden="true" style={{ background: SHADE_BG }} />
         <button type="button" className="fc-pin" onClick={() => setStopped((s) => !s)} aria-label={stopped ? "Start the topics turning" : "Stop the topics turning"}>
           {stopped ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
         </button>
