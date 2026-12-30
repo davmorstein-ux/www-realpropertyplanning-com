@@ -80,8 +80,8 @@ const SLIDE_MS = 2000; // one frame's slide (Dec 29, 2026: slowed from 1s, which
    middle and settles back, like a prize wheel coming to rest. */
 /* The swing past the middle (a tenth of a frame) and the slow drift back (Dec 25, 2026:
    David asked for a slower settle). */
-const OVER_FRAMES = 0.1; // halved Dec 25, 2026: it overshot too far
-const OVER_BACK_MS = 1100; // extra time in the single motion for the swing back
+const OVER_FRAMES = 0.07; // Dec 29, 2026: smaller swing past for a smoother settle
+const OVER_BACK_MS = 1700; // Dec 29, 2026: longer, softer swing back
 /* A gentle ease-in-out (sine-shaped): lower top speed than a sharper curve, so the turn reads
    as one calm glide. */
 const GLIDE = "cubic-bezier(.37,0,.63,1)";
@@ -107,7 +107,7 @@ const EASE_GLIDE = bezier(0.37, 0, 0.63, 1);
    and flows straight back, with no stop at the far point. The curve's second handle rises above
    1, so the strip passes the target and returns in the same movement. y2 is worked out per turn
    so the swing past is about OVER_FRAMES of a frame whatever the distance. */
-const SPIN_X1 = 0.33, SPIN_X2 = 0.3;
+const SPIN_X1 = 0.33, SPIN_X2 = 0.2;
 const spinY2 = (n: number) => {
   const want = 1 + OVER_FRAMES / Math.max(1, n);
   let lo = 1, hi = 3;
@@ -120,6 +120,30 @@ const spinY2 = (n: number) => {
   }
   return (lo + hi) / 2;
 };
+/* Dec 29, 2026 (owner: "a little bit smoother"): a single curve that starts gently, swings just
+   past the middle, and comes back to rest with no bump at either end (speed and acceleration both
+   reach zero on arrival). f(s) = 1 - (1-s)^4 (1 + 4s + c s^2); c sets the swing past. Played by
+   CSS linear() where supported, with the bezier above as the fallback. */
+const settleFn = (c: number) => (s: number) => (s <= 0 ? 0 : s >= 1 ? 1 : 1 - (1 - s) ** 4 * (1 + 4 * s + c * s * s));
+const settleC = (n: number) => {
+  const want = OVER_FRAMES / Math.max(1, n);
+  let lo = -200, hi = 0;
+  for (let k = 0; k < 40; k++) {
+    const c = (lo + hi) / 2;
+    const f = settleFn(c);
+    let m = 0;
+    for (let t = 0.4; t <= 1; t += 0.004) m = Math.max(m, f(t) - 1);
+    if (m > want) lo = c; else hi = c;
+  }
+  return (lo + hi) / 2;
+};
+const settleCss = (c: number) => {
+  const f = settleFn(c);
+  const pts: string[] = [];
+  for (let k = 0; k <= 60; k++) pts.push(f(k / 60).toFixed(4));
+  return `linear(${pts.join(", ")})`;
+};
+const HAS_LINEAR = typeof window !== "undefined" && typeof window.CSS?.supports === "function" && window.CSS.supports("transition-timing-function", "linear(0, 1)");
 const EASE_SLIDE = bezier(0.45, 0.05, 0.35, 1);
 /* Each frame is a flat panel on a drum; ALPHA is the angle between neighbouring frames.
    With radius W / (2 tan(ALPHA/2)) the frames' edges touch, so the strip reads as one roll. */
@@ -561,7 +585,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   /* How far past its place every frame is carried, in frames: the strip glides a little past
      the middle, then this eases back to 0 and the strip drifts home. */
   const [nudge] = useState(0);
-  const [spinCurve, setSpinCurve] = useState<{ y2: number } | null>(null);
+  const [spinCurve, setSpinCurve] = useState<{ y2: number; c: number } | null>(null);
   const [litNow, setLitNow] = useState(false);
   const spin = (d: number) => {
     spinT.current.forEach((t) => window.clearTimeout(t));
@@ -574,7 +598,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     window.clearTimeout(landT.current);
     setWin((w) => ({ lo: Math.min(w?.lo ?? Infinity, i - H, i + d - H), hi: Math.max(w?.hi ?? -Infinity, i + H, i + d + H) }));
     const y2 = spinY2(n);
-    setSpinCurve({ y2 });
+    setSpinCurve({ y2, c: settleC(n) });
     setSpinMs(T + OVER_BACK_MS);
     /* Let the regrouping at the back paint first, then turn. Dec 26, 2026: on iPhone the two
        steps could land in one paint, and then the regrouped frames slid the long way round,
@@ -610,7 +634,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     const now = performance.now();
     const P = i - nudge;
     if (P === seg.current.to) return;
-    seg.current = { from: posAt(now), to: P, start: now, dur: spinMs ?? SLIDE_MS, ease: spinMs ? (spinCurve ? bezier(SPIN_X1, 0, SPIN_X2, spinCurve.y2) : EASE_GLIDE) : EASE_SLIDE };
+    seg.current = { from: posAt(now), to: P, start: now, dur: spinMs ?? SLIDE_MS, ease: spinMs ? (spinCurve ? (HAS_LINEAR ? settleFn(spinCurve.c) : bezier(SPIN_X1, 0, SPIN_X2, spinCurve.y2)) : EASE_GLIDE) : EASE_SLIDE };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [i, nudge]);
   useEffect(() => {
@@ -718,7 +742,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     <div
       ref={root}
       className={`fc-root${going ? " fc-going" : ""}${spinMs ? " fc-spin" : ""}${litNow ? " fc-litnow" : ""}`}
-      style={{ "--spd": `${spinMs ?? 1000}ms`, ...(spinCurve ? { "--spc": `cubic-bezier(${SPIN_X1},0,${SPIN_X2},${spinCurve.y2.toFixed(4)})` } : {}) } as React.CSSProperties}
+      style={{ "--spd": `${spinMs ?? 1000}ms`, ...(spinCurve ? { "--spc": HAS_LINEAR ? settleCss(spinCurve.c) : `cubic-bezier(${SPIN_X1},0,${SPIN_X2},${spinCurve.y2.toFixed(4)})` } : {}) } as React.CSSProperties}
       role="region"
       aria-roledescription="carousel"
       aria-label="Topics"
