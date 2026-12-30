@@ -164,17 +164,12 @@ const projected = (d: number) => {
 };
 const slice = (d: number, m: number): React.CSSProperties => {
   const phi = (d + (m + 0.5) / SLICES - 0.5) * ALPHA;
-  const q = phi / ALPHA;
   /* Shade at each edge of the slice, so the darkening runs smoothly across the strip
      instead of in bands (Dec 22, 2026: vertical lines appeared while it turned). */
-  const shade = (x: number) => Math.min(0.62, 0.1 * x * x).toFixed(3);
-  const half = 0.5 / SLICES;
   return {
     "--tx": (R * Math.sin(phi)).toFixed(4),
     "--tz": (R * (Math.cos(phi) - 1)).toFixed(4),
     "--ry": `${((phi * 180) / Math.PI).toFixed(2)}deg`,
-    "--a0": shade(q - half),
-    "--a1": shade(q + half),
     /* Slices past the side face away from the eye, and the browser hides them (backface). */
     "--m": m,
   } as React.CSSProperties;
@@ -183,6 +178,15 @@ const slice = (d: number, m: number): React.CSSProperties => {
 /* The back of the roll: plain film seen from inside, from one side of the drum round the
    back to the other. Seen from slightly above, a band of it shows over the front frames, so
    the strip reads as a real loop of film (Dec 22, 2026). It does not turn: it has no photos. */
+/* The shading toward the sides of the drum as one still gradient, placed where each angle
+   appears on screen (0.1 x frames-from-middle squared, up to .62, as before). */
+const SHADE_BG = (() => {
+  const st: string[] = [];
+  for (let q = 3.2; q > 0; q -= 0.2) st.push(`rgba(0,0,0,${Math.min(0.62, 0.1 * q * q).toFixed(3)}) calc(50% - var(--fw) * ${projected(q).x.toFixed(4)})`);
+  st.push("rgba(0,0,0,0) 50%");
+  for (let q = 0.2; q <= 3.21; q += 0.2) st.push(`rgba(0,0,0,${Math.min(0.62, 0.1 * q * q).toFixed(3)}) calc(50% + var(--fw) * ${projected(q).x.toFixed(4)})`);
+  return `linear-gradient(90deg, ${st.join(", ")})`;
+})();
 const BACK_STEP = ALPHA / SLICES;
 /* Seen from in front, the drum's outline is where a line from the eye just touches it,
    short of the sides (about 67 degrees round): from there on the inside of the film shows. */
@@ -204,9 +208,6 @@ const noBreak = (t: string) =>
   t.split(/(\S+-\S+)/).map((part, n) => (n % 2 ? <span key={n} className="fc-nb">{part}</span> : part));
 
 const CSS = `
-@property --a0 { syntax: "<number>"; inherits: false; initial-value: 0; }
-@property --a1 { syntax: "<number>"; inherits: false; initial-value: 0; }
-@property --dim { syntax: "<number>"; inherits: true; initial-value: 0; }
 .fc-root { position: relative; margin: 0 auto; max-width: 1240px; overflow: hidden; overflow: clip; overflow-clip-margin: 24px; container-type: inline-size; }
 /* Dec 25, 2026 (David: the hero caption above the strip jumped each time the strip turned,
    on his iPhone). Safari re-layers the page around the 3D slices on every turn and redraws
@@ -227,21 +228,15 @@ const CSS = `
 .fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
 .fc-item, .fc-back { position: absolute; top: var(--ft); left: 50%; width: var(--fw); height: calc((var(--fw) - 8px) * var(--ar) + 72px); margin: 0 0 0 calc(var(--fw) / -2) !important; padding: 0 !important; list-style: none;
   transform-style: preserve-3d; transform: scale(1); transform-origin: calc(50% + var(--fw) * var(--ox)) 50% calc(var(--fw) * var(--oz));
-  --dim: .55; /* Dec 29, 2026 (owner): side photos clearly darker, only the chosen one bright */ transition: transform .35s ease, opacity ${SLIDE_MS}ms ease, --dim 1.2s cubic-bezier(.45,.05,.55,.95); opacity: var(--op); }
+  transition: transform .35s ease, opacity ${SLIDE_MS}ms ease; opacity: var(--op); }
 /* The lit frame: the one the mouse is over, otherwise the middle one. It grows and
    brightens; the others stay a little dimmer (Dec 22, 2026). */
 /* The lit frame only brightens; nothing grows, so no lines or gaps show at its edges
    (Dec 22, 2026). The others stay a little dimmer. */
-.fc-item.fc-lit { --dim: 0; }
-.fc-item.fc-lit.fc-on { transition-delay: ${Math.round(SLIDE_MS * 0.45)}ms; }
-/* After a tap's turn, the frame lights the moment the strip comes to rest (Dec 26, 2026). */
-.fc-litnow .fc-item.fc-lit.fc-on { transition-delay: 0ms !important; }
-/* Dec 26, 2026: during a tap's turn, the chosen frame lights at once and travels in lit. */
-.fc-spin .fc-item.fc-lit.fc-on { transition-delay: 0ms !important; }
 /* Chosen: once it reaches the middle its photo flashes brighter, then its page opens. */
 @keyframes fc-pulse { 0%, 50%, 100% { filter: brightness(1); } 22%, 72% { filter: brightness(1.3); } }
 .fc-going .fc-item.fc-on .fc-photo { animation: fc-pulse .9s ease-in-out both; }
-.fc-going .fc-item.fc-on { --dim: 0; }
+.fc-going .fc-item.fc-on .fc-sl::after { opacity: 0; }
 .fc-spin .fc-sl { transition-duration: var(--spd) !important; transition-timing-function: var(--spc, ${GLIDE}) !important; }
 .fc-link { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
 /* Each slice sits on the drum by turning round its axis (move to the axis, turn, move out to
@@ -249,15 +244,20 @@ const CSS = `
    pulls apart at the sides (Dec 22, 2026). */
 .fc-sl { position: absolute; top: 0; height: 100%; left: calc(50% - var(--fw) / ${SLICES} / 2 - 1px); width: calc(var(--fw) / ${SLICES} + 3px); overflow: hidden; background: #161311;
   transform: translateZ(calc(var(--fw) * -${R.toFixed(4)})) rotateY(var(--ry)) translateZ(calc(var(--fw) * ${R.toFixed(4)}));
-  transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1), --a0 ${SLIDE_MS}ms ease, --a1 ${SLIDE_MS}ms ease; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.fc-sl::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(90deg, rgba(0,0,0,calc(var(--a0) + var(--dim))) 1px, rgba(0,0,0,calc(var(--a1) + var(--dim))) calc(100% - 1px)); }
+  transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* Dec 29, 2026 (owner's iPhone recording: the turn looked like a time lapse with frames
+   missing). The darkening used to be a gradient on every slice, redrawn on every frame of a
+   turn. Now each slice's dimming is a plain dark layer whose opacity fades (the graphics chip
+   does that without redrawing), and the shading toward the sides is one still layer over the
+   whole strip (.fc-shade). */
+.fc-sl::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #000; opacity: .55; }
 /* Dec 29, 2026 (owner): a tapped topic's photo lights the instant it is chosen and stays fully
    lit all the way round, with none of the side shading, until it settles in the middle. */
 .fc-sl::after { transition: opacity 1.2s cubic-bezier(.45,.05,.55,.95); } /* Dec 29, 2026: slow, calm fades */
 .fc-item.fc-lit .fc-sl::after { opacity: 0; }
 .fc-item.fc-lit.fc-on .fc-sl::after { transition-delay: ${Math.round(SLIDE_MS * 0.45)}ms; }
 .fc-spin .fc-item.fc-lit .fc-sl::after, .fc-litnow .fc-item.fc-lit .fc-sl::after { transition-delay: 0ms !important; }
+.fc-shade { position: absolute; left: 0; right: 0; top: var(--ft); height: calc((var(--fw) - 8px) * var(--ar) + 72px); pointer-events: none; z-index: 3; }
 .fc-sl > .fc-frame { position: absolute; top: 0; left: calc(var(--fw) / ${SLICES} * var(--m) * -1 + 1px); width: var(--fw); height: 100%; box-sizing: border-box; }
 .fc-item::before, .fc-back::before { content: none !important; }
 .fc-item.fc-jump .fc-sl { transition: none !important; }
@@ -639,6 +639,9 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   useEffect(() => {
     let raf = 0;
     let last = NaN;
+    /* Dec 29, 2026: on iPhones and iPads moving the back's holes meant redrawing every back
+       slice on every frame, which starved the front of frames; there the back stays still. */
+    if (typeof window !== "undefined" && window.CSS?.supports?.("-webkit-touch-callout", "none")) return;
     const tick = () => {
       raf = requestAnimationFrame(tick);
       if (!back.current) return;
@@ -785,6 +788,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
             );
           })}
         </ul>
+        <div className="fc-shade" aria-hidden="true" style={{ background: SHADE_BG }} />
         <button type="button" className="fc-pin" onClick={() => setStopped((s) => !s)} aria-label={stopped ? "Start the topics turning" : "Stop the topics turning"}>
           {stopped ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
         </button>
