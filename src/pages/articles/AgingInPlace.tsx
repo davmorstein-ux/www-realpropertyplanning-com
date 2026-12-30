@@ -11,6 +11,7 @@ import ArticleAudioPlayer from "@/components/ArticleAudioPlayer";
 import audioAsset from "@/assets/aging-in-place.mp3";
 import ArticleCover from "@/components/ArticleCover";
 import WhichGuide from "@/components/WhichGuide";
+import { HUB_FOUNDER_NAME } from "@/data/featuredProfessionals";
 
 import RppArrow from "@/components/RppArrow";
 const sectionBase = "py-14 md:py-20";
@@ -65,154 +66,331 @@ const AgingInPlace = () => {
               <div className="mb-6"><ArticleAudioPlayer audioSrc={audioAsset} /></div>
               <ArticleCover src="/Aging_in_Place_With_Support.webp" alt="Cover art: Aging in Place With Support" width={930} height={1240} />
               <p className={leadClass}>
-                Most older adults want to stay home. This guide covers what that takes, what it costs, and the signs that it is no longer working.
+                What older adults and their families should consider when planning to remain in their homes.
+              </p>
+              <p className={pClass}>
+                By {HUB_FOUNDER_NAME}, REALTOR® and Founder of Real Property Planning. December 2026.
               </p>
 
               <hr className={hrClass} />
 
+              <h2 className={h2Class}>Why Leaving Home Is So Difficult</h2>
               <p className={pClass}>
-                Ask older adults where they want to grow old and most will say home. The preference is reasonable: a home holds routines, neighbors and decades of familiar life, and it deserves to be planned for rather than talked around.
+                Throughout my years in real estate, I have encountered many older homeowners who, from a practical standpoint, probably should have considered moving years earlier. However, I understand their reluctance.
               </p>
               <p className={pClass}>
-                Aging in place with support means staying home and adding the services and changes that keep it safe as needs grow. The sections below cover what those services are, what they cost, and when the arrangement stops working.
+                This is their home. It is filled with memories, and they know their way around it. They are familiar with their neighborhood, their neighbors and all the little nuances of living in their home.
+              </p>
+              <p className={pClass}>
+                To them, moving may mean giving up their independence, leaving behind much of what they know and having to start over at a time in their lives when they have little desire to do so.
+              </p>
+              <p className={pClass}>
+                As I get older, and through my experiences with members of my own family, I have come to appreciate their perspective even more.
+              </p>
+              <p className={pClass}>
+                I also believe that with a reasonable amount of planning, some people may be able to remain in their homes considerably longer than they otherwise would.
               </p>
 
               <hr className={hrClass} />
 
               <h2 className={h2Class}>What Aging in Place Means</h2>
               <p className={pClass}>
-                Aging in place means staying in your own home instead of moving to a senior living community. With support, the home is backed by services and modifications that keep it safe and workable as needs change.
+                Aging in place means continuing to live in your own home rather than moving to a senior living community. As your needs change, additional services and modifications to your home may become necessary.
               </p>
-              <p className={pClass}>Those services can include:</p>
+              <p className={pClass}>
+                Those services can include:
+              </p>
               <ul className="list-disc pl-6 mb-5 text-muted-foreground text-[17px] md:text-lg leading-[1.8] space-y-2">
-                <li>In-home personal care: help with bathing, dressing, grooming and daily tasks</li>
-                <li>Meal delivery or preparation assistance</li>
-                <li>Housekeeping and laundry</li>
-                <li>Transportation to medical appointments, errands and social activities</li>
-                <li>Medication reminders and management support</li>
-                <li>Companionship and social engagement</li>
-                <li>Home safety modifications, such as grab bars, better lighting, ramps, stair lifts and walk-in showers</li>
+                <li>Assistance with bathing, dressing, grooming and daily activities.</li>
+                <li>Meal delivery or preparation.</li>
+                <li>Housekeeping and laundry.</li>
+                <li>Transportation to medical appointments, shopping and social activities.</li>
+                <li>Medication reminders and appropriate medication management support.</li>
+                <li>Companionship and social engagement.</li>
+                <li>Home modifications such as grab bars, improved lighting, ramps, stair lifts and accessible showers.</li>
               </ul>
               <p className={pClass}>
-                The mix is different for each person. Someone who is mostly independent but can no longer drive safely needs very different support from someone who needs daily personal care. That flexibility is a strength of aging in place, and it is also why its costs vary so widely.
+                The amount and type of assistance will vary considerably from one person to another. Someone who is otherwise independent but can no longer drive may need very little assistance compared to someone who requires help with daily personal care.
               </p>
               <p className={pClass}>
-                An{" "}
-                <Link to="/aging-life-care-managers" className={inlineLink}>Aging Life Care Manager</Link>{" "}
-                can help families assess what level of support is needed, find appropriate local services, and build a plan that will hold up, instead of adding help piecemeal as each new problem arrives.
+                An{" "} <Link to="/aging-life-care-managers" className={inlineLink}>Aging Life Care Manager</Link>{" "} can help families assess their needs, identify appropriate local services and develop a plan before those services become urgently necessary.
+              </p>
+
+              <hr className={hrClass} />
+
+              <h2 className={h2Class}>Recognizing When a Parent Needs Assistance</h2>
+              <p className={pClass}>
+                My dad will be 94 in February 2027. He has made some minor changes to his home over the years, but none specifically to accommodate physical limitations. He still drives and maintains an active social life.
+              </p>
+              <p className={pClass}>
+                Interestingly, my three sisters and I have yet to have a serious conversation about what happens if he can no longer drive or live independently.
+              </p>
+              <p className={pClass}>
+                I think part of the reason is that he continues to manage so well on his own. It is easy to put off those conversations when there doesn't appear to be an immediate need to have them.
+              </p>
+              <p className={pClass}>
+                My experience with my mother was quite different. She could be very defensive and was reluctant to let us know when she needed help. When she began showing signs of dementia, it was difficult for my siblings and me to recognize just how much assistance she might need.
+              </p>
+              <p className={pClass}>
+                Having experienced both situations, I can understand why assessing an aging parent's needs is not always as straightforward as it may seem.
+              </p>
+              <p className={pClass}>
+                It can also be difficult for a parent to acknowledge that they are struggling with something they have been able to do independently their entire adult life.
+              </p>
+              <p className={pClass}>
+                Offering assistance without making someone feel as though they are losing control over their life requires a certain amount of sensitivity.
+              </p>
+
+              <hr className={hrClass} />
+
+              <h2 className={h2Class}>Is Your Home Suitable for Aging in Place?</h2>
+              <p className={pClass}>
+                My mother-in-law has been living with my wife and me for 20 years. Our home has stairs, and as she has gotten older, going up and down those stairs has become increasingly difficult for her.
+              </p>
+              <p className={pClass}>
+                My wife is now experiencing some issues with her knees. Fortunately, my knees are fine, but at 63, I do give some thought to whether I will want to live in a home with stairs when I am in my 80s or 90s.
+              </p>
+              <p className={pClass}>
+                I don't anticipate that I will.
+              </p>
+              <p className={pClass}>
+                When purchasing a home earlier in life, many of us give little thought to whether it will accommodate us as we age. We tend to buy a home based on our needs at the time.
+              </p>
+              <p className={pClass}>
+                I think it is worth periodically looking around your own home and considering how well it might accommodate you if your mobility were to change.
+              </p>
+              <p className={pClass}>
+                Some things to consider include:
+              </p>
+              <ul className="list-disc pl-6 mb-5 text-muted-foreground text-[17px] md:text-lg leading-[1.8] space-y-2">
+                <li>Whether there are stairs between the driveway and the front door.</li>
+                <li>Whether a bedroom and full bathroom are available on the main floor.</li>
+                <li>Whether doorways and hallways can accommodate mobility aids if needed.</li>
+                <li>Whether the shower or bathtub can be accessed safely.</li>
+                <li>Whether the kitchen, laundry room and other frequently used areas are easily accessible.</li>
+                <li>How much time and money are required to maintain the house and yard.</li>
+                <li>How close the home is to medical facilities, grocery stores and other essential services.</li>
+              </ul>
+              <p className={pClass}>
+                Some of these concerns can be addressed with relatively minor modifications. Others may require extensive remodeling.
+              </p>
+              <p className={pClass}>
+                Before spending a considerable amount of money modifying a home, it is worth evaluating whether the property can realistically accommodate your longer-term needs.
               </p>
 
               <hr className={hrClass} />
 
               <h2 className={h2Class}>What It Costs to Stay Home</h2>
               <p className={pClass}>
-                Staying home often costs more than families expect. The usual mistake is to compare a senior living monthly fee with a mortgage payment and conclude that home is cheaper, but the mortgage is only one part of what home costs.
-              </p>
-              <p className={pClass}>A realistic accounting includes:</p>
-              <p className={pClass}>
-                <strong>Housing costs:</strong> Mortgage or rent, property taxes, homeowner's insurance, utilities.
+                Remaining in your own home may appear to be considerably less expensive than moving to a senior living community, particularly if you have paid off your mortgage.
               </p>
               <p className={pClass}>
-                <strong>Maintenance:</strong> Repairs, lawn care, snow removal, appliance replacement. A home needs ongoing spending whether or not its owner can still do the work.
+                However, owning your home outright does not mean living there is free of significant expenses.
               </p>
               <p className={pClass}>
-                <strong>Home modifications:</strong> Grab bars, ramp installations, bathroom remodels for accessibility, stair lifts. These can range from a few hundred dollars to tens of thousands, depending on what the home requires.
+                A realistic monthly budget should include the following:
               </p>
               <p className={pClass}>
-                <strong>In-home care:</strong> This is where costs climb fastest. Agencies usually charge by the hour; in Washington the median is about $45 (CareScout 2025 survey). A few hours a week is manageable; daily care for several hours adds up quickly. At about 44 hours a week, the Washington median comes to roughly $8,580 a month, more than the state's assisted living median of about $7,550. Around-the-clock supervision, which some families eventually need, can cost more per month than a well-staffed assisted living community.
+                <strong>Housing costs:</strong> Mortgage payments or rent, property taxes, homeowner's insurance and utilities.
               </p>
               <p className={pClass}>
-                <strong>Food and transportation:</strong> Senior living communities bundle meals and transportation into their monthly fees. At home, these are separate expenses that need to be planned for.
+                <strong>Maintenance:</strong> Roof replacement, plumbing repairs, heating systems, yard maintenance and appliance replacement.
               </p>
               <p className={pClass}>
-                Adding all of these costs together is the only way to know whether staying home is actually cheaper or only looks that way.
+                <strong>Home modifications:</strong> Accessibility improvements, bathroom remodeling, ramps, grab bars and stair lifts.
+              </p>
+              <p className={pClass}>
+                <strong>In-home care:</strong> Assistance with personal care, housekeeping, meal preparation and other daily activities.
+              </p>
+              <p className={pClass}>
+                <strong>Food and transportation:</strong> Groceries, meal delivery, vehicle expenses and transportation assistance.
+              </p>
+              <p className={pClass}>
+                <strong>Emergency and unexpected expenses:</strong> Funds set aside for major repairs or a sudden increase in care needs.
+              </p>
+              <p className={pClass}>
+                In-home care is an expense that can increase substantially as a person's needs change.
+              </p>
+              <p className={pClass}>
+                According to the{" "} <a href="https://assets.carescout.com/x/8fcb50422f/282102.pdf" target="_blank" rel="noopener noreferrer" className={inlineLink}>2025 CareScout Cost of Care Survey</a>, the statewide median cost of a non-medical in-home caregiver in Washington was approximately $45 per hour.
+              </p>
+              <p className={pClass}>
+                At that rate, the cost of care alone could look something like this:
+              </p>
+              <div className="overflow-x-auto mb-5">
+                <table className="w-full text-left text-[17px] md:text-lg text-foreground border-collapse">
+                  <thead>
+                    <tr className="border-b border-border">
+                      <th scope="col" className="px-3 py-3">Hours of care per week</th>
+                      <th scope="col" className="px-3 py-3">Estimated monthly cost</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-b border-border"><td className="px-3 py-3">10 hours</td><td className="px-3 py-3">$1,950</td></tr>
+                    <tr className="border-b border-border"><td className="px-3 py-3">20 hours</td><td className="px-3 py-3">$3,900</td></tr>
+                    <tr className="border-b border-border"><td className="px-3 py-3">30 hours</td><td className="px-3 py-3">$5,850</td></tr>
+                    <tr className="border-b border-border"><td className="px-3 py-3">44 hours</td><td className="px-3 py-3">$8,580</td></tr>
+                    <tr className="border-b border-border"><td className="px-3 py-3">84 hours</td><td className="px-3 py-3">$16,380</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className={pClass}>
+                These estimates use the statewide median hourly rate. Actual charges will vary depending on location, provider, scheduling and the type of assistance required.
+              </p>
+              <p className={pClass}>
+                By comparison, the same survey reported a Washington State median cost of $7,600 per month for a private, one-bedroom assisted living residence. Additional care fees and other charges may apply.
+              </p>
+              <p className={pClass}>
+                When comparing these expenses, remember that the cost of in-home care does not include the ongoing expenses associated with owning and maintaining a home.
               </p>
 
               <hr className={hrClass} />
 
               <h2 className={h2Class}>When Aging in Place Works Well</h2>
-              <p className={pClass}>Aging in place with support often works well when:</p>
+              <p className={pClass}>
+                Aging in place with support can be an excellent arrangement when the home and available resources can accommodate the person's needs.
+              </p>
+              <p className={pClass}>
+                It generally works well when:
+              </p>
               <ul className="list-disc pl-6 mb-5 text-muted-foreground text-[17px] md:text-lg leading-[1.8] space-y-2">
-                <li>The home is already suitable, or can be made suitable with reasonable modifications</li>
-                <li>The older adult's needs are modest for now: some help, but not daily intensive care</li>
-                <li>The finances can cover the combined cost of housing plus services over the long term</li>
-                <li>Family or community support nearby supplements professional services</li>
-                <li>The older adult is doing well at home, not isolated or lonely</li>
+                <li>The home is suitable or can be modified at a reasonable cost.</li>
+                <li>The amount of personal care required can be safely provided at home.</li>
+                <li>Financial resources are sufficient to cover housing and caregiving expenses.</li>
+                <li>Family, friends or professional caregivers are available to provide assistance.</li>
+                <li>The older adult remains socially connected and enjoys living at home.</li>
               </ul>
               <p className={pClass}>
-                It can work especially well for couples where one partner needs more support than the other. They stay together in the home they share, with services aimed at the partner who needs them, and neither has to move to a more institutional setting before it is necessary.
+                It can work particularly well for couples where one spouse needs more assistance than the other. In-home services may allow them to continue living together rather than requiring one spouse to move into a care community.
+              </p>
+              <p className={pClass}>
+                Social interaction also deserves consideration. My dad continues to be socially active, and many of his friends are around his age or older.
+              </p>
+              <p className={pClass}>
+                From observing him, I have come to appreciate how important it is to have people to spend time with and activities to look forward to as we grow older.
+              </p>
+              <p className={pClass}>
+                Remaining at home should not mean spending most of the day alone simply because getting out of the house has become difficult.
               </p>
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>When It Stops Working</h2>
+              <h2 className={h2Class}>When Aging in Place Stops Working</h2>
               <p className={pClass}>
-                Aging in place should be reassessed as circumstances change. These situations often signal that it is time to reconsider:
+                Circumstances can change gradually or unexpectedly. An arrangement that worked well a few years ago may no longer be appropriate.
               </p>
               <p className={pClass}>
-                <strong>When care hours multiply.</strong> A few hours of help each week can grow, over months and years, into something close to full-time supervision. At some point, often sooner than families expect, the cost of in-home care matches or exceeds the cost of a senior living community that provides care around the clock.
+                <strong>When the amount of care increases</strong>
               </p>
               <p className={pClass}>
-                <strong>When the home becomes the problem.</strong> Stairs that were fine at 70 can be dangerous at 82. A large house that once felt comfortable can become isolating. The home itself can turn from an asset into an obstacle.
+                Someone who initially required a few hours of assistance each week may eventually need help throughout the day. The availability and cost of that care can become significant concerns.
               </p>
               <p className={pClass}>
-                <strong>When safety can no longer be reliably maintained.</strong> Falls, wandering, medication errors and other safety incidents that happen despite adequate support are signs that the current arrangement may have reached its limits.
+                <strong>When the home becomes difficult to manage</strong>
               </p>
               <p className={pClass}>
-                <strong>When the primary caregiver is suffering.</strong> Family members who take on caregiving alongside professional services carry a heavy load. When it starts to harm their own health, relationships or livelihood, the arrangement needs another look.
+                Stairs, bathrooms, yard maintenance and the general upkeep of a property can become increasingly difficult. Even a home that someone has lived in comfortably for decades may no longer accommodate their physical needs.
               </p>
               <p className={pClass}>
-                Reaching one of these points does not mean the plan failed. It means needs have grown beyond what home can safely provide.
+                <strong>When safety becomes a concern</strong>
+              </p>
+              <p className={pClass}>
+                Repeated falls, difficulties managing medications, wandering or an inability to perform essential daily activities may indicate that the existing arrangement needs professional reassessment.
+              </p>
+              <p className={pClass}>
+                <strong>When family caregivers become overwhelmed</strong>
+              </p>
+              <p className={pClass}>
+                Family members who provide assistance often have careers, households and other family responsibilities of their own.
+              </p>
+              <p className={pClass}>
+                It is important to consider the effect that an aging-in-place arrangement has on everyone involved, including the people providing care.
+              </p>
+              <p className={pClass}>
+                <strong>When social isolation becomes a problem</strong>
+              </p>
+              <p className={pClass}>
+                A person may be able to manage physically at home but have very little interaction with others. Losing the ability to drive can make this particularly difficult.
+              </p>
+              <p className={pClass}>
+                A change in circumstances does not necessarily mean someone must move. It may mean that additional services, home modifications or a different living arrangement need to be considered.
               </p>
 
               <hr className={hrClass} />
 
               <h2 className={h2Class}>Comparing Aging in Place to Senior Living</h2>
-              <p className={pClass}>A fair comparison needs real numbers, not assumptions.</p>
               <p className={pClass}>
-                List everything home costs per month: housing, utilities, maintenance, modifications, in-home care, transportation and food. Total it.
+                A meaningful comparison begins with understanding the actual costs of both options.
               </p>
               <p className={pClass}>
-                Then get a full cost breakdown from one or two senior living communities that offer the level of care needed. Ask for the full monthly cost and what it covers, not only the base rate.
+                Calculate the monthly cost of living at home, including housing expenses, utilities, maintenance, transportation, food and any professional care.
               </p>
               <p className={pClass}>
-                The result often surprises families: the gap is smaller than they thought. Sometimes senior living costs less once the full cost of home is counted. Sometimes staying home remains cheaper, which is also worth knowing.
+                Then obtain a detailed breakdown of the expenses associated with one or more senior living communities that provide the appropriate level of assistance.
               </p>
               <p className={pClass}>
-                A{" "}
-                <Link to="/senior-living-advisors" className={inlineLink}>senior living advisor</Link>{" "}
-                can help run this comparison with actual numbers from local communities, so families can see both options clearly before a crisis forces a rushed decision.
+                Ask what is included in the monthly fee and what services would result in additional charges.
+              </p>
+              <p className={pClass}>
+                There are situations where staying home may be considerably less expensive. There are also situations where moving into a senior living community may be more financially sustainable.
+              </p>
+              <p className={pClass}>
+                A{" "} <Link to="/senior-living-advisors" className={inlineLink}>Senior Living Advisor</Link>{" "} can help families identify suitable communities and obtain information about their services and costs.
+              </p>
+              <p className={pClass}>
+                It is also worth considering what each option offers in terms of social opportunities, convenience, privacy and independence.
+              </p>
+              <p className={pClass}>
+                The least expensive option may not necessarily be the one that provides the best quality of life.
               </p>
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Questions Worth Asking</h2>
-              <p className={pClass}>Before committing to aging in place as a long-term plan, ask:</p>
+              <h2 className={h2Class}>Questions Worth Asking Before You Decide</h2>
+              <p className={pClass}>
+                Whether you are considering your own future or helping an aging parent, these are some questions worth discussing:
+              </p>
               <ul className="list-disc pl-6 mb-5 text-muted-foreground text-[17px] md:text-lg leading-[1.8] space-y-2">
-                <li>Is the home safe today, and can it be made safe for the next five to ten years?</li>
-                <li>What does care cost at the current level of need?</li>
-                <li>What might it cost if needs increase significantly?</li>
-                <li>Is there family support available, and can it last?</li>
-                <li>Is the older adult doing well at home, or mainly avoiding the alternative?</li>
-                <li>What is the plan if something changes suddenly?</li>
+                <li>Is the home suitable for the next five, ten or twenty years?</li>
+                <li>Could it accommodate a wheelchair or other mobility aids if necessary?</li>
+                <li>What happens if driving is no longer possible?</li>
+                <li>How much would it cost to make the necessary home modifications?</li>
+                <li>What would happen if several hours of professional care were needed every day?</li>
+                <li>Are family members available to provide assistance, and is that arrangement sustainable?</li>
+                <li>Is there sufficient income or savings to cover increasing care costs?</li>
+                <li>Are there opportunities for regular social interaction?</li>
+                <li>What is the alternative if remaining at home is no longer practical?</li>
               </ul>
+              <p className={pClass}>
+                These questions are considerably easier to address when there is no immediate pressure to make a decision.
+              </p>
 
               <hr className={hrClass} />
 
-              <h2 className={h2Class}>Making the Decision</h2>
+              <h2 className={h2Class}>Making the Decision to Move</h2>
               <p className={pClass}>
-                Aging in place with support suits some people and not others. It is one option among several and should be judged on its merits with full information, not chosen by default because every other option feels like giving something up.
+                One thing I have learned through my years in real estate is that there is much more involved in the decision to sell a home than its condition, value or suitability.
               </p>
               <p className={pClass}>
-                For an older adult who is safe, supported, financially secure and happy at home, staying is a sound choice. For someone who is isolated, struggling and staying mainly out of fear of moving, it is worth talking about alternatives.
+                For someone who has lived in the same home for 30 or 40 years, moving can be an extremely difficult decision. Family members may see stairs, maintenance problems and safety concerns. The homeowner sees the place where they raised their children, entertained friends and spent much of their adult life.
               </p>
               <p className={pClass}>
-                The aim in either case is a living arrangement that meets the person's needs, wherever it is.
+                Both perspectives deserve consideration.
               </p>
               <p className={pClass}>
-                If a move becomes necessary, whether planned or prompted by a change in health, a{" "}
-                <Link to="/senior-move-managers" className={inlineLink}>senior move manager</Link>{" "}
-                can help plan and manage it.
+                Whenever possible, I believe the conversation about future housing should begin while the homeowner is still in a position to make their own decisions. Waiting until circumstances dictate a move can take away many of the choices they otherwise would have had.
+              </p>
+              <p className={pClass}>
+                I am beginning to ask myself some of these same questions. At 63, I am fortunate to be physically active and able to manage the responsibilities of owning my home. I have no idea whether that will still be the case 20 or 30 years from now.
+              </p>
+              <p className={pClass}>
+                What I would like is to be able to make those decisions on my own terms, rather than have someone else make them for me.
+              </p>
+              <p className={pClass}>
+                I imagine most homeowners feel much the same way.
+              </p>
+              <p className={pClass}>
+                If a move eventually becomes necessary, a{" "} <Link to="/senior-move-managers" className={inlineLink}>Senior Move Manager</Link>{" "} can help with sorting belongings, downsizing, packing and coordinating the transition into a new home.
               </p>
 
               <hr className={hrClass} />
