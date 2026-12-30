@@ -702,3 +702,39 @@ export function realEstateListingsPageSchema(
     })),
   };
 }
+
+
+/**
+ * The About page (Dec 29, 2026, founder brief): a ProfilePage about the founder, whose Person
+ * node is the featured broker's (same @id, so engines merge them), named as the hub's founder.
+ * Only memberships the site already shows are listed; no award until its details are confirmed.
+ */
+export const aboutProfileSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      ...hubOrganizationSchema["@graph"][0],
+      ...(FEATURED_BROKER_IS_FOUNDER ? { founder: { "@id": `${SITE_URL}/#featured-broker` } } : {}),
+    },
+    websiteNode,
+    {
+      ...featuredProfessionalPerson,
+      image: `${SITE_URL}/founder-portrait-3x.webp`,
+      description:
+        "Founder of Real Property Planning. Washington State licensed real estate broker and certified residential appraiser with more than 20 years in real estate, with a background in construction and contracting, residential appraisal, real estate brokerage, e-commerce and business ownership.",
+      memberOf: [
+        ...featuredProfessionalPerson.memberOf,
+        { "@type": "Organization", name: "Friends of King County Collaborative Law", url: "https://www.kingcountycollaborativelaw.org" },
+      ],
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/about#profile`,
+      url: `${SITE_URL}/about`,
+      name: `About Real Property Planning and its founder, ${FEATURED_BROKER.name}`,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      mainEntity: { "@id": `${SITE_URL}/#featured-broker` },
+      about: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+};
