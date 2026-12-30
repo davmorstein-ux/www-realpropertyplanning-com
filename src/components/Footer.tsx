@@ -30,6 +30,15 @@ footer.rpp-ftr-home .rpp-footer-disclaimer.rpp-footer-disclaimer a { color: #1c1
 @media (hover: hover) { footer.rpp-ftr-home a.rpp-footer-link.rpp-footer-link:hover, footer.rpp-ftr-home a.rpp-footer-nap.rpp-footer-nap:hover { color: #8F1A2B !important; } }
 footer.rpp-ftr-home.rpp-ftr-afh .rpp-footer-news .rpp-news.rpp-news { --rpp-news-accent: #0a5648 !important; --rpp-news-accent-hover: #073f35 !important; }
 footer.rpp-ftr-home .rpp-ftr-rule { border-top: 1px solid #e7e5e4 !important; }
+/* Dec 29, 2026 (final homepage refinements): navy column headings, charcoal links, and the
+   policy links in their own centred row between thin dividers. */
+footer.rpp-ftr-home:not(.rpp-ftr-afh) .rpp-footer-col-heading.rpp-footer-col-heading { color: #0D3A76 !important; }
+footer.rpp-ftr-home .rpp-footer-link.rpp-footer-link, footer.rpp-ftr-home .rpp-footer-nap.rpp-footer-nap, footer.rpp-ftr-home .rpp-footer-tagline.rpp-footer-tagline { color: #333333 !important; }
+footer.rpp-ftr-home nav.rpp-ftr-policy { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; margin: 0; padding: 1rem 0 1.25rem; border-top: 1px solid #e7e5e4; }
+footer.rpp-ftr-home a.rpp-ftr-plink.rpp-ftr-plink { display: inline-flex; align-items: center; min-height: 44px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: 16px !important; font-weight: 500 !important; color: #333333 !important; text-decoration: none !important; }
+@media (hover: hover) { footer.rpp-ftr-home a.rpp-ftr-plink.rpp-ftr-plink:hover { color: #8F1A2B !important; text-decoration: underline !important; text-underline-offset: 3px; } }
+footer.rpp-ftr-home a.rpp-ftr-plink:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; border-radius: 4px; }
+@media (max-width: 520px) { footer.rpp-ftr-home nav.rpp-ftr-policy { gap: 0 18px; } }
 footer.rpp-ftr-home button.rpp-ftr-fold { display: flex !important; width: 100%; align-items: center; justify-content: space-between; min-height: 56px; margin: 0 !important; padding: 0 2px !important; background: none !important; border: 0 !important; color: #1c1917 !important; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: 18px !important; font-weight: 600 !important; text-align: left; cursor: pointer; }
 footer.rpp-ftr-home button.rpp-ftr-fold:focus-visible { outline: 3px solid #8F1A2B !important; outline-offset: 2px; }
 footer.rpp-ftr-home button.rpp-ftr-fold svg { width: 20px; height: 20px; flex: none; }
@@ -336,8 +345,8 @@ const Footer = () => {
             </Link>
           </FooterGroup>
 
-          {/* About */}
-          <FooterGroup title="About" fold={fold}>
+          {/* About & Connect (Dec 29, 2026: the policy and admin links moved to their own row below the logos) */}
+          <FooterGroup title="About &amp; Connect" fold={fold}>
             <Link to="/about" className="rpp-footer-link">
               About
             </Link>
@@ -371,24 +380,6 @@ const Footer = () => {
             </Link>
             <Link to="/faq" className="rpp-footer-link">
               FAQs
-            </Link>
-            <Link to="/privacy" className="rpp-footer-link">
-              Privacy
-            </Link>
-            <Link to="/disclaimer" className="rpp-footer-link">
-              Disclaimer
-            </Link>
-            <Link to="/editorial-standards" className="rpp-footer-link">
-              Editorial Standards
-            </Link>
-            <Link to="/compensation-disclosure" className="rpp-footer-link">
-              Compensation Disclosure
-            </Link>
-            <Link to="/sitemap" className="rpp-footer-link">
-              Site Map
-            </Link>
-            <Link to="/afh-club/site-map" className="rpp-footer-link">
-              AFH Club Site Map
             </Link>
           </FooterGroup>
         </div>
@@ -456,6 +447,17 @@ const Footer = () => {
             <span className="sr-only"> (opens in a new window)</span>
           </a>
         </div>
+
+        {/* Policy and administrative links (Dec 29, 2026, final homepage refinements): one
+            centred row under the logos, wrapping on tablets and phones. */}
+        <nav className="rpp-ftr-policy" aria-label="Policies and site maps">
+          <Link to="/privacy" className="rpp-ftr-plink">Privacy</Link>
+          <Link to="/disclaimer" className="rpp-ftr-plink">Disclaimer</Link>
+          <Link to="/editorial-standards" className="rpp-ftr-plink">Editorial Standards</Link>
+          <Link to="/compensation-disclosure" className="rpp-ftr-plink">Compensation Disclosure</Link>
+          <Link to="/sitemap" className="rpp-ftr-plink">Site Map</Link>
+          <Link to="/afh-club/site-map" className="rpp-ftr-plink">AFH Club Site Map</Link>
+        </nav>
 
         {/* Disclaimer — compact */}
         <div className="rpp-ftr-rule" style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: "1rem" }}>

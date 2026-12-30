@@ -820,6 +820,16 @@ main#main-content.hb div.hb-afh3 a.hb-pill { font-size: 15px !important; font-we
 main#main-content.hb div.hb-afh3 a.hb-pill::after { content: ""; position: absolute; left: 14px; right: 14px; top: 3px; height: 42%; border-radius: 999px; background: linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,0)); pointer-events: none; }
 main#main-content.hb div.hb-afh3 a.hb-pill:active { transform: translateY(3px); box-shadow: inset 0 2px 0 rgba(255,255,255,.9), inset 0 -2px 5px rgba(120,105,80,.2), 0 6px 12px -6px rgba(0,0,0,.55) !important; }
 @media (hover: hover) { main#main-content.hb div.hb-afh3 a.hb-pill:hover { transform: translateY(-1px); background: linear-gradient(180deg, #ffffff 0%, #FBF9F4 45%, #ECE7DC 100%) padding-box, conic-gradient(from 200deg, #E5383F, #F4B21B, #1BB7A6, #4DBA2B, #2A80E6, #A54CDA, #E5383F) border-box !important; } }
+/* Dec 29, 2026 (final homepage refinements): "Explore AFH Club" in normal capitals, dark
+   forest-green semibold on solid ivory, a slightly thinner multicoloured border, and a light
+   shadow instead of the raised 3D look. The six cubes below are unchanged. */
+main#main-content.hb div.hb-afh3 a.hb-pill.hb-pill { text-transform: none !important; letter-spacing: 0 !important; font-size: 17px !important; font-weight: 600 !important; color: #192A19 !important; text-shadow: none !important; border-width: 2px !important; padding: 13px 28px !important;
+  background: #FBF9F4 padding-box, conic-gradient(from 200deg, #E5383F, #F4B21B, #1BB7A6, #4DBA2B, #2A80E6, #A54CDA, #E5383F) border-box !important; box-shadow: 0 3px 8px -4px rgba(0,0,0,.45) !important; }
+main#main-content.hb div.hb-afh3 a.hb-pill.hb-pill::after { content: none !important; display: none !important; }
+main#main-content.hb div.hb-afh3 span.hb-pill3d::before { display: none !important; }
+main#main-content.hb div.hb-afh3 span.hb-pill3d { margin-bottom: 0 !important; }
+main#main-content.hb div.hb-afh3 a.hb-pill.hb-pill:active { transform: translateY(1px); box-shadow: 0 1px 4px -2px rgba(0,0,0,.45) !important; }
+@media (hover: hover) { main#main-content.hb div.hb-afh3 a.hb-pill.hb-pill:hover { transform: none; background: #ffffff padding-box, conic-gradient(from 200deg, #E5383F, #F4B21B, #1BB7A6, #4DBA2B, #2A80E6, #A54CDA, #E5383F) border-box !important; } }
 main#main-content.hb div.hb-afh3 ul.hb-afh3-paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; margin: 0 !important; padding: 0 !important; list-style: none !important; }
 main#main-content.hb div.hb-afh3 ul.hb-afh3-paths li { margin: 0 !important; padding: 0 !important; list-style: none !important; }
 main#main-content.hb div.hb-afh3 ul.hb-afh3-paths li::before { content: none !important; }
@@ -1225,7 +1235,7 @@ const RPPHomeV4 = () => {
                 <span className="hb-afh-name"><img src={afhGlyph} alt="" width={200} height={194} loading="lazy" decoding="async" />FH Club</span>
                 <span className="hb-afh-tag">Washington State adult family home resource network</span>
                 <span className="hb-afh-rule" aria-hidden="true" />
-                <span className="hb-afh-who">For adult family home owners and buyers.</span>
+                <span className="hb-afh-who">Supporting every stage of adult family home ownership.</span>
                 <span className="hb-pill3d"><Link to="/afh-club" data-pulse className="hb-pill">Explore AFH Club</Link></span>
               </div>
               <ul className="hb-afh3-paths" aria-label="AFH Club topics">
