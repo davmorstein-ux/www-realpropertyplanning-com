@@ -469,7 +469,7 @@ const ShareYourExperience = () => {
 
                   <div ref={turnstileContainerRef} tabIndex={-1} />
 
-                  <div role="alert">{missing && <MissingNote text={MISSING_TEXT[missing]} />}</div>
+                  <div role="alert" style={{ paddingBottom: missing ? 18 : 0 }}>{missing && <MissingNote text={MISSING_TEXT[missing]} />}</div>
 
                   <Button
                     type="submit"

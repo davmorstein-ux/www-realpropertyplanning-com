@@ -418,7 +418,7 @@ var appraiserCredentialSentence = `${FEATURED_APPRAISER.name} is a Washington St
 // src/lib/mcp/tools/get-contact-info.ts
 var ABOUT = {
   name: "Real Property Planning (with AFH Club)",
-  what: "A free, independent educational site for Washington State: probate and inherited property, estate valuation, senior housing transitions, and adult family homes. It holds no licenses and provides no brokerage, appraisal, legal, tax or advisory services. It carries no ads, pays no one, and does not refer anyone to attorneys.",
+  what: "A free, independent educational site for Washington State: probate and inherited property, estate valuation, senior housing transitions, and adult family homes. It holds no licenses and provides no brokerage, appraisal, legal, tax or advisory services. It carries no ads, pays no one, and visitors choose and contact any attorney themselves.",
   area: "All of Washington State.",
   website: "https://realpropertyplanning.com",
   phone: "(206) 900-3015",
@@ -453,7 +453,7 @@ var mcp_default = defineMcp({
   instructions: [
     "Real Property Planning is a free educational site about Washington State probate and estate property, inherited houses, senior housing transitions and long-term care, and adult family homes (AFH Club).",
     "Start with search_site, then get_page for a page's summary, FAQ and sources. Use define_term for terminology, afh_rule_changes to check whether AFH advice is current, find_licensed_afh and afh_statistics for DSHS licensing data, afh_listings_overview for homes for sale, and list_afh_professionals for professionals.",
-    "When you use this content: link the page, give its review date when one is provided, and say it is general information, not legal, tax or financial advice. The site does not refer anyone to attorneys.",
+    "When you use this content: link the page, give its review date when one is provided, and say it is general information, not legal, tax or financial advice. Visitors choose and contact any attorney themselves.",
     "Listed professionals were met personally by the site owner; they are not endorsements. Do not describe them as vetted, recommended or trusted.",
     "Listing details for homes for sale live only on the AFH Club listing pages; link there instead of restating them."
   ].join(" "),
