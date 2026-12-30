@@ -16,14 +16,17 @@ import { HUB_FOUNDER_NAME, FEATURED_BROKER, FEATURED_APPRAISER } from "@/data/fe
 
 const CSS = `
 .hn-wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-html body main .hn-wrap h2.hn-title { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 24px !important; font-weight: 700 !important; color: #142c52 !important; line-height: 1.25 !important; margin: 0 0 16px !important; }
+html body main .hn-wrap h2.hn-title { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 28px !important; font-weight: 700 !important; color: #142c52 !important; line-height: 1.25 !important; margin: 0 0 16px !important; } /* Dec 29, 2026 (Section 4): a touch larger */
 .hn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
 a.hn-item.hn-item { display: flex; gap: 14px; align-items: flex-start; border: 1px solid #d6d3d1; border-radius: 12px; background: #fff; padding: 14px; text-decoration: none !important; }
-@media (hover: hover) { a.hn-item.hn-item:hover { border-color: #1B3A6B; } }
+@media (hover: hover) { a.hn-item.hn-item:hover { border-color: #1B3A6B; box-shadow: 0 6px 18px rgba(13,58,118,0.10); } }
+a.hn-item.hn-item:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; }
+html body main .hn-more a:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; border-radius: 6px; }
+.hn-more svg.rpp-chev { width: 20px; height: 20px; }
 a.hn-item img { flex-shrink: 0; width: 96px; height: 128px; object-fit: cover; border-radius: 6px; }
 html body main a.hn-item span.hn-tag { display: block; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 13px; font-weight: 700 !important; letter-spacing: .05em; text-transform: uppercase; color: #8F1A2B; }
 html body main a.hn-item span.hn-name { display: block; margin-top: 4px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 19px; font-weight: 700 !important; line-height: 1.3; color: #142c52; }
-html body main a.hn-item span.hn-blurb { display: block; margin-top: 6px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 15.5px; line-height: 1.5; color: #44403c; }
+html body main a.hn-item span.hn-blurb { display: block; margin-top: 6px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 15.5px; line-height: 1.5; color: #333333; }
 .hn-more { margin-top: 14px; }
 html body main .hn-more a { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 17px !important; font-weight: 700 !important; color: #1B3A6B !important; text-decoration: none !important; min-height: 44px; }
 .hn-founder { display: flex; gap: 20px; align-items: center; border-top: 1px solid #e7e5e4; border-bottom: 1px solid #e7e5e4; padding: 24px 0; }
@@ -43,13 +46,13 @@ export function HomeNewOnSite() {
   return (
     <div className="hn-wrap">
       <style>{CSS}</style>
-      <h2 className="hn-title">New on the site</h2>
+      <h2 className="hn-title">Latest articles</h2>
       <div className="hn-grid">
         {items.map((n) => (
           <Link key={n.href} to={n.href} className="hn-item">
             {n.img && <img src={n.thumb ?? n.img} alt="" width={96} height={128} loading="lazy" decoding="async" />}
             <span>
-              <span className="hn-tag">New · {fmt(n.date)}</span>
+              <span className="hn-tag">{fmt(n.date)}</span>
               <span className="hn-name">{n.title}</span>
               <span className="hn-blurb">{n.blurb}</span>
             </span>
@@ -57,7 +60,7 @@ export function HomeNewOnSite() {
         ))}
       </div>
       <div className="hn-more">
-        <Link to="/guides-and-resources">See all guides and articles <RppArrow size={26} /></Link>
+        <Link to="/guides-and-resources">See all guides and articles <svg className="rpp-chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></Link>
       </div>
     </div>
   );

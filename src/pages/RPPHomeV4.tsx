@@ -343,6 +343,25 @@ main#main-content.hb .hb-ask button.rpp-ask-send:active, main#main-content.hb se
 /* Dec 29, 2026 (Section 3 review): the newsletter button is a plain solid navy pill with a light shadow, no raised edge. */
 main#main-content.hb section.hb-news button.rpp-news-submit.rpp-news-big { background: #0D3A76 !important; background-image: none !important; box-shadow: 0 2px 6px -2px rgba(13,58,118,.35) !important; filter: none !important; }
 @media (hover: hover) { main#main-content.hb section.hb-news button.rpp-news-submit.rpp-news-big:hover { background: #0a2f60 !important; background-image: none !important; filter: none !important; box-shadow: 0 3px 8px -3px rgba(13,58,118,.45) !important; } }
+/* Dec 29, 2026 (Section 4 review). Get an answer: the same plain solid navy pill as
+   Subscribe for free, no paper plane. Cards: simple navy chevrons, charcoal lines. Resource
+   pills: darker borders like the topic pills, navy labels, a little larger, no icon. A bit less
+   space above Ask a question and above What you'll find here. */
+main#main-content.hb .hb-ask button.rpp-ask-send.rpp-ask-send { background: #0D3A76 !important; background-image: none !important; box-shadow: 0 2px 6px -2px rgba(13,58,118,.35) !important; filter: none !important; margin-bottom: 0 !important; font-weight: 600 !important; }
+@media (hover: hover) { main#main-content.hb .hb-ask button.rpp-ask-send.rpp-ask-send:hover { background: #0a2f60 !important; background-image: none !important; filter: none !important; box-shadow: 0 3px 8px -3px rgba(13,58,118,.45) !important; } }
+main#main-content.hb .hb-ask button.rpp-ask-send.rpp-ask-send:active { transform: none; box-shadow: 0 1px 3px -1px rgba(13,58,118,.4) !important; }
+main#main-content.hb .hb-ask button.rpp-ask-send.rpp-ask-send::before { content: none !important; display: none !important; }
+main#main-content.hb .hb-ask p.rpp-ask-lede.rpp-ask-lede { margin: 10px auto 0 !important; max-width: 620px; text-align: center !important; font-size: 18px !important; font-weight: 500 !important; line-height: 1.45 !important; color: #252525 !important; }
+main#main-content.hb .hb-ask .rpp-ask-headrow { flex-direction: column; align-items: center; }
+main#main-content.hb a.hb-plan span.hb-plan-s.hb-plan-s { color: #333333 !important; }
+main#main-content.hb a.hb-plan span.hb-plan-go svg.hb-chev { width: 24px; height: 24px; }
+main#main-content.hb .hb-nums span.hb-what.hb-what { border-color: #8a857f; color: #0D3A76 !important; font-size: 17.5px !important; padding: 9px 18px !important; gap: 0; }
+main#main-content.hb .hb-nums span.hb-what.hb-what::after { content: none !important; display: none !important; }
+main#main-content.hb .hb-nums a:focus-visible { outline: none; }
+main#main-content.hb .hb-nums a:focus-visible span.hb-what { outline: 3px solid var(--hb-red); outline-offset: 3px; }
+main#main-content.hb section.hb-band.hb-ask, main#main-content.hb section.hb-band.hb-offers { padding-top: 18px !important; }
+@media (min-width: 900px) { main#main-content.hb section.hb-band.hb-ask, main#main-content.hb section.hb-band.hb-offers { padding-top: 28px !important; } }
+@media (max-width: 420px) { main#main-content.hb .hb-nums span.hb-what.hb-what { font-size: 16px !important; padding: 8px 14px !important; } }
 main#main-content.hb .hb-ripple { margin: 64px auto 8px; max-width: 980px; border-radius: 18px; overflow: hidden; background: #ffffff; border: 1px solid #dde8f1; box-shadow: 0 14px 30px -22px rgba(23,103,156,.4); }
 main#main-content.hb img.hb-ripple-img { display: block; width: 100%; height: 215px; object-fit: cover; object-position: 50% 15%; }
 main#main-content.hb .hb-ripple-text { padding: 22px 20px 26px; text-align: center; }
@@ -1100,14 +1119,14 @@ const RPPHomeV4 = () => {
 
         <section id="rpp-ask" className="hb-band hb-ask">
           <div className="hb-wrap">
-            <AskBox demo accent="#8F1A2B" titleEnd="." />
+            <AskBox demo accent="#8F1A2B" titleEnd="." sub="Find answers about housing, aging, inherited property and probate." />
             <Link to="/my-plan" className="hb-plan">
               <span className="hb-plan-icon" aria-hidden="true"><ClipboardCheck strokeWidth={1.6} /></span>
               <span className="hb-plan-text">
                 <span className="hb-plan-t">Get a free step-by-step plan</span>
-                <span className="hb-plan-s">Answer a few questions about the house or a parent's move.</span>
+                <span className="hb-plan-s">Answer a few questions to create a plan for a home or senior living transition.</span>
               </span>
-              <span className="hb-plan-go" aria-hidden="true"><RppArrow size={30} /></span>
+              <span className="hb-plan-go" aria-hidden="true"><svg className="hb-chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span>
             </Link>
             {/* Dec 18, 2026: the Medicare and care-cost panels became rows in the same
                 style, grouped with the plan row. Only the icon pulses on first view. */}
@@ -1115,17 +1134,17 @@ const RPPHomeV4 = () => {
               <span className="hb-plan-icon" data-home-panel aria-hidden="true"><Stethoscope strokeWidth={1.6} /></span>
               <span className="hb-plan-text">
                 <span className="hb-plan-t">Medicare vs. Medicaid</span>
-                <span className="hb-plan-s">What each pays for, who qualifies, and which one covers senior living.</span>
+                <span className="hb-plan-s">Understand eligibility, coverage and help paying for long-term care.</span>
               </span>
-              <span className="hb-plan-go" aria-hidden="true"><RppArrow size={30} /></span>
+              <span className="hb-plan-go" aria-hidden="true"><svg className="hb-chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span>
             </Link>
             <Link to="/cost-of-care-calculator" className="hb-plan">
               <span className="hb-plan-icon" data-home-panel aria-hidden="true"><Calculator strokeWidth={1.6} /></span>
               <span className="hb-plan-text">
                 <span className="hb-plan-t">What does care cost?</span>
-                <span className="hb-plan-s">Typical monthly costs in Washington for six care options.</span>
+                <span className="hb-plan-s">Compare typical monthly costs for six care options in Washington State.</span>
               </span>
-              <span className="hb-plan-go" aria-hidden="true"><RppArrow size={30} /></span>
+              <span className="hb-plan-go" aria-hidden="true"><svg className="hb-chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span>
             </Link>
           </div>
         </section>
