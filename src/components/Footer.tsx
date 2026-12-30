@@ -75,15 +75,18 @@ export const HomeChecklistSignup = () => (
       copy={{
         /* Dec 28, 2026 (owner): newsletter first, the checklist as a free bonus, so someone
            who only wants the newsletter sees this box is for them too. No big heading. */
-        eyebrow: "Get the Real Property Planning newsletter and free 7-step planning checklist",
+        /* Dec 29, 2026 (Section 3 review): a calmer two-line headline, wording that includes
+           older adults planning for themselves, and a plainer button. */
+        eyebrow: "Stay informed. Plan with confidence.",
+        subhead: "Free newsletter & 7-step Family Home Checklist",
         heading: "",
-        body: "What you'll receive: helpful articles on the property, money and care decisions families face as parents age.",
+        body: "Practical guidance on housing, finances, care and the important decisions that come with life\u2019s transitions.",
         benefits: [
-          "New guides and calculators as they're published",
-          "The free 7-step Family Home Checklist, sent to your inbox right away",
-          "A fill-in summary page to keep with your important papers",
+          "New guides, articles and planning tools",
+          "The free 7-step Family Home Checklist, delivered directly to your inbox",
+          "A fill-in planning summary to keep with your important documents",
         ],
-        cta: "Sign me up",
+        cta: "Subscribe for free",
       }}
     />
   </div>

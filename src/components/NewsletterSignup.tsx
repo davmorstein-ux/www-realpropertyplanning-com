@@ -89,7 +89,7 @@ const NEWS_BENEFITS = [
   "A fill-in summary page to keep with your important papers",
 ];
 
-const COPY: Record<Variant, { heading: string; body: string; cta: string; eyebrow?: string; benefits?: string[] }> = {
+const COPY: Record<Variant, { heading: string; body: string; cta: string; eyebrow?: string; subhead?: string; benefits?: string[] }> = {
   general: {
     eyebrow: NEWS_EYEBROW,
     heading: "",
@@ -138,7 +138,7 @@ interface NewsletterSignupProps {
   /* Overrides the variant copy for a specific use, e.g. a city listing alert.
      The signup still lands in the same MailerLite group; the source tag is
      what tells the alerts apart. */
-  copy?: { heading: string; body: string; cta: string; eyebrow?: string; benefits?: string[] };
+  copy?: { heading: string; body: string; cta: string; eyebrow?: string; subhead?: string; benefits?: string[] };
   /* Dec 22, 2026 (homepage): show the checklist picture but send the PDF by email only;
      the picture is not a link, so nothing is handed over before an address is given. */
   emailOnly?: boolean;
@@ -407,8 +407,8 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         }
         html body p.rpp-news-eyebrow.rpp-news-eyebrow.rpp-news-lead {
           font-size: 23px !important;
-          font-weight: 800 !important;
-          font-style: italic !important;
+          font-weight: 700 !important;
+          font-style: normal !important; /* Dec 29, 2026 (Section 3 review): no italics */
           line-height: 1.25 !important;
           letter-spacing: -0.005em !important;
           text-transform: none !important;
@@ -541,6 +541,20 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         .rpp-news-big svg.rpp-news-go path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
         @media (hover: hover) { .rpp-news-submit.rpp-news-submit.rpp-news-big:hover { background: #0a2f60 !important; transform: translateY(-1px); box-shadow: 0 10px 20px -8px rgba(13,58,118,.6); } .rpp-news-big:hover svg.rpp-news-go { transform: translateX(3px); } }
         @media (max-width: 560px) { .rpp-news-submit.rpp-news-submit.rpp-news-big { width: 100%; } }
+        /* Dec 29, 2026 (Section 3 review): a charcoal second line under the garnet headline;
+           no blue check mark on the checklist; the "Free PDF" tag sits straight; softer
+           shadows; a solid navy button with a light shadow and no arrow; a darker placeholder. */
+        html body p.rpp-news-sub.rpp-news-sub { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #252525 !important; text-align: center !important; text-wrap: balance; margin: -6px auto 0 !important; }
+        .rpp-news-tick { display: none !important; }
+        .rpp-news-cover-tag.rpp-news-cover-tag { transform: rotate(3deg); }
+        .rpp-news-cover img { box-shadow: 0 1px 2px rgba(0,0,0,0.10), 0 4px 10px rgba(0,0,0,0.12) !important; }
+        .rpp-news-np { box-shadow: 0 1px 2px rgba(0,0,0,0.10), 0 4px 10px rgba(0,0,0,0.11) !important; }
+        .rpp-news-submit.rpp-news-submit.rpp-news-big { background: #0D3A76 !important; background-image: none !important; border: 0 !important; box-shadow: 0 2px 6px -2px rgba(13,58,118,.35) !important; }
+        @media (hover: hover) { .rpp-news-submit.rpp-news-submit.rpp-news-big:hover { background: #0a2f60 !important; transform: none; box-shadow: 0 3px 8px -3px rgba(13,58,118,.45) !important; } }
+        .rpp-news-big svg.rpp-news-go { display: none !important; }
+        .rpp-news-submit.rpp-news-submit.rpp-news-big::after, .rpp-news-submit.rpp-news-submit.rpp-news-big::before { content: none !important; display: none !important; }
+        .rpp-news-input.rpp-news-input { border-color: #8a857f !important; }
+        .rpp-news-input.rpp-news-input::placeholder { color: #595959 !important; opacity: 1; }
         @media (prefers-reduced-motion: reduce) {
           .rpp-news-submit.rpp-news-submit { transition: none !important; }
         }
@@ -574,6 +588,7 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
           {checklistDone || emailOnly ? (
             <div className="rpp-news-intro">
               {copy.eyebrow && <p className={`rpp-news-eyebrow${copy.eyebrow.includes(" · ") ? "" : " rpp-news-lead"}`}>{eyebrowText(copy.eyebrow)}</p>}
+              {"subhead" in copy && copy.subhead ? <p className="rpp-news-sub">{copy.subhead}</p> : null}
               <div ref={coverRef} className={`rpp-news-strip${coverAnim}`}>
               {(() => { const inner = (<>
                 <img src={pdfCover} alt="" width={300} height={388} loading="lazy" decoding="async" />
@@ -610,6 +625,7 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
           ) : (
             <>
               {copy.eyebrow && <p className={`rpp-news-eyebrow${copy.eyebrow.includes(" · ") ? "" : " rpp-news-lead"}`}>{eyebrowText(copy.eyebrow)}</p>}
+              {"subhead" in copy && copy.subhead ? <p className="rpp-news-sub">{copy.subhead}</p> : null}
               {copy.heading && <p className="rpp-news-heading">{copy.heading}</p>}
               <p className="rpp-news-body">{copy.body}</p>
             </>
@@ -685,7 +701,7 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
 
           {/* This claim is only true because /privacy exists and says so. */}
           <p className="rpp-news-fine">
-            Your information is never sold or shared. Unsubscribe at any time.{" "}
+            Your privacy matters. Your information is never sold. Unsubscribe at any time.{" "}
             <a href="/privacy">Privacy policy</a>
           </p>
         </form>
