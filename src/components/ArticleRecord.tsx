@@ -7,7 +7,7 @@ import { articleRecordFor } from "@/data/articleRecords";
  * nothing for a page without a record. Rules for records are in that file.
  */
 const fmt = (iso: string) =>
-  new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" }); // month and year only (owner, Dec 30, 2026)
 
 const label: React.CSSProperties = {
   fontSize: 13,

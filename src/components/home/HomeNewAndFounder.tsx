@@ -45,7 +45,8 @@ html body main .hn-founder2 a.hn-flink:focus-visible { outline: 3px solid #8F1A2
 @media (max-width: 560px) { .hn-founder.hn-founder2 { flex-direction: column; align-items: flex-start; text-align: left; gap: 18px; } .hn-founder2 img.hn-portrait { width: 132px; height: 172px; } }
 `;
 
-const fmt = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+/* Dec 30, 2026 (owner): article dates show the month and year only. */
+const fmt = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" });
 
 export function HomeNewOnSite() {
   const items = NEW_GUIDES.slice(0, 2);

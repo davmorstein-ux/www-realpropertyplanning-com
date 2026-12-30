@@ -256,7 +256,7 @@ const GuidesAndResources = () => {
                 {NEW_GUIDES.map((n) => (
                   <Link key={n.href} to={n.href} className="rpp-lib-newitem">
                     <span className="rpp-lib-newtag">
-                      New · {new Date(n.date + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+                      {new Date(n.date + "T12:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" })}
                     </span>
                     <span className="rpp-lib-newtitle">{n.title}</span>
                     <span className="rpp-lib-newblurb">{n.blurb}</span>

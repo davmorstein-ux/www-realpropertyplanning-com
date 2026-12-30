@@ -65,7 +65,7 @@ const Band = ({ bg, id, children }: { bg: string; id?: string; children: ReactNo
   </section>
 );
 
-const fmt = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+const fmt = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { month: "long", year: "numeric" }); // month and year only (owner, Dec 30, 2026)
 
 function Page({ a }: { a: Article }) {
   const url = `https://realpropertyplanning.com${a.path}`;
