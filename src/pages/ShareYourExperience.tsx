@@ -40,11 +40,35 @@ const CREDIT_OPTIONS = [
   { value: "anonymous", label: "Anonymous" },
 ] as const;
 
+/* Dec 30, 2026: the Send button used to stay grey until the permission box was
+   ticked and Turnstile passed, with nothing saying why (same problem the contact
+   form had). It is now always clickable; a press names the first missing item,
+   beside that item and again above the button. Permission became a yes/no
+   choice so someone can send private feedback without agreeing to publication. */
+type Missing = "name" | "email" | "relationship" | "testimonial" | "permission" | "credit" | "verify";
+
+const MISSING_TEXT: Record<Missing, string> = {
+  name: "Please enter your name.",
+  email: "Please enter your email address, such as name@example.com.",
+  relationship: "Please choose your situation from the list.",
+  testimonial: "Please write a few words about your experience.",
+  permission: "Please choose whether your words may be published.",
+  credit: "Please choose how you would like to be credited.",
+  verify: "Please complete the verification box, then press Send my story again.",
+};
+
+const MissingNote = ({ id, text }: { id?: string; text: string }) => (
+  <p id={id} style={{ color: "#a11a1a", fontSize: 17, fontWeight: 700, lineHeight: 1.45, margin: "8px 0 0" }}>
+    {text}
+  </p>
+);
+
 const ShareYourExperience = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [credit, setCredit] = useState("");
-  const [consent, setConsent] = useState(false);
+  const [permission, setPermission] = useState<"" | "yes" | "no">("");
+  const [missing, setMissing] = useState<Missing | null>(null);
   const [formLoadedAt] = useState(() => Date.now());
   const [turnstileToken, setTurnstileToken] = useState("");
   const turnstileContainerRef = useRef<HTMLDivElement>(null);
@@ -57,7 +81,10 @@ const ShareYourExperience = () => {
       if (!window.turnstile || !turnstileContainerRef.current || turnstileWidgetIdRef.current) return;
       turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
         sitekey: TURNSTILE_SITE_KEY,
-        callback: (token) => setTurnstileToken(token),
+        callback: (token) => {
+          setTurnstileToken(token);
+          setMissing((m) => (m === "verify" ? null : m));
+        },
         "expired-callback": () => setTurnstileToken(""),
         "error-callback": () => setTurnstileToken(""),
       });
@@ -96,28 +123,39 @@ const ShareYourExperience = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (!turnstileToken) {
-      toast({
-        title: "Verification needed",
-        description: "Please complete the verification box, then try again.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    if (!consent) {
-      toast({
-        title: "Permission needed",
-        description: "Please confirm your words may be published before sending.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    setIsSubmitting(true);
-
     const form = e.target as HTMLFormElement;
     const formData = new FormData(form);
+    const filled = (key: string) => ((formData.get(key) as string) || "").trim();
+
+    const firstMissing: Missing | null = !filled("name")
+      ? "name"
+      : !/^\S+@\S+\.\S+$/.test(filled("email"))
+        ? "email"
+        : !filled("relationship")
+          ? "relationship"
+          : !filled("testimonial")
+            ? "testimonial"
+            : !permission
+              ? "permission"
+              : permission === "yes" && !credit
+                ? "credit"
+                : !turnstileToken
+                  ? "verify"
+                  : null;
+
+    setMissing(firstMissing);
+    if (firstMissing) {
+      const target =
+        firstMissing === "verify"
+          ? turnstileContainerRef.current
+          : document.getElementById(firstMissing === "permission" ? "permission-yes" : firstMissing);
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    const mayPublish = permission === "yes";
+    setIsSubmitting(true);
 
     const testimonial = (formData.get("testimonial") as string) || "";
     const city = (formData.get("city") as string) || "Not provided";
@@ -128,22 +166,26 @@ const ShareYourExperience = () => {
     const creditLabel = CREDIT_OPTIONS.find((o) => o.value === credit)?.label || "Not specified";
 
     const message = [
+      mayPublish ? "MAY BE PUBLISHED: YES" : "MAY BE PUBLISHED: NO. PRIVATE FEEDBACK, DO NOT PUBLISH.",
+      "",
       testimonial,
       "",
       "----------------------------------------",
-      "TESTIMONIAL SUBMISSION",
-      `Wants to be credited as: ${creditLabel}`,
+      mayPublish ? "TESTIMONIAL SUBMISSION" : "PRIVATE FEEDBACK",
+      ...(mayPublish ? [`Wants to be credited as: ${creditLabel}`] : []),
       `City: ${city}`,
       `Situation: ${relationship}`,
       `Page that helped: ${helpedBy}`,
-      "Permission to publish: YES — confirmed via checkbox",
+      mayPublish
+        ? "Permission to publish: YES, chosen on the form"
+        : "Permission to publish: NO, chosen on the form",
     ].join("\n");
 
     const payload = {
       name: formData.get("name") as string,
       email: formData.get("email") as string,
       phone: "",
-      role: "testimonial",
+      role: mayPublish ? "testimonial" : "private feedback",
       message,
       source_page: "/share-your-experience",
       company_website: formData.get("rpp_hp_field") as string,
@@ -162,13 +204,14 @@ const ShareYourExperience = () => {
 
       toast({
         title: "Thank you — it was received",
-        description:
-          "Your words came through. Nothing is published automatically; it will be read, and you will hear back before it appears anywhere.",
+        description: mayPublish
+          ? "Your words came through. Nothing is published automatically; it will be read, and you will hear back before it appears anywhere."
+          : "Your feedback came through. It is private and will not be published.",
       });
-      trackTestimonialSubmitted(); // after the server confirmed; never the content
+      if (mayPublish) trackTestimonialSubmitted(); // after the server confirmed; never the content
       form.reset();
       setCredit("");
-      setConsent(false);
+      setPermission("");
     } catch (err) {
       console.error(err);
       toast({
@@ -240,7 +283,15 @@ const ShareYourExperience = () => {
                   </p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form
+                  noValidate
+                  onSubmit={handleSubmit}
+                  onChange={(e) => {
+                    const id = (e.target as HTMLElement).id;
+                    setMissing((m) => (m && id === m ? null : m));
+                  }}
+                  className="space-y-6"
+                >
                   <input type="hidden" name="form_loaded_at" value={formLoadedAt} />
                   <div
                     aria-hidden="true"
@@ -267,7 +318,8 @@ const ShareYourExperience = () => {
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <Label htmlFor="name">Your name</Label>
-                      <Input id="name" name="name" required aria-required="true" autoComplete="name" />
+                      <Input id="name" name="name" required aria-required="true" aria-invalid={missing === "name"} autoComplete="name" />
+                      {missing === "name" && <MissingNote text={MISSING_TEXT.name} />}
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="email">Email</Label>
@@ -278,8 +330,10 @@ const ShareYourExperience = () => {
                         required
                         aria-required="true"
                         autoComplete="email"
+                        aria-invalid={missing === "email"}
                         placeholder="name@example.com"
                       />
+                      {missing === "email" && <MissingNote text={MISSING_TEXT.email} />}
                     </div>
                   </div>
 
@@ -307,6 +361,7 @@ const ShareYourExperience = () => {
                           </option>
                         ))}
                       </select>
+                      {missing === "relationship" && <MissingNote text={MISSING_TEXT.relationship} />}
                     </div>
                   </div>
 
@@ -319,60 +374,93 @@ const ShareYourExperience = () => {
                       required
                       aria-required="true"
                       maxLength={2000}
+                      aria-invalid={missing === "testimonial"}
                       placeholder="What were you trying to figure out, and what helped?"
                     />
+                    {missing === "testimonial" && <MissingNote text={MISSING_TEXT.testimonial} />}
                     <p className="text-muted-foreground text-[15px] leading-relaxed">
                       Please don't include addresses, account numbers, or details about others who haven't agreed to be
                       mentioned.
                     </p>
                   </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="credit">If this is published, how should you be credited?</Label>
-                    <Select value={credit} onValueChange={setCredit} required>
-                      <SelectTrigger id="credit" aria-label="How should you be credited">
-                        <SelectValue placeholder="Choose how you'd like to appear" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {CREDIT_OPTIONS.map((o) => (
-                          <SelectItem key={o.value} value={o.value}>
-                            {o.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
+                  <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
+                    <legend style={{ fontSize: 18, fontWeight: 700, color: "#1c1917", padding: 0, marginBottom: 10 }}>
+                      May your words be published on this website?
+                    </legend>
+                    {(
+                      [
+                        ["yes", "Yes, my words may be published", "Credited the way you choose below. You can ask for them to be removed at any time."],
+                        ["no", "No, this is private feedback", "It will be read, and it will not appear on the site."],
+                      ] as const
+                    ).map(([value, title, detail]) => (
+                      <label
+                        key={value}
+                        htmlFor={`permission-${value}`}
+                        className="text-foreground text-[17px] leading-relaxed cursor-pointer"
+                        style={{
+                          display: "flex",
+                          alignItems: "flex-start",
+                          gap: 12,
+                          padding: "14px 16px",
+                          marginBottom: 10,
+                          border: `2px solid ${permission === value ? "#0D3A76" : "#8a94a3"}`,
+                          borderRadius: 8,
+                        }}
+                      >
+                        <input
+                          type="radio"
+                          id={`permission-${value}`}
+                          name="permission"
+                          value={value}
+                          checked={permission === value}
+                          onChange={() => {
+                            setPermission(value);
+                            setMissing((m) => (m === "permission" || m === "credit" ? null : m));
+                          }}
+                          style={{ width: 22, height: 22, flexShrink: 0, marginTop: 3, cursor: "pointer", accentColor: "#0D3A76" }}
+                        />
+                        <span>
+                          <strong style={{ display: "block" }}>{title}</strong>
+                          {detail}
+                        </span>
+                      </label>
+                    ))}
+                    {missing === "permission" && <MissingNote text={MISSING_TEXT.permission} />}
+                  </fieldset>
 
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "flex-start",
-                      gap: 12,
-                      padding: "14px 16px",
-                      border: "1px solid #dccdce",
-                      borderRadius: 8,
-                    }}
-                  >
-                    <input
-                      type="checkbox"
-                      id="consent"
-                      checked={consent}
-                      onChange={(e) => setConsent(e.target.checked)}
-                      required
-                      aria-required="true"
-                      style={{ width: 22, height: 22, flexShrink: 0, marginTop: 2, cursor: "pointer" }}
-                    />
-                    <label htmlFor="consent" className="text-foreground text-[16px] leading-relaxed cursor-pointer">
-                      Real Property Planning may publish my words on its website, credited the way I chose above. I can
-                      ask for them to be removed at any time.
-                    </label>
-                  </div>
+                  {permission === "yes" && (
+                    <div className="space-y-2">
+                      <Label htmlFor="credit">How should you be credited?</Label>
+                      <Select
+                        value={credit}
+                        onValueChange={(v) => {
+                          setCredit(v);
+                          setMissing((m) => (m === "credit" ? null : m));
+                        }}
+                      >
+                        <SelectTrigger id="credit" aria-label="How should you be credited">
+                          <SelectValue placeholder="Choose how you'd like to appear" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {CREDIT_OPTIONS.map((o) => (
+                            <SelectItem key={o.value} value={o.value}>
+                              {o.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      {missing === "credit" && <MissingNote text={MISSING_TEXT.credit} />}
+                    </div>
+                  )}
 
-                  <div ref={turnstileContainerRef} />
+                  <div ref={turnstileContainerRef} tabIndex={-1} />
+
+                  <div role="alert">{missing && <MissingNote text={MISSING_TEXT[missing]} />}</div>
 
                   <Button
                     type="submit"
-                    disabled={isSubmitting || !turnstileToken || !consent}
+                    disabled={isSubmitting}
                     className="w-full text-lg font-bold py-7"
                   >
                     {isSubmitting ? "Sending…" : "Send my story"}
