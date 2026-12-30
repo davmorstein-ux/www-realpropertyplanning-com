@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { NEW_GUIDES } from "@/data/guideLibrary";
-import RppArrow from "@/components/RppArrow";
 import { BROKER_PHOTO } from "@/data/featuredProfessionalAssets";
 import { HUB_FOUNDER_NAME, FEATURED_BROKER, FEATURED_APPRAISER } from "@/data/featuredProfessionals";
 
@@ -36,6 +35,14 @@ html body main .hn-founder p.hn-fname { font-family: 'DM Sans', 'DM Sans Fallbac
 html body main .hn-founder p.hn-fcred { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 14.5px !important; line-height: 1.45 !important; color: #57534e !important; margin: 0 0 6px !important; }
 html body main .hn-founder a.hn-flink { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 16.5px !important; font-weight: 700 !important; color: #1B3A6B !important; text-decoration: none !important; min-height: 44px; }
 @media (max-width: 560px) { .hn-founder { flex-direction: column; text-align: center; } }
+.hn-founder.hn-founder2 { align-items: flex-start; gap: 24px; }
+.hn-founder2 img.hn-portrait { flex-shrink: 0; width: 140px; height: 183px; border-radius: 8px; border: 0; object-fit: cover; object-position: center; box-shadow: none; }
+html body main .hn-founder2 p.hn-ftext { color: #252525 !important; }
+html body main .hn-founder2 p.hn-ftext2 { margin-top: 14px !important; }
+html body main .hn-founder2 p.hn-fname { font-size: 19px !important; margin-top: 16px !important; }
+html body main .hn-founder2 p.hn-fcred { color: #444444 !important; font-size: 15px !important; }
+html body main .hn-founder2 a.hn-flink:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; border-radius: 6px; }
+@media (max-width: 560px) { .hn-founder.hn-founder2 { flex-direction: column; align-items: flex-start; text-align: left; gap: 18px; } .hn-founder2 img.hn-portrait { width: 132px; height: 172px; } }
 `;
 
 const fmt = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
@@ -66,20 +73,28 @@ export function HomeNewOnSite() {
   );
 }
 
+/* Dec 29, 2026 (Section 5 review): the founder's original portrait (3:4, no crop to a circle),
+   like an author's photo in a publication, and his statement in two paragraphs. */
+const FOUNDER_PORTRAIT = "/founder-portrait.webp";
+const FOUNDER_PORTRAIT_3X = "/founder-portrait-3x.webp";
+
 export function HomeFounder() {
   return (
     <div className="hn-wrap">
       <style>{CSS}</style>
-      <div className="hn-founder">
-        <img src={BROKER_PHOTO} alt={`${HUB_FOUNDER_NAME}, founder of Real Property Planning`} width={104} height={104} loading="lazy" decoding="async" />
+      <div className="hn-founder hn-founder2">
+        <img className="hn-portrait" src={FOUNDER_PORTRAIT} srcSet={`${FOUNDER_PORTRAIT} 2x, ${FOUNDER_PORTRAIT_3X} 3x`} alt={`Portrait of ${HUB_FOUNDER_NAME}, founder of Real Property Planning`} width={140} height={183} loading="lazy" decoding="async" />
         <div>
-          {/* The founder's own words (Dec 26, 2026). Signed, so written as "I". */}
+          {/* The founder's own words (statement updated Dec 29, 2026). Signed, so written as "I". */}
           <p className="hn-ftext">
-            In more than 20 years as a Washington real estate broker and appraiser, I&rsquo;ve worked through estate sales and probate cases, seen clients pass away while under contract, and watched older homeowners be taken advantage of. I built Real Property Planning to share what I&rsquo;ve learned with older adults and the families who care for them. If you can&rsquo;t find your answer here, please ask.
+            In more than 20 years as a Washington real estate broker and appraiser, I&rsquo;ve helped families navigate estate sales, inherited homes and the difficult decisions that come with aging. I&rsquo;ve seen firsthand how overwhelming these situations can become and how important it is to have reliable information before making decisions.
+          </p>
+          <p className="hn-ftext hn-ftext2">
+            I built Real Property Planning to share what I&rsquo;ve learned and help others move forward with greater clarity and confidence. If you can&rsquo;t find your answer here, please ask.
           </p>
           <p className="hn-fname">{HUB_FOUNDER_NAME}</p>
           <p className="hn-fcred">Founder · Certified Residential Appraiser, {FEATURED_APPRAISER.firm} · Broker, {FEATURED_BROKER.brokerage}</p>
-          <Link to="/about" className="hn-flink">About the founder <RppArrow size={24} /></Link>
+          <Link to="/about" className="hn-flink">About the founder <svg className="rpp-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></Link>
         </div>
       </div>
     </div>

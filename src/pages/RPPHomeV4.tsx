@@ -362,6 +362,12 @@ main#main-content.hb .hb-nums a:focus-visible span.hb-what { outline: 3px solid 
 main#main-content.hb section.hb-band.hb-ask, main#main-content.hb section.hb-band.hb-offers { padding-top: 18px !important; }
 @media (min-width: 900px) { main#main-content.hb section.hb-band.hb-ask, main#main-content.hb section.hb-band.hb-offers { padding-top: 28px !important; } }
 @media (max-width: 420px) { main#main-content.hb .hb-nums span.hb-what.hb-what { font-size: 16px !important; padding: 8px 14px !important; } }
+/* Dec 29, 2026 (Section 5 review): the share button with a 3px border, and a little less
+   space between the ripple banner and the founder's statement. */
+main#main-content.hb .hb-ripple a.hb-sharepill.hb-sharepill { border-width: 3px; padding: 0 22px !important; min-height: 48px; }
+main#main-content.hb .hb-ripple a.hb-sharepill.hb-sharepill:focus-visible { outline: 3px solid var(--hb-red); outline-offset: 3px; }
+main#main-content.hb section.hb-band.hb-founder-band { padding-top: 16px !important; }
+@media (min-width: 900px) { main#main-content.hb section.hb-band.hb-founder-band { padding-top: 22px !important; } }
 main#main-content.hb .hb-ripple { margin: 64px auto 8px; max-width: 980px; border-radius: 18px; overflow: hidden; background: #ffffff; border: 1px solid #dde8f1; box-shadow: 0 14px 30px -22px rgba(23,103,156,.4); }
 main#main-content.hb img.hb-ripple-img { display: block; width: 100%; height: 215px; object-fit: cover; object-position: 50% 15%; }
 main#main-content.hb .hb-ripple-text { padding: 22px 20px 26px; text-align: center; }
@@ -837,7 +843,7 @@ main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a:focus-visible { outline: 3px
 /* Dec 29, 2026 (David): a soft glint travels once, clockwise, around the edge of the
    teal "Share your experience" pill when it first scrolls into view. */
 const SharePill = () => (
-  <Link to="/share-your-experience" className="hb-sharepill">Share how this site helped you <RppArrow size={22} /></Link>
+  <Link to="/share-your-experience" className="hb-sharepill">Share how this site helped you</Link>
 );
 
 const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> }) => {
@@ -1194,7 +1200,7 @@ const RPPHomeV4 = () => {
 
 
         {/* Dec 24, 2026 (test version): who is behind the site. */}
-        <section className="hb-band">
+        <section className="hb-band hb-founder-band">
           <HomeFounder />
         </section>
 
