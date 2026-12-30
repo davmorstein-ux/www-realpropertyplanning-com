@@ -15,7 +15,6 @@ import tileProSm from "@/assets/tiles/tile-find-professionals-v5-640.webp";
 import standPapers from "@/assets/hero/film-end-couple-800.webp";
 /* Dec 23, 2026 (owner): four frames now use the hero's licensed iStock photos, cropped
    3:2, so each picture matches its topic. */
-import frameExecutor from "@/assets/hero/frame-executor-960.webp";
 import frameInherited from "@/assets/hero/frame-inherited-960.webp";
 import frameCare from "@/assets/hero/frame-care-960.webp";
 import frameSelling from "@/assets/hero/frame-probate-960.webp";
@@ -56,19 +55,20 @@ const FRAMES: Frame[] = [
   { key: "handlingEstate", title: "I’m handling an estate", line: "For anyone helping after a death: first steps, probate and the house.", ask: "Dad passed. What do we do first?", href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
   { key: "planAhead", title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", ask: "Are our papers in order?", href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
   { key: "needProfessional", cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", ask: "Who should I call for this?", href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
-  { key: "executor", cta: "Open the checklist", title: "I’m the executor", line: "Named in the will or appointed by the court? A 10-step checklist of your duties.", ask: "I’m the executor. Now what?", href: "/resources/washington-executors-10-step-checklist", img: frameExecutor, alt: "A man at his kitchen table reading a letter, a laptop open beside him" },
   { key: "inherited", title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", ask: "We inherited the house. Keep it or sell?", href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
   { key: "moreCare", title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", ask: "Is it time for assisted living?", href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
   { key: "payForCare", title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", ask: "How will we pay for Mom’s care?", href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
   { key: "sellParentsHome", title: "I’m selling a parent’s home", line: "Using the house to pay for senior living.", ask: "Should we sell the house to pay for care?", href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
   { key: "mortgage", title: "I’m behind on my mortgage", line: "Options and deadlines when foreclosure is close.", ask: "We’re behind on the mortgage. Is it too late?", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
-  /* Dec 25, 2026 (David): an 11th topic, so the list below can always leave out the one
-     under Pause. Photo: iStock 2214611317, licensed by David. */
+  /* Dec 25, 2026: added as an 11th topic. Photo: iStock 2214611317, licensed by the owner.
+     Dec 30, 2026 (owner): back to 10 topics ("I'm the executor" removed; "I'm handling an
+     estate" covers it), so every topic has its own button, five on each side. */
   { key: "lotRent", title: "My lot rent keeps rising", line: "Manufactured homes on rented land: rights, rent limits and options.", ask: "Our lot rent keeps going up. What can we do?", href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
 ];
 
 const N = FRAMES.length;
-const H = Math.floor(N / 2); // farthest distance either way round the loop (works for odd N)
+const H = Math.floor(N / 2); // farthest distance back round the loop
+const HF = N - 1 - H; // farthest distance forward (one less than H when N is even, so no topic shows twice)
 const START = 2; // the middle frame on first view ("I'm planning ahead", with the other original three around it)
 /* The middle frame stays still this long, time to read its caption (Dec 22, 2026). */
 const HOLD_MS = 5000;
@@ -495,7 +495,7 @@ type Memo = { center: number; slots: number[] };
 function readMemo(): Memo | null {
   try {
     const m = JSON.parse(window.sessionStorage.getItem(MEMO_KEY) || "null") as Memo | null;
-    if (m && Number.isInteger(m.center) && m.center >= 0 && m.center < N && Array.isArray(m.slots) && m.slots.length === N - 1 && new Set(m.slots).size === N - 1 && m.slots.every((k) => Number.isInteger(k) && k >= 0 && k < N)) return m;
+    if (m && Number.isInteger(m.center) && m.center >= 0 && m.center < N && Array.isArray(m.slots) && m.slots.length === N && new Set(m.slots).size === N && m.slots.every((k) => Number.isInteger(k) && k >= 0 && k < N)) return m;
   } catch { /* storage unavailable */ }
   return null;
 }
@@ -597,7 +597,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     setLitNow(false);
     setLanded(false);
     window.clearTimeout(landT.current);
-    setWin((w) => ({ lo: Math.min(w?.lo ?? Infinity, i - H, i + d - H), hi: Math.max(w?.hi ?? -Infinity, i + H, i + d + H) }));
+    setWin((w) => ({ lo: Math.min(w?.lo ?? Infinity, i - H, i + d - H), hi: Math.max(w?.hi ?? -Infinity, i + HF, i + d + HF) }));
     const y2 = spinY2(n);
     setSpinCurve({ y2, c: settleC(n, T) });
     setSpinMs(T + OVER_BACK_MS);
@@ -726,16 +726,14 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
      not each topic the strip passes on the way (which flickered like a short circuit). */
   const [picked, setPicked] = useState<number | null>(null);
   const shown = picked ?? active;
-  const [slots] = useState<number[]>(() => memo?.slots ?? FRAMES.map((_, k) => k).filter((k) => k !== START));
+  /* Every topic has its own button (Dec 30, 2026: 10 topics, five each side). */
+  const [slots] = useState<number[]>(() => memo?.slots ?? FRAMES.map((_, k) => k));
   /* Once the strip has turned to a tapped topic, the tap is done. */
   useEffect(() => { setPicked((p) => (p === active ? null : p)); }, [active]);
   /* Called as the visitor opens the middle topic: if it is in the list, the topic left out
      takes its place there, and both are kept for when the visitor comes back. */
   function remember() {
-    const out = [...slots];
-    const p = out.indexOf(active);
-    if (p >= 0) out[p] = FRAMES.findIndex((_, k) => !slots.includes(k));
-    try { window.sessionStorage.setItem(MEMO_KEY, JSON.stringify({ center: active, slots: out })); } catch { /* storage unavailable */ }
+    try { window.sessionStorage.setItem(MEMO_KEY, JSON.stringify({ center: active, slots })); } catch { /* storage unavailable */ }
   }
   const topic = (f: Frame, k: number) => (
     <li key={f.key}>
@@ -748,7 +746,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   const dist = (f: number) => ((((f - i + H) % N) + N) % N) - H;
   /* The positions drawn: u, its topic k and its distance d from the middle. */
   const lo = win ? win.lo : i - H;
-  const hi = win ? win.hi : i + H;
+  const hi = win ? win.hi : i + HF;
   const cells = Array.from({ length: hi - lo + 1 }, (_, n) => {
     const u = lo + n;
     return { u, k: ((u % N) + N) % N, d: u - i };
