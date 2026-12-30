@@ -68,7 +68,7 @@ const SilverTsunami = () => {
               <hr className="my-8 border-border" />
 
               <p className={pClass}>
-                By {HUB_FOUNDER_NAME}, founder of Real Property Planning. December 2026.
+                By {HUB_FOUNDER_NAME}, REALTOR® and Founder of Real Property Planning. December 2026.
               </p>
               <h2 className={h2Class}>A Personal Perspective</h2>
               <p className={pClass}>
