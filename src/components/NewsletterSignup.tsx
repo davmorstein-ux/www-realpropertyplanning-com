@@ -544,7 +544,7 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
         /* Dec 29, 2026 (Section 3 review): a charcoal second line under the garnet headline;
            no blue check mark on the checklist; the "Free PDF" tag sits straight; softer
            shadows; a solid navy button with a light shadow and no arrow; a darker placeholder. */
-        html body p.rpp-news-sub.rpp-news-sub { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #252525 !important; text-align: center !important; text-wrap: balance; margin: -6px auto 0 !important; }
+        html body p.rpp-news-sub.rpp-news-sub { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #252525 !important; text-align: center !important; text-wrap: balance; margin: -19px auto 0 !important; } /* gap to the headline cut about 45% (Dec 29, 2026) */
         .rpp-news-tick { display: none !important; }
         .rpp-news-cover-tag.rpp-news-cover-tag { transform: rotate(3deg); }
         .rpp-news-cover img { box-shadow: 0 1px 2px rgba(0,0,0,0.10), 0 4px 10px rgba(0,0,0,0.12) !important; }
@@ -701,8 +701,8 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
 
           {/* This claim is only true because /privacy exists and says so. */}
           <p className="rpp-news-fine">
-            Your privacy matters. Your information is never sold. Unsubscribe at any time.{" "}
-            <a href="/privacy">Privacy policy</a>
+            Your information is never sold. Unsubscribe at any time.{" "}
+            <a href="/privacy" style={{ whiteSpace: "nowrap" }}>Privacy policy</a>
           </p>
         </form>
       )}
