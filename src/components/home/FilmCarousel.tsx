@@ -81,7 +81,7 @@ const SLIDE_MS = 2000; // one frame's slide (Dec 29, 2026: slowed from 1s, which
 /* The swing past the middle (a tenth of a frame) and the slow drift back (Dec 25, 2026:
    David asked for a slower settle). */
 const OVER_FRAMES = 0.07; // Dec 29, 2026: smaller swing past for a smoother settle
-const OVER_BACK_MS = 1700; // Dec 29, 2026: longer, softer swing back
+const OVER_BACK_MS = 1100; // Dec 29, 2026: the gentle swing back after passing the middle
 /* A gentle ease-in-out (sine-shaped): lower top speed than a sharper curve, so the turn reads
    as one calm glide. */
 const GLIDE = "cubic-bezier(.37,0,.63,1)";
@@ -124,20 +124,19 @@ const spinY2 = (n: number) => {
    past the middle, and comes back to rest with no bump at either end (speed and acceleration both
    reach zero on arrival). f(s) = 1 - (1-s)^4 (1 + 4s + c s^2); c sets the swing past. Played by
    CSS linear() where supported, with the bezier above as the fallback. */
-const settleFn = (c: number) => (s: number) => (s <= 0 ? 0 : s >= 1 ? 1 : 1 - (1 - s) ** 4 * (1 + 4 * s + c * s * s));
-const settleC = (n: number) => {
-  const want = OVER_FRAMES / Math.max(1, n);
-  let lo = -200, hi = 0;
-  for (let k = 0; k < 40; k++) {
-    const c = (lo + hi) / 2;
-    const f = settleFn(c);
-    let m = 0;
-    for (let t = 0.4; t <= 1; t += 0.004) m = Math.max(m, f(t) - 1);
-    if (m > want) lo = c; else hi = c;
-  }
-  return (lo + hi) / 2;
+/* Dec 29, 2026 (second pass): the curve is built from its speed. Speed rises and falls in one
+   smooth wave that carries the strip a little past the middle, then a small, gentle wave the
+   other way brings it back; speed and acceleration are zero where the waves meet and at the
+   end, so nothing jolts, and the travel is spread evenly instead of rushing at the start. */
+const settleFn = (c: { o: number; p: number }) => (s: number) => {
+  if (s <= 0) return 0;
+  if (s >= 1) return 1;
+  const w = (u: number) => u - Math.sin(2 * Math.PI * u) / (2 * Math.PI);
+  if (s <= c.p) return (1 + c.o) * w(s / c.p);
+  return 1 + c.o - c.o * w((s - c.p) / (1 - c.p));
 };
-const settleCss = (c: number) => {
+const settleC = (n: number, T: number) => ({ o: OVER_FRAMES / Math.max(1, n), p: T / (T + OVER_BACK_MS) });
+const settleCss = (c: { o: number; p: number }) => {
   const f = settleFn(c);
   const pts: string[] = [];
   for (let k = 0; k <= 60; k++) pts.push(f(k / 60).toFixed(4));
@@ -585,7 +584,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   /* How far past its place every frame is carried, in frames: the strip glides a little past
      the middle, then this eases back to 0 and the strip drifts home. */
   const [nudge] = useState(0);
-  const [spinCurve, setSpinCurve] = useState<{ y2: number; c: number } | null>(null);
+  const [spinCurve, setSpinCurve] = useState<{ y2: number; c: { o: number; p: number } } | null>(null);
   const [litNow, setLitNow] = useState(false);
   const spin = (d: number) => {
     spinT.current.forEach((t) => window.clearTimeout(t));
@@ -598,7 +597,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     window.clearTimeout(landT.current);
     setWin((w) => ({ lo: Math.min(w?.lo ?? Infinity, i - H, i + d - H), hi: Math.max(w?.hi ?? -Infinity, i + H, i + d + H) }));
     const y2 = spinY2(n);
-    setSpinCurve({ y2, c: settleC(n) });
+    setSpinCurve({ y2, c: settleC(n, T) });
     setSpinMs(T + OVER_BACK_MS);
     /* Let the regrouping at the back paint first, then turn. Dec 26, 2026: on iPhone the two
        steps could land in one paint, and then the regrouped frames slid the long way round,
