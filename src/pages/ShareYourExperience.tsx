@@ -57,10 +57,23 @@ const MISSING_TEXT: Record<Missing, string> = {
   verify: "Please complete the verification box, then press Send my story again.",
 };
 
-const MissingNote = ({ id, text }: { id?: string; text: string }) => (
-  <p id={id} style={{ color: "#a11a1a", fontSize: 17, fontWeight: 700, lineHeight: 1.45, margin: "8px 0 0" }}>
+const MissingNote = ({ text }: { text: string }) => (
+  /* A div, not a p: index.css forces paragraph colour and weight in main. */
+  <div
+    style={{
+      color: "#8f1414",
+      background: "#fdf0f0",
+      borderLeft: "4px solid #b42318",
+      borderRadius: 6,
+      padding: "10px 14px",
+      fontSize: 17,
+      fontWeight: 700,
+      lineHeight: 1.45,
+      marginTop: 10,
+    }}
+  >
     {text}
-  </p>
+  </div>
 );
 
 const ShareYourExperience = () => {
