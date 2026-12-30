@@ -81,21 +81,25 @@ const NEWSLETTER_PAGES = [newsletterPage1, newsletterPage2, newsletterPage3, new
 /* Dec 28, 2026 (owner): the family newsletter box, the same words as on the homepage.
    On guide pages the checklist download appears as soon as the reader signs up. */
 /* Dec 29, 2026 (owner): a stronger, plain invitation in place of the small capitals label. */
-const NEWS_EYEBROW = "Get the Real Property Planning newsletter and free 7-step planning checklist";
-const NEWS_BODY = "What you'll receive: helpful articles on the property, money and care decisions families face as parents age.";
+/* Dec 29, 2026: the homepage box's revised wording (Section 3 review), used by every
+   newsletter box. Here the checklist is handed over on the page right after subscribing. */
+const NEWS_EYEBROW = "Stay informed. Plan with confidence.";
+const NEWS_SUBHEAD = "Free newsletter & 7-step Family Home Checklist";
+const NEWS_BODY = "Practical guidance on housing, finances, care and the important decisions that come with life\u2019s transitions.";
 const NEWS_BENEFITS = [
-  "New guides and calculators as they're published",
-  "The free 7-step Family Home Checklist, yours as soon as you sign up",
-  "A fill-in summary page to keep with your important papers",
+  "New guides, articles and planning tools",
+  "The free 7-step Family Home Checklist, yours as soon as you subscribe",
+  "A fill-in planning summary to keep with your important documents",
 ];
 
 const COPY: Record<Variant, { heading: string; body: string; cta: string; eyebrow?: string; subhead?: string; benefits?: string[] }> = {
   general: {
     eyebrow: NEWS_EYEBROW,
+    subhead: NEWS_SUBHEAD,
     heading: "",
     body: NEWS_BODY,
     benefits: NEWS_BENEFITS,
-    cta: "Sign me up",
+    cta: "Subscribe for free",
   },
   /* Probate pages hand over the probate checklist, not the family one (Dec 14, 2026). */
   probate: {
@@ -113,10 +117,11 @@ const COPY: Record<Variant, { heading: string; body: string; cta: string; eyebro
      reader, mentioning sales pressure suggests someone is about to sell them something). */
   footer: {
     eyebrow: NEWS_EYEBROW,
+    subhead: NEWS_SUBHEAD,
     heading: "",
     body: NEWS_BODY,
     benefits: NEWS_BENEFITS,
-    cta: "Sign me up",
+    cta: "Subscribe for free",
   },
   afh: {
     heading: "New AFH listings and DSHS changes, by email",

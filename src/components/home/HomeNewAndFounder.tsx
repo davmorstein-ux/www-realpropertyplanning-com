@@ -94,7 +94,7 @@ export function HomeFounder() {
           </p>
           <p className="hn-fname">{HUB_FOUNDER_NAME}</p>
           <p className="hn-fcred">Founder · Certified Residential Appraiser, {FEATURED_APPRAISER.firm} · Broker, {FEATURED_BROKER.brokerage}</p>
-          <Link to="/about" className="hn-flink">About the founder <svg className="rpp-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></Link>
+          <Link to="/about#founder" className="hn-flink">About the founder <svg className="rpp-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></Link>
         </div>
       </div>
     </div>

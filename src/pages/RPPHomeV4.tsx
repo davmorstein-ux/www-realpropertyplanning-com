@@ -701,7 +701,7 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
   /* Then (same day, David): pills instead of arrows, matching the film-strip topic buttons
      below (white, thin warm border, navy text). */
   main#main-content.hb h1.hb-h1 span.hb-topicrow { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin-top: 10px; }
-  main#main-content.hb h1.hb-h1 a.hb-topic { flex: 1 1 auto; justify-content: center; white-space: nowrap; min-height: 44px; padding: 0 8px !important; border: 1px solid #ddd6cb; border-radius: 999px; background: #ffffff; box-shadow: 0 1px 2px rgba(28,25,23,.06); font-size: clamp(12.5px, 3.75vw, 16px) !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #0D3A76 !important; }
+  main#main-content.hb h1.hb-h1 a.hb-topic { flex: 1 1 auto; justify-content: center; white-space: nowrap; min-height: 44px; padding: 0 8px !important; border: 1.5px solid #8a857f; border-radius: 999px; background: #ffffff; box-shadow: 0 1px 2px rgba(28,25,23,.06); font-size: clamp(12.5px, 3.75vw, 16px) !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #0D3A76 !important; }
   main#main-content.hb h1.hb-h1 a.hb-topic svg { display: none !important; }
   main#main-content.hb h1.hb-h1 a.hb-topic:active { background: #0D3A76; border-color: #0D3A76; color: #ffffff !important; }
   main#main-content.hb div.rpp-door-hero div.hb-rot { margin-top: 12px; }
@@ -740,7 +740,7 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
   main#main-content.hb div.hb-cap-narrow a.hb-cap-link { align-items: center; }
   main#main-content.hb div.hb-cap-narrow div.hb-cap-ctl { justify-content: center; }
   main#main-content.hb h1.hb-h1 span.hb-topicrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  main#main-content.hb h1.hb-h1 a.hb-topic { justify-content: center; min-height: 50px; padding: 0 22px !important; border: 1px solid #ddd6cb; border-radius: 999px; background: #ffffff; box-shadow: 0 1px 2px rgba(28,25,23,.06); font-size: 18px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #0D3A76 !important; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+  main#main-content.hb h1.hb-h1 a.hb-topic { justify-content: center; min-height: 50px; padding: 0 22px !important; border: 1.5px solid #8a857f; border-radius: 999px; background: #ffffff; box-shadow: 0 1px 2px rgba(28,25,23,.06); font-size: 18px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #0D3A76 !important; transition: background .2s ease, color .2s ease, border-color .2s ease; }
   main#main-content.hb h1.hb-h1 a.hb-topic svg { display: none !important; }
 }
 /* Laptops from 1000 to 1279px and small tablets: the text column is narrow, so the pills

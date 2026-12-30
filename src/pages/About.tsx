@@ -200,7 +200,7 @@ const About = () => {
             his affiliations and recognition, and how his own practices relate to the hub.
             Only facts the owner has supplied appear here; nothing is invented. */}
         <style dangerouslySetInnerHTML={{ __html: ABOUT_FOUNDER_CSS }} />
-        <section className="py-12 bg-cream" aria-labelledby="abf-founder-h">
+        <section id="founder" className="py-12 bg-cream" aria-labelledby="abf-founder-h" style={{ scrollMarginTop: 96 }}>
           <div className="container px-6 lg:px-8">
             <div className="max-w-3xl mx-auto abf-root">
               <h2 id="abf-founder-h" className="font-serif text-3xl text-foreground font-semibold mb-6">About the Founder</h2>
