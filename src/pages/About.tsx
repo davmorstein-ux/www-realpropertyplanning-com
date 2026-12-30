@@ -285,7 +285,7 @@ const About = () => {
                   </li>
                 ))}
               </ul>
-              <p className="abf-p abf-note">These memberships, partnerships and awards belong to David Stein and his practices. They do not mean that any of these organizations endorses Real Property Planning or its content.</p>
+              <p className="abf-p abf-note">These memberships, partnerships and recognition belong to David Stein, his practices or Real Property Planning. They do not mean that any of these organizations endorses Real Property Planning or its content.</p>
             </div>
           </div>
         </section>
