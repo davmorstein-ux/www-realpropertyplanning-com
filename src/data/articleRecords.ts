@@ -417,8 +417,8 @@ export const ARTICLE_RECORDS: Record<string, ArticleRecordEntry> = {
   },
   "/guides/sell-parents-house-dementia-washington": {
     published: "2026-10-08",
-    reviewed: "2026-10-08",
-    changes: [],
+    reviewed: "2026-12-30",
+    changes: [{ date: "2026-12-30", text: "Expanded with the founder’s personal and professional experiences, homeowner dignity, financial protection, deferred maintenance, unpaid bills, care planning, and an updated checklist and FAQs." }],
     sources: [
       { label: "RCW 11.125.040: a power of attorney ends at incapacity unless it says otherwise", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.125.040" },
       { label: "RCW 11.125.270: an agent's authority over real property", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.125.270" },
@@ -429,6 +429,14 @@ export const ARTICLE_RECORDS: Record<string, ArticleRecordEntry> = {
       { label: "RCW 26.16.030: both spouses join to sell community real property", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=26.16.030" },
       { label: "26 U.S.C. § 121: exclusion of gain from sale of a principal residence, including (d)(7)", href: "https://www.law.cornell.edu/uscode/text/26/121" },
       { label: "26 U.S.C. § 1014: basis of property acquired from a decedent", href: "https://www.law.cornell.edu/uscode/text/26/1014" },
+      { label: "RCW 11.125.110: coagents and successor agents", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.125.110" },
+      { label: "RCW 11.98.075: certification of trust", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.98.075" },
+      { label: "WAC 182-512-0350: property exclusions", href: "https://app.leg.wa.gov/WAC/default.aspx?cite=182-512-0350" },
+      { label: "WAC 182-513-1350: home equity rules", href: "https://app.leg.wa.gov/WAC/default.aspx?cite=182-513-1350" },
+      { label: "WAC 182-513-1363: transfers", href: "https://app.leg.wa.gov/WAC/default.aspx?cite=182-513-1363" },
+      { label: "IRS Publication 523: Selling Your Home", href: "https://www.irs.gov/publications/p523" },
+      { label: "IRS Publication 551: Basis of Assets", href: "https://www.irs.gov/publications/p551" },
+      { label: "King County property tax foreclosure FAQs", href: "https://kingcounty.gov/depts/finance-business-operations/treasury/foreclosure/frequently-asked-questions.aspx" },
     ],
   },
   "/long-term-care/medicaid-and-the-family-home": {

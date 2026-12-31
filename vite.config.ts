@@ -1820,7 +1820,7 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
     h1: SELL_PARENTS_HOUSE_DEMENTIA.TITLE,
     quickAnswerQ: "Can we sell my parent's house in Washington if they have dementia?",
     quickAnswerA: SELL_PARENTS_HOUSE_DEMENTIA.SHORT_ANSWER,
-    intro: "For Washington families whose parent has dementia: who can sign to sell the house, in the order to check — the parent, an agent under a durable power of attorney, a successor trustee, or a court-appointed conservator — plus the spouse's signature, and what a sale means for Medicaid and taxes. General information, not legal or tax advice.",
+    intro: SELL_PARENTS_HOUSE_DEMENTIA.SUBTITLE,
     sections: SPHD_PRERENDER_SECTIONS,
     faq: SPHD_FAQS.map((f) => ({ q: f.question, a: f.answer })),
     article: { datePublished: SELL_PARENTS_HOUSE_DEMENTIA.PUBLISHED, dateModified: SELL_PARENTS_HOUSE_DEMENTIA.REVIEWED },
