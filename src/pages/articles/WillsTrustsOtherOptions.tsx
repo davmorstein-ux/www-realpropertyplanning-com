@@ -85,13 +85,13 @@ const WillsTrustsOtherOptions = () => {
 
             <p style={{ fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif", fontSize: 18, lineHeight: 1.8, color: "hsl(220 25% 22%)", marginBottom: 16 }}>One situation involved a brother and sister who had not gotten along for years. Neither trusted the other, and communication between them was extremely difficult.</p>
 
-            <p style={{ fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif", fontSize: 18, lineHeight: 1.8, color: "hsl(220 25% 22%)", marginBottom: 16 }}>Their parents' property was going through probate. The sister had hired an attorney whom I happened to know personally, while I was representing the brother in the real estate matter.</p>
+            <p style={{ fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif", fontSize: 18, lineHeight: 1.8, color: "hsl(220 25% 22%)", marginBottom: 16 }}>Their parents' property was going through probate, and the sister had hired an attorney.</p>
 
             <p style={{ fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif", fontSize: 18, lineHeight: 1.8, color: "hsl(220 25% 22%)", marginBottom: 16 }}>The brother insisted that his interest in the property be reflected on the title during the probate process. After some rather intense conversations, arrangements were made to address his request.</p>
 
             <p style={{ fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif", fontSize: 18, lineHeight: 1.8, color: "hsl(220 25% 22%)", marginBottom: 16 }}>Unfortunately, before the entire transfer process had been completed, the brother passed away.</p>
 
-            <p style={{ fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif", fontSize: 18, lineHeight: 1.8, color: "hsl(220 25% 22%)", marginBottom: 16 }}>Fortunately, he had prepared a will naming a friend as the intended recipient of his property interest. His unexpected death nevertheless added another complication to an already difficult situation.</p>
+            <p style={{ fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif", fontSize: 18, lineHeight: 1.8, color: "hsl(220 25% 22%)", marginBottom: 16 }}>Fortunately, he had prepared a will stating who should receive his property interest. His unexpected death nevertheless added another complication to an already difficult situation.</p>
 
             <p style={{ fontFamily: "'DM Sans', 'DM Sans Fallback', sans-serif", fontSize: 18, lineHeight: 1.8, color: "hsl(220 25% 22%)", marginBottom: 16 }}>I am also familiar with a situation involving two sisters who were the beneficiaries of their parents' property. Their disagreements resulted in each sister hiring her own attorney. By the time everything was resolved, as I understand it, virtually all the money they would have inherited had been consumed by legal fees.</p>
 
