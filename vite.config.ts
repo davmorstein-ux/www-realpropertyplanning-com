@@ -39,6 +39,7 @@ import { MEDICAID_AND_THE_HOME, MTH_PRERENDER_SECTIONS, MTH_FAQS } from "./src/d
 import { MVM_SHORT, MVM_TITLE, MVM_PRERENDER_SECTIONS, MVM_FAQS, MVM_PUBLISHED, MVM_REVIEWED } from "./src/data/medicareVsMedicaid";
 import { CMH_SHORT, CMH_TITLE, CMH_PRERENDER_SECTIONS, CMH_FAQS, CMH_PUBLISHED, CMH_REVIEWED } from "./src/data/choosingMedicareHelp";
 import { SELL_PARENTS_HOUSE_DEMENTIA, SPHD_PRERENDER_SECTIONS, SPHD_FAQS } from "./src/data/sellParentsHouseDementia";
+import { AS_IS_GUIDE, AS_IS_PRERENDER_SECTIONS, AS_IS_FAQS } from "./src/data/sellInheritedHouseAsIsOrFix";
 import { DSCR_LOANS, DSCR_FAQS, dscrPrerenderSections } from "./src/data/afhDscrLoans";
 import { AFH_MGMT, AFH_MGMT_FAQS, afhMgmtPrerenderSections } from "./src/data/afhManagementCompanies";
 import { STATUTE_GUIDES, statuteGuideMeta } from "./src/data/statuteGuides";
@@ -771,11 +772,16 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
       { q: "Must a Washington broker market a house publicly?", a: "When a broker markets residential property to a limited group, Washington law generally requires marketing it at the same time to the public and all other brokers, with an exception for the owner's or occupant's health or safety. It does not require the owner to allow access to the home." },
     ],
   },
-  "/guides/sell-inherited-house-as-is-or-fix": {
-    title: "Should You Sell an Inherited House As-Is or Fix It Up? | Real Property Planning",
-    description: "A practical guide to deciding whether to sell an inherited property as-is or invest in repairs. Understand the trade-offs and when each approach makes sense.",
-    h1: "Should You Sell an Inherited House As-Is or Fix It Up?",
-    intro: "Deciding whether to sell an inherited property as-is or invest in repairs — the trade-offs and when each approach makes sense.",
+  [AS_IS_GUIDE.PATH]: {
+    title: `${AS_IS_GUIDE.TITLE} | Real Property Planning`,
+    description: AS_IS_GUIDE.DESCRIPTION,
+    h1: AS_IS_GUIDE.TITLE,
+    quickAnswerQ: "Should you sell an inherited house as-is or fix it first?",
+    quickAnswerA: AS_IS_GUIDE.SHORT_ANSWER,
+    intro: AS_IS_GUIDE.SUBTITLE,
+    sections: AS_IS_PRERENDER_SECTIONS,
+    faq: AS_IS_FAQS.map(f => ({ q: f.question, a: f.answer })),
+    article: { datePublished: AS_IS_GUIDE.PUBLISHED, dateModified: AS_IS_GUIDE.REVIEWED },
   },
 
   // ===== Guided Journey Hub pages =====
