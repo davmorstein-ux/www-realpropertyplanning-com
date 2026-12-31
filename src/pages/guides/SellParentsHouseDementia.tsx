@@ -5,21 +5,19 @@ import SEOHead from "@/components/SEOHead";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import DisclaimerSection from "@/components/DisclaimerSection";
 import AuthorByline from "@/components/AuthorByline";
+import MiniMarkdown from "@/components/MiniMarkdown";
+import { HUB_FOUNDER_NAME } from "@/data/featuredProfessionals";
 import PageFAQ from "@/components/PageFAQ";
 import BackToPreviousPage from "@/components/BackToPreviousPage";
 import NextQuestions from "@/components/NextQuestions";
 import { articleAuthor, articlePublisher } from "@/lib/schema";
 import {
-  SELL_PARENTS_HOUSE_DEMENTIA, SPHD_SECTIONS as PTX_SECTIONS, SPHD_CHECKLIST as PTX_CHECKLIST, SPHD_FAQS as PTX_FAQS,
+  SELL_PARENTS_HOUSE_DEMENTIA, SPHD_SECTIONS as PTX_SECTIONS, SPHD_CHECKLIST as PTX_CHECKLIST, SPHD_FAQS as PTX_FAQS, SPHD_FINAL, SPHD_DISCLAIMER,
 } from "@/data/sellParentsHouseDementia";
 
-/**
- * Can You Sell a Parent's House If They Have Dementia? (Oct 8, 2026). Words live
- * in src/data/sellParentsHouseDementia.ts (shared with the prerender), where each
- * point is tied to its source. Same layout as the Medicaid-and-the-home guide.
- */
+/** Owner-approved personal revision. Article content is shared with the prerender. */
 
-const { PATH, TITLE, DESCRIPTION, SHORT_ANSWER, PUBLISHED, REVIEWED } = SELL_PARENTS_HOUSE_DEMENTIA;
+const { PATH, TITLE, SUBTITLE, DESCRIPTION, SHORT_ANSWER, PUBLISHED, REVIEWED } = SELL_PARENTS_HOUSE_DEMENTIA;
 const CANONICAL = `https://realpropertyplanning.com${PATH}`;
 
 const schema = {
@@ -71,7 +69,31 @@ const CSS = `
 .ptx a.ptx-link { color: #1B3A6B !important; text-decoration: underline !important; text-underline-offset: 3px; font-size: inherit !important; }
 .ptx .ptx-small { font-size: 15px !important; color: #1c1917 !important; }
 .ptx .ptx-note { background: #f7f4ef; border: 1px solid #e2ddd5; border-radius: 10px; padding: 16px 20px; }
+
+.ptx .ptx-byline { font-size: 16px !important; font-weight: 600 !important; margin-bottom: 18px !important; }
+.ptx .ptx-subtitle { font-style: italic; font-size: 20px !important; }
+.ptx h3.ptx-h3 { color: #14283a !important; font-family: 'DM Sans', 'DM Sans Fallback', sans-serif !important; font-size: 23px !important; line-height: 1.25 !important; margin: 24px 0 12px !important; font-weight: 700 !important; }
+.ptx ul.ptx-bullets { margin-bottom: 18px !important; padding-left: 2px !important; }
+.ptx ul.ptx-bullets li { line-height: 1.6 !important; color: #1c1917 !important; }
+.ptx .ptx-warning { background: #fff7e5; border: 1px solid #b39b65; border-left: 5px solid #8a6d3b; border-radius: 10px; padding: 18px 20px; margin-top: 16px; }
+.ptx .ptx-warning p { margin: 0 !important; }
+.ptx table.ptx-table { width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; margin: 0 0 18px !important; font-size: 18px !important; color: #1c1917 !important; background: #ffffff; }
+.ptx table.ptx-table td, .ptx table.ptx-table th { padding: 12px !important; border: 1px solid #d3dfe8 !important; text-align: left !important; overflow-wrap: break-word; line-height: 1.5 !important; }
+.ptx table.ptx-table th:first-child { width: 63%; }
+.ptx table.ptx-table th:last-child, .ptx table.ptx-table td:last-child { text-align: right !important; font-variant-numeric: tabular-nums; }
+.ptx table.ptx-table th { background: #f5f2ec !important; color: #14283a !important; }
+@media(max-width: 480px) {
+  .ptx table.ptx-table td, .ptx table.ptx-table th { padding: 8px 6px !important; font-size: 16px !important; }
+}
 `;
+
+const markdownClasses = { ul: "ptx-related ptx-bullets", a: "ptx-link", table: "ptx-table" };
+
+const ArticleBlock = ({ text, highlight = false }: { text: string; highlight?: boolean }) => {
+  if (text.startsWith("### ")) return <h3 className="ptx-h3">{text.slice(4)}</h3>;
+  if (highlight) return <aside className="ptx-warning"><MiniMarkdown md={text} classes={markdownClasses} /></aside>;
+  return <MiniMarkdown md={text} classes={markdownClasses} />;
+};
 
 const Section = ({ bg, id, children }: { bg: string; id?: string; children: React.ReactNode }) => (
   <section id={id} style={{ background: bg, padding: "44px 16px" }}>
@@ -90,7 +112,7 @@ const SellParentsHouseDementia = () => (
       items={[
         { name: "Home", url: "https://realpropertyplanning.com" },
         { name: "Guides & Articles", url: "https://realpropertyplanning.com/guides-and-resources" },
-        { name: "Selling a Parent's House When They Have Dementia", url: CANONICAL },
+        { name: TITLE, url: CANONICAL },
       ]}
     />
     <Header />
@@ -100,6 +122,8 @@ const SellParentsHouseDementia = () => (
           <div className="ptx-narrow">
             <p className="ptx-eyebrow">Helping a parent · Washington State</p>
             <h1 className="ptx-h1">{TITLE}</h1>
+            <p className="ptx-subtitle">{SUBTITLE}</p>
+            <p className="ptx-byline">By {HUB_FOUNDER_NAME}, REALTOR®, Washington State Certified Residential Appraiser and Founder of Real Property Planning</p>
             <div className="ptx-answer">
               <p className="ptx-label">The short answer</p>
               <p>{SHORT_ANSWER}</p>
@@ -110,24 +134,14 @@ const SellParentsHouseDementia = () => (
 
       <Section bg="#ffffff">
         <BackToPreviousPage variant="top" fallback={{ href: "/helping-an-aging-parent", label: "Helping an Aging Parent" }} />
-        <h2 className="ptx-h2" style={{ marginTop: 20 }}>Who can sign, in order</h2>
-        <ol className="ptx-check">
-          <li><a className="ptx-link" href="#can-they-sign">Your parent</a>, if they can still understand the sale.</li>
-          <li><a className="ptx-link" href="#power-of-attorney">An agent under a durable power of attorney</a>, or a <a className="ptx-link" href="#trust">successor trustee</a> if the house is in a living trust.</li>
-          <li><a className="ptx-link" href="#no-power-of-attorney">A court-appointed conservator</a>, with the court's permission to sell.</li>
-        </ol>
-        <p className="ptx-small" style={{ marginTop: 12 }}>If your parent is married, the spouse usually signs too (<a className="ptx-link" href="#spouse">see below</a>).</p>
       </Section>
 
       {PTX_SECTIONS.map((s, i) => (
         <Section key={s.id} id={s.id} bg={i % 2 === 0 ? "#f7f4ef" : "#ffffff"}>
           <h2 className="ptx-h2">{s.heading}</h2>
-          {s.paras.map((p) => (
-            <p key={p.slice(0, 40)}>{p}</p>
+          {s.paras.map((p, j) => (
+            <ArticleBlock key={j} text={p} highlight={s.id === "unpaid-bills" && p.startsWith("**")} />
           ))}
-          {s.link && (
-            <p><Link className="ptx-link" to={s.link.href}>{s.link.label}</Link></p>
-          )}
           {s.cites.length > 0 && (
             <div className="ptx-cites" aria-label="Sources">
               {s.cites.map((c) => (
@@ -139,7 +153,7 @@ const SellParentsHouseDementia = () => (
       ))}
 
       <Section bg={PTX_SECTIONS.length % 2 === 0 ? "#f7f4ef" : "#ffffff"} id="checklist">
-        <h2 className="ptx-h2">Checklist</h2>
+        <h2 className="ptx-h2">A checklist before selling a parent's home</h2>
         <ol className="ptx-check">
           {PTX_CHECKLIST.map((c) => (
             <li key={c.slice(0, 40)}>{c}</li>
@@ -147,23 +161,26 @@ const SellParentsHouseDementia = () => (
         </ol>
       </Section>
 
-      <Section bg={PTX_SECTIONS.length % 2 === 0 ? "#ffffff" : "#f7f4ef"}>
-        <h2 className="ptx-h2">Related guides</h2>
-        <ul className="ptx-related">
-          <li><Link className="ptx-link" to="/sell-house-fund-senior-living">How to Sell a Parent's House to Pay for Senior Living</Link></li>
-          <li><Link className="ptx-link" to="/power-of-attorney">Power of Attorney and Real Estate in Washington</Link></li>
-          <li><Link className="ptx-link" to="/long-term-care/medicaid-and-the-family-home">Medicaid and the Family Home in Washington State</Link></li>
-          <li><Link className="ptx-link" to="/senior-living/memory-care">Memory care in Washington</Link></li>
-        </ul>
+      <PageFAQ faqs={PTX_FAQS} heading="Frequently asked questions" eyebrow="Selling a parent's home" id="dementia-house-sale" />
+
+      <Section bg="#f7f4ef" id="final-thoughts">
+        <h2 className="ptx-h2">Final thoughts</h2>
+        {SPHD_FINAL.map((p, i) => <ArticleBlock key={i} text={p} />)}
         <div className="ptx-note" style={{ marginTop: 24 }}>
-          <p style={{ marginBottom: 0 }}>
-            General information, not legal or tax advice. An elder law attorney can say how these rules apply to your parent, and a CPA can run the tax numbers.
-            The site doesn't make referrals; the people listed below are ones the site's founder has met in person.
-          </p>
+          <p><em>{SPHD_DISCLAIMER}</em></p>
         </div>
       </Section>
 
-      <PageFAQ faqs={PTX_FAQS} heading="Selling a Parent's House With Dementia: Common Questions" eyebrow="Frequently Asked Questions" id="dementia-house-sale" />
+      <Section bg="#ffffff">
+        <h2 className="ptx-h2">Related guides</h2>
+        <ul className="ptx-related">
+          <li><Link className="ptx-link" to="/sell-house-fund-senior-living">How to Sell a Parent's House to Pay for Senior Living</Link></li>
+          <li><Link className="ptx-link" to="/power-of-attorney">Power of Attorney: More Than a Signature</Link></li>
+          <li><Link className="ptx-link" to="/long-term-care/medicaid-and-the-family-home">Medicaid and the Family Home in Washington State</Link></li>
+          <li><Link className="ptx-link" to="/senior-living/memory-care">Memory care in Washington</Link></li>
+        </ul>
+        <p className="ptx-small" style={{ marginTop: 24 }}>The site doesn't make referrals; the people listed below are ones the site's founder has met in person.</p>
+      </Section>
       <NextQuestions />
       <div style={{ padding: "0 16px 32px" }}>
         <div className="ptx-wrap">
