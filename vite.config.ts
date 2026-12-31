@@ -593,10 +593,10 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
     intro: "How wills affect real property decisions in Washington State — what executors, heirs, and families should know about selling or transferring a home during estate administration.",
   },
   "/power-of-attorney": {
-    title: "Power of Attorney & Real Estate in Washington State | Real Property Planning",
-    description: "If you hold Power of Attorney for an aging parent or loved one in Washington State, this guide explains the real estate decisions, home sales, and appraisals you may face, and which independent licensed professionals handle each part.",
-    h1: "Power of Attorney and Real Estate in Washington State",
-    intro: "Practical guidance for agents holding Power of Attorney who must make real estate decisions for an aging parent or loved one — including sales, valuations, and timing.",
+    title: "Power of Attorney in Washington State: Authority and Responsibilities | Real Property Planning",
+    description: "Learn how powers of attorney work in Washington State, including financial and healthcare authority, legal duties, compensation, real estate and lessons from firsthand experience.",
+    h1: "Power of Attorney: More Than a Signature",
+    intro: "A firsthand account of serving as an agent for an elderly neighbor living with dementia, plus practical guidance on Washington powers of attorney, compensation, healthcare decisions and selling real estate.",
   },
   "/estate-liquidation": {
     title: "Estate Liquidation & Estate Sales | Real Property Planning",

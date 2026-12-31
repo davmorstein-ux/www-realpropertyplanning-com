@@ -47,6 +47,28 @@ const DSHS_CHOW_ANSWERS: ArticleSource = {
 };
 
 export const ARTICLE_RECORDS: Record<string, ArticleRecordEntry> = {
+  "/power-of-attorney": {
+    reviewed: "2026-12-30",
+    changes: [
+      { date: "2026-12-30", text: "Expanded the guide to include the founder's personal experience as an agent, financial and healthcare responsibilities, documentation, compensation, and planning before incapacity." },
+    ],
+    sources: [
+      { label: "Washington Uniform Power of Attorney Act — Chapter 11.125 RCW", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.125" },
+      { label: "RCW 11.125.040 — durability and incapacity", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.125.040" },
+      { label: "RCW 11.125.050 — execution requirements", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.125.050" },
+      { label: "RCW 11.125.090 — effective date and triggering events", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.125.090" },
+      { label: "RCW 11.125.100 — termination", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.125.100" },
+      { label: "RCW 11.125.110 — coagents and successor agents", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.125.110" },
+      { label: "RCW 11.125.120 — reasonable compensation and expense reimbursement", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.125.120" },
+      { label: "RCW 11.125.140 — duties, liability and records", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.125.140" },
+      { label: "RCW 11.125.200 — acceptance of acknowledged powers of attorney", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.125.200" },
+      { label: "RCW 11.125.240 — authority requiring an express grant", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.125.240" },
+      { label: "RCW 11.125.270 — real property authority", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.125.270" },
+      { label: "RCW 11.125.400 — healthcare authority", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.125.400" },
+      { label: "RCW 65.08.130 — revocation of recorded power of attorney", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=65.08.130" },
+      { label: "Iddins Law Group, published estate planning fees (one local example; not an endorsement)", href: "https://iddinslaw.com/services/estate-planning/" },
+    ],
+  },
   /* What's My Remodel Worth? (Oct 13, 2026): src/lib/remodelValue.ts. Model fitted on the downloads below. */
   "/whats-my-remodel-worth": {
     published: "2026-10-13",

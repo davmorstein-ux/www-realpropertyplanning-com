@@ -121,7 +121,7 @@ export const GUIDE_LIBRARY: GuideGroup[] = [
       { title: "Estate Planning & Powers of Attorney", href: "/estate-planning-powers-of-attorney" },
       { title: "Family Member or Trust Company? Choosing a Trustee in Washington State", href: "/guides/choosing-a-trustee-washington" },
       { title: "How to Pass Real Estate to Your Children", href: "/articles/wills-trusts-other-options" },
-      { title: "Power of Attorney and Real Estate in Washington State", href: "/power-of-attorney" },
+      { title: "Power of Attorney: More Than a Signature", href: "/power-of-attorney" },
       { title: "The Conversations Worth Having Now", href: "/planning-before-a-crisis/conversations-to-have" },
       { title: "The Legal Documents That Matter Most", href: "/planning-before-a-crisis/legal-documents" },
       { title: "The Property Questions to Think Through", href: "/planning-before-a-crisis/property-questions" },
