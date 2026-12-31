@@ -25,9 +25,22 @@ const jsonLd = articleSchema({
     "A plain-language guide to the most common ways Washington homeowners transfer real estate to the next generation — and the tradeoffs each method carries.",
   url: "/articles/wills-trusts-other-options",
   datePublished: "2026-06-06",
-  dateModified: "2026-09-30",
+  dateModified: "2026-12-30",
   about: ["Estate planning", "Wills", "Trusts", "Transfer on death deed", "Inherited property", "Washington State"],
 });
+
+/* On phones the three prose columns do not fit, so each method becomes a short
+   stacked block with its column names as labels (Dec 30, 2026). */
+const COMPARE_CSS = `
+@media (max-width: 767px) {
+  main table.wto-compare, main table.wto-compare tbody, main table.wto-compare tr,
+  main table.wto-compare tbody th, main table.wto-compare td { display: block !important; width: 100% !important; }
+  main table.wto-compare thead { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  main table.wto-compare tr { padding: 14px 0; }
+  main table.wto-compare tbody th { font-size: 20px !important; font-weight: 700 !important; color: #1B3A6B !important; padding: 0 0 6px !important; }
+  main table.wto-compare td { padding: 4px 0 8px !important; }
+  main table.wto-compare td::before { content: attr(data-label); display: block; font-weight: 700; }
+}`;
 
 const WillsTrustsOtherOptions = () => {
   return (
@@ -176,12 +189,12 @@ const WillsTrustsOtherOptions = () => {
 
             <div className="overflow-x-auto mb-6" role="region" aria-label="Comparison table" tabIndex={0}>
               <table className="w-full border-collapse text-left text-base leading-relaxed text-foreground">
-                <thead className="bg-[#1B3A6B] text-white"><tr><th scope="col" className="p-3 align-top">Item</th><th scope="col" className="p-3 align-top">Lifetime Gift</th><th scope="col" className="p-3 align-top">Inherited Property</th></tr></thead>
+                <thead className="bg-[#1B3A6B] text-white"><tr><th scope="col" className="px-1.5 py-3 md:p-3 align-top">Item</th><th scope="col" className="px-1.5 py-3 md:p-3 align-top">Lifetime Gift</th><th scope="col" className="px-1.5 py-3 md:p-3 align-top">Inherited Property</th></tr></thead>
                 <tbody>
-                  <tr className="border-b border-slate-300"><th scope="row" className="p-3 align-top font-semibold">Parent's adjusted cost basis</th><td className="p-3 align-top">$200,000</td><td className="p-3 align-top">$200,000</td></tr>
-                  <tr className="border-b border-slate-300"><th scope="row" className="p-3 align-top font-semibold">Property value at transfer or death</th><td className="p-3 align-top">$800,000</td><td className="p-3 align-top">$800,000</td></tr>
-                  <tr className="border-b border-slate-300"><th scope="row" className="p-3 align-top font-semibold">Subsequent selling price</th><td className="p-3 align-top">$850,000</td><td className="p-3 align-top">$850,000</td></tr>
-                  <tr className="border-b border-slate-300"><th scope="row" className="p-3 align-top font-semibold">Illustrative gain</th><td className="p-3 align-top">$650,000</td><td className="p-3 align-top">$50,000</td></tr>
+                  <tr className="border-b border-slate-300"><th scope="row" className="px-1.5 py-3 md:p-3 align-top font-semibold">Parent's adjusted cost basis</th><td className="px-1.5 py-3 md:p-3 align-top">$200,000</td><td className="px-1.5 py-3 md:p-3 align-top">$200,000</td></tr>
+                  <tr className="border-b border-slate-300"><th scope="row" className="px-1.5 py-3 md:p-3 align-top font-semibold">Property value at transfer or death</th><td className="px-1.5 py-3 md:p-3 align-top">$800,000</td><td className="px-1.5 py-3 md:p-3 align-top">$800,000</td></tr>
+                  <tr className="border-b border-slate-300"><th scope="row" className="px-1.5 py-3 md:p-3 align-top font-semibold">Subsequent selling price</th><td className="px-1.5 py-3 md:p-3 align-top">$850,000</td><td className="px-1.5 py-3 md:p-3 align-top">$850,000</td></tr>
+                  <tr className="border-b border-slate-300"><th scope="row" className="px-1.5 py-3 md:p-3 align-top font-semibold">Illustrative gain</th><td className="px-1.5 py-3 md:p-3 align-top">$650,000</td><td className="px-1.5 py-3 md:p-3 align-top">$50,000</td></tr>
                 </tbody>
               </table>
             </div>
@@ -305,15 +318,16 @@ const WillsTrustsOtherOptions = () => {
 
             <h3 style={{ fontFamily: "'DM Sans', 'DM Sans Fallback', serif", fontSize: "clamp(20px, 3.5vw, 26px)", fontWeight: 700, color: "hsl(220 40% 12%)", marginTop: 48, marginBottom: 12 }}>Comparing Your Options</h3>
 
+            <style>{COMPARE_CSS}</style>
             <div className="overflow-x-auto mb-6" role="region" aria-label="Comparison table" tabIndex={0}>
-              <table className="w-full border-collapse text-left text-base leading-relaxed text-foreground">
-                <thead className="bg-[#1B3A6B] text-white"><tr><th scope="col" className="p-3 align-top">Transfer Method</th><th scope="col" className="p-3 align-top">Potential Advantages</th><th scope="col" className="p-3 align-top">Important Considerations</th></tr></thead>
+              <table className="wto-compare w-full border-collapse text-left text-base leading-relaxed text-foreground">
+                <thead className="bg-[#1B3A6B] text-white"><tr><th scope="col" className="px-1.5 py-3 md:p-3 align-top">Transfer Method</th><th scope="col" className="px-1.5 py-3 md:p-3 align-top">Potential Advantages</th><th scope="col" className="px-1.5 py-3 md:p-3 align-top">Important Considerations</th></tr></thead>
                 <tbody>
-                  <tr className="border-b border-slate-300"><th scope="row" className="p-3 align-top font-semibold">Will</th><td className="p-3 align-top">Familiar way to document inheritance wishes</td><td className="p-3 align-top">Generally requires probate for property passing under the will</td></tr>
-                  <tr className="border-b border-slate-300"><th scope="row" className="p-3 align-top font-semibold">Revocable Living Trust</th><td className="p-3 align-top">Can provide continuity of management and avoid probate for properly held assets</td><td className="p-3 align-top">Requires appropriate setup, funding and administration</td></tr>
-                  <tr className="border-b border-slate-300"><th scope="row" className="p-3 align-top font-semibold">Transfer on Death Deed</th><td className="p-3 align-top">Can transfer real estate outside probate while retaining ownership during life</td><td className="p-3 align-top">Limited ability to address complex family or property management issues</td></tr>
-                  <tr className="border-b border-slate-300"><th scope="row" className="p-3 align-top font-semibold">Lifetime Gift</th><td className="p-3 align-top">Transfers ownership during the parent's lifetime</td><td className="p-3 align-top">Potential loss of control, tax consequences and Medicaid implications</td></tr>
-                  <tr className="border-b border-slate-300"><th scope="row" className="p-3 align-top font-semibold">Joint Ownership</th><td className="p-3 align-top">May provide survivorship rights if properly structured</td><td className="p-3 align-top">Changes ownership rights and may expose the property to another owner's financial circumstances</td></tr>
+                  <tr className="border-b border-slate-300"><th scope="row" className="px-1.5 py-3 md:p-3 align-top font-semibold">Will</th><td data-label="Potential advantages" className="px-1.5 py-3 md:p-3 align-top">Familiar way to document inheritance wishes</td><td data-label="Important considerations" className="px-1.5 py-3 md:p-3 align-top">Generally requires probate for property passing under the will</td></tr>
+                  <tr className="border-b border-slate-300"><th scope="row" className="px-1.5 py-3 md:p-3 align-top font-semibold">Revocable Living Trust</th><td data-label="Potential advantages" className="px-1.5 py-3 md:p-3 align-top">Can provide continuity of management and avoid probate for properly held assets</td><td data-label="Important considerations" className="px-1.5 py-3 md:p-3 align-top">Requires appropriate setup, funding and administration</td></tr>
+                  <tr className="border-b border-slate-300"><th scope="row" className="px-1.5 py-3 md:p-3 align-top font-semibold">Transfer on Death Deed</th><td data-label="Potential advantages" className="px-1.5 py-3 md:p-3 align-top">Can transfer real estate outside probate while retaining ownership during life</td><td data-label="Important considerations" className="px-1.5 py-3 md:p-3 align-top">Limited ability to address complex family or property management issues</td></tr>
+                  <tr className="border-b border-slate-300"><th scope="row" className="px-1.5 py-3 md:p-3 align-top font-semibold">Lifetime Gift</th><td data-label="Potential advantages" className="px-1.5 py-3 md:p-3 align-top">Transfers ownership during the parent's lifetime</td><td data-label="Important considerations" className="px-1.5 py-3 md:p-3 align-top">Potential loss of control, tax consequences and Medicaid implications</td></tr>
+                  <tr className="border-b border-slate-300"><th scope="row" className="px-1.5 py-3 md:p-3 align-top font-semibold">Joint Ownership</th><td data-label="Potential advantages" className="px-1.5 py-3 md:p-3 align-top">May provide survivorship rights if properly structured</td><td data-label="Important considerations" className="px-1.5 py-3 md:p-3 align-top">Changes ownership rights and may expose the property to another owner's financial circumstances</td></tr>
                 </tbody>
               </table>
             </div>
