@@ -47,6 +47,18 @@ const DSHS_CHOW_ANSWERS: ArticleSource = {
 };
 
 export const ARTICLE_RECORDS: Record<string, ArticleRecordEntry> = {
+  "/guides/sell-inherited-house-as-is-or-fix": {
+    published: "2026-03-28",
+    reviewed: "2026-12-30",
+    changes: [{ date: "2026-12-30", text: "Expanded with the founder's firsthand experience, pre-listing inspections, repair priorities, contributory value, a hypothetical net-proceeds comparison and practical estate-sale planning." }],
+    sources: [
+      { label: "RCW 64.06.010 — Exceptions to seller disclosure requirements", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=64.06.010" },
+      { label: "RCW 64.06.050 — Disclosure accuracy and liability", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=64.06.050" },
+      { label: "RCW 18.86.030 — Duties of real estate brokers", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=18.86.030" },
+      { label: "WAC 308-408C-010 — Washington home inspection standards and scope", href: "https://app.leg.wa.gov/WAC/default.aspx?cite=308-408C-010" },
+      { label: "Fannie Mae Selling Guide — Requirements for verifying completion and postponed improvements", href: "https://selling-guide.fanniemae.com/sel/b4-1.2-05/requirements-verifying-completion-and-postponed-improvements" },
+    ],
+  },
   "/power-of-attorney": {
     reviewed: "2026-12-30",
     changes: [
