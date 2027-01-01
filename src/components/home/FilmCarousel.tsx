@@ -69,74 +69,13 @@ const N = FRAMES.length;
 const H = Math.floor(N / 2); // farthest distance back round the loop
 const START = 2; // the middle frame on first view ("I'm planning ahead", with the other original three around it)
 const SLIDE_MS = 2000; // one frame's slide (Dec 29, 2026: slowed from 1s, which looked jerky)
-/* Dec 25, 2026 (David: a tap made the strip race to its frame, which felt rigid and
-   stressful). Slower and calmer: the strip may lag behind the tap, and it eases past the
-   middle and settles back, like a prize wheel coming to rest. */
-/* The swing past the middle (a tenth of a frame) and the slow drift back (Dec 25, 2026:
-   David asked for a slower settle). */
-const OVER_FRAMES = 0.07; // Dec 29, 2026: smaller swing past for a smoother settle
 /* A breath between the tap (its button lights at once) and the turn. */
 const LEAVE_MS = 120;
-const OVER_BACK_MS = 1100; // Dec 29, 2026: the gentle swing back after passing the middle
-/* A gentle ease-in-out (sine-shaped): lower top speed than a sharper curve, so the turn reads
-   as one calm glide. */
-const GLIDE = "cubic-bezier(.37,0,.63,1)";
-/* A CSS cubic-bezier as a function of time (solved for x). */
-const bezier = (x1: number, y1: number, x2: number, y2: number) => (t: number) => {
-  if (t <= 0) return 0;
-  if (t >= 1) return 1;
-  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
-  const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
-  let u = t;
-  for (let k = 0; k < 8; k++) {
-    const x = ((ax * u + bx) * u + cx) * u - t;
-    const dx = (3 * ax * u + 2 * bx) * u + cx;
-    if (Math.abs(x) < 1e-5 || dx === 0) break;
-    u -= x / dx;
-  }
-  u = Math.min(1, Math.max(0, u));
-  return ((ay * u + by) * u + cy) * u;
-};
-/* Dec 29, 2026 (owner): a tap's turn is ONE continuous motion that swings just past the middle
-   and flows straight back, with no stop at the far point. The curve's second handle rises above
-   1, so the strip passes the target and returns in the same movement. y2 is worked out per turn
-   so the swing past is about OVER_FRAMES of a frame whatever the distance. */
-const SPIN_X1 = 0.33, SPIN_X2 = 0.2;
-const spinY2 = (n: number) => {
-  const want = 1 + OVER_FRAMES / Math.max(1, n);
-  let lo = 1, hi = 3;
-  for (let k = 0; k < 30; k++) {
-    const y2 = (lo + hi) / 2;
-    const f = bezier(SPIN_X1, 0, SPIN_X2, y2);
-    let m = 0;
-    for (let t = 0.5; t <= 1; t += 0.005) m = Math.max(m, f(t));
-    if (m > want) hi = y2; else lo = y2;
-  }
-  return (lo + hi) / 2;
-};
-/* Dec 29, 2026 (owner: "a little bit smoother"): a single curve that starts gently, swings just
-   past the middle, and comes back to rest with no bump at either end (speed and acceleration both
-   reach zero on arrival). f(s) = 1 - (1-s)^4 (1 + 4s + c s^2); c sets the swing past. Played by
-   CSS linear() where supported, with the bezier above as the fallback. */
-/* Dec 29, 2026 (second pass): the curve is built from its speed. Speed rises and falls in one
-   smooth wave that carries the strip a little past the middle, then a small, gentle wave the
-   other way brings it back; speed and acceleration are zero where the waves meet and at the
-   end, so nothing jolts, and the travel is spread evenly instead of rushing at the start. */
-const settleFn = (c: { o: number; p: number }) => (s: number) => {
-  if (s <= 0) return 0;
-  if (s >= 1) return 1;
-  const w = (u: number) => u - Math.sin(2 * Math.PI * u) / (2 * Math.PI);
-  if (s <= c.p) return (1 + c.o) * w(s / c.p);
-  return 1 + c.o - c.o * w((s - c.p) / (1 - c.p));
-};
-const settleC = (n: number, T: number) => ({ o: OVER_FRAMES / Math.max(1, n), p: T / (T + OVER_BACK_MS) });
-const settleCss = (c: { o: number; p: number }) => {
-  const f = settleFn(c);
-  const pts: string[] = [];
-  for (let k = 0; k <= 60; k++) pts.push(f(k / 60).toFixed(4));
-  return `linear(${pts.join(", ")})`;
-};
-const HAS_LINEAR = typeof window !== "undefined" && typeof window.CSS?.supports === "function" && window.CSS.supports("transition-timing-function", "linear(0, 1)");
+/* A tap's turn: one place 1.7 s, five places 3.2 s. */
+const turnMs = (n: number) => 1300 + 380 * n;
+/* Starts gently, slows softly and stops right on the chosen photo. Jan 1, 2027 (owner): the small
+   swing past the middle and drift back is gone; it read as a miss and made the photo wait. */
+const GLIDE = "cubic-bezier(.42,0,.2,1)";
 /* The ring. STEP is the angle between neighbouring photos (ten make a full circle); R is its
    radius and PERSP the viewer's distance, both in photo-place widths (--fw). */
 const STEP = 360 / N;
@@ -172,7 +111,7 @@ const CSS = `
 @media (max-width: 699px) { .fc-view { --vis: 1.5; } }
 .fc-track { position: absolute; inset: 0; margin: 0 !important; padding: 0 !important; list-style: none; pointer-events: none; transform-style: preserve-3d; will-change: transform; transform-origin: 50% 50%;
   transform: translateZ(calc(var(--fw) * -${R})) rotateY(var(--turn)); transition: transform ${SLIDE_MS}ms ${GLIDE}; }
-.fc-spin .fc-track { transition: transform var(--spd) var(--spc, ${GLIDE}); }
+.fc-spin .fc-track { transition: transform var(--spd) ${GLIDE}; }
 .fc-item { position: absolute; top: var(--ft); left: 50%; width: calc(var(--fw) * ${PHOTO}); height: var(--ph); margin: 0 0 0 calc(var(--fw) * -${PHOTO} / 2) !important; padding: 0 !important; list-style: none;
   transform: rotateY(var(--at)) translateZ(calc(var(--fw) * ${R})) scale(.94); transition: transform 1.3s cubic-bezier(.45,.05,.55,.95); }
 .fc-item.fc-on { transform: rotateY(var(--at)) translateZ(calc(var(--fw) * ${R})) scale(${FLOAT_GROW}); }
@@ -410,7 +349,6 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   /* Dec 25, 2026: a tap turns the strip in ONE continuous motion straight to its frame,
      instead of a chain of one-frame steps; the chosen frame lights at once. */
   const [spinMs, setSpinMs] = useState<number | null>(null);
-  const [spinCurve, setSpinCurve] = useState<{ y2: number; c: { o: number; p: number } } | null>(null);
   /* Dec 31, 2026 (owner): a chosen topic that has slides opens into a short overview once the
      strip has turned to it. openK is that topic; slideK stays set while it closes. */
   const [openK, setOpenK] = useState<number | null>(null);
@@ -437,7 +375,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     setSlideK(k);
     toStrip();
     const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const wait = calm ? 60 : d === 0 ? 380 : LEAVE_MS + 1300 + 380 * Math.abs(d) + OVER_BACK_MS + 60;
+    const wait = calm ? 60 : d === 0 ? 380 : LEAVE_MS + turnMs(Math.abs(d)) + 80;
     soonT.current = window.setTimeout(() => setSoon(true), Math.max(0, wait - 360));
     openT.current = window.setTimeout(() => glide(() => { setOpenK(k); setSoon(false); }, OPEN_MS), wait);
   };
@@ -467,12 +405,11 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     spinT.current = [];
     const n = Math.abs(d);
     if (n === 0) return;
-    const T = 1300 + 380 * n; // one place 1.7 s, five places 3.2 s, then the drift back
+    const T = turnMs(n);
     spinT.current.push(window.setTimeout(() => {
-      setSpinCurve({ y2: spinY2(n), c: settleC(n, T) });
-      setSpinMs(T + OVER_BACK_MS);
+      setSpinMs(T);
       setI(i + d);
-      spinT.current.push(window.setTimeout(() => { setSpinMs(null); setSpinCurve(null); }, T + OVER_BACK_MS + 60));
+      spinT.current.push(window.setTimeout(() => setSpinMs(null), T + 40));
     }, LEAVE_MS));
   };
   useEffect(() => () => spinT.current.forEach((t) => window.clearTimeout(t)), []);
@@ -593,7 +530,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     <div
       ref={root}
       className={`fc-root${going ? " fc-going" : ""}${spinMs ? " fc-spin" : ""}${soon ? " fc-soon" : ""}${openK != null ? " fs-has" : ""}`}
-      style={{ "--spd": `${spinMs ?? 1000}ms`, ...(spinCurve ? { "--spc": HAS_LINEAR ? settleCss(spinCurve.c) : `cubic-bezier(${SPIN_X1},0,${SPIN_X2},${spinCurve.y2.toFixed(4)})` } : {}) } as React.CSSProperties}
+      style={{ "--spd": `${spinMs ?? 1000}ms` } as React.CSSProperties}
       role="region"
       aria-roledescription="carousel"
       aria-label="Topics"
