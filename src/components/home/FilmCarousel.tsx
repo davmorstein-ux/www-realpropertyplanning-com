@@ -314,7 +314,7 @@ button.fc-topic { padding-left: 20px !important; }
 .fc-foot::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 900px; background: #ffffff; }
 .fc-foot::after { content: ""; position: absolute; inset: 0; box-sizing: border-box; background: #f8f6f2; border: 1px solid #ddd6cb; border-top: 0; border-radius: 0 0 22px 22px; }
 .fc-photo { position: relative; }
-.fc-photo::after { content: ""; position: absolute; inset: 0; border: 4px solid #0D3A76; border-radius: inherit; opacity: 0; transition: opacity .35s ease; }
+.fc-photo::after { content: ""; position: absolute; inset: 0; border: 2px solid #0D3A76; border-radius: inherit; opacity: 0; transition: opacity .35s ease; }
 .fc-root:not(.fc-spin):not(.fc-soon):not(.fs-has) .fc-item.fc-on .fc-photo::after { opacity: 1; }
 .fc-root a.fc-cap:focus-visible { outline-offset: 0; }
 @media (min-width: 700px) {

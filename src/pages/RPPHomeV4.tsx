@@ -154,51 +154,26 @@ main#main-content.hb div.rpp-door-hero picture.hb-slide.hb-hold { opacity: 1; }
 main#main-content.hb div.rpp-door-hero picture.hb-slide.hb-out { opacity: 0; transition: opacity 3s cubic-bezier(.4,0,.6,1); }
 /* The field photo's sky is already near-white; other slides get a soft top fade so they don't start on a hard line. */
 main#main-content.hb div.rpp-door-hero div.hb-rot picture::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 14%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.6) 35%, rgba(255,255,255,0) 100%); }
-main#main-content.hb div.hb-cap { position: relative; z-index: 3; text-align: left; }
-main#main-content.hb div.hb-cap-wide { display: none; }
-main#main-content.hb div.hb-cap-narrow { width: min(480px, calc(100% - 40px)); margin: 6px auto 0; }
-main#main-content.hb p.hb-cap-label { margin: 0 0 12px !important; font-size: 16px !important; font-weight: 800 !important; line-height: 1 !important; letter-spacing: 0.12em; text-transform: uppercase; color: #8F1A2B !important; }
-main#main-content.hb div.hb-cap-stack { display: grid; }
 /* Dec 19, 2026 (David): each caption fades exactly like its photo: same 3s, same easing,
    at the same moment. The new caption fades in while the old one fades out, just as the
    new photo fades in over the old one. */
-main#main-content.hb a.hb-cap-link { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 8px; text-decoration: none !important; opacity: 0; visibility: hidden; transition: opacity 3s cubic-bezier(.4,0,.6,1), visibility 0s linear 3s; }
-main#main-content.hb a.hb-cap-link.hb-on { opacity: 1; visibility: visible; transition: opacity 3s cubic-bezier(.4,0,.6,1), visibility 0s; }
 /* Dec 19, 2026 (David): Safari draws fading text on its own layer, then redraws it on the
    page when the fade ends, a hair off: the caption seemed to jump as each photo finished.
    Keeping every caption on its own layer the whole time means it is never redrawn. */
-main#main-content.hb a.hb-cap-link { will-change: opacity; -webkit-backface-visibility: hidden; backface-visibility: hidden; transform: translateZ(0); }
 /* Dec 25, 2026 (David: the caption under the still photo looked jumpy on his iPhone).
    With HERO_STILL nothing fades, so the caption no longer needs its own layer; on iOS a
    layered line of text can shift a pixel or two against the page while scrolling. */
-main#main-content.hb div.hb-cap-still a.hb-cap-link { will-change: auto; -webkit-backface-visibility: visible; backface-visibility: visible; transform: none; transition: none; }
-main#main-content.hb a.hb-cap-link span.hb-cap-q { font-family: 'DM Sans','DM Sans Fallback',system-ui,sans-serif !important; font-size: 24px !important; font-weight: 700 !important; line-height: 1.2 !important; color: #1c1917 !important; letter-spacing: -0.015em; }
-main#main-content.hb a.hb-cap-link span.hb-cap-sub { display: inline-flex; align-items: center; gap: 6px; font-size: 18px !important; font-weight: 600 !important; line-height: 1.3 !important; color: #0D3A76 !important; }
-main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 24px; height: 24px; flex: none; transition: transform .2s ease; }
-@media (hover: hover) { main#main-content.hb a.hb-cap-link:hover span.hb-cap-sub { text-decoration: underline; text-underline-offset: 4px; } main#main-content.hb a.hb-cap-link:hover span.hb-cap-sub svg { transform: translateX(3px); } }
-main#main-content.hb div.hb-cap-ctl { display: flex; align-items: center; gap: 0; margin-top: 10px; }
-main#main-content.hb button.hb-cap-dot { position: relative; display: flex !important; align-items: center; justify-content: center; width: 26px; height: 44px; padding: 0 !important; margin: 0; border: 0 !important; background: transparent !important; cursor: pointer; }
 /* Dec 20, 2026: the dot is a real <span> inside the button. It used to be the
    button's ::before (absolutely positioned, will-change: transform), and on
    David's iPhone Safari cut every dot off at its middle: WebKit clips
    generated content inside an empty <button>. Do not move it back to ::before. */
-main#main-content.hb button.hb-cap-dot.hb-cap-dot::before,
-main#main-content.hb button.hb-cap-dot.hb-cap-dot::after { content: none !important; display: none !important; }
 /* Dec 21, 2026 (David, iPhone: "take a look at the dots"): the current dot grew by scale(1.15), which
    Safari draws as a soft, slightly blurred circle with a faint ring. It now grows by its real size
    (9px to 11px), so every dot is a crisp circle, centred in the same 26 x 44 tap area. */
-main#main-content.hb span.hb-cap-pip { display: block; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #d6d3d1; transition: background-color 3s cubic-bezier(.4,0,.6,1), width 3s cubic-bezier(.4,0,.6,1), height 3s cubic-bezier(.4,0,.6,1); }
 /* Dec 19, 2026 (David): the dots change with the same 3s fade as the photo and caption:
    the old dot fades to grey and shrinks back while the new one fades to navy and grows,
    instead of jumping across in a third of a second. */
-main#main-content.hb button.hb-cap-dot.hb-on span.hb-cap-pip { background: #0D3A76; width: 11px; height: 11px; }
-main#main-content.hb button.hb-cap-dot:focus-visible { outline: 3px solid #8F1A2B; outline-offset: -8px; border-radius: 10px; }
-main#main-content.hb button.hb-cap-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 44px; padding: 0 !important; margin: 0; border: 0 !important; background: transparent !important; color: #57534e !important; cursor: pointer; border-radius: 8px; }
-main#main-content.hb button.hb-cap-btn.hb-cap-btn svg { width: 18px !important; height: 18px !important; min-width: 18px; flex: none; }
 /* A sitewide rule adds an arrow-in-a-circle after buttons; not here. */
-main#main-content.hb button.hb-cap-btn.hb-cap-btn::after, main#main-content.hb button.hb-cap-btn.hb-cap-btn::before { content: none !important; display: none !important; }
-@media (hover: hover) { main#main-content.hb button.hb-cap-btn:hover { color: #0D3A76 !important; } }
-main#main-content.hb button.hb-cap-btn:focus-visible { outline: 3px solid #8F1A2B; outline-offset: -4px; }
 main#main-content.hb div.rpp-door-hero picture::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(255,255,255,1.000) 0.0%, rgba(255,255,255,0.969) 3.3%, rgba(255,255,255,0.884) 6.7%, rgba(255,255,255,0.762) 10.0%, rgba(255,255,255,0.619) 13.3%, rgba(255,255,255,0.470) 16.7%, rgba(255,255,255,0.330) 20.0%, rgba(255,255,255,0.209) 23.3%, rgba(255,255,255,0.115) 26.7%, rgba(255,255,255,0.051) 30.0%, rgba(255,255,255,0.016) 33.3%, rgba(255,255,255,0.002) 36.7%, rgba(255,255,255,0.000) 40.0%); }
 main#main-content.hb div.rpp-door-hero img.rpp-door-img { display: block !important; position: static !important; width: 100% !important; height: auto !important; aspect-ratio: 1200 / 1000; max-width: none !important; max-height: none !important; margin: 0 !important; object-fit: cover; object-position: 50% 40%; border-radius: 0 !important; }
 
@@ -377,18 +352,18 @@ main#main-content.hb .hb-nums > li > a { display: flex !important; flex-directio
 main#main-content.hb .hb-nums a:active span.hb-what.hb-what2 { border-color: #0D3A76; box-shadow: none; }
 @media (max-width: 380px) { main#main-content.hb .hb-nums span.hb-what.hb-what.hb-what2 { padding: 0 6px !important; } main#main-content.hb .hb-nums { gap: 32px 10px !important; } }
 @media (max-width: 359px) { main#main-content.hb .hb-nums { grid-template-columns: minmax(0, 1fr) !important; gap: 28px !important; } }
-main#main-content.hb .hb-ripple { margin: 64px auto 8px; max-width: 980px; border-radius: 18px; overflow: hidden; background: #ffffff; border: 1px solid #dde8f1; box-shadow: 0 14px 30px -22px rgba(23,103,156,.4); }
+main#main-content.hb .hb-ripple { margin: 40px auto 8px; max-width: 980px; border-radius: 18px; overflow: hidden; background: #ffffff; border: 1px solid #dde8f1; box-shadow: 0 14px 30px -22px rgba(23,103,156,.4); }
 main#main-content.hb img.hb-ripple-img { display: block; width: 100%; height: 215px; object-fit: cover; object-position: 50% 15%; }
 main#main-content.hb .hb-ripple-text { padding: 22px 20px 26px; text-align: center; }
-main#main-content.hb h2.hb-ripple-h { margin: 0 !important; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: 30px !important; font-weight: 600 !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; color: #14313a !important; }
-main#main-content.hb p.hb-ripple-p { max-width: 30em !important; margin: 12px auto 18px !important; font-size: 18px !important; font-weight: 500 !important; line-height: 1.5 !important; color: #292524 !important; text-wrap: pretty; }
+main#main-content.hb h2.hb-ripple-h { margin: 0 !important; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: 27px !important; font-weight: 600 !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; color: #14313a !important; text-wrap: balance; }
+main#main-content.hb p.hb-ripple-p { max-width: 30em !important; margin: 12px auto 18px !important; font-size: 18px !important; font-weight: 500 !important; line-height: 1.5 !important; color: #292524 !important; text-wrap: balance; }
 main#main-content.hb .hb-ripple p.hb-sharewrap { margin: 0 !important; }
 @media (max-width: 480px) { main#main-content.hb .hb-ripple a.hb-sharepill { white-space: nowrap; font-size: 15.5px !important; padding: 0 10px 0 16px !important; gap: 6px; } main#main-content.hb .hb-ripple-text { padding-left: 14px; padding-right: 14px; } }
 @media (min-width: 760px) {
   main#main-content.hb .hb-ripple { display: grid; grid-template-columns: 46% 1fr; align-items: center; }
   main#main-content.hb img.hb-ripple-img { height: 100%; min-height: 300px; -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent 100%); mask-image: linear-gradient(90deg, #000 70%, transparent 100%); }
   main#main-content.hb .hb-ripple-text { padding: 34px 40px 36px 16px; }
-  main#main-content.hb h2.hb-ripple-h { font-size: 36px !important; }
+  main#main-content.hb h2.hb-ripple-h { font-size: 32px !important; }
 }
 main#main-content.hb p.hb-shareline { max-width: none !important; margin: 72px auto 14px !important; text-align: center !important; font-size: 25px !important; line-height: 1.3 !important; font-weight: 700 !important; color: #292524 !important; }
 main#main-content.hb p.hb-sharewrap { max-width: none !important; margin: 0 auto 8px !important; text-align: center !important; }
@@ -440,7 +415,6 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   main#main-content.hb p.hb-p, main#main-content.hb .hb-ask .rpp-ask-headrow p.rpp-ask-sub { font-size: 21px !important; }
   main#main-content.hb div.rpp-door-hero { padding-top: 44px !important; }
   main#main-content.hb div.rpp-door-hero div.rpp-door-inner { width: min(640px, calc(100% - 80px)) !important; }
-  main#main-content.hb div.hb-cap-narrow { width: min(640px, calc(100% - 80px)); }
   main#main-content.hb h1.hb-h1 span.hb-slogan { font-size: 62px !important; }
   main#main-content.hb h1.hb-h1 span.hb-lead { font-size: 16px !important; }
   main#main-content.hb h1.hb-h1 a.hb-topic { font-size: 30px !important; }
@@ -507,11 +481,8 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   /* Dec 26, 2026 (David: too much empty space above "What brings you here today?"): the
      hero is 24px shorter; the photo keeps its height. Its caption sits up in the photo's soft
      bottom fade, centred under the photo. */
-  main#main-content.hb div.rpp-door-hero { min-height: clamp(566px, calc(47vw - 24px), 696px); }
-  main#main-content.hb div.rpp-door-hero picture, main#main-content.hb div.rpp-door-hero picture.hb-slide { bottom: 56px; }
-  main#main-content.hb div.hb-cap-narrow { position: absolute; z-index: 4; right: 0; bottom: 62px; width: 58%; margin: 0; text-align: center; }
-  main#main-content.hb div.hb-cap-narrow a.hb-cap-link { align-items: center; }
-  main#main-content.hb div.hb-cap-narrow div.hb-cap-ctl { justify-content: center; }
+  main#main-content.hb div.rpp-door-hero { min-height: clamp(510px, calc(47vw - 80px), 640px); } /* Jan 1, 2027: 56px shorter, now that no caption sits under the photo */
+  main#main-content.hb div.rpp-door-hero picture, main#main-content.hb div.rpp-door-hero picture.hb-slide { bottom: 0; }
 }
 /* Dec 15, 2026 (David): the bottom fade is longer and eased so the photo melts into
    the page instead of ending in a white band. */
@@ -713,19 +684,12 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
      The top fade is a little shorter so the older man's white hair stays crisp. */
   main#main-content.hb div.rpp-door-hero img#rpp-hero-image.rpp-door-img { object-position: 50% 0 !important; }
   main#main-content.hb div.rpp-door-hero div.hb-rot > picture:not(.hb-slide)::before { height: 9%; }
-  main#main-content.hb p.hb-cap-label { margin: 0 0 6px !important; font-size: 14px !important; }
-  main#main-content.hb a.hb-cap-link { gap: 4px; }
-  main#main-content.hb a.hb-cap-link span.hb-cap-q { font-size: 20px !important; }
-  main#main-content.hb a.hb-cap-link span.hb-cap-sub { font-size: 16px !important; }
-  main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { width: 21px !important; height: 21px !important; }
-  main#main-content.hb div.hb-cap-ctl { margin-top: 0; }
   main#main-content.hb section.hb-start { padding-top: 22px !important; }
   /* Dec 25, 2026 (David, test version): bring the top of the film strip onto the first
      phone screen. Shorter photo crop that keeps both faces, tighter spacing, and the
      caption under the photo hidden on phones (the same topic is in the film strip). */
   main#main-content.hb div.rpp-door-hero img.rpp-door-img { aspect-ratio: 16 / 7 !important; }
   main#main-content.hb div.rpp-door-hero div.hb-rot { margin-top: 8px; }
-  main#main-content.hb div.hb-cap-narrow { display: none !important; }
   main#main-content.hb section.hb-start { padding-top: 10px !important; }
   main#main-content.hb section.hb-start h2.hb-h { margin-bottom: 16px !important; }
 }
@@ -736,9 +700,6 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
   main#main-content.hb h1.hb-h1 span.hb-topics { display: inline-flex !important; flex-direction: column; align-items: center; }
   main#main-content.hb h1.hb-h1 span.hb-lead { margin: 0 auto 18px !important; }
   /* The caption under the photo: centred, each line. */
-  main#main-content.hb div.hb-cap-narrow { text-align: center; }
-  main#main-content.hb div.hb-cap-narrow a.hb-cap-link { align-items: center; }
-  main#main-content.hb div.hb-cap-narrow div.hb-cap-ctl { justify-content: center; }
   main#main-content.hb h1.hb-h1 span.hb-topicrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   main#main-content.hb h1.hb-h1 a.hb-topic { justify-content: center; min-height: 50px; padding: 0 22px !important; border: 1.5px solid #8a857f; border-radius: 999px; background: #ffffff; box-shadow: 0 1px 2px rgba(28,25,23,.06); font-size: 18px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #0D3A76 !important; transition: background .2s ease, color .2s ease, border-color .2s ease; }
   main#main-content.hb h1.hb-h1 a.hb-topic svg { display: none !important; }
@@ -769,11 +730,6 @@ main#main-content.hb h1.hb-h1 span.hb-lead { letter-spacing: 0.13em !important; 
 }
 /* The question under the photo: its link is now a plain outlined button (no arrow), matching
    "Ask a question" further down. */
-main#main-content.hb a.hb-cap-link span.hb-cap-sub { align-self: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 5px solid #0D3A76; border-radius: 999px; background: #ffffff; color: #0D3A76 !important; text-decoration: none !important; box-shadow: 0 6px 14px -8px rgba(13,58,118,.45); }
-main#main-content.hb a.hb-cap-link span.hb-cap-sub svg { display: none !important; }
-@media (hover: hover) { main#main-content.hb a.hb-cap-link:hover span.hb-cap-sub { background: #eef3fa; text-decoration: none !important; } }
-main#main-content.hb a.hb-cap-link:focus-visible { outline: none; }
-main#main-content.hb a.hb-cap-link:focus-visible span.hb-cap-sub { outline: 3px solid #8F1A2B; outline-offset: 3px; }
 @media (min-width: 700px) and (hover: hover) {
   main#main-content.hb h1.hb-h1 a.hb-topic:hover { background: #0D3A76; border-color: #0D3A76; color: #ffffff !important; }
 }
@@ -864,7 +820,7 @@ main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a, main#main-content.hb div.hb
 /* Dec 29, 2026 (David): a soft glint travels once, clockwise, around the edge of the
    teal "Share your experience" pill when it first scrolls into view. */
 const SharePill = () => (
-  <Link to="/share-your-experience" className="hb-sharepill">Share how this site helped you</Link>
+  <Link to="/share-your-experience" className="hb-sharepill">Share your experience</Link>
 );
 
 const OfferPointer = ({ listRef }: { listRef: React.RefObject<HTMLUListElement> }) => {
@@ -1012,36 +968,6 @@ const HeroPictures = ({ rot, children }: { rot: HeroRot; children: React.ReactNo
   );
 };
 
-const HeroCaption = ({ rot, where }: { rot: HeroRot; where: "wide" | "narrow" }) => {
-  const n = HERO_SLIDES.length;
-  return (
-    <div className={`hb-cap hb-cap-${where}${HERO_STILL ? " hb-cap-still" : ""}`} {...(HERO_STILL ? {} : { role: "group", "aria-roledescription": "carousel", "aria-label": "Guides" })}>
-      {/* Dec 21, 2026 (David): the "Popular guide" label was removed to clean up the hero; the
-          question and the navy arrow already read as a link, and "popular" was an unsupported claim. */}
-      <div className="hb-cap-stack" aria-live={rot.paused ? "polite" : "off"}>
-        {HERO_SLIDES.map((sl, i) => (
-          <Link key={sl.href} to={sl.href} className={`hb-cap-link${i === rot.on ? " hb-on" : ""}`} tabIndex={i === rot.on ? 0 : -1} aria-hidden={i !== rot.on}>
-            <span className="hb-cap-q">{sl.caption}</span>
-            <span className="hb-cap-sub">{sl.sub} <RppArrow size={24} /></span>
-          </Link>
-        ))}
-      </div>
-      {!HERO_STILL && <div className="hb-cap-ctl">
-        {HERO_SLIDES.map((sl, i) => (
-          <button key={sl.href} type="button" className={`hb-cap-dot${i === rot.on ? " hb-on" : ""}`} onClick={() => rot.go(i)} aria-label={`Show guide ${i + 1} of ${n}: ${sl.caption}`} aria-current={i === rot.on}>
-            <span className="hb-cap-pip" aria-hidden="true" />
-          </button>
-        ))}
-        <button type="button" className="hb-cap-btn" onClick={rot.togglePause} aria-label={rot.paused ? "Play the slides" : "Pause the slides"} aria-pressed={rot.paused}>
-          {rot.paused
-            ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
-            : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z" fill="currentColor" /></svg>}
-        </button>
-      </div>}
-    </div>
-  );
-};
-
 /* Scroll to the ask box and start its example questions typing. */
 const jumpToAsk = (e: React.MouseEvent<HTMLAnchorElement>) => {
   const box = document.getElementById("rpp-ask");
@@ -1113,7 +1039,8 @@ const RPPHomeV4 = () => {
             <img id="rpp-hero-image" className="rpp-door-img" src={field1800} srcSet={FIELD_SET} sizes="58vw" width={1800} height={1202} alt={t("hero.photoAlt")} fetchPriority="high" decoding="sync" />
           </picture>
           </HeroPictures>
-          <HeroCaption rot={rot} where="narrow" />
+          {/* Jan 1, 2027 (owner): the question and button under the photo are gone; the topic ring
+              right below says the same thing. */}
         </div>
 
         <section id="rpp-start-here" className="hb-band hb-start">
@@ -1204,18 +1131,6 @@ const RPPHomeV4 = () => {
               </li>
               <li className="hb-pointer-slot" aria-hidden="true"><OfferPointer listRef={offersRef} /></li>
             </ul>
-            {/* Dec 28, 2026 (David): the testimonial link moved up under the offer pills so people
-                see it, as a raised teal pill (not navy or garnet). */}
-            {/* Dec 29, 2026 (owner's concept): a drop and its ripples, "One experience. Many lives
-                touched." Photo: iStock 1330811086. Real text, so it stays sharp on phones. */}
-            <div className="hb-ripple">
-              <img className="hb-ripple-img" src="/share-ripple.webp" srcSet="/share-ripple-800.webp 800w, /share-ripple.webp 1400w" sizes="(min-width: 760px) 460px, 100vw" alt="Drops of water falling into calm blue water, sending out ripples" width={1400} height={824} loading="lazy" decoding="async" />
-              <div className="hb-ripple-text">
-                <h2 className="hb-ripple-h">One experience.<br />Many lives touched.</h2>
-                <p className="hb-ripple-p">What made a difference for you could make a difference for someone else.</p>
-                <p className="hb-sharewrap"><SharePill /></p>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -1223,6 +1138,19 @@ const RPPHomeV4 = () => {
         {/* Dec 24, 2026 (test version): who is behind the site. */}
         <section className="hb-band hb-founder-band">
           <HomeFounder />
+          {/* Jan 1, 2027 (owner, from visitor feedback): the old words ("One experience. Many lives
+              touched.") were too vague, so the box now says plainly what it asks for, and it follows
+              the founder's statement instead of coming before it. Photo: iStock 1330811086. */}
+          <div className="hb-wrap">
+            <div className="hb-ripple">
+              <img className="hb-ripple-img" src="/share-ripple.webp" srcSet="/share-ripple-800.webp 800w, /share-ripple.webp 1400w" sizes="(min-width: 760px) 460px, 100vw" alt="Drops of water falling into calm blue water, sending out ripples" width={1400} height={824} loading="lazy" decoding="async" />
+              <div className="hb-ripple-text">
+                <h2 className="hb-ripple-h">Real Property Planning would like your feedback.</h2>
+                <p className="hb-ripple-p">What was useful? What could be clearer? A sentence or two is plenty.</p>
+                <p className="hb-sharewrap"><SharePill /></p>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section className="hb-band">
