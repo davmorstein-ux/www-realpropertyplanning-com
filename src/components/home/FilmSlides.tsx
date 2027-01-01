@@ -122,11 +122,16 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
 .fs-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .fs-panel button.fs-step { display: inline-flex !important; align-items: center; justify-content: center; gap: 9px; min-width: 124px; min-height: 50px; padding: 0 22px !important; border: 2px solid #0D3A76 !important; border-radius: 999px; background: #ffffff !important; color: #0D3A76 !important; font-size: 18px !important; font-weight: 700 !important; cursor: pointer; transition: background-color .3s ease, color .3s ease; }
 .fs-panel button.fs-step svg { width: 20px; height: 20px; flex: none; }
-.fs-panel a.fs-full { display: flex !important; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px !important; border-radius: 999px; text-decoration: none !important; font-size: 19px !important; font-weight: 700 !important; color: #ffffff !important; background: linear-gradient(180deg, #2a5ca3 0%, #12458a 38%, #0D3A76 62%, #0a2f61 100%) !important; box-shadow: 0 3px 0 #061f45, 0 8px 14px -6px rgba(6,31,69,.45); }
+/* Learn More starts as a quiet white pill and turns solid navy once the last slide's words
+   are up (owner, Jan 1, 2027). The navy is a layer that fades in, since gradients cannot. */
+.fs-panel a.fs-full { position: relative; isolation: isolate; box-sizing: border-box; display: flex !important; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px !important; border: 2px solid #0D3A76 !important; border-radius: 999px; text-decoration: none !important; font-size: 19px !important; font-weight: 700 !important; color: #0D3A76 !important; background: #ffffff !important; transition: color .8s ease, box-shadow .8s ease; }
+.fs-panel a.fs-full::before { content: "" !important; position: absolute; z-index: -1; inset: -2px; border-radius: 999px; background: linear-gradient(180deg, #2a5ca3 0%, #12458a 38%, #0D3A76 62%, #0a2f61 100%); opacity: 0; transition: opacity .8s ease; }
+.fs-panel a.fs-full.fs-ready { color: #ffffff !important; box-shadow: 0 3px 0 #061f45, 0 8px 14px -6px rgba(6,31,69,.45); transition: color 1.6s ease 1.9s, box-shadow 1.6s ease 1.9s; }
+.fs-panel a.fs-full.fs-ready::before { opacity: 1; transition: opacity 1.6s ease 1.9s; }
 .fs-panel button.fs-x { position: absolute; z-index: 3; top: 14px; right: 14px; display: flex !important; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0 !important; border: 2px solid #0D3A76 !important; border-radius: 50%; background: #ffffff !important; color: #0D3A76 !important; cursor: pointer; opacity: 0; transition: opacity .3s ease, background-color .3s ease, color .3s ease; }
 .fs-open .fs-panel button.fs-x { opacity: 1; transition: opacity 1.1s ease ${OPEN_MS + 250}ms, background-color .3s ease, color .3s ease; }
 .fs-panel button.fs-x svg { width: 24px; height: 24px; }
-@media (hover: hover) { .fs-panel button.fs-step:hover, .fs-panel button.fs-x:hover { background: #0D3A76 !important; color: #ffffff !important; } .fs-panel a.fs-full:hover { filter: brightness(1.12); } }
+@media (hover: hover) { .fs-panel button.fs-step:hover, .fs-panel button.fs-x:hover { background: #0D3A76 !important; color: #ffffff !important; } .fs-panel a.fs-full:hover { color: #ffffff !important; transition: color .3s ease; } .fs-panel a.fs-full:hover::before { opacity: 1; transition: opacity .3s ease; } }
 .fs-panel button:focus-visible, .fs-panel a.fs-full:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
 .fc-root .fc-ctl, .fc-root .fc-arrow { transition: opacity .6s ease; }
 .fc-root.fs-has .fc-ctl, .fc-root.fs-has .fc-arrow { opacity: 0; pointer-events: none; visibility: hidden; }
@@ -143,7 +148,7 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
   .fs-panel button.fs-step { min-width: 0; padding: 0 16px !important; }
   .fs-panel a.fs-full { flex: 1; padding: 0 14px !important; }
 }
-@media (prefers-reduced-motion: reduce) { .fs-stage, .fs-stage > .fc-view, .fs-panel, .fs-panel *, .fs-panel a.fs-photo::after { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .fs-stage, .fs-stage > .fc-view, .fs-panel, .fs-panel *, .fs-panel a.fs-photo::after, .fs-panel a.fs-full::before { transition: none !important; } }
 `;
 
 interface Props {
@@ -236,7 +241,7 @@ export default function FilmSlides({ open, slides, title, href, img, srcSet, alt
                 ) : (
                   <button type="button" className="fs-step" onClick={() => setPaused((v) => !v)}>{paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}{paused ? "Play" : "Pause"}</button>
                 )}
-                <Link to={href} className="fs-full" onClick={onGo} aria-label={`Learn More: ${title}`}>Learn More</Link>
+                <Link to={href} className={`fs-full${n >= last ? " fs-ready" : ""}`} onClick={onGo} aria-label={`Learn More: ${title}`}>Learn More</Link>
               </div>
             </div>
             <button type="button" className="fs-x" onClick={onClose} aria-label="Close the overview"><X aria-hidden="true" /></button>
