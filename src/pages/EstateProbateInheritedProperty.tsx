@@ -10,6 +10,7 @@ import { articleSchema } from "@/lib/schema";
 import IntentCTA from "@/components/IntentCTA";
 import JourneyShortcuts from "@/components/JourneyShortcuts";
 import { Link } from "react-router-dom";
+import BackToTopics from "@/components/BackToTopics";
 import SimpleHubChoices from "@/components/SimpleHubChoices";
 import { ESTATE_HUB_CHOICES, ESTATE_NOT_SURE } from "@/lib/estate-simple";
 
@@ -82,6 +83,7 @@ const EstateProbateInheritedProperty = () => {
             latter was removed. */}
         <section className="py-10 md:py-14 bg-cream">
           <div className="container px-5 md:px-8">
+            <BackToTopics />
             <p className="apf-ask">What do you need to know?</p>
             <SimpleHubChoices choices={ESTATE_HUB_CHOICES} notSure={ESTATE_NOT_SURE} />
             <p className="apf-more-links">

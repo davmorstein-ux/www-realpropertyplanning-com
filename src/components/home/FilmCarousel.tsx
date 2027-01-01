@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { Link, useNavigate } from "react-router-dom";
 import { Home, Pause, Play } from "lucide-react";
 import RppArrow from "@/components/RppArrow";
+import FilmSlides, { CLOSE_MS, FILM_SLIDES, FROM_STRIP_KEY } from "@/components/home/FilmSlides";
 import tileHelping from "@/assets/tiles/tile-helping-loved-one-v3.webp";
 import tileHelpingSm from "@/assets/tiles/tile-helping-loved-one-v3-640.webp";
 import tileEstate from "@/assets/tiles/tile-handling-estate-v4.webp";
@@ -588,6 +589,31 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   const [nudge] = useState(0);
   const [spinCurve, setSpinCurve] = useState<{ y2: number; c: { o: number; p: number } } | null>(null);
   const [litNow, setLitNow] = useState(false);
+  /* Dec 31, 2026 (owner): a chosen topic that has slides opens into a short overview once the
+     strip has turned to it. openK is that topic; slideK stays set while it closes. */
+  const [openK, setOpenK] = useState<number | null>(null);
+  const [slideK, setSlideK] = useState<number>(() => Math.max(0, FRAMES.findIndex((f) => FILM_SLIDES[f.key])));
+  const openT = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(openT.current), []);
+  const hasSlides = (k: number) => !!FILM_SLIDES[FRAMES[k].key];
+  const toStrip = () => {
+    const el = root.current;
+    if (!el) return;
+    const head = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+    const y = el.getBoundingClientRect().top;
+    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (y < head || y > window.innerHeight * 0.3) window.scrollBy({ top: y - head - 14, behavior: calm ? "auto" : "smooth" });
+  };
+  /* Opens topic k's overview after the turn (d frames) has come to rest. */
+  const openAfter = (k: number, d: number) => {
+    window.clearTimeout(openT.current);
+    if (!hasSlides(k)) return;
+    setSlideK(k);
+    toStrip();
+    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    openT.current = window.setTimeout(() => setOpenK(k), d === 0 || calm ? 60 : LEAVE_MS + 1300 + 380 * Math.abs(d) + OVER_BACK_MS + 300);
+  };
+  const shut = () => { window.clearTimeout(openT.current); setOpenK(null); };
   const spin = (d: number) => {
     spinT.current.forEach((t) => window.clearTimeout(t));
     spinT.current = [];
@@ -685,13 +711,14 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     }
     /* Opening the middle topic: keep the choice first, because the sitewide pulse may already
        have taken over the click (and will open the page itself). */
-    if (d === 0 && e.button === 0) remember();
+    if (d === 0 && e.button === 0) { remember(); fromStrip(href); }
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if (chosen) return;
     setStopped(true);
     setHov(null);
-    if (d !== 0) { lockHover(e); setPicked(k); spin(d); return; }
+    if (d !== 0) { lockHover(e); setPicked(k); spin(d); openAfter(k, d); return; }
+    if (hasSlides(k) && (e.currentTarget as HTMLElement).classList.contains("fc-hit")) { openAfter(k, 0); return; }
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { navigate(href); return; }
     setChosen(true);
     setGoing(true);
@@ -705,7 +732,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     setHold(false);
     if (x0 == null) return;
     const dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 40) manual(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 40 && openK == null) { window.clearTimeout(openT.current); manual(dx < 0 ? 1 : -1); }
   };
 
   const active = ((i % N) + N) % N;
@@ -717,7 +744,14 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     setPicked(k);
     setStopped(true);
     setHov(null);
+    if (openK === k) return;
+    if (openK != null) {
+      shut();
+      spinT.current.push(window.setTimeout(() => { spin(d); openAfter(k, d); }, CLOSE_MS));
+      return;
+    }
     spin(d);
+    openAfter(k, d);
   };
   /* The ten topics in the list below (one of the eleven is always left out). The list holds
      still while the strip turns, and when a topic is tapped it stays in its place, shown as the
@@ -732,6 +766,9 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   useEffect(() => { setPicked((p) => (p === active ? null : p)); }, [active]);
   /* Called as the visitor opens the middle topic: if it is in the list, the topic left out
      takes its place there, and both are kept for when the visitor comes back. */
+  function fromStrip(href: string) {
+    try { window.sessionStorage.setItem(FROM_STRIP_KEY, href); } catch { /* storage unavailable */ }
+  }
   function remember() {
     try { window.sessionStorage.setItem(MEMO_KEY, JSON.stringify({ center: active, slots })); } catch { /* storage unavailable */ }
   }
@@ -755,7 +792,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   return (
     <div
       ref={root}
-      className={`fc-root${going ? " fc-going" : ""}${spinMs ? " fc-spin" : ""}${litNow ? " fc-litnow" : ""}${leaving ? " fc-leaving" : ""}`}
+      className={`fc-root${going ? " fc-going" : ""}${spinMs ? " fc-spin" : ""}${litNow ? " fc-litnow" : ""}${leaving ? " fc-leaving" : ""}${openK != null ? " fs-has" : ""}`}
       style={{ "--spd": `${spinMs ?? 1000}ms`, ...(spinCurve ? { "--spc": HAS_LINEAR ? settleCss(spinCurve.c) : `cubic-bezier(${SPIN_X1},0,${SPIN_X2},${spinCurve.y2.toFixed(4)})` } : {}) } as React.CSSProperties}
       role="region"
       aria-roledescription="carousel"
@@ -767,6 +804,17 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
       onBlur={() => setHold(false)}
     >
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <FilmSlides
+        open={openK != null}
+        slides={FILM_SLIDES[FRAMES[slideK].key] ?? []}
+        title={FRAMES[slideK].title}
+        href={FRAMES[slideK].href}
+        img={FRAMES[slideK].img}
+        srcSet={FRAMES[slideK].srcSet}
+        alt={FRAMES[slideK].alt}
+        onClose={shut}
+        onGo={() => { remember(); fromStrip(FRAMES[slideK].href); }}
+      >
       <div ref={view} className="fc-view" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         <ul className="fc-track">
           <li ref={back} className="fc-back" aria-hidden="true">
@@ -834,6 +882,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
           })}
         </div>
       </div>
+      </FilmSlides>
       <div className="fc-under">
         {prompt ? <p className="fc-prompt">{prompt}</p> : null}
         <ul className="fc-list fc-l" aria-label="Topics, first half">
