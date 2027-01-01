@@ -623,7 +623,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     const ts = [60, 250, 600, 1200, 2000].map((t) => window.setTimeout(align, t));
     return () => { ts.forEach((t) => window.clearTimeout(t)); evs.forEach((e) => window.removeEventListener(e, stop)); };
   }, []);
-  const shut = () => { window.clearTimeout(openT.current); setOpenK(null); };
+  const shut = (e?: React.MouseEvent) => { lockHover(e); window.clearTimeout(openT.current); setOpenK(null); };
   const spin = (d: number) => {
     spinT.current.forEach((t) => window.clearTimeout(t));
     spinT.current = [];

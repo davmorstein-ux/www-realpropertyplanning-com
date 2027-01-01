@@ -145,7 +145,7 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
   .fs-stage { order: 1; }
   .fc-root .fc-capwrap { max-height: 130px; }
   .fc-root.fs-has .fc-capwrap { max-height: 0 !important; min-height: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; padding: 0 !important; overflow: hidden; }
-  .fs-panel p.fs-topic { font-size: 20px !important; padding-bottom: 6px !important; }
+  .fs-panel p.fs-topic { margin-right: 50px !important; font-size: 18px !important; letter-spacing: -0.02em !important; padding-bottom: 6px !important; }
   .fs-panel { width: 100%; padding: 32px 5px; }
   .fs-panel::before, .fs-panel::after { height: 18px; background-size: calc(100% / 10) 100%; } .fs-panel::before { top: 7px; } .fs-panel::after { bottom: 7px; }
   .fs-in { aspect-ratio: auto; min-height: 490px; }
@@ -167,7 +167,7 @@ interface Props {
   img?: string;
   srcSet?: string;
   alt: string;
-  onClose: () => void;
+  onClose: (e?: React.MouseEvent) => void;
   onGo: () => void;
   children: React.ReactNode; // the strip itself
 }
