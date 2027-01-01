@@ -110,6 +110,9 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
 .fs-side { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; padding: 34px 48px 28px; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
 .fs-open .fs-side { opacity: 1; transition: opacity 1.1s ease ${OPEN_MS + 250}ms; }
 .fs-side a, .fs-side button { pointer-events: auto; }
+/* The topic's name stays at the top of every slide (owner, Jan 1, 2027), in place of the
+   pill under the strip, which steps aside while the show is open. */
+.fs-panel p.fs-topic { align-self: flex-start; margin: 0 56px 0 0 !important; padding: 0 0 8px !important; border-bottom: 3px solid #8F1A2B; font-size: 24px !important; font-weight: 800 !important; line-height: 1.25 !important; letter-spacing: -0.01em !important; color: #8F1A2B !important; text-shadow: 0 0 3px #fff, 0 0 7px rgba(255,255,255,.95), 0 0 14px rgba(255,255,255,.8) !important; }
 .fs-deck { display: grid; flex: 1; align-items: center; }
 .fs-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
 .fs-slide.fs-on { opacity: 1; visibility: visible; transition: opacity 1s ease .45s, visibility 0s .45s; }
@@ -134,10 +137,15 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
 @media (hover: hover) { .fs-panel button.fs-step:hover, .fs-panel button.fs-x:hover { background: #0D3A76 !important; color: #ffffff !important; } .fs-panel a.fs-full:hover { color: #ffffff !important; transition: color .3s ease; } .fs-panel a.fs-full:hover::before { opacity: 1; transition: opacity .3s ease; } }
 .fs-panel button:focus-visible, .fs-panel a.fs-full:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
 .fc-root .fc-ctl, .fc-root .fc-arrow { transition: opacity .6s ease; }
+.fc-root .fc-capwrap { transition: opacity .5s ease, max-height .9s ease, margin .9s ease; }
+.fc-root.fs-has .fc-capwrap { opacity: 0; visibility: hidden; pointer-events: none; }
 .fc-root.fs-has .fc-ctl, .fc-root.fs-has .fc-arrow { opacity: 0; pointer-events: none; visibility: hidden; }
 @media (min-width: 700px) and (max-width: 940px) { .fs-side { padding: 24px 28px 20px; } .fs-panel .fs-slide h3.fs-h { font-size: 30px !important; margin-bottom: 12px !important; } .fs-panel .fs-slide p.fs-p, .fs-panel ul.fs-ul li { font-size: 19px !important; } .fs-panel ul.fs-ul li { margin-bottom: 9px !important; } .fs-in { aspect-ratio: auto; min-height: 380px; } }
 @media (max-width: 699px) {
   .fs-stage { order: 1; }
+  .fc-root .fc-capwrap { max-height: 130px; }
+  .fc-root.fs-has .fc-capwrap { max-height: 0 !important; min-height: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; padding: 0 !important; overflow: hidden; }
+  .fs-panel p.fs-topic { font-size: 20px !important; padding-bottom: 6px !important; }
   .fs-panel { width: 100%; padding: 32px 5px; }
   .fs-panel::before, .fs-panel::after { height: 18px; background-size: calc(100% / 10) 100%; } .fs-panel::before { top: 7px; } .fs-panel::after { bottom: 7px; }
   .fs-in { aspect-ratio: auto; min-height: 490px; }
@@ -226,6 +234,7 @@ export default function FilmSlides({ open, slides, title, href, img, srcSet, alt
               {img ? <img src={img} srcSet={srcSet} sizes="(max-width: 699px) 170vw, 940px" alt={alt} loading="lazy" decoding="async" /> : null}
             </Link>
             <div className="fs-side">
+              <p className="fs-topic">{title}</p>
               <div className="fs-deck" aria-live="polite">
                 {slides.map((s, k) => (
                   <div key={s.title} className={`fs-slide${k === n ? " fs-on" : ""}`} aria-hidden={k === n ? undefined : true}>
