@@ -90,10 +90,10 @@ const CSS = `
    keeps those redraws inside the strip. */
 .fc-root { isolation: isolate; transform: translateZ(0); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 /* The ring itself: .fc-ring turns, the photos are fixed to it. */
-.fc-view { position: relative; --u: calc(100cqw / 4.45); height: calc(var(--u) * ${(TOP + HIGH + 0.13).toFixed(3)}); }
-@media (max-width: 1099px) { .fc-view { --u: calc(100cqw / 4.4); } }
-@media (max-width: 999px) { .fc-view { --u: calc(100cqw / 3.9); } }
-@media (max-width: 699px) { .fc-view { --u: calc(100cqw / 1.62); } }
+.fc-view { position: relative; --u: calc(100cqw / 5.05); height: calc(var(--u) * ${(TOP + HIGH + 0.13).toFixed(3)}); }
+@media (max-width: 1099px) { .fc-view { --u: calc(100cqw / 4.9); } }
+@media (max-width: 999px) { .fc-view { --u: calc(100cqw / 4.5); } }
+@media (max-width: 699px) { .fc-view { --u: calc(100cqw / 1.87); } }
 canvas.fc-canvas { position: absolute; top: 0; left: -20px; display: block; width: calc(100% + 40px); height: 100%; max-width: none; }
 @media (max-width: 699px) { canvas.fc-canvas { left: -10px; width: calc(100% + 20px); } }
 /* The front photo's place: the enlarging overview starts from here, and the arrows level with it. */

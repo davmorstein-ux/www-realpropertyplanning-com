@@ -5,14 +5,12 @@
    size (--u). The viewer stands in front (DIST from the nearest point) and looks from above
    (EYE), which lifts the far side into view. */
 const A = 3; // half the oval's width
-const B = 1.6; // half its depth
-const DIST = 2.6;
-const EYE = 0.56; // low enough that only the tops of the far photos show (owner: half the height)
-export const WIDE = 1; // a photo's length along the strip
-export const HIGH = 0.65; // its height
-export const TOP = 0.17; // from the top of the picture area down to the front photo
-const FRONT = 1.1; // along the strip from one front photo to the next
-const BACK = 1.42; // and from one far photo to the next (farther off, so this looks the same)
+const B = 1.3; // half its depth
+const DIST = 3.6;
+const EYE = 0.74; // low enough that only the tops of the far photos show (owner: half the height)
+export const WIDE = 1.16; // a photo's length along the strip
+export const HIGH = 0.754; // its height
+export const TOP = 0.18; // from the top of the picture area down to the front photo
 
 /* Angle round the oval (0 = front) for a distance along it. */
 const STEPS = 1440;
@@ -28,18 +26,10 @@ const angle = (along: number) => {
   while (hi - lo > 1) { const m = (lo + hi) >> 1; if (run[m] <= s) lo = m; else hi = m; }
   return ((lo + (s - run[lo]) / (run[hi] - run[lo])) / STEPS) * 2 * Math.PI;
 };
-/* Where each place sits along the strip. The five in front and the five behind are evenly
-   spaced; the turn at each end gets a little more room, so no photo rests folded round it. */
-const stop = (j: number) => {
-  const lap = Math.floor((j + 2) / 5), r = j - lap * 5; // r -2..2 within a row of five
-  return lap * (ROUND / 2) + r * (lap % 2 ? BACK : FRONT);
-};
-export const along = (place: number) => {
-  const j = Math.floor(place), t = place - j;
-  const p = [stop(j - 1), stop(j), stop(j + 1), stop(j + 2)];
-  const m0 = (p[2] - p[0]) / 2, m1 = (p[3] - p[1]) / 2, t2 = t * t, t3 = t2 * t;
-  return (2 * t3 - 3 * t2 + 1) * p[1] + (t3 - 2 * t2 + t) * m0 + (3 * t2 - 2 * t3) * p[2] + (t3 - t2) * m1;
-};
+/* Where each place sits along the strip: ten equal steps, always. The strip moves as one piece,
+   so the gaps never open or close as it turns (owner, Jan 1, 2027: with uneven steps the photos
+   "are behaving like cars in stop and go traffic"). */
+export const along = (place: number) => (place * ROUND) / 10;
 
 export interface Spot { x: number; y: number; size: number; depth: number; front: boolean; turned: number }
 /* A point of the strip on screen: x from the centre, y up from the front photo's middle. */
