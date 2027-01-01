@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Pause, Play, RotateCcw, X } from "lucide-react";
+import { Pause, Play, X } from "lucide-react";
 
 /**
  * The film strip's picture show (Jan 1, 2027, the owner's idea, agreed step by step):
@@ -70,13 +70,13 @@ export const FILM_SLIDES: Record<string, Slide[]> = {
   ],
 };
 
-/* Time to read a slide: a steady pace for older readers, about 140 words a minute, plus the
+/* Time to read a slide: a steady pace for older readers, about 200 words a minute (Jan 1, 2027: shortened, since Next and Pause let people set their own), plus the
    fade and a moment to settle. */
 /* Keep hyphenated words and the hotline number on one line. */
 const noBreak = (t: string) =>
   t.split(/(\S+-\S+)/).map((part, k) => (k % 2 ? <span key={k} className="fs-nb">{part}</span> : part));
 
-const readMs = (s: Slide) => 2200 + 430 * [s.title, s.text ?? "", ...(s.points ?? [])].join(" ").split(/\s+/).filter(Boolean).length;
+const readMs = (s: Slide) => 2000 + 290 * [s.title, s.text ?? "", ...(s.points ?? [])].join(" ").split(/\s+/).filter(Boolean).length;
 
 export const OPEN_MS = 1700;
 export const CLOSE_MS = 900;
@@ -112,7 +112,7 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
 .fs-side a, .fs-side button { pointer-events: auto; }
 /* The topic's name stays at the top of every slide (owner, Jan 1, 2027), in place of the
    pill under the strip, which steps aside while the show is open. */
-.fs-panel p.fs-topic { align-self: flex-start; margin: 0 56px 0 0 !important; padding: 0 0 8px !important; border-bottom: 3px solid #8F1A2B; font-size: 24px !important; font-weight: 800 !important; line-height: 1.25 !important; letter-spacing: -0.01em !important; color: #8F1A2B !important; text-shadow: 0 0 3px #fff, 0 0 7px rgba(255,255,255,.95), 0 0 14px rgba(255,255,255,.8) !important; }
+.fs-panel p.fs-topic { align-self: flex-start; margin: 0 112px 0 0 !important; padding: 0 0 8px !important; border-bottom: 3px solid #8F1A2B; font-size: 24px !important; font-weight: 800 !important; line-height: 1.25 !important; letter-spacing: -0.01em !important; color: #8F1A2B !important; text-shadow: 0 0 3px #fff, 0 0 7px rgba(255,255,255,.95), 0 0 14px rgba(255,255,255,.8) !important; }
 .fs-deck { display: grid; flex: 1; align-items: center; }
 .fs-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
 .fs-slide.fs-on { opacity: 1; visibility: visible; transition: opacity 1s ease .45s, visibility 0s .45s; }
@@ -124,7 +124,8 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
 .fs-panel .fs-slide span.fs-nb { white-space: nowrap !important; font: inherit !important; letter-spacing: inherit !important; color: inherit !important; }
 .fs-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .fs-panel button.fs-step { display: inline-flex !important; align-items: center; justify-content: center; gap: 9px; min-width: 124px; min-height: 50px; padding: 0 22px !important; border: 2px solid #0D3A76 !important; border-radius: 999px; background: #ffffff !important; color: #0D3A76 !important; font-size: 18px !important; font-weight: 700 !important; cursor: pointer; transition: background-color .3s ease, color .3s ease; }
-.fs-panel button.fs-step svg { width: 20px; height: 20px; flex: none; }
+.fs-panel button.fs-step { transition: opacity .6s ease, visibility 0s, background-color .3s ease, color .3s ease; }
+.fs-panel button.fs-step.fs-off { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
 /* Learn More starts as a quiet white pill and turns solid navy once the last slide's words
    are up (owner, Jan 1, 2027). The navy is a layer that fades in, since gradients cannot. */
 .fs-panel a.fs-full { position: relative; isolation: isolate; box-sizing: border-box; display: flex !important; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px !important; border: 2px solid #0D3A76 !important; border-radius: 999px; text-decoration: none !important; font-size: 19px !important; font-weight: 700 !important; color: #0D3A76 !important; background: #ffffff !important; transition: color .8s ease, box-shadow .8s ease; }
@@ -133,6 +134,8 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
 .fs-panel a.fs-full.fs-ready::before { opacity: 1; transition: opacity 1.6s ease 1.9s; }
 .fs-panel button.fs-x { position: absolute; z-index: 3; top: 14px; right: 14px; display: flex !important; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0 !important; border: 2px solid #0D3A76 !important; border-radius: 50%; background: #ffffff !important; color: #0D3A76 !important; cursor: pointer; opacity: 0; transition: opacity .3s ease, background-color .3s ease, color .3s ease; }
 .fs-open .fs-panel button.fs-x { opacity: 1; transition: opacity 1.1s ease ${OPEN_MS + 250}ms, background-color .3s ease, color .3s ease; }
+.fs-panel button.fs-x.fs-hold { right: 72px; }
+.fs-open .fs-panel button.fs-x.fs-hold.fs-off { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
 .fs-panel button.fs-x svg { width: 24px; height: 24px; }
 @media (hover: hover) { .fs-panel button.fs-step:hover, .fs-panel button.fs-x:hover { background: #0D3A76 !important; color: #ffffff !important; } .fs-panel a.fs-full:hover { color: #ffffff !important; transition: color .3s ease; } .fs-panel a.fs-full:hover::before { opacity: 1; transition: opacity .3s ease; } }
 .fs-panel button:focus-visible, .fs-panel a.fs-full:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
@@ -143,6 +146,7 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
 @media (min-width: 700px) and (max-width: 940px) { .fs-side { padding: 24px 28px 20px; } .fs-panel .fs-slide h3.fs-h { font-size: 30px !important; margin-bottom: 12px !important; } .fs-panel .fs-slide p.fs-p, .fs-panel ul.fs-ul li { font-size: 19px !important; } .fs-panel ul.fs-ul li { margin-bottom: 9px !important; } .fs-in { aspect-ratio: auto; min-height: 380px; } }
 @media (max-width: 699px) {
   .fs-stage { order: 1; }
+  .fs-panel button.fs-x.fs-hold { right: 14px; top: 70px; } /* under the X, so the title keeps one line */
   .fc-root .fc-capwrap { max-height: 130px; }
   .fc-root.fs-has .fc-capwrap { max-height: 0 !important; min-height: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; padding: 0 !important; overflow: hidden; }
   .fs-panel p.fs-topic { margin-right: 50px !important; font-size: 18px !important; letter-spacing: -0.02em !important; padding-bottom: 6px !important; }
@@ -150,7 +154,7 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
   .fs-panel::before, .fs-panel::after { height: 18px; background-size: calc(100% / 10) 100%; } .fs-panel::before { top: 7px; } .fs-panel::after { bottom: 7px; }
   .fs-in { aspect-ratio: auto; min-height: 490px; }
   .fs-side { padding: 20px 18px 18px; }
-  .fs-panel .fs-slide h3.fs-h { margin: 0 44px 14px 0 !important; font-size: 28px !important; }
+  .fs-panel .fs-slide h3.fs-h { margin: 0 54px 14px 0 !important; font-size: 28px !important; }
   .fs-panel .fs-slide p.fs-p, .fs-panel ul.fs-ul li { font-size: 20px !important; }
   .fs-foot { gap: 10px; }
   .fs-panel button.fs-step { min-width: 0; padding: 0 16px !important; }
@@ -177,6 +181,7 @@ export default function FilmSlides({ open, slides, title, href, img, srcSet, alt
   const [paused, setPaused] = useState(false);
   const stage = useRef<HTMLDivElement | null>(null);
   const panel = useRef<HTMLDivElement | null>(null);
+  const more = useRef<HTMLAnchorElement | null>(null);
   const [h, setH] = useState(0);
   const last = slides.length - 1;
 
@@ -245,14 +250,12 @@ export default function FilmSlides({ open, slides, title, href, img, srcSet, alt
                 ))}
               </div>
               <div className="fs-foot">
-                {n >= last ? (
-                  <button type="button" className="fs-step" onClick={() => { setPaused(false); setN(0); }}><RotateCcw aria-hidden="true" />Replay</button>
-                ) : (
-                  <button type="button" className="fs-step" onClick={() => setPaused((v) => !v)}>{paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}{paused ? "Play" : "Pause"}</button>
-                )}
-                <Link to={href} className={`fs-full${n >= last ? " fs-ready" : ""}`} onClick={onGo} aria-label={`Learn More: ${title}`}>Learn More</Link>
+                {/* Gone on the last slide, but its place is kept so Learn More does not move. */}
+                <button type="button" className={`fs-step${n >= last ? " fs-off" : ""}`} onClick={() => { if (n + 1 >= last) more.current?.focus({ preventScroll: true }); setN((v) => Math.min(last, v + 1)); }}>Next</button>
+                <Link ref={more} to={href} className={`fs-full${n >= last ? " fs-ready" : ""}`} onClick={onGo} aria-label={`Learn More: ${title}`}>Learn More</Link>
               </div>
             </div>
+            <button type="button" className={`fs-x fs-hold${n >= last ? " fs-off" : ""}`} onClick={() => setPaused((v) => !v)} aria-label={paused ? "Play the slides" : "Pause the slides"}>{paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}</button>
             <button type="button" className="fs-x" onClick={onClose} aria-label="Close the overview"><X aria-hidden="true" /></button>
           </div>
         </div>
