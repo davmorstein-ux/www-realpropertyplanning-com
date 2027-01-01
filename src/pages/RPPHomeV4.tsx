@@ -1141,11 +1141,10 @@ const RPPHomeV4 = () => {
           {/* Jan 1, 2027 (owner): visitors found "One experience. Many lives touched." too vague, so the
               box asks one plain question, with a family photo, after the founder's statement.
               "Read what others have shared" is added once testimonials are published.
-              PHOTO: iStock 2159172135, small preview for the test page only. Replace it with the
-              licensed full-size file before this goes live. */}
+              Photo: iStock 2159172135, full-size file supplied by the owner. */}
           <div className="hb-wrap">
             <div className="hb-ripple">
-              <img className="hb-ripple-img" src="/share-family-comp.webp" alt="A woman with her arm around an older woman, foreheads touching, both smiling" width={612} height={408} loading="lazy" decoding="async" />
+              <img className="hb-ripple-img" src="/share-family.webp" srcSet="/share-family-800.webp 800w, /share-family.webp 1400w" sizes="(min-width: 760px) 490px, 100vw" alt="A woman with her arm around an older woman, foreheads touching, both smiling" width={1400} height={933} loading="lazy" decoding="async" />
               <div className="hb-ripple-text">
                 <h2 className="hb-ripple-h">Did this website help you?</h2>
                 <p className="hb-ripple-p">A sentence or two about what was useful can guide another family.</p>
