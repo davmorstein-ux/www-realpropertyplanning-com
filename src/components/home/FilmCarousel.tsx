@@ -46,23 +46,25 @@ interface Frame {
   img?: string;
   srcSet?: string;
   alt: string;
-  pos?: string;
+  /* What to keep when the photo is trimmed: across (0 left, 1 right) and down (0 top, 1 bottom).
+     Chosen photo by photo so no head or face is cut off (owner, Jan 1, 2027). */
+  focus: [number, number];
 }
 
 const FRAMES: Frame[] = [
-  { key: "helpingParent", title: "I’m helping a parent", line: "Care, money and housing choices, one step at a time.", href: "/helping-an-aging-parent", img: tileHelpingSm, srcSet: `${tileHelpingSm} 640w, ${tileHelping} 1160w`, alt: "Adult daughter hugging her senior mother on a couch" },
-  { key: "handlingEstate", title: "I’m handling an estate", line: "For anyone helping after a death: first steps, probate and the house.", href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
-  { key: "planAhead", title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
-  { key: "needProfessional", cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
-  { key: "inherited", title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
-  { key: "moreCare", title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
-  { key: "payForCare", title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
-  { key: "sellParentsHome", title: "I’m selling a parent’s home", line: "Using the house to pay for senior living.", href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
-  { key: "mortgage", title: "I’m behind on my mortgage", line: "Options and deadlines when foreclosure is close.", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
+  { key: "helpingParent", focus: [0.3, 0.1], title: "I’m helping a parent", line: "Care, money and housing choices, one step at a time.", href: "/helping-an-aging-parent", img: tileHelpingSm, srcSet: `${tileHelpingSm} 640w, ${tileHelping} 1160w`, alt: "Adult daughter hugging her senior mother on a couch" },
+  { key: "handlingEstate", focus: [0.58, 0], title: "I’m handling an estate", line: "For anyone helping after a death: first steps, probate and the house.", href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
+  { key: "planAhead", focus: [0.35, 0], title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
+  { key: "needProfessional", focus: [0.08, 0.2], cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
+  { key: "inherited", focus: [0.77, 0.9], title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
+  { key: "moreCare", focus: [0.7, 0], title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
+  { key: "payForCare", focus: [0.46, 0], title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
+  { key: "sellParentsHome", focus: [0.5, 0.5], title: "I’m selling a parent’s home", line: "Using the house to pay for senior living.", href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
+  { key: "mortgage", focus: [0.52, 0], title: "I’m behind on my mortgage", line: "Options and deadlines when foreclosure is close.", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
   /* Dec 25, 2026: added as an 11th topic. Photo: iStock 2214611317, licensed by the owner.
      Dec 30, 2026 (owner): back to 10 topics ("I'm the executor" removed; "I'm handling an
      estate" covers it), so every topic has its own button, five on each side. */
-  { key: "lotRent", title: "My lot rent keeps rising", line: "Manufactured homes on rented land: rights, rent limits and options.", href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
+  { key: "lotRent", focus: [0.22, 0.6], title: "My lot rent keeps rising", line: "Manufactured homes on rented land: rights, rent limits and options.", href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
 ];
 
 const N = FRAMES.length;
@@ -96,7 +98,7 @@ const edges = (d: number) => {
 };
 
 const CSS = `
-.fc-root { position: relative; margin: 0 auto; max-width: 1240px; overflow: hidden; overflow: clip; overflow-clip-margin: 24px; container-type: inline-size; }
+.fc-root { position: relative; margin: 0 auto; max-width: 1240px; overflow: hidden; overflow: clip; container-type: inline-size; }
 /* Dec 25, 2026 (David: the hero caption above the strip jumped each time the strip turned,
    on his iPhone). Safari re-layers the page around the 3D slices on every turn and redraws
    nearby text a hair off. One permanent layer for the whole strip, isolated from the page,
@@ -298,8 +300,41 @@ button.fc-topic { padding-left: 20px !important; }
   .fc-root .fc-capwrap a.fc-cap .fc-title { display: inline-flex !important; align-items: center; justify-content: center; min-height: 54px; max-width: 100%; padding: 8px 26px !important; border-radius: 999px; background: #ffffff; border: 4px solid #0D3A76; font-size: 21px !important; line-height: 1.2 !important; letter-spacing: -0.01em !important; }
 }
 .fc-ctl { margin: 0; }
-/* Tablets: the chosen topic's name sits between the instruction and the two columns, clear of both. */
-@media (min-width: 700px) and (max-width: 1199px) { .fc-root .fc-under .fc-capwrap { margin: 0 0 20px !important; } }
+/* One box (Jan 1, 2027): a visitor asked by the owner "did not know the image selection and
+   images were connected". So the photos and the topic buttons share one warm panel; the topic's
+   name sits right under its photo at every width; and the front photo wears the same navy
+   outline as its button. Wide screens put the ten topics in two rows of five, so the photos and
+   every topic are in view together. */
+.fc-root { box-sizing: border-box; border-radius: 22px; padding: 16px 20px 24px; }
+/* The panel is drawn in two parts so its bottom edge can glide with the topics as a photo opens:
+   .fc-box is the whole panel; .fc-foot is its bottom edge, with plain page white hanging below. */
+.fc-box, .fc-foot { position: absolute; z-index: -1; left: 0; right: 0; pointer-events: none; }
+.fc-box { top: 0; bottom: 0; box-sizing: border-box; background: #f8f6f2; border: 1px solid #ddd6cb; border-radius: 22px; }
+.fc-foot { bottom: 0; height: 40px; background: #ffffff; }
+.fc-foot::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 900px; background: #ffffff; }
+.fc-foot::after { content: ""; position: absolute; inset: 0; box-sizing: border-box; background: #f8f6f2; border: 1px solid #ddd6cb; border-top: 0; border-radius: 0 0 22px 22px; }
+.fc-photo { position: relative; }
+.fc-photo::after { content: ""; position: absolute; inset: 0; border: 4px solid #0D3A76; border-radius: inherit; opacity: 0; transition: opacity .35s ease; }
+.fc-root:not(.fc-spin):not(.fc-soon):not(.fs-has) .fc-item.fc-on .fc-photo::after { opacity: 1; }
+.fc-root a.fc-cap:focus-visible { outline-offset: 0; }
+@media (min-width: 700px) {
+  .fc-prev { left: 14px; } .fc-next { right: 14px; }
+  .fc-root .fc-under { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "c c" "p p" "l r"; gap: 0 16px; padding: 0; margin-top: 0; }
+  .fc-root .fc-under .fc-capwrap { margin: 0 0 10px !important; }
+  .fc-root p.fc-prompt { margin: 4px auto 14px !important; }
+  .fc-root .fc-list.fc-l, .fc-root .fc-list.fc-r { justify-self: stretch; max-width: none; }
+}
+@media (min-width: 1100px) {
+  .fc-root { max-width: 1140px; padding: 14px 28px 26px; }
+  .fc-root .fc-under { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-areas: none; gap: 10px 12px; }
+  .fc-root .fc-under .fc-capwrap { grid-area: 1 / 1 / 2 / -1; margin: 0 !important; }
+  .fc-root p.fc-prompt { grid-area: 2 / 1 / 3 / -1; margin: 0 auto 4px !important; }
+  .fc-root .fc-list.fc-l, .fc-root .fc-list.fc-r { display: contents; }
+  .fc-root .fc-l li { grid-row: 3; } .fc-root .fc-r li { grid-row: 4; }
+  .fc-root .fc-list li { display: flex; }
+  .fc-root button.fc-topic { height: 100%; min-height: 58px; padding: 6px 14px !important; border-radius: 16px; justify-content: center; text-align: center; font-size: 17px !important; text-wrap: balance; }
+}
+@media (max-width: 699px) { .fc-root { margin: 0 -12px; padding: 12px 10px 16px; } }
 `;
 
 /* Dec 28, 2026 (owner): the list of ten only changes when a visitor opens the topic in the
@@ -330,7 +365,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     const set = () => {
       const img = v.querySelector<HTMLElement>(".fc-item.fc-on");
       if (!img || !root.current) return;
-      const top = img.offsetTop + img.offsetHeight / 2 - 24;
+      const top = v.getBoundingClientRect().top - root.current.getBoundingClientRect().top + img.offsetTop + img.offsetHeight / 2 - 24;
       root.current.style.setProperty("--fc-arrow-top", `${Math.max(0, top)}px`);
     };
     const ro = new ResizeObserver(set);
@@ -419,11 +454,12 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
      photo grew. Now the new layout is set once, in one go, and everything below then glides from
      its old place to its new one on the same clock and curve as the photo. */
   const glides = useRef<Animation[]>([]);
+  const resetT = useRef<number | undefined>(undefined);
   const glide = (change: () => void, ms: number) => {
     const el = root.current;
     const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (!el || calm || typeof el.animate !== "function") { change(); return; }
-    const below: HTMLElement[] = Array.from(el.querySelectorAll<HTMLElement>(".fc-prompt, .fc-list li"));
+    const below: HTMLElement[] = Array.from(el.querySelectorAll<HTMLElement>(".fc-prompt, .fc-list li, .fc-foot"));
     for (let a: HTMLElement | null = el; a && a !== document.body; a = a.parentElement) {
       for (let b = a.nextElementSibling; b; b = b.nextElementSibling) {
         if (b instanceof HTMLElement && b.offsetHeight > 0 && !["fixed", "absolute"].includes(getComputedStyle(b).position)) below.push(b);
@@ -432,8 +468,22 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     const near = below.filter((b) => b.getBoundingClientRect().top < window.innerHeight + 900);
     const was = near.map((b) => b.getBoundingClientRect().top);
     const y0 = window.scrollY;
+    const h0 = el.offsetHeight;
     flushSync(change);
     glides.current.forEach((g) => g.cancel());
+    const foot = el.querySelector<HTMLElement>(".fc-foot");
+    const reset = () => { el.style.minHeight = ""; el.style.marginBottom = ""; if (foot) foot.style.bottom = ""; };
+    reset();
+    /* Closing: the panel stays tall underneath until the topics have glided home, so none of them
+       is cut off on the way; the page below already has its final place. */
+    const less = h0 - el.offsetHeight;
+    if (less > 1) {
+      el.style.minHeight = `${h0}px`;
+      el.style.marginBottom = `${-less}px`;
+      if (foot) foot.style.bottom = `${less}px`;
+    }
+    window.clearTimeout(resetT.current);
+    resetT.current = window.setTimeout(reset, ms + 30);
     const off = window.scrollY - y0;
     glides.current = near.flatMap((b, k) => {
       const d = was[k] - b.getBoundingClientRect().top - off;
@@ -537,6 +587,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
       onPointerMove={onMove}
     >
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <span className="fc-box" aria-hidden="true" /><span className="fc-foot" aria-hidden="true" />
       <FilmSlides
         open={openK != null}
         slides={FILM_SLIDES[FRAMES[slideK].key] ?? []}
@@ -545,6 +596,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
         img={FRAMES[slideK].img}
         srcSet={FRAMES[slideK].srcSet}
         alt={FRAMES[slideK].alt}
+        focus={FRAMES[slideK].focus}
         onClose={shut}
         onGo={() => { remember(); fromStrip(FRAMES[slideK].href); }}
       >
@@ -558,7 +610,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
               <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${lit ? " fc-lit" : ""}${Math.abs(d) >= 3 ? " fc-far" : Math.abs(d) === 2 && spinMs == null ? " fc-edge" : ""}`} style={{ "--at": `${k * STEP}deg` } as React.CSSProperties}>
                 <span className="fc-photo">
                   {f.img ? (
-                    <img src={f.img} srcSet={f.srcSet} sizes="(max-width: 699px) 66vw, (max-width: 999px) 38vw, 360px" alt="" width={640} height={427} loading="lazy" decoding="async" style={f.pos ? { objectPosition: f.pos } : undefined} />
+                    <img src={f.img} srcSet={f.srcSet} sizes="(max-width: 699px) 66vw, (max-width: 999px) 38vw, 360px" alt="" width={640} height={427} loading="lazy" decoding="async" style={{ objectPosition: `${f.focus[0] * 100}% ${f.focus[1] * 100}%` }} />
                   ) : (
                     <span className="fc-ph"><Home strokeWidth={1.4} /></span>
                   )}

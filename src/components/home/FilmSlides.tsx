@@ -103,8 +103,8 @@ const CSS = `
 .fs-open .fs-win, .fs-open .fs-in { transform: translateY(0px); transition-duration: ${OPEN_MS}ms; }
 /* The photo fills the frame and is the link; the words sit over it and let clicks through. */
 a.fs-photo { position: absolute; inset: 0; display: block; }
-a.fs-photo img { position: absolute; left: 50%; top: 50%; width: var(--iw, 100%) !important; height: var(--ih, 100%) !important; max-width: none !important; margin: calc(var(--ih, 100%) / -2) 0 0 calc(var(--iw, 100%) / -2) !important; object-fit: cover; display: block; transform: translateY(var(--iy, 0px)) scale(var(--is, 1)); transition: transform ${CLOSE_MS}ms ${EASE_OPEN} !important; will-change: transform; }
-.fs-open a.fs-photo img { transform: translateY(0px) scale(1); transition-duration: ${OPEN_MS}ms !important; }
+a.fs-photo img { position: absolute; left: 50%; top: 50%; width: var(--iw, 100%) !important; height: var(--ih, 100%) !important; max-width: none !important; margin: calc(var(--ih, 100%) / -2) 0 0 calc(var(--iw, 100%) / -2) !important; object-fit: cover; display: block; transform: translate(var(--ix, 0px), var(--iy, 0px)) scale(var(--is, 1)); transition: transform ${CLOSE_MS}ms ${EASE_OPEN} !important; will-change: transform; }
+.fs-open a.fs-photo img { transform: translate(var(--ox, 0px), var(--oy, 0px)) scale(1); transition-duration: ${OPEN_MS}ms !important; }
 a.fs-photo::after { content: ""; position: absolute; inset: 0; background: #ffffff; opacity: 0; transition: opacity .3s ease; }
 .fs-open a.fs-photo::after { opacity: .8; transition: opacity 1.1s ease ${OPEN_MS - 100}ms; }
 a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
@@ -145,12 +145,12 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
 .fc-root .fc-capwrap { transition: opacity .35s ease; }
 .fc-root.fc-soon .fc-capwrap { opacity: 0; }
 .fc-root.fs-has .fc-capwrap { opacity: 0; visibility: hidden; pointer-events: none; }
+.fc-root.fs-has .fc-under .fc-capwrap { max-height: 0 !important; min-height: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; padding: 0 !important; overflow: hidden; }
 .fc-root.fs-has .fc-ctl, .fc-root.fs-has .fc-arrow { opacity: 0; pointer-events: none; visibility: hidden; }
 @media (min-width: 700px) and (max-width: 940px) { .fs-side { padding: 24px 28px 20px; } .fs-panel .fs-slide h3.fs-h { font-size: 30px !important; margin-bottom: 12px !important; } .fs-panel .fs-slide p.fs-p, .fs-panel ul.fs-ul li { font-size: 19px !important; } .fs-panel ul.fs-ul li { margin-bottom: 9px !important; } .fs-in { aspect-ratio: auto; min-height: 380px; } }
 @media (max-width: 699px) {
   .fs-stage { order: 1; }
   .fc-root .fc-capwrap { max-height: 130px; }
-  .fc-root.fs-has .fc-capwrap { max-height: 0 !important; min-height: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; padding: 0 !important; overflow: hidden; }
   .fs-panel p.fs-topic { margin-right: 50px !important; font-size: 18px !important; letter-spacing: -0.02em !important; padding-bottom: 6px !important; }
   .fs-panel { width: 100%; }
   .fs-in { aspect-ratio: auto; min-height: 490px; }
@@ -170,18 +170,20 @@ interface Props {
   img?: string;
   srcSet?: string;
   alt: string;
+  focus: [number, number]; // what to keep when the photo is trimmed: across and down, 0 to 1
   onClose: (e?: React.MouseEvent) => void;
   onGo: () => void;
   children: React.ReactNode; // the strip itself
 }
 
-export default function FilmSlides({ open, slides, title, href, img, srcSet, alt, onClose, onGo, children }: Props) {
+export default function FilmSlides({ open, slides, title, href, img, srcSet, alt, focus, onClose, onGo, children }: Props) {
   const [n, setN] = useState(0);
   const stage = useRef<HTMLDivElement | null>(null);
   const panel = useRef<HTMLDivElement | null>(null);
   const more = useRef<HTMLAnchorElement | null>(null);
   const [h, setH] = useState(0);
   const last = slides.length - 1;
+  const [fx, fy] = focus;
 
   /* Measure the middle frame's place inside the panel, and the panel's height. */
   useLayoutEffect(() => {
@@ -211,7 +213,12 @@ export default function FilmSlides({ open, slides, title, href, img, srcSet, alt
         put("--iw", `${big.toFixed(2)}px`);
         put("--ih", `${(big / ar).toFixed(2)}px`);
         put("--is", (small / big).toFixed(5));
-        put("--iy", `${((h0 - Ht) / 2).toFixed(2)}px`);
+        /* Where the picture's middle sits at each end, so the trimming keeps the people in. */
+        const mid = (win: number, size: number, f: number) => size / 2 - (size - win) * f;
+        put("--ox", `${(mid(W, big, fx) - W / 2).toFixed(2)}px`);
+        put("--oy", `${(mid(Ht, big / ar, fy) - Ht / 2).toFixed(2)}px`);
+        put("--ix", `${(mid(W, small, fx) - W / 2).toFixed(2)}px`);
+        put("--iy", `${(mid(h0, small / ar, fy) - Ht / 2).toFixed(2)}px`);
       }
       setH(p.offsetHeight);
     };
@@ -222,7 +229,7 @@ export default function FilmSlides({ open, slides, title, href, img, srcSet, alt
     const pic = p.querySelector("a.fs-photo img");
     pic?.addEventListener("load", set);
     return () => { ro.disconnect(); pic?.removeEventListener("load", set); };
-  }, [slides]);
+  }, [slides, fx, fy]);
 
   useEffect(() => {
     if (!open) return;
