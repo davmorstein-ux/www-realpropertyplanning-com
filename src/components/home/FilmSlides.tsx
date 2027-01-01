@@ -1,16 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { X } from "lucide-react";
+import { Pause, Play, RotateCcw, X } from "lucide-react";
 
 /**
- * Short overview that opens out of the film strip's middle frame (Dec 31, 2026, the
- * owner's idea): choosing a topic turns the strip, then the middle frame grows into a few
- * slides the visitor steps through by hand (never timed, so slow readers are not rushed).
- * The photo and "Read the full guide" both open the topic's page.
+ * The film strip's picture show (Jan 1, 2027, the owner's idea, agreed step by step):
+ * choosing a topic turns the strip, the middle frame enlarges, its photo fades, and a short
+ * summary plays on it by itself like a slide show. It stops on the last slide. The photo and
+ * "Learn More" open the topic's page; Pause and the X are the only other controls.
  *
- * Slides live in FILM_SLIDES below, keyed by the frame's `key` in FilmCarousel. A topic
- * without slides behaves as it did before. Every statement in a slide must already be
- * on the page it opens, or on a page under it.
+ * Wording below was approved by the owner (Jan 1, 2027), keyed by the frame's `key` in
+ * FilmCarousel. Every statement must already be on the page it opens, or a page under it.
+ * The first slide's title is the visitor's own question.
  *
  * Class names start fs- and avoid the index.css substrings (card, tile, section, btn, cta).
  */
@@ -18,17 +18,65 @@ export interface Slide { title: string; text?: string; points?: string[] }
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const FILM_SLIDES: Record<string, Slide[]> = {
+  helpingParent: [
+    { title: "“Mom needs more help. Where do we start?”", text: "Start with safety at home and an early conversation." },
+    { title: "Safety at home", points: ["Clear loose rugs and cluttered hallways.", "Add grab bars and stair handrails.", "Improve the lighting."] },
+    { title: "Talk before a crisis", points: ["Ask what your parent wants.", "Find the will, power of attorney and insurance papers.", "Look at what care costs."] },
+  ],
   handlingEstate: [
-    { title: "“Dad passed. What do we do first?”", text: "Very little has to be decided in the first days. Here is a short overview, one step at a time." },
-    { title: "Start with these", points: ["Lock up the house, and tell the insurance company.", "Look for the original will, not a copy.", "Order several certified death certificates."] },
-    { title: "Who can make decisions?", points: ["A will names an executor, but the court has to appoint them.", "Not every estate needs probate.", "A probate attorney can tell you what applies."] },
-    { title: "Before the house is sold", points: ["Confirm who has the legal authority to sell.", "Find out what the home was worth on the date of death.", "Compare keeping, renting and selling."] },
+    { title: "“Dad passed. What do we do first?”", text: "Very little has to be decided in the first days." },
+    { title: "Start with these", points: ["Lock up the house and tell the insurance company.", "Look for the original will.", "Order several certified death certificates."] },
+    { title: "Before the house is sold", points: ["Find out if probate is needed.", "Confirm who has authority to sell.", "Learn what the home was worth on the date of death."] },
+  ],
+  planAhead: [
+    { title: "“Are our papers in order?”", text: "The best time to check is while nothing is urgent." },
+    { title: "Papers to ask an attorney about", points: ["A will or trust.", "A power of attorney.", "A healthcare directive."] },
+    { title: "Why it matters", points: ["A power of attorney must be signed while the person still has legal capacity.", "Without one, a court process may be needed.", "Written wishes can reduce family conflict."] },
+  ],
+  needProfessional: [
+    { title: "“Who should I call for this?”", text: "It depends on the question you need answered." },
+    { title: "Legal, tax and value", points: ["Attorney: wills, probate and authority.", "CPA: taxes on inherited property.", "Appraiser: an independent home value."] },
+    { title: "Care and the home", points: ["Senior living advisor: care and housing options.", "Real estate broker: selling the home.", "You contact each one directly."] },
+  ],
+  inherited: [
+    { title: "“We inherited the house. Keep it or sell?”", text: "Each choice has different costs and taxes." },
+    { title: "Your main choices", points: ["Sell it.", "Keep it or rent it out.", "Buy out the other heirs."] },
+    { title: "Before you decide", points: ["Confirm who has legal authority.", "Add up taxes, insurance and utilities.", "Ask a CPA about taxes before selling."] },
+  ],
+  moreCare: [
+    { title: "“Is it time for assisted living?”", text: "It’s one of several choices." },
+    { title: "More independent", points: ["In-home care: support while staying at home.", "Independent living: less upkeep and more community."] },
+    { title: "More daily care", points: ["Assisted living: meals, medication reminders and personal support.", "Adult family home: a smaller, home-like setting.", "Memory care: for Alzheimer’s or other dementia."] },
+  ],
+  payForCare: [
+    { title: "“How will we pay for Mom’s care?”", text: "Many families start with savings, and some later turn to Medicaid." },
+    { title: "Medicare and Medicaid", points: ["Medicare covers only short-term skilled care.", "Medicaid can cover long-term care for those who qualify.", "It looks at both medical need and finances."] },
+    { title: "Before you apply", points: ["Gifts made in the past five years can delay coverage.", "Special rules protect a spouse living at home.", "Talk with an elder law attorney early."] },
+  ],
+  sellParentsHome: [
+    { title: "“Should we sell the house to pay for care?”", text: "The home is often the main asset available." },
+    { title: "Work out the numbers", points: ["What the home is worth.", "What’s left after the mortgage and selling costs.", "How long that could pay for care."] },
+    { title: "Before you list it", points: ["Decide whether to sell before or after the move.", "Ask how a sale affects Medicaid.", "Ask about capital gains tax."] },
+  ],
+  mortgage: [
+    { title: "“We’re behind on the mortgage. Is it too late?”", text: "The earlier you act, the more choices stay open." },
+    { title: "Do these first", points: ["Call a free housing counselor at 1-877-894-HOME (4663).", "Answer the lender.", "Keep every notice and watch the dates."] },
+    { title: "Possible options", points: ["Catch up or ask for a repayment plan.", "Ask about changing the loan.", "Sell before the foreclosure sale."] },
+  ],
+  lotRent: [
+    { title: "“Our lot rent keeps going up. What can we do?”", text: "Start with what Washington State law allows." },
+    { title: "The rules", points: ["Most communities can’t raise rent more than 5% in 12 months.", "Some exemptions apply.", "Written notice is required at least three months ahead."] },
+    { title: "If you plan to sell", points: ["Higher lot rent can lower what a buyer will pay.", "Rent may go up once after a sale.", "Ask the community what the buyer’s rent will be."] },
   ],
 };
 
-/* Set when a visitor opens a topic's page from the strip; BackToTopics reads it. */
- 
-export const FROM_STRIP_KEY = "rpp-from-strip";
+/* Time to read a slide: a steady pace for older readers, about 140 words a minute, plus the
+   fade and a moment to settle. */
+/* Keep hyphenated words and the hotline number on one line. */
+const noBreak = (t: string) =>
+  t.split(/(\S+-\S+)/).map((part, k) => (k % 2 ? <span key={k} className="fs-nb">{part}</span> : part));
+
+const readMs = (s: Slide) => 2200 + 430 * [s.title, s.text ?? "", ...(s.points ?? [])].join(" ").split(/\s+/).filter(Boolean).length;
 
 export const OPEN_MS = 1700;
 export const CLOSE_MS = 900;
@@ -70,32 +118,30 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
 .fs-panel ul.fs-ul { margin: 0 !important; padding: 0 !important; list-style: none !important; }
 .fs-panel ul.fs-ul li { position: relative; margin: 0 0 14px !important; padding: 0 0 0 28px !important; list-style: none !important; font-size: 24px !important; font-weight: 800 !important; line-height: 1.35 !important; color: #000000 !important; text-shadow: 0 0 3px #fff, 0 0 7px rgba(255,255,255,.95), 0 0 14px rgba(255,255,255,.8) !important; }
 .fs-panel ul.fs-ul li::before { content: "" !important; position: absolute; left: 0; top: .36em; width: 9px; height: 15px; border-radius: 2px; background: #8F1A2B; }
+.fs-panel .fs-slide span.fs-nb { white-space: nowrap !important; font: inherit !important; letter-spacing: inherit !important; color: inherit !important; }
 .fs-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.fs-nav { display: flex; align-items: center; gap: 16px; }
-.fs-panel .fs-count { font-size: 19px !important; font-weight: 800 !important; color: #000000 !important; text-shadow: 0 0 3px #fff, 0 0 7px rgba(255,255,255,.95), 0 0 14px rgba(255,255,255,.8) !important; white-space: nowrap; }
-.fs-panel button.fs-step { min-width: 96px; min-height: 50px; padding: 0 22px !important; border: 2px solid #0D3A76 !important; border-radius: 999px; background: #ffffff !important; color: #0D3A76 !important; font-size: 18px !important; font-weight: 700 !important; cursor: pointer; transition: background-color .3s ease, color .3s ease; }
-.fs-panel button.fs-step.fs-off { visibility: hidden; }
+.fs-panel button.fs-step { display: inline-flex !important; align-items: center; justify-content: center; gap: 9px; min-width: 124px; min-height: 50px; padding: 0 22px !important; border: 2px solid #0D3A76 !important; border-radius: 999px; background: #ffffff !important; color: #0D3A76 !important; font-size: 18px !important; font-weight: 700 !important; cursor: pointer; transition: background-color .3s ease, color .3s ease; }
+.fs-panel button.fs-step svg { width: 20px; height: 20px; flex: none; }
 .fs-panel a.fs-full { display: flex !important; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px !important; border-radius: 999px; text-decoration: none !important; font-size: 19px !important; font-weight: 700 !important; color: #ffffff !important; background: linear-gradient(180deg, #2a5ca3 0%, #12458a 38%, #0D3A76 62%, #0a2f61 100%) !important; box-shadow: 0 3px 0 #061f45, 0 8px 14px -6px rgba(6,31,69,.45); }
 .fs-panel button.fs-x { position: absolute; z-index: 3; top: 14px; right: 14px; display: flex !important; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0 !important; border: 2px solid #0D3A76 !important; border-radius: 50%; background: #ffffff !important; color: #0D3A76 !important; cursor: pointer; opacity: 0; transition: opacity .3s ease, background-color .3s ease, color .3s ease; }
 .fs-open .fs-panel button.fs-x { opacity: 1; transition: opacity 1.1s ease ${OPEN_MS + 250}ms, background-color .3s ease, color .3s ease; }
 .fs-panel button.fs-x svg { width: 24px; height: 24px; }
 @media (hover: hover) { .fs-panel button.fs-step:hover, .fs-panel button.fs-x:hover { background: #0D3A76 !important; color: #ffffff !important; } .fs-panel a.fs-full:hover { filter: brightness(1.12); } }
 .fs-panel button:focus-visible, .fs-panel a.fs-full:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
-/* While the overview is open the caption under the strip would only repeat it. */
-.fc-root .fc-capwrap, .fc-root .fc-ctl, .fc-root .fc-arrow { transition: opacity .6s ease; }
-.fc-root.fs-has .fc-capwrap, .fc-root.fs-has .fc-ctl, .fc-root.fs-has .fc-arrow { opacity: 0; pointer-events: none; visibility: hidden; }
+.fc-root .fc-ctl, .fc-root .fc-arrow { transition: opacity .6s ease; }
+.fc-root.fs-has .fc-ctl, .fc-root.fs-has .fc-arrow { opacity: 0; pointer-events: none; visibility: hidden; }
 @media (min-width: 700px) and (max-width: 940px) { .fs-side { padding: 24px 28px 20px; } .fs-panel .fs-slide h3.fs-h { font-size: 30px !important; margin-bottom: 12px !important; } .fs-panel .fs-slide p.fs-p, .fs-panel ul.fs-ul li { font-size: 19px !important; } .fs-panel ul.fs-ul li { margin-bottom: 9px !important; } .fs-in { aspect-ratio: auto; min-height: 380px; } }
 @media (max-width: 699px) {
   .fs-stage { order: 1; }
-  .fc-root.fs-has .fc-capwrap { display: none !important; }
   .fs-panel { width: 100%; padding: 32px 5px; }
   .fs-panel::before, .fs-panel::after { height: 18px; background-size: calc(100% / 10) 100%; } .fs-panel::before { top: 7px; } .fs-panel::after { bottom: 7px; }
   .fs-in { aspect-ratio: auto; min-height: 490px; }
   .fs-side { padding: 20px 18px 18px; }
   .fs-panel .fs-slide h3.fs-h { margin: 0 44px 14px 0 !important; font-size: 28px !important; }
   .fs-panel .fs-slide p.fs-p, .fs-panel ul.fs-ul li { font-size: 20px !important; }
-  .fs-foot { flex-direction: column; align-items: stretch; gap: 14px; }
-  .fs-nav { justify-content: space-between; }
+  .fs-foot { gap: 10px; }
+  .fs-panel button.fs-step { min-width: 0; padding: 0 16px !important; }
+  .fs-panel a.fs-full { flex: 1; padding: 0 14px !important; }
 }
 @media (prefers-reduced-motion: reduce) { .fs-stage, .fs-stage > .fc-view, .fs-panel, .fs-panel *, .fs-panel a.fs-photo::after { transition: none !important; } }
 `;
@@ -115,6 +161,7 @@ interface Props {
 
 export default function FilmSlides({ open, slides, title, href, img, srcSet, alt, onClose, onGo, children }: Props) {
   const [n, setN] = useState(0);
+  const [paused, setPaused] = useState(false);
   const stage = useRef<HTMLDivElement | null>(null);
   const panel = useRef<HTMLDivElement | null>(null);
   const [h, setH] = useState(0);
@@ -146,6 +193,7 @@ export default function FilmSlides({ open, slides, title, href, img, srcSet, alt
   useEffect(() => {
     if (!open) return;
     setN(0);
+    setPaused(false);
     /* Bring the whole overview into view, then put the reading position on it. */
     const t = window.setTimeout(() => panel.current?.querySelector<HTMLElement>(".fs-on .fs-h")?.focus({ preventScroll: true }), 700);
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -153,10 +201,14 @@ export default function FilmSlides({ open, slides, title, href, img, srcSet, alt
     return () => { window.clearTimeout(t); window.removeEventListener("keydown", key); };
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const go = (to: number) => {
-    setN(to);
-    window.setTimeout(() => panel.current?.querySelector<HTMLElement>(".fs-on .fs-h")?.focus({ preventScroll: true }), 500);
-  };
+  /* The show: each slide stays long enough to read, then fades into the next, and the last
+     one stays. Pause holds the slide that is up; Play gives it its full time again. */
+  useEffect(() => {
+    if (!open || paused || n >= last) return;
+    const first = n === 0 ? OPEN_MS : 0; // the frame is still growing when slide one starts
+    const t = window.setTimeout(() => setN(n + 1), first + readMs(slides[n]));
+    return () => window.clearTimeout(t);
+  }, [open, paused, n, last, slides]);
 
   return (
     <div ref={stage} className={`fs-stage${open ? " fs-open" : " fs-shut"}`} style={{ "--fs-h": open ? `${h + 14}px` : "0px" } as React.CSSProperties}>
@@ -165,26 +217,26 @@ export default function FilmSlides({ open, slides, title, href, img, srcSet, alt
       {slides.length > 0 && (
         <div ref={panel} className="fs-panel" role="region" aria-label={`Overview: ${title}`} aria-hidden={open ? undefined : true} data-no-pulse>
           <div className="fs-in">
-            <Link to={href} className="fs-photo" onClick={onGo} aria-label={`Read the full guide: ${title}`}>
+            <Link to={href} className="fs-photo" onClick={onGo} tabIndex={-1} aria-hidden="true">
               {img ? <img src={img} srcSet={srcSet} sizes="(max-width: 699px) 170vw, 940px" alt={alt} loading="lazy" decoding="async" /> : null}
             </Link>
             <div className="fs-side">
-              <div className="fs-deck">
+              <div className="fs-deck" aria-live="polite">
                 {slides.map((s, k) => (
                   <div key={s.title} className={`fs-slide${k === n ? " fs-on" : ""}`} aria-hidden={k === n ? undefined : true}>
                     <h3 className="fs-h" tabIndex={-1}>{s.title}</h3>
-                    {s.text ? <p className="fs-p">{s.text}</p> : null}
-                    {s.points ? <ul className="fs-ul">{s.points.map((p) => <li key={p}>{p}</li>)}</ul> : null}
+                    {s.text ? <p className="fs-p">{noBreak(s.text)}</p> : null}
+                    {s.points ? <ul className="fs-ul">{s.points.map((p) => <li key={p}>{noBreak(p)}</li>)}</ul> : null}
                   </div>
                 ))}
               </div>
               <div className="fs-foot">
-              <div className="fs-nav">
-                <div><button type="button" className={`fs-step${n === 0 ? " fs-off" : ""}`} onClick={() => go(n - 1)}>Back</button></div>
-                <span className="fs-count">{n + 1} of {slides.length}</span>
-                <div><button type="button" className={`fs-step${n === last ? " fs-off" : ""}`} onClick={() => go(n + 1)}>Next</button></div>
-              </div>
-              <Link to={href} className="fs-full" onClick={onGo}>Read the full guide</Link>
+                {n >= last ? (
+                  <button type="button" className="fs-step" onClick={() => { setPaused(false); setN(0); }}><RotateCcw aria-hidden="true" />Replay</button>
+                ) : (
+                  <button type="button" className="fs-step" onClick={() => setPaused((v) => !v)}>{paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}{paused ? "Play" : "Pause"}</button>
+                )}
+                <Link to={href} className="fs-full" onClick={onGo} aria-label={`Learn More: ${title}`}>Learn More</Link>
               </div>
             </div>
             <button type="button" className="fs-x" onClick={onClose} aria-label="Close the overview"><X aria-hidden="true" /></button>

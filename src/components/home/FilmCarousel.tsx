@@ -2,7 +2,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { Link, useNavigate } from "react-router-dom";
 import { Home, Pause, Play } from "lucide-react";
 import RppArrow from "@/components/RppArrow";
-import FilmSlides, { CLOSE_MS, FILM_SLIDES, FROM_STRIP_KEY } from "@/components/home/FilmSlides";
+import FilmSlides, { CLOSE_MS, FILM_SLIDES } from "@/components/home/FilmSlides";
+import { FROM_STRIP_KEY } from "@/lib/fromStrip";
 import tileHelping from "@/assets/tiles/tile-helping-loved-one-v3.webp";
 import tileHelpingSm from "@/assets/tiles/tile-helping-loved-one-v3-640.webp";
 import tileEstate from "@/assets/tiles/tile-handling-estate-v4.webp";
@@ -47,24 +48,22 @@ interface Frame {
   srcSet?: string;
   alt: string;
   pos?: string;
-  /** The visitor's own question, shown over the middle photo once it settles (Dec 27, 2026). */
-  ask?: string;
 }
 
 const FRAMES: Frame[] = [
-  { key: "helpingParent", title: "I’m helping a parent", line: "Care, money and housing choices, one step at a time.", ask: "Mom needs more help. Where do we start?", href: "/helping-an-aging-parent", img: tileHelpingSm, srcSet: `${tileHelpingSm} 640w, ${tileHelping} 1160w`, alt: "Adult daughter hugging her senior mother on a couch" },
-  { key: "handlingEstate", title: "I’m handling an estate", line: "For anyone helping after a death: first steps, probate and the house.", ask: "Dad passed. What do we do first?", href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
-  { key: "planAhead", title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", ask: "Are our papers in order?", href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
-  { key: "needProfessional", cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", ask: "Who should I call for this?", href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
-  { key: "inherited", title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", ask: "We inherited the house. Keep it or sell?", href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
-  { key: "moreCare", title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", ask: "Is it time for assisted living?", href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
-  { key: "payForCare", title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", ask: "How will we pay for Mom’s care?", href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
-  { key: "sellParentsHome", title: "I’m selling a parent’s home", line: "Using the house to pay for senior living.", ask: "Should we sell the house to pay for care?", href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
-  { key: "mortgage", title: "I’m behind on my mortgage", line: "Options and deadlines when foreclosure is close.", ask: "We’re behind on the mortgage. Is it too late?", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
+  { key: "helpingParent", title: "I’m helping a parent", line: "Care, money and housing choices, one step at a time.", href: "/helping-an-aging-parent", img: tileHelpingSm, srcSet: `${tileHelpingSm} 640w, ${tileHelping} 1160w`, alt: "Adult daughter hugging her senior mother on a couch" },
+  { key: "handlingEstate", title: "I’m handling an estate", line: "For anyone helping after a death: first steps, probate and the house.", href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
+  { key: "planAhead", title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
+  { key: "needProfessional", cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
+  { key: "inherited", title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
+  { key: "moreCare", title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
+  { key: "payForCare", title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
+  { key: "sellParentsHome", title: "I’m selling a parent’s home", line: "Using the house to pay for senior living.", href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
+  { key: "mortgage", title: "I’m behind on my mortgage", line: "Options and deadlines when foreclosure is close.", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
   /* Dec 25, 2026: added as an 11th topic. Photo: iStock 2214611317, licensed by the owner.
      Dec 30, 2026 (owner): back to 10 topics ("I'm the executor" removed; "I'm handling an
      estate" covers it), so every topic has its own button, five on each side. */
-  { key: "lotRent", title: "My lot rent keeps rising", line: "Manufactured homes on rented land: rights, rent limits and options.", ask: "Our lot rent keeps going up. What can we do?", href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
+  { key: "lotRent", title: "My lot rent keeps rising", line: "Manufactured homes on rented land: rights, rent limits and options.", href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
 ];
 
 const N = FRAMES.length;
@@ -198,10 +197,6 @@ const BACK = Array.from({ length: Math.ceil((2 * Math.PI - 2 * SIL) / BACK_STEP)
     "--n": n,
   } as React.CSSProperties;
 });
-
-/* Keep hyphenated words ("long-term", "in-home") on one line. */
-const noBreak = (t: string) =>
-  t.split(/(\S+-\S+)/).map((part, n) => (n % 2 ? <span key={n} className="fc-nb">{part}</span> : part));
 
 const CSS = `
 .fc-root { position: relative; margin: 0 auto; max-width: 1240px; overflow: hidden; overflow: clip; overflow-clip-margin: 24px; container-type: inline-size; }
@@ -432,19 +427,6 @@ button.fc-topic { padding-left: 20px !important; }
 /* A soft shadow under the drum so it floats, as the old strip did. */
 .fc-view::after { content: ""; position: absolute; left: 8%; right: 8%; top: calc(var(--ft) + (var(--fw) - 8px) * var(--ar) + 72px - 6px); height: 26px; pointer-events: none;
   background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.30), rgba(0,0,0,0) 70%); filter: blur(2px); }
-.fc-asks { position: absolute; z-index: 2; pointer-events: none; top: calc(var(--ft) + 34px); left: calc(50% - var(--fw) / 2 + 4px); width: calc(var(--fw) - 8px); height: calc((var(--fw) - 8px) * var(--ar)); border-radius: 5px; overflow: hidden; }
-.fc-ask { position: absolute; left: 0; right: 0; bottom: 0; display: flex !important; align-items: flex-end; min-height: 55%; padding: 0 10px 9px; box-sizing: border-box; background: linear-gradient(180deg, rgba(10,8,6,0) 0%, rgba(10,8,6,.55) 45%, rgba(10,8,6,.82) 100%); opacity: 0; transition: opacity 1.2s cubic-bezier(.45,.05,.55,.95); }
-/* Dec 27, 2026 (owner: "fade up elegantly, not a jump"): the dark band fades in, then the
-   words rise a little and fade in just after it. Out is quick and plain. */
-.fc-leaving .fc-ask, .fc-leaving .fc-root span.fc-ask-t, .fc-leaving span.fc-ask-t { transition: opacity ${LEAVE_MS - 50}ms ease-out, transform 0s ${LEAVE_MS}ms !important; }
-.fc-ask.fc-ask-on { opacity: 1; transition: opacity 1.3s cubic-bezier(.45,.05,.55,.95); }
-.fc-root span.fc-ask-t { opacity: 0; transform: translateY(20px); transition: opacity 1.1s cubic-bezier(.45,.05,.55,.95), transform 0s 1.2s; }
-/* Dec 27, 2026 (owner, second time: still too quick): slower again, then a touch quicker. The band takes 1.3 s;
-   the words start 0.3 s later and take about 1.5 s, easing in and out so the change is gradual
-   from start to finish. */
-.fc-ask.fc-ask-on span.fc-ask-t { opacity: 1; transform: none; transition: opacity 1.45s cubic-bezier(.45,.05,.55,.95) .3s, transform 1.6s cubic-bezier(.25,.6,.3,1) .3s; }
-.fc-root span.fc-ask-t { display: block; width: 100%; text-align: center; color: #ffffff !important; font-size: clamp(12.5px, calc(var(--fw) * 0.062), 17px) !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.005em; text-shadow: 0 1px 3px rgba(0,0,0,.6); text-wrap: balance; }
-@media (prefers-reduced-motion: reduce) { .fc-root span.fc-ask-t { transform: none !important; } }
 .fc-arrow { position: absolute; top: var(--fc-arrow-top, 30%); z-index: 5; display: flex !important; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0 !important; border-radius: 50%; cursor: pointer;
   /* Dec 28, 2026 (owner: the solid navy ones looked too heavy): a light, raised white
      button. Pearl-white face, hairline navy ring, a thin pale edge below and a soft
@@ -485,6 +467,13 @@ button.fc-topic { padding-left: 20px !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fc-item, .fc-sl, a.fc-cap { transition: none !important; animation: none !important; }
+}
+/* Jan 1, 2027 (owner): the line under the middle topic is gone (the picture show replaces
+   it), so the laptop panel becomes the same plain pill phones have. */
+@media (min-width: 700px) {
+  .fc-root .fc-under .fc-capwrap { align-self: center; justify-self: center; width: 100%; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+  .fc-root .fc-capwrap a.fc-cap { text-align: center; }
+  .fc-root .fc-capwrap a.fc-cap .fc-title { display: inline-flex !important; align-items: center; justify-content: center; min-height: 54px; max-width: 100%; padding: 8px 26px !important; border-radius: 999px; background: #ffffff; border: 4px solid #0D3A76; font-size: 21px !important; line-height: 1.2 !important; letter-spacing: -0.01em !important; }
 }
 `;
 
@@ -593,6 +582,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
      strip has turned to it. openK is that topic; slideK stays set while it closes. */
   const [openK, setOpenK] = useState<number | null>(null);
   const [slideK, setSlideK] = useState<number>(() => Math.max(0, FRAMES.findIndex((f) => FILM_SLIDES[f.key])));
+  const hovLock = useRef<{ x: number; y: number } | null>(null);
   const openT = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(openT.current), []);
   const hasSlides = (k: number) => !!FILM_SLIDES[FRAMES[k].key];
@@ -602,7 +592,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     const head = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
     const y = el.getBoundingClientRect().top;
     const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (y < head || y > window.innerHeight * 0.3) window.scrollBy({ top: y - head - 14, behavior: calm ? "auto" : "smooth" });
+    if (Math.abs(y - head - 14) > 8) window.scrollBy({ top: y - head - 14, behavior: calm ? "auto" : "smooth" });
   };
   /* Opens topic k's overview after the turn (d frames) has come to rest. */
   const openAfter = (k: number, d: number) => {
@@ -611,8 +601,28 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     setSlideK(k);
     toStrip();
     const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    openT.current = window.setTimeout(() => setOpenK(k), d === 0 || calm ? 60 : LEAVE_MS + 1300 + 380 * Math.abs(d) + OVER_BACK_MS + 300);
+    openT.current = window.setTimeout(() => setOpenK(k), d === 0 || calm ? 60 : LEAVE_MS + 1300 + 380 * Math.abs(d) + OVER_BACK_MS + 60);
   };
+  /* "Back to topics" lands here. The page above is still loading then and pushes the strip
+     about, so line the heading and strip up under the site header again until the visitor
+     scrolls (Jan 1, 2027). */
+  useEffect(() => {
+    if (window.location.hash !== "#rpp-start-here") return;
+    let mine = true;
+    hovLock.current = { x: -1, y: -1 };
+    const stop = () => { mine = false; };
+    const evs = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    evs.forEach((e) => window.addEventListener(e, stop, { passive: true }));
+    const align = () => {
+      const el = root.current?.closest("section")?.querySelector("h2") ?? root.current;
+      if (!mine || !el) return;
+      const head = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+      const off = el.getBoundingClientRect().top - head - 16;
+      if (Math.abs(off) > 4) window.scrollBy({ top: off, behavior: "auto" });
+    };
+    const ts = [60, 250, 600, 1200, 2000].map((t) => window.setTimeout(align, t));
+    return () => { ts.forEach((t) => window.clearTimeout(t)); evs.forEach((e) => window.removeEventListener(e, stop)); };
+  }, []);
   const shut = () => { window.clearTimeout(openT.current); setOpenK(null); };
   const spin = (d: number) => {
     spinT.current.forEach((t) => window.clearTimeout(t));
@@ -688,7 +698,6 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   const [hov, setHov] = useState<number | null>(null); // frame under the mouse
   /* After a frame is turned to the middle, another frame slides under the resting mouse;
      hover is ignored until the mouse really moves, so the chosen topic's caption stays. */
-  const hovLock = useRef<{ x: number; y: number } | null>(null);
   const lockHover = (e?: { clientX: number; clientY: number }) => { hovLock.current = { x: e?.clientX ?? -1, y: e?.clientY ?? -1 }; };
   const onMove = (e: React.PointerEvent) => {
     const l = hovLock.current;
@@ -711,14 +720,14 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     }
     /* Opening the middle topic: keep the choice first, because the sitewide pulse may already
        have taken over the click (and will open the page itself). */
-    if (d === 0 && e.button === 0) { remember(); fromStrip(href); }
+    if (d === 0 && e.button === 0) { remember(); if (!hasSlides(k)) fromStrip(href); }
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if (chosen) return;
     setStopped(true);
     setHov(null);
     if (d !== 0) { lockHover(e); setPicked(k); spin(d); openAfter(k, d); return; }
-    if (hasSlides(k) && (e.currentTarget as HTMLElement).classList.contains("fc-hit")) { openAfter(k, 0); return; }
+    if (hasSlides(k)) { if (openK !== k) openAfter(k, 0); return; } // the middle frame or its pill plays the show
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { navigate(href); return; }
     setChosen(true);
     setGoing(true);
@@ -739,7 +748,8 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   const autoAt = useRef(-1e9); // when the strip last changed topic by itself
   useEffect(() => { if (!stopped) autoAt.current = performance.now(); }, [active]); // eslint-disable-line react-hooks/exhaustive-deps
   /* A topic in the list turns the strip, the shortest way, until that topic is in the middle. */
-  const goTo = (k: number) => {
+  const goTo = (k: number, e?: React.MouseEvent) => {
+    lockHover(e); // the page may scroll the strip under a still mouse
     const d = dist(k);
     setPicked(k);
     setStopped(true);
@@ -774,7 +784,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   }
   const topic = (f: Frame, k: number) => (
     <li key={f.key}>
-      <button type="button" className={`fc-topic${k === shown ? " fc-now" : ""}`} aria-pressed={k === shown} onClick={() => goTo(k)}>{f.title}</button>
+      <button type="button" className={`fc-topic${k === shown ? " fc-now" : ""}`} aria-pressed={k === shown} onClick={(e) => goTo(k, e)}>{f.title}</button>
     </li>
   );
   /* The lit frame: the one under the mouse, otherwise the middle one. */
@@ -851,14 +861,6 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
         <button type="button" className="fc-pin" onClick={() => setStopped((s) => !s)} aria-label={stopped ? "Start the topics turning" : "Stop the topics turning"}>
           {stopped ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
         </button>
-        {/* The visitor's question over the middle photo, once the strip has settled. */}
-        <div className="fc-asks" aria-hidden="true">
-          {FRAMES.map((f, k) => f.ask ? (
-            <span key={f.key} className={`fc-ask${k === active && landed && !settle ? " fc-ask-on" : ""}`}>
-              <span className="fc-ask-t">{f.ask}</span>
-            </span>
-          ) : null)}
-        </div>
         <div className="fc-hits">
           {cells.map(({ u, k, d }) => {
             const f = FRAMES[k];
@@ -871,6 +873,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
                 to={f.href}
                 className="fc-hit"
                 data-home-tile={f.key}
+                data-no-pulse
                 tabIndex={-1}
                 aria-hidden="true"
                 style={{ "--hl": a.toFixed(4), "--hw": (b - a).toFixed(4) } as React.CSSProperties}
@@ -896,6 +899,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
                   key={f.key}
                   to={f.href}
                   data-home-tile={f.key}
+                  data-no-pulse
                   className={`fc-cap${show ? " fc-show" : ""}${hov == null ? " fc-wait" : ""}`}
                   tabIndex={show ? undefined : -1}
                   aria-hidden={show ? undefined : true}
@@ -903,8 +907,6 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
                 >
                   <span className="fc-eyebrow" aria-hidden="true">Your topic</span>
                   <span className="fc-title">{f.title}<span className="fc-tarrow" aria-hidden="true" style={{ display: "none" }}><RppArrow size={24} /></span></span>
-                  <span className="fc-line">{noBreak(f.line)}</span>
-                  <span className="fc-go"><span className="fc-gotext">{f.cta ?? "Read the guide"}</span><svg className="fc-chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span>
                 </Link>
               );
             })}
