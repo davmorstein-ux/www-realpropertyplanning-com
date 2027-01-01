@@ -134,6 +134,7 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
   const [demoPh, setDemoPh] = useState<string | null>(null);
   const [ghostBox, setGhostBox] = useState<React.CSSProperties | null>(null);
   const demoStop = useRef(false);
+  const [rested, setRested] = useState(false); // the one round is over: show the plain placeholder
   useEffect(() => {
     if (!demo) return;
     const el = formRef.current;
@@ -142,6 +143,8 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
     let timers: number[] = [];
     let visible = false;
     let running = false;
+    let done = false;
+    let begun = false; // the one round starts when the box is first seen
     const clear = () => { timers.forEach((x) => window.clearTimeout(x)); timers = []; };
     const later = (fn: () => void, ms: number) => { timers.push(window.setTimeout(() => { if (!demoStop.current) fn(); }, ms)); };
     /* Dec 27, 2026 (owner: "too quick"): medium speed. Each of the three questions types
@@ -159,7 +162,9 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
         t += GAP_MS;
       });
       t += ROUND_PAUSE_MS;
-      later(cycle, t);
+      /* Jan 1, 2027 (owner: too much on the page moves at once): the examples type once, then
+         the plain placeholder stays. */
+      later(() => { done = true; running = false; setDemoPh(null); setRested(true); }, t);
     };
     /* Dec 27, 2026 (owner: "I see a question already typed in"): the typing runs all the
        time from page load, not only once the box scrolls into view, so whenever someone
@@ -168,23 +173,22 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
     visible = true;
     const onVis = () => {
       if (document.hidden) { clear(); running = false; }
-      else if (!running) { clear(); setDemoPh(""); later(cycle, 300); }
+      else if (begun && !done && !running) { clear(); setDemoPh(""); later(cycle, 300); }
     };
     document.addEventListener("visibilitychange", onVis);
     /* Dec 27, 2026 (owner: typing took too long to start after "Ask a question"): whenever
        the box comes into view, or the "Ask a question" link above jumps to it, the typing
        starts over from the first question straight away. */
-    const restart = () => { if (demoStop.current) return; clear(); setDemoPh(""); later(cycle, 0); };
+    const restart = () => { if (demoStop.current) return; begun = true; done = false; setRested(false); clear(); setDemoPh(""); later(cycle, 0); };
     let wasIn = false;
     const io = new IntersectionObserver((entries) => {
       const isIn = entries.some((e) => e.isIntersecting);
-      if (isIn && !wasIn) restart();
+      if (isIn && !wasIn && !done && !running) restart();
       wasIn = isIn;
     }, { threshold: 0.4 });
     io.observe(el);
     window.addEventListener("rpp-ask-restart", restart);
     setDemoPh("");
-    later(cycle, 0);
     return () => { document.removeEventListener("visibilitychange", onVis); window.removeEventListener("rpp-ask-restart", restart); io.disconnect(); clear(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [demo]);
@@ -291,7 +295,7 @@ export default function AskBox({ title = "Ask a question", accent = "#1B3A6B", c
               loadData().catch(() => {});
               if (demo) { demoStop.current = true; setDemoPh(null); }
             }}
-            placeholder={demo ? "" : placeholder}
+            placeholder={demo && !rested ? "" : placeholder}
             aria-label="Your question"
           />
         ) : (

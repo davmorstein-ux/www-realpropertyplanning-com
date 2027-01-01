@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Home, Pause, Play } from "lucide-react";
+import { Home } from "lucide-react";
 import RppArrow from "@/components/RppArrow";
 import FilmSlides, { CLOSE_MS, FILM_SLIDES } from "@/components/home/FilmSlides";
+import { FLOAT_GROW, LOOK } from "@/components/home/filmLook";
 import { FROM_STRIP_KEY } from "@/lib/fromStrip";
 import tileHelping from "@/assets/tiles/tile-helping-loved-one-v3.webp";
 import tileHelpingSm from "@/assets/tiles/tile-helping-loved-one-v3-640.webp";
@@ -155,7 +156,7 @@ const PERSP = 4.2;
 /* Each frame is drawn as SLICES narrow vertical strips, each on its own place on the drum,
    so the film bends smoothly instead of in flat panels with corners (Dec 22, 2026: "edges
    should be curved, not edgy"). R is the drum's radius in frame widths: one frame spans ALPHA. */
-const SLICES = 7;
+const SLICES: number = LOOK === "float" ? 1 : 7; // B: each photo is one flat picture on the curve
 const R = 1 / ALPHA;
 /* Where a frame's centre lands on screen (in frame widths from the middle), how large it
    looks there, and how wide: captions sit flat under that point. */
@@ -475,7 +476,42 @@ button.fc-topic { padding-left: 20px !important; }
   .fc-root .fc-capwrap a.fc-cap { text-align: center; }
   .fc-root .fc-capwrap a.fc-cap .fc-title { display: inline-flex !important; align-items: center; justify-content: center; min-height: 54px; max-width: 100%; padding: 8px 26px !important; border-radius: 999px; background: #ffffff; border: 4px solid #0D3A76; font-size: 21px !important; line-height: 1.2 !important; letter-spacing: -0.01em !important; }
 }
-`;
+.fc-ctl { margin: 0; }
+${LOOK === "film" ? `
+/* A (Jan 1, 2027, owner: the strip is overpowering): lighter, warm-gray film, and everything
+   but the middle photo fades toward the white page instead of toward black. */
+.fc-sl, .fc-frame { background: linear-gradient(180deg, #857b71 0%, #776d64 45%, #6b6159 100%) !important; }
+.fc-sl::after { background: #ffffff !important; opacity: .58; }
+.fc-sl::before { background: #ffffff !important; }
+.fc-bk { background: linear-gradient(180deg, rgba(190,183,175,0) 0, #beb7af 1.5px, #b3aba2 60%, #a79f96) !important; }
+.fc-bk > i { background: rgba(255,255,255,.25) !important; }
+.fc-bk::before, .fc-bk::after { filter: brightness(1.45); }
+.fc-num { color: #ffe3c4 !important; }
+.fc-view::after { opacity: .55; }
+` : `
+/* B (Jan 1, 2027, the owner's idea: "remove the filmstrip so the images are just floating"):
+   the photos keep their places on the curve; the middle one is larger and clear, the others
+   smaller and softer. They hold still: floating is how they look, not something they do. */
+.fc-back, .fc-num, .fc-frame::before, .fc-frame::after, .fc-view::after, .fc-sl::before, .fc-sl::after { display: none !important; content: none !important; }
+.fc-sl { background: none !important; overflow: visible !important; }
+.fc-frame { background: none !important; padding: 30px 14px 42px !important; }
+.fc-photo { border-radius: 14px; background: #ffffff; box-shadow: 0 18px 30px -16px rgba(28,25,23,.5), 0 3px 10px -4px rgba(28,25,23,.22); transition: opacity .8s ease; }
+.fc-root .fc-photo img { opacity: .55 !important; transition: opacity 1.1s cubic-bezier(.45,.05,.55,.95) !important; }
+.fc-root .fc-item.fc-lit .fc-photo img { opacity: 1 !important; }
+.fc-item { transform: scale(.9); transition: transform 1.4s cubic-bezier(.45,.05,.55,.95), opacity ${SLIDE_MS}ms ease; }
+.fc-item.fc-on { transform: scale(${FLOAT_GROW}); }
+/* While turning, the next photo grows only as it nears the middle, so it never overlaps its neighbour. */
+.fc-spin .fc-item.fc-on { transition: transform 1.2s cubic-bezier(.45,.05,.55,.95) calc(var(--spd) * .42); }
+.fc-spin .fc-item:not(.fc-on) { transition: transform .7s cubic-bezier(.45,.05,.55,.95); }
+/* Photos leaving the back of the curve fade late in the turn, not at its start. */
+.fc-item.fc-gone .fc-photo { opacity: 0; transition: opacity .7s ease .5s; }
+.fc-spin .fc-item.fc-gone .fc-photo { transition: opacity .7s ease calc(var(--spd) * .3); }
+/* Larger photos and less empty room, now that no film needs the space. */
+.fc-view { --vis: 3.9; --ft: calc(var(--fw) * .02); margin-bottom: -34px; }
+@media (max-width: 999px) { .fc-view { --vis: 2.7; } }
+@media (max-width: 699px) { .fc-view { --vis: 1.42; } }
+@media (prefers-reduced-motion: reduce) { .fc-photo, .fc-photo img { transition: none !important; } }
+`}`;
 
 /* Dec 28, 2026 (owner): the list of ten only changes when a visitor opens the topic in the
    middle. That choice is kept for the visit, so on coming back the chosen topic is still in
@@ -494,7 +530,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   const [memo] = useState<Memo | null>(() => (typeof window === "undefined" ? null : readMemo()));
   const begin = memo?.center ?? START;
   const [i, setI] = useState(begin); // the frame in the middle, counted without wrapping (it keeps growing)
-  const [stopped, setStopped] = useState(!!memo); // stopped for good (arrow, swipe, pause, reduced motion)
+  const [stopped, setStopped] = useState(true); // Jan 1, 2027 (owner: too much motion): the strip never turns by itself, only when a visitor turns it
   const [hold, setHold] = useState(false); // paused while hovered, focused or off screen
   const [inView, setInView] = useState(false);
   const root = useRef<HTMLDivElement | null>(null);
@@ -858,9 +894,6 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
             );
           })}
         </ul>
-        <button type="button" className="fc-pin" onClick={() => setStopped((s) => !s)} aria-label={stopped ? "Start the topics turning" : "Stop the topics turning"}>
-          {stopped ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-        </button>
         <div className="fc-hits">
           {cells.map(({ u, k, d }) => {
             const f = FRAMES[k];
@@ -917,10 +950,6 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
       </div>
       <div className="fc-ctl">
         <button type="button" className="fc-arrow fc-prev" aria-label="Move the strip left" onClick={() => manual(1)}><RppArrow size={26} /></button>
-        <button type="button" className="fc-pause" onClick={() => setStopped((s) => !s)} aria-label={stopped ? "Start the topics turning" : "Stop the topics turning"}>
-          {stopped ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
-          {stopped ? "Play" : "Pause"}
-        </button>
         <button type="button" className="fc-arrow fc-next" aria-label="Move the strip right" onClick={() => manual(-1)}><RppArrow size={26} /></button>
       </div>
       <p className="sr-only" aria-live="polite">{stopped ? `${FRAMES[active].title}: ${FRAMES[active].line}` : ""}</p>
