@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
-import { Home } from "lucide-react";
+import { Home, ChevronRight } from "lucide-react";
 import RppArrow from "@/components/RppArrow";
 import FilmSlides, { CLOSE_MS, EASE_OPEN, FILM_SLIDES, OPEN_MS } from "@/components/home/FilmSlides";
-import { FLOAT_GROW } from "@/components/home/filmLook";
+import { BENT, edges, EYE, path, PERSP, PHOTO, poseCss, TALL } from "@/components/home/ringPath";
 import { FROM_STRIP_KEY } from "@/lib/fromStrip";
 import tileHelping from "@/assets/tiles/tile-helping-loved-one-v3.webp";
 import tileHelpingSm from "@/assets/tiles/tile-helping-loved-one-v3-640.webp";
@@ -49,22 +49,25 @@ interface Frame {
   /* What to keep when the photo is trimmed: across (0 left, 1 right) and down (0 top, 1 bottom).
      Chosen photo by photo so no head or face is cut off (owner, Jan 1, 2027). */
   focus: [number, number];
+  /* On the wide overview slide the words cover the left side, so the picture is enlarged (first
+     number) and slid (second, 0 keeps its left edge) until the people stand clear of them. */
+  wide: [number, number];
 }
 
 const FRAMES: Frame[] = [
-  { key: "helpingParent", focus: [0.3, 0.1], title: "I’m helping a parent", line: "Care, money and housing choices, one step at a time.", href: "/helping-an-aging-parent", img: tileHelpingSm, srcSet: `${tileHelpingSm} 640w, ${tileHelping} 1160w`, alt: "Adult daughter hugging her senior mother on a couch" },
-  { key: "handlingEstate", focus: [0.58, 0], title: "I’m handling an estate", line: "For anyone helping after a death: first steps, probate and the house.", href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
-  { key: "planAhead", focus: [0.35, 0], title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
-  { key: "needProfessional", focus: [0.08, 0.2], cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
-  { key: "inherited", focus: [0.77, 0.9], title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
-  { key: "moreCare", focus: [0.7, 0], title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
-  { key: "payForCare", focus: [0.46, 0], title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
-  { key: "sellParentsHome", focus: [0.5, 0.5], title: "I’m selling a parent’s home", line: "Using the house to pay for senior living.", href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
-  { key: "mortgage", focus: [0.52, 0], title: "I’m behind on my mortgage", line: "Options and deadlines when foreclosure is close.", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
+  { key: "helpingParent", focus: [0.3, 0.1], wide: [1.3, 0], title: "I’m helping a parent", line: "Care, money and housing choices, one step at a time.", href: "/helping-an-aging-parent", img: tileHelpingSm, srcSet: `${tileHelpingSm} 640w, ${tileHelping} 1160w`, alt: "Adult daughter hugging her senior mother on a couch" },
+  { key: "handlingEstate", focus: [0.58, 0], wide: [1.25, 0.1], title: "I’m handling an estate", line: "For anyone helping after a death: first steps, probate and the house.", href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
+  { key: "planAhead", focus: [0.35, 0], wide: [1.4, 0], title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
+  { key: "needProfessional", focus: [0.08, 0.2], wide: [1, 0.5], cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
+  { key: "inherited", focus: [0.77, 0.9], wide: [1.25, 0], title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
+  { key: "moreCare", focus: [0.7, 0], wide: [1.15, 0], title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
+  { key: "payForCare", focus: [0.46, 0], wide: [1.3, 0], title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
+  { key: "sellParentsHome", focus: [0.5, 0.5], wide: [1.3, 0], title: "I’m selling a parent’s home", line: "Using the house to pay for senior living.", href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
+  { key: "mortgage", focus: [0.52, 0], wide: [1.25, 0], title: "I’m behind on my mortgage", line: "Options and deadlines when foreclosure is close.", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
   /* Dec 25, 2026: added as an 11th topic. Photo: iStock 2214611317, licensed by the owner.
      Dec 30, 2026 (owner): back to 10 topics ("I'm the executor" removed; "I'm handling an
      estate" covers it), so every topic has its own button, five on each side. */
-  { key: "lotRent", focus: [0.22, 0.6], title: "My lot rent keeps rising", line: "Manufactured homes on rented land: rights, rent limits and options.", href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
+  { key: "lotRent", focus: [0.22, 0.6], wide: [1.4, 0], title: "My lot rent keeps rising", line: "Manufactured homes on rented land: rights, rent limits and options.", href: "/articles/manufactured-home-on-rented-land", img: frameLotRent, alt: "An older couple walking across the deck of their gray-blue manufactured home" },
 ];
 
 const N = FRAMES.length;
@@ -78,30 +81,7 @@ const turnMs = (n: number) => 1300 + 380 * n;
 /* Starts gently, slows softly and stops right on the chosen photo. Jan 1, 2027 (owner): the small
    swing past the middle and drift back is gone; it read as a miss and made the photo wait. */
 const GLIDE = "cubic-bezier(.42,0,.2,1)";
-/* The ring. STEP is the angle between neighbouring photos (ten make a full circle); R is its
-   radius and PERSP the viewer's distance, both in photo-place widths (--fw). */
-const STEP = 360 / N;
-const R = 1.72;
-const PERSP = 4.2;
-const PHOTO = 0.92; // a photo's width within its place
-/* Each photo leans a little toward the viewer, most where it would otherwise stand edge-on and
-   show only as a thin line (two places from the front). Jan 1, 2027 (owner: "10 topics but only
-   8 images are visible"). In degrees, by distance from the front. */
-const LEAN = [0, 0, 28, 0, 0, 0];
-const lean = (d: number) => -Math.sign(d) * LEAN[Math.abs(d)];
-/* Where the near photos' left and right edges land on screen, for the click areas. */
-const edges = (d: number) => {
-  const th = (d * STEP * Math.PI) / 180;
-  const fa = th + (lean(d) * Math.PI) / 180;
-  const half = (PHOTO / 2) * (d === 0 ? FLOAT_GROW : 0.94);
-  const at = (q: number) => {
-    const x = R * Math.sin(th) + q * Math.cos(fa);
-    const z = R * (Math.cos(th) - 1) - q * Math.sin(fa);
-    return (x * PERSP) / (PERSP - z);
-  };
-  const a = at(-half), b = at(half);
-  return { l: Math.min(a, b), w: Math.abs(b - a) };
-};
+const BENT_MASK = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600' preserveAspectRatio='none'%3E%3Cpath d='${BENT}'/%3E%3C/svg%3E")`;
 
 const CSS = `
 .fc-root { position: relative; margin: 0 auto; max-width: 1240px; overflow: hidden; overflow: clip; container-type: inline-size; }
@@ -111,31 +91,32 @@ const CSS = `
    keeps those redraws inside the strip. */
 .fc-root { isolation: isolate; transform: translateZ(0); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 /* The ring itself: .fc-ring turns, the photos are fixed to it. */
-.fc-view { position: relative; --vis: 3.3; --fw: calc(100cqw / var(--vis)); --ph: calc(var(--fw) * ${PHOTO} * .56); --ft: calc(var(--fw) * .17);
+.fc-view { position: relative; --vis: 3.6; --fw: calc(100cqw / var(--vis)); --ph: calc(var(--fw) * ${PHOTO} * ${TALL}); --ft: calc(var(--fw) * .255);
   height: calc(var(--ft) + var(--ph) * 1.04 + 34px); perspective: calc(var(--fw) * ${PERSP});
   /* The eye is above the ring, so the far side shows over the near photos. */
-  perspective-origin: 50% calc(var(--ft) + var(--ph) / 2 - var(--fw) * .62); }
-@media (max-width: 999px) { .fc-view { --vis: 2.6; } }
+  perspective-origin: 50% calc(var(--ft) + var(--ph) / 2 - var(--fw) * ${EYE}); }
+@media (max-width: 999px) { .fc-view { --vis: 3.2; } }
 @media (max-width: 699px) { .fc-view { --vis: 1.5; } }
-.fc-track { position: absolute; inset: 0; margin: 0 !important; padding: 0 !important; list-style: none; pointer-events: none; transform-style: preserve-3d; will-change: transform; transform-origin: 50% 50%;
-  transform: translateZ(calc(var(--fw) * -${R})) rotateY(var(--turn)); transition: transform ${SLIDE_MS}ms ${GLIDE}; }
-.fc-spin .fc-track { transition: transform var(--spd) ${GLIDE}; }
+.fc-track { position: absolute; inset: 0; margin: 0 !important; padding: 0 !important; list-style: none; pointer-events: none; transform-style: preserve-3d; }
 .fc-item { position: absolute; top: var(--ft); left: 50%; width: calc(var(--fw) * ${PHOTO}); height: var(--ph); margin: 0 0 0 calc(var(--fw) * -${PHOTO} / 2) !important; padding: 0 !important; list-style: none;
-  transform: rotateY(var(--at)) translateZ(calc(var(--fw) * ${R})) rotateY(var(--lean, 0deg)) scale(.94); transition: transform 1.3s cubic-bezier(.45,.05,.55,.95); }
-.fc-item.fc-on { transform: rotateY(var(--at)) translateZ(calc(var(--fw) * ${R})) rotateY(var(--lean, 0deg)) scale(${FLOAT_GROW}); }
-.fc-spin .fc-item.fc-on { transition-delay: calc(var(--spd) * .3); }
+  will-change: transform; }
 .fc-item::before { content: none !important; }
-.fc-photo { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 14px; background: #ffffff; box-shadow: 0 18px 30px -16px rgba(28,25,23,.5), 0 3px 10px -4px rgba(28,25,23,.22); }
+.fc-photo { position: relative; display: block; width: 100%; height: 100%; }
+/* The bent picture, its light (a little darker toward the turned-away sides) and its soft shadow. */
+.fc-bent { position: absolute; inset: 0; display: block; background: #ffffff; -webkit-mask: ${BENT_MASK} 0 0 / 100% 100% no-repeat; mask: ${BENT_MASK} 0 0 / 100% 100% no-repeat; }
+.fc-bent::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(28,25,23,.16) 0%, rgba(28,25,23,.03) 18%, rgba(255,255,255,.07) 50%, rgba(28,25,23,.03) 82%, rgba(28,25,23,.16) 100%); }
+.fc-photo::before { content: ""; position: absolute; left: 3%; right: 3%; bottom: -11%; height: 24%; background: radial-gradient(closest-side, rgba(28,25,23,.34), rgba(28,25,23,0)); }
+svg.fc-line2 { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; transition: opacity .35s ease; }
 .fc-root .fc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .62 !important; transition: opacity 1.2s cubic-bezier(.45,.05,.55,.95) !important; }
 /* The far side: seen from behind (so mirrored, as film is) and fainter. */
 .fc-root .fc-item.fc-far .fc-photo img { opacity: .3 !important; }
 .fc-root .fc-item.fc-lit .fc-photo img { opacity: 1 !important; }
-.fc-item.fc-far .fc-photo { box-shadow: 0 10px 20px -14px rgba(28,25,23,.35); }
+.fc-item.fc-far .fc-photo::before { opacity: .45; }
 .fc-ph { display: flex; height: 100%; align-items: center; justify-content: center; color: #8F1A2B; }
 .fc-ph svg { width: 34%; height: 34%; }
 /* The ring is drawn only; clicks and hovers land on flat, invisible zones over the near photos. */
 .fc-hits { position: absolute; left: 0; right: 0; top: var(--ft); height: var(--ph); z-index: 3; }
-a.fc-hit { position: absolute; top: 0; height: 100%; left: calc(50% + var(--fw) * var(--hl)); width: calc(var(--fw) * var(--hw)); display: block; }
+a.fc-hit { position: absolute; top: calc(50% - var(--fw) * (var(--hu) + var(--hh) / 2)); height: calc(var(--fw) * var(--hh)); left: calc(50% + var(--fw) * var(--hl)); width: calc(var(--fw) * var(--hw)); display: block; }
 /* One caption, under the middle: the lit frame's title, a short sentence and "Learn more".
    It fades from one topic to the next instead of sliding (Dec 22, 2026). */
 /* Under the strip: five topics on the left, the middle topic's caption in the centre, five
@@ -293,7 +274,7 @@ button.fc-topic { padding-left: 20px !important; }
   .fc-view { order: 1; } .fc-ctl { order: 2; margin: 0 0 10px; } .fc-under { order: 3; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fc-track, .fc-item, .fc-photo, .fc-photo img, a.fc-cap { transition: none !important; animation: none !important; }
+  .fc-photo, .fc-photo img, a.fc-cap { transition: none !important; animation: none !important; }
 }
 /* Jan 1, 2027 (owner): the line under the middle topic is gone (the picture show replaces
    it), so the laptop panel becomes the same plain pill phones have. */
@@ -316,9 +297,7 @@ button.fc-topic { padding-left: 20px !important; }
 .fc-foot { bottom: 0; height: 40px; background: #ffffff; }
 .fc-foot::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 900px; background: #ffffff; }
 .fc-foot::after { content: ""; position: absolute; inset: 0; box-sizing: border-box; background: #f8f6f2; border: 1px solid #ddd6cb; border-top: 0; border-radius: 0 0 22px 22px; }
-.fc-photo { position: relative; }
-.fc-photo::after { content: ""; position: absolute; inset: 0; border: 2px solid #0D3A76; border-radius: inherit; opacity: 0; transition: opacity .35s ease; }
-.fc-root:not(.fc-spin):not(.fc-soon):not(.fs-has) .fc-item.fc-on .fc-photo::after { opacity: 1; }
+.fc-root:not(.fc-spin):not(.fc-soon):not(.fs-has) .fc-item.fc-on svg.fc-line2 { opacity: 1; }
 .fc-root a.fc-cap:focus-visible { outline-offset: 0; }
 @media (min-width: 700px) {
   .fc-prev { left: 14px; } .fc-next { right: 14px; }
@@ -338,6 +317,19 @@ button.fc-topic { padding-left: 20px !important; }
   .fc-root button.fc-topic { height: 100%; min-height: 58px; padding: 6px 14px !important; border-radius: 16px; justify-content: center; text-align: center; font-size: 17px !important; text-wrap: balance; }
 }
 @media (max-width: 699px) { .fc-root { margin: 0 -12px; padding: 12px 10px 16px; } }
+/* Jan 1, 2027 (owner): no pills. The topic's name is plain text under its photo, and the ten
+   topics are lines of text like the four links beside the headline. The chosen one is on white
+   with a navy line, the same navy as its photo's outline. */
+.fc-root .fc-capwrap a.fc-cap .fc-title { min-height: 44px; padding: 4px 12px !important; border: 0; background: none !important; box-shadow: none; margin-bottom: 0; font-size: 23px !important; }
+.fc-root button.fc-topic, .fc-root button.fc-topic.fc-now { justify-content: space-between; gap: 8px; text-align: left; border: 0 !important; border-bottom: 1px solid #a8a198 !important; border-radius: 0; background: transparent !important; box-shadow: none; padding: 8px 4px 8px 6px !important; text-wrap: pretty; transition: background .3s ease, box-shadow .3s ease, color .2s ease; }
+.fc-root button.fc-topic.fc-now { background: #ffffff !important; border-bottom-color: #0D3A76 !important; border-radius: 8px 8px 0 0; box-shadow: inset 0 -3px 0 #0D3A76; font-weight: 700 !important; }
+.fc-root button.fc-topic::after { display: none; }
+@media (max-width: 699px) { .fc-root .fc-capwrap a.fc-cap .fc-title { font-size: 21px !important; padding: 4px 0 !important; } }
+.fc-root button.fc-topic.fc-now span { font-weight: 700 !important; }
+.fc-root button.fc-topic svg { flex: none; color: #0D3A76; }
+@media (hover: hover) { .fc-root button.fc-topic:not(.fc-now):hover { background: #ffffff !important; border-bottom-color: #8F1A2B !important; } .fc-root button.fc-topic:not(.fc-now):hover svg { color: #8F1A2B; } }
+@media (min-width: 700px) { .fc-root .fc-under .fc-list.fc-l, .fc-root .fc-under .fc-list.fc-r { gap: 4px; } }
+@media (min-width: 1100px) { .fc-root .fc-under { gap: 8px 24px; } }
 `;
 
 /* Dec 28, 2026 (owner): the list of ten only changes when a visitor opens the topic in the
@@ -376,6 +368,24 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     set();
     return () => ro.disconnect();
   }, []);
+
+  /* The turn: every photo runs along its own path to its next place, all on one clock. If a new
+     turn starts midway, they carry on from where they are. */
+  const ring = useRef<HTMLUListElement | null>(null);
+  const spinRef = useRef<number | null>(null);
+  const run = useRef<{ from: number; to: number; anims: Animation[] }>({ from: begin, to: begin, anims: [] });
+  useLayoutEffect(() => {
+    const was = run.current;
+    if (was.to === i) return;
+    const done = was.anims[0]?.playState === "running" ? was.anims[0].effect?.getComputedTiming().progress ?? 1 : 1;
+    const from = was.from + (was.to - was.from) * done;
+    was.anims.forEach((a) => a.cancel());
+    const els = ring.current ? (Array.from(ring.current.children) as HTMLElement[]) : [];
+    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const anims = calm || typeof els[0]?.animate !== "function" ? [] : els.map((el, k) =>
+      el.animate(path(k - from, k - i), { duration: spinRef.current ?? SLIDE_MS, easing: GLIDE }));
+    run.current = { from, to: i, anims };
+  }, [i]);
 
   const step = useCallback((d: number) => setI((x) => x + d), []);
   const manual = (d: number) => step(d);
@@ -445,9 +455,10 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     if (n === 0) return;
     const T = turnMs(n);
     spinT.current.push(window.setTimeout(() => {
+      spinRef.current = T;
       setSpinMs(T);
       setI(i + d);
-      spinT.current.push(window.setTimeout(() => setSpinMs(null), T + 40));
+      spinT.current.push(window.setTimeout(() => { spinRef.current = null; setSpinMs(null); }, T + 40));
     }, LEAVE_MS));
   };
   useEffect(() => () => spinT.current.forEach((t) => window.clearTimeout(t)), []);
@@ -572,7 +583,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   }
   const topic = (f: Frame, k: number) => (
     <li key={f.key}>
-      <button type="button" className={`fc-topic${k === shown ? " fc-now" : ""}`} aria-pressed={k === shown} onClick={(e) => goTo(k, e)}>{f.title}</button>
+      <button type="button" className={`fc-topic${k === shown ? " fc-now" : ""}`} aria-pressed={k === shown} onClick={(e) => goTo(k, e)}><span>{f.title}</span><ChevronRight size={20} aria-hidden="true" /></button>
     </li>
   );
   /* The lit frame: the one under the mouse, otherwise the middle one. */
@@ -600,23 +611,27 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
         srcSet={FRAMES[slideK].srcSet}
         alt={FRAMES[slideK].alt}
         focus={FRAMES[slideK].focus}
+        wide={FRAMES[slideK].wide}
         onClose={shut}
         onGo={() => { remember(); fromStrip(FRAMES[slideK].href); }}
       >
       <div ref={view} className="fc-view" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-        <ul className="fc-track" aria-hidden="true" style={{ "--turn": `${-i * STEP}deg` } as React.CSSProperties}>
+        <ul className="fc-track" aria-hidden="true" ref={ring}>
           {FRAMES.map((f, k) => {
             const d = dist(k);
             const on = d === 0;
             const lit = k === (spinMs != null || hov == null ? (picked ?? active) : hov);
             return (
-              <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${lit ? " fc-lit" : ""}${Math.abs(d) >= 3 ? " fc-far" : ""}`} style={{ "--at": `${k * STEP}deg`, "--lean": `${lean(d)}deg` } as React.CSSProperties}>
+              <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${lit ? " fc-lit" : ""}${Math.abs(d) >= 3 ? " fc-far" : ""}`} style={{ transform: poseCss(d) }}>
                 <span className="fc-photo">
+                  <span className="fc-bent">
                   {f.img ? (
                     <img src={f.img} srcSet={f.srcSet} sizes="(max-width: 699px) 66vw, (max-width: 999px) 38vw, 360px" alt="" width={640} height={427} loading="lazy" decoding="async" style={{ objectPosition: `${f.focus[0] * 100}% ${f.focus[1] * 100}%` }} />
                   ) : (
                     <span className="fc-ph"><Home strokeWidth={1.4} /></span>
                   )}
+                  </span>
+                  {on ? <svg className="fc-line2" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path d={BENT} fill="none" stroke="#0D3A76" strokeWidth="2.5" vectorEffect="non-scaling-stroke" /></svg> : null}
                 </span>
               </li>
             );
@@ -625,7 +640,6 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
         <div className="fc-hits">
           {FRAMES.map((f, k) => {
             const d = dist(k);
-            if (Math.abs(d) > 2) return null;
             const z = edges(d);
             return (
               <Link
@@ -636,7 +650,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
                 data-no-pulse
                 tabIndex={-1}
                 aria-hidden="true"
-                style={{ "--hl": z.l.toFixed(4), "--hw": z.w.toFixed(4), zIndex: 3 - Math.abs(d) } as React.CSSProperties}
+                style={{ "--hl": z.l.toFixed(4), "--hw": z.w.toFixed(4), "--hu": z.up.toFixed(4), "--hh": z.h.toFixed(4), zIndex: 6 - Math.abs(d) } as React.CSSProperties}
                 onClick={(e) => choose(e, k, f.href)}
                 onPointerEnter={(e) => enter(e, k)}
                 onPointerLeave={(e) => leave(e, k)}

@@ -1,13 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FLOAT_GROW } from "@/components/home/filmLook";
-import { X } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 
 /**
  * The film strip's picture show (Jan 1, 2027, the owner's idea, agreed step by step):
  * choosing a topic turns the strip, the middle frame enlarges, its photo fades, and a short
  * summary appears on it, one slide per press of Next (nothing is timed). On the last slide
- * Next becomes Learn More, which opens the topic's page, as the photo does at any time.
+ * Next becomes a button named for its page, which opens the topic's page, as the photo does at any time.
  *
  * Wording below was approved by the owner (Jan 1, 2027), keyed by the frame's `key` in
  * FilmCarousel. Every statement must already be on the page it opens, or a page under it.
@@ -17,62 +17,75 @@ import { X } from "lucide-react";
  *
  * Class names start fs- and avoid the index.css substrings (card, tile, section, btn, cta).
  */
-export interface Slide { title: string; text?: string; points?: string[] }
+export interface Slide { title: string; text?: string; points?: [string, string][] } // a point is a bold name and a few plain words
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const FILM_SLIDES: Record<string, Slide[]> = {
   helpingParent: [
     { title: "Many parents can stay home longer", text: "Small safety changes often cost just a few hundred dollars." },
-    { title: "Safety at home", points: ["Clear loose rugs and cluttered hallways.", "Add grab bars and stair handrails.", "Improve the lighting."] },
-    { title: "Talk before a crisis", points: ["Ask what your parent wants.", "Find the will, power of attorney and insurance papers.", "Look at what care costs."] },
+    { title: "Safety at home", points: [["Clear the floors", "Remove loose rugs and clutter from hallways."], ["Add support", "Install grab bars and stair handrails."], ["Improve the lighting", "Brighten stairs, halls and entries."]] },
+    { title: "Talk before a crisis", points: [["Their wishes", "Ask what your parent wants."], ["Their papers", "Find the will, power of attorney and insurance papers."], ["The cost", "Look at what care costs."]] },
   ],
   handlingEstate: [
     { title: "Not every estate goes through probate", text: "It depends on how the property was titled, whether there’s a living trust and the size of the estate." },
-    { title: "Start with these", points: ["Lock up the house and tell the insurance company.", "Look for the original will.", "Order several certified death certificates."] },
-    { title: "Before the house is sold", points: ["Add up what it costs to keep the house.", "Confirm who has authority to sell.", "Learn what the home was worth on the date of death."] },
+    { title: "Start with these", points: [["Secure the house", "Lock it up and tell the insurance company."], ["Find the will", "Look for the signed original."], ["Order death certificates", "Get several certified copies."]] },
+    { title: "Before the house is sold", points: [["Legal authority", "Confirm who has authority to sell."], ["Home value", "Learn what it was worth on the date of death."], ["Carrying costs", "Add up what it costs to keep the house."]] },
   ],
   planAhead: [
     { title: "Planning early takes the pressure off", text: "Decisions can be made calmly, with everyone’s input." },
-    { title: "Papers to ask an attorney about", points: ["A will or trust.", "A power of attorney.", "A healthcare directive."] },
-    { title: "Why it matters", points: ["A power of attorney must be signed while the person still has legal capacity.", "Without one, a court process may be needed.", "Written wishes can reduce family conflict."] },
+    { title: "Papers to ask an attorney about", points: [["Will or trust", "Who should receive the home and savings."], ["Power of attorney", "Who can act if you can’t."], ["Healthcare directive", "What care you would want."]] },
+    { title: "Why it matters", points: [["Timing", "A power of attorney must be signed while the person still has legal capacity."], ["Court", "Without one, a court process may be needed."], ["Family", "Written wishes can reduce conflict."]] },
   ],
   needProfessional: [
     { title: "Nobody pays to be listed here", text: "The site’s founder has met every listed professional in person." },
-    { title: "Legal, tax and value", points: ["Attorney: wills, probate and authority.", "CPA: taxes on inherited property.", "Appraiser: an independent home value."] },
-    { title: "Care and the home", points: ["Senior living advisor: care and housing options.", "Real estate broker: selling the home.", "You contact each one directly."] },
+    { title: "Legal, tax and value", points: [["Attorney", "Wills, probate and legal authority."], ["CPA", "Taxes on inherited property."], ["Appraiser", "An independent home value."]] },
+    { title: "Care and the home", points: [["Senior living advisor", "Care and housing options."], ["Real estate broker", "Selling the home."], ["Your choice", "You contact each one directly."]] },
   ],
   inherited: [
     { title: "Selling soon may mean little or no capital gains tax", text: "The home’s tax value is generally reset to its worth on the date of death." },
-    { title: "Your main choices", points: ["Sell it.", "Keep it or rent it out.", "Buy out the other heirs."] },
-    { title: "Before you decide", points: ["Confirm who has legal authority.", "Add up taxes, insurance and utilities.", "Ask a CPA about taxes before selling."] },
+    { title: "Your main choices", points: [["Sell", "Divide the proceeds among the heirs."], ["Keep", "Live in it or rent it out."], ["Buy out", "One heir buys the others’ shares."]] },
+    { title: "Before you decide", points: [["Legal authority", "Confirm who can make decisions."], ["Carrying costs", "Add up taxes, insurance and utilities."], ["Taxes", "Ask a CPA before selling."]] },
   ],
   moreCare: [
-    { title: "Start with how much daily help is needed", text: "Choices run from a few hours of help at home to 24-hour care." },
-    { title: "More independent", points: ["In-home care: support while staying at home.", "Independent living: less upkeep and more community."] },
-    { title: "More daily care", points: ["Assisted living: meals, medication reminders and personal support.", "Adult family home: a smaller, home-like setting.", "Memory care: for Alzheimer’s or other dementia."] },
+    { title: "How much help does your parent need?", text: "Care options range from a few hours of support at home to around-the-clock care." },
+    { title: "Maintaining independence", points: [["In-home care", "Personal support while remaining at home."], ["Independent living", "Less home maintenance and more social connection."]] },
+    { title: "When more daily support is needed", points: [["Assisted living", "Meals, medication assistance and personal support."], ["Adult family homes", "Care in a smaller, home-like setting."], ["Memory care", "Specialized support for people living with dementia."]] },
   ],
   payForCare: [
     { title: "Medicaid isn’t only for the very poor", text: "Many middle-class families rely on it after paying for care uses up their savings." },
-    { title: "Medicare and Medicaid", points: ["Medicare covers only short-term skilled care.", "Medicaid can cover long-term care for those who qualify.", "It looks at both medical need and finances."] },
-    { title: "Before you apply", points: ["Gifts made in the past five years can delay coverage.", "Special rules protect a spouse living at home.", "Talk with an elder law attorney early."] },
+    { title: "Medicare and Medicaid", points: [["Medicare", "Covers only short-term skilled care."], ["Medicaid", "Can cover long-term care for those who qualify."], ["Who qualifies", "Both medical need and finances count."]] },
+    { title: "Before you apply", points: [["Past gifts", "Gifts made in the past five years can delay coverage."], ["A spouse at home", "Special rules protect them."], ["Legal advice", "Talk with an elder law attorney early."]] },
   ],
   sellParentsHome: [
     { title: "Assisted living runs about $7,550 a month", text: "That’s the 2025 Washington State median (CareScout survey). Prices vary widely." },
-    { title: "Work out the numbers", points: ["What the home is worth.", "What’s left after the mortgage and selling costs.", "How long that could pay for care."] },
-    { title: "Before you list it", points: ["Decide whether to sell before or after the move.", "Ask how a sale affects Medicaid.", "Ask about capital gains tax."] },
+    { title: "Work out the numbers", points: [["Home value", "What the home is worth."], ["Net proceeds", "What’s left after the mortgage and selling costs."], ["Months of care", "How long that could pay for care."]] },
+    { title: "Before you list it", points: [["Timing", "Decide whether to sell before or after the move."], ["Medicaid", "Ask how a sale affects coverage."], ["Taxes", "Ask about capital gains tax."]] },
   ],
   mortgage: [
     { title: "The law gives you time to act", text: "Most owner-occupied homes get at least 120 days’ notice before a foreclosure sale." },
-    { title: "Do these first", points: ["Call a free housing counselor at 1-877-894-HOME (4663).", "Answer the lender.", "Keep every notice and watch the dates."] },
-    { title: "Possible options", points: ["Catch up or ask for a repayment plan.", "Ask about changing the loan.", "Sell before the foreclosure sale."] },
+    { title: "Do these first", points: [["Call a housing counselor", "Free: 1-877-894-HOME (4663)."], ["Answer the lender", "Don’t leave letters unopened."], ["Watch the dates", "Keep every notice."]] },
+    { title: "Possible options", points: [["Catch up", "Ask for a repayment plan."], ["Change the loan", "Ask the lender about new terms."], ["Sell", "Do it before the foreclosure sale."]] },
   ],
   lotRent: [
     { title: "You own the home but rent the land", text: "Moving the home can cost tens of thousands of dollars, so most stay where they are." },
-    { title: "The rules", points: ["Most communities can’t raise rent more than 5% in 12 months.", "Some exemptions apply.", "Written notice is required at least three months ahead."] },
-    { title: "If you plan to sell", points: ["Higher lot rent can lower what a buyer will pay.", "Rent may go up once after a sale.", "Ask the community what the buyer’s rent will be."] },
+    { title: "The rules", points: [["Yearly limit", "Most communities can’t raise rent more than 5% in 12 months."], ["Exemptions", "Some apply, so check yours."], ["Notice", "It must be in writing, at least three months ahead."]] },
+    { title: "If you plan to sell", points: [["Sale price", "Higher lot rent can lower what a buyer will pay."], ["After a sale", "Rent may go up once."], ["The buyer’s rent", "Ask the community what it will be."]] },
   ],
 };
 
+/* The last slide's button says where it goes. */
+const GO: Record<string, string> = {
+  helpingParent: "See the next steps",
+  handlingEstate: "Explore the estate steps",
+  planAhead: "Start planning",
+  needProfessional: "Find a professional",
+  inherited: "Explore your choices",
+  moreCare: "Explore care options",
+  payForCare: "Learn about Medicaid",
+  sellParentsHome: "Plan the sale",
+  mortgage: "See your options",
+  lotRent: "Read the guide",
+};
 
 /* Keep hyphenated words and the hotline number on one line. */
 const noBreak = (t: string) =>
@@ -95,7 +108,7 @@ const CSS = `
 .fs-panel { position: absolute; z-index: 12; top: 0; left: 50%; width: min(940px, 100%, max(640px, calc((100vh - 255px) / .56))); box-sizing: border-box; border-radius: 18px; pointer-events: none;
   transform-origin: 50% 0; transform: translateX(-50%) translateY(var(--y, 0px)) scale(var(--k, .3)); opacity: 0; visibility: hidden; will-change: transform;
   transition: transform ${CLOSE_MS}ms ${EASE_OPEN}, opacity 250ms ease ${CLOSE_MS - 250}ms, visibility 0s ${CLOSE_MS}ms; }
-.fs-open .fs-panel { transform: translateX(-50%) translateY(0px) scale(1); opacity: 1; visibility: visible; pointer-events: auto; transition: transform ${OPEN_MS}ms ${EASE_OPEN}, opacity 120ms linear; }
+.fs-open .fs-panel { transform: translateX(-50%) translateY(0px) scale(1); opacity: 1; visibility: visible; pointer-events: auto; transition: transform ${OPEN_MS}ms ${EASE_OPEN}, opacity 350ms ease; }
 .fs-panel::before { content: ""; position: absolute; inset: 0; border-radius: 18px; box-shadow: 0 22px 50px -20px rgba(28,25,23,.5), 0 4px 14px -6px rgba(28,25,23,.25); opacity: 0; transition: opacity .2s ease; }
 .fs-open .fs-panel::before { opacity: 1; transition: opacity .8s ease ${OPEN_MS - 200}ms; }
 .fs-win { position: relative; overflow: hidden; border-radius: 18px; transform: translateY(calc(var(--cy, 0px) * -1)); transition: transform ${CLOSE_MS}ms ${EASE_OPEN}; will-change: transform; }
@@ -159,6 +172,54 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
   .fs-panel .fs-slide p.fs-p, .fs-panel ul.fs-ul li { font-size: 20px !important; }
   .fs-foot { justify-content: stretch; }
 }
+/* Jan 1, 2027 (owner's sketch): the words sit on white at the left and the photo shows through
+   at the right; serif headlines; a bold name and a plain line for each point; dots and Back. */
+@font-face { font-family: "Lora RPP"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/lora-latin-500-normal.woff2") format("woff2"); }
+.fs-panel a.fs-photo::after { background: linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.94) 38%, rgba(255,255,255,.8) 52%, rgba(255,255,255,.4) 66%, rgba(255,255,255,.12) 82%, rgba(255,255,255,.08) 100%); }
+.fs-open .fs-panel a.fs-photo::after { opacity: 1; }
+.fs-panel p.fs-topic.fs-topic { position: relative; border: 0; padding: 0 0 14px !important; font-size: 22px !important; text-shadow: none !important; }
+.fs-panel p.fs-topic.fs-topic::after { content: "" !important; position: absolute; left: 0; bottom: 0; width: 74px; height: 3px; background: #8F1A2B; }
+.fs-panel .fs-deck { align-items: start; padding: 28px 0 14px; }
+main#main-content .fs-panel .fs-slide h3.fs-h.fs-h { max-width: 540px; margin: 0 0 20px !important; font-family: "Lora RPP", Georgia, "Times New Roman", serif !important; font-size: 40px !important; font-weight: 500 !important; line-height: 1.2 !important; letter-spacing: -0.005em !important; color: #0D3A76 !important; text-shadow: none !important; text-wrap: balance; }
+.fs-panel .fs-slide p.fs-p.fs-p { max-width: 500px; font-size: 22px !important; font-weight: 500 !important; line-height: 1.5 !important; color: #1c1917 !important; text-shadow: none !important; text-wrap: pretty !important; }
+.fs-panel .fs-slide ul.fs-ul li { max-width: 490px; margin: 0 0 14px !important; padding: 0 0 0 24px !important; line-height: 1.35 !important; text-shadow: none !important; }
+.fs-panel .fs-slide ul.fs-ul li::before { top: .5em; width: 8px; height: 8px; border-radius: 50%; }
+.fs-panel .fs-slide ul.fs-ul strong { display: block; font-size: 20px !important; font-weight: 700 !important; color: #0D3A76 !important; }
+.fs-panel .fs-slide ul.fs-ul span.fs-d { display: block; font-size: 18.5px !important; font-weight: 500 !important; line-height: 1.4 !important; color: #1c1917 !important; }
+.fs-panel .fs-foot { grid-template-columns: 1fr auto 1fr; align-items: center; justify-content: stretch; gap: 12px; }
+.fs-panel .fs-foot > * { grid-area: auto; min-width: 0 !important; min-height: 0 !important; }
+.fs-main { display: grid; justify-self: end; justify-items: end; align-items: center; }
+.fs-main > * { grid-area: 1 / 1; }
+.fs-panel .fs-main button.fs-step, .fs-panel .fs-main a.fs-full { gap: 12px; min-height: 52px; white-space: nowrap; }
+.fs-panel .fs-main button.fs-step { min-width: 150px; }
+.fs-panel .fs-foot svg { width: 20px; height: 20px; flex: none; }
+.fs-dots { display: inline-flex; gap: 12px; }
+i.fs-dot { display: block; width: 12px; height: 12px; box-sizing: border-box; border: 1.5px solid #57534e; border-radius: 50%; background: #ffffff; transition: background-color .5s ease, border-color .5s ease; }
+i.fs-dot.fs-here { background: #8F1A2B; border-color: #8F1A2B; }
+.fs-panel button.fs-back { justify-self: start; display: inline-flex !important; align-items: center; gap: 9px; min-height: 48px !important; padding: 0 12px 0 0 !important; border: 0 !important; background: none !important; color: #0D3A76 !important; font-size: 19px !important; font-weight: 600 !important; cursor: pointer; transition: opacity .6s ease, color .2s ease; }
+.fs-panel button.fs-back.fs-off { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
+@media (hover: hover) { .fs-panel button.fs-back:hover { color: #8F1A2B !important; } }
+@media (min-width: 700px) and (max-width: 940px) { .fs-panel .fs-in { width: 100%; aspect-ratio: auto; min-height: 480px; } .fs-panel .fs-foot { grid-template-columns: auto 1fr auto; } .fs-dots { justify-self: center; } .fs-panel .fs-slide ul.fs-ul li, .fs-panel .fs-slide p.fs-p.fs-p { max-width: 400px; } main#main-content .fs-panel .fs-slide h3.fs-h.fs-h { max-width: 400px; font-size: 32px !important; } .fs-panel .fs-deck { padding-top: 18px; } }
+@media (min-width: 941px) and (max-height: 750px) {
+  .fs-panel .fs-in { width: 100%; aspect-ratio: auto; min-height: 480px; }
+  .fs-panel .fs-side { padding: 24px 40px 20px; }
+  .fs-panel .fs-deck { padding-top: 18px; }
+  main#main-content .fs-panel .fs-slide h3.fs-h.fs-h { font-size: 34px !important; margin-bottom: 14px !important; }
+  .fs-panel .fs-slide ul.fs-ul li { margin-bottom: 9px !important; }
+}
+@media (max-width: 699px) {
+  .fs-panel a.fs-photo::after { background: linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.9) 55%, rgba(255,255,255,.55) 100%); }
+  .fs-panel p.fs-topic.fs-topic { font-size: 18px !important; padding-bottom: 10px !important; }
+  .fs-panel .fs-deck { padding-top: 22px; }
+  main#main-content .fs-panel .fs-slide h3.fs-h.fs-h { margin: 0 0 14px !important; font-size: 28px !important; }
+  .fs-panel .fs-slide p.fs-p.fs-p { font-size: 19px !important; font-weight: 600 !important; }
+  .fs-panel .fs-slide ul.fs-ul li { margin-bottom: 11px !important; padding-left: 20px !important; }
+  .fs-panel .fs-slide ul.fs-ul strong { font-size: 18.5px !important; }
+  .fs-panel .fs-slide ul.fs-ul span.fs-d { font-size: 17px !important; font-weight: 600 !important; }
+  .fs-panel .fs-foot { row-gap: 8px; }
+  .fs-panel .fs-main { grid-column: 1 / -1; justify-self: stretch; justify-items: stretch; }
+  .fs-panel .fs-in { min-height: 540px; }
+}
 @media (prefers-reduced-motion: reduce) { .fs-stage > .fc-view, .fs-panel, .fs-panel::before, .fs-panel *, .fs-panel a.fs-photo img, .fs-panel a.fs-photo::after, .fs-panel a.fs-full::before { transition: none !important; } }
 `;
 
@@ -170,20 +231,23 @@ interface Props {
   img?: string;
   srcSet?: string;
   alt: string;
+  wide: [number, number]; // the wide slide's enlargement, and where it is trimmed across
   focus: [number, number]; // what to keep when the photo is trimmed: across and down, 0 to 1
   onClose: (e?: React.MouseEvent) => void;
   onGo: () => void;
   children: React.ReactNode; // the strip itself
 }
 
-export default function FilmSlides({ open, slides, title, href, img, srcSet, alt, focus, onClose, onGo, children }: Props) {
+export default function FilmSlides({ open, slides, title, href, img, srcSet, alt, focus, wide, onClose, onGo, children }: Props) {
   const [n, setN] = useState(0);
   const stage = useRef<HTMLDivElement | null>(null);
   const panel = useRef<HTMLDivElement | null>(null);
   const more = useRef<HTMLAnchorElement | null>(null);
   const [h, setH] = useState(0);
   const last = slides.length - 1;
+  const go = GO[Object.keys(FILM_SLIDES).find((k) => FILM_SLIDES[k] === slides) ?? ""] ?? "Learn More";
   const [fx, fy] = focus;
+  const [zoom, wx] = wide;
 
   /* Measure the middle frame's place inside the panel, and the panel's height. */
   useLayoutEffect(() => {
@@ -204,7 +268,8 @@ export default function FilmSlides({ open, slides, title, href, img, srcSet, alt
         /* The whole picture's size at each end: just large enough to cover. */
         const pic = p.querySelector<HTMLImageElement>("a.fs-photo img");
         const ar = pic?.naturalWidth ? pic.naturalWidth / pic.naturalHeight : 1.5;
-        const big = Math.max(W, Ht * ar);
+        const tall = W < 600; // phones: a tall frame, trimmed at the sides already
+        const big = Math.max(tall ? W : W * zoom, Ht * ar);
         const small = Math.max(W, h0 * ar);
         const put = (n: string, v: string) => p.style.setProperty(n, v);
         put("--k", k.toFixed(5));
@@ -215,7 +280,7 @@ export default function FilmSlides({ open, slides, title, href, img, srcSet, alt
         put("--is", (small / big).toFixed(5));
         /* Where the picture's middle sits at each end, so the trimming keeps the people in. */
         const mid = (win: number, size: number, f: number) => size / 2 - (size - win) * f;
-        put("--ox", `${(mid(W, big, fx) - W / 2).toFixed(2)}px`);
+        put("--ox", `${(mid(W, big, tall ? fx : wx) - W / 2).toFixed(2)}px`);
         put("--oy", `${(mid(Ht, big / ar, fy) - Ht / 2).toFixed(2)}px`);
         put("--ix", `${(mid(W, small, fx) - W / 2).toFixed(2)}px`);
         put("--iy", `${(mid(h0, small / ar, fy) - Ht / 2).toFixed(2)}px`);
@@ -229,7 +294,7 @@ export default function FilmSlides({ open, slides, title, href, img, srcSet, alt
     const pic = p.querySelector("a.fs-photo img");
     pic?.addEventListener("load", set);
     return () => { ro.disconnect(); pic?.removeEventListener("load", set); };
-  }, [slides, fx, fy]);
+  }, [slides, fx, fy, zoom, wx]);
 
   useEffect(() => {
     if (!open) return;
@@ -259,14 +324,18 @@ export default function FilmSlides({ open, slides, title, href, img, srcSet, alt
                   <div key={s.title} className={`fs-slide${k === n ? " fs-on" : ""}`} aria-hidden={k === n ? undefined : true}>
                     <h3 className="fs-h" tabIndex={-1}>{s.title}</h3>
                     {s.text ? <p className="fs-p">{noBreak(s.text)}</p> : null}
-                    {s.points ? <ul className="fs-ul">{s.points.map((p) => <li key={p}>{noBreak(p)}</li>)}</ul> : null}
+                    {s.points ? <ul className="fs-ul">{s.points.map(([a, b]) => <li key={a}><strong>{a}</strong><span className="fs-d">{noBreak(b)}</span></li>)}</ul> : null}
                   </div>
                 ))}
               </div>
               <div className="fs-foot">
-                {/* One button: Next until the last slide, then Learn More in the same place. */}
-                <button type="button" className={`fs-step${n >= last ? " fs-off" : ""}`} onClick={() => { if (n + 1 >= last) window.setTimeout(() => more.current?.focus({ preventScroll: true }), 750); setN((v) => Math.min(last, v + 1)); }}>Next</button>
-                <Link ref={more} to={href} className={`fs-full${n >= last ? " fs-ready" : ""}`} onClick={onGo} aria-label={`Learn More: ${title}`}>Learn More</Link>
+                <button type="button" className={`fs-back${n === 0 ? " fs-off" : ""}`} onClick={() => setN((v) => Math.max(0, v - 1))}><ArrowLeft aria-hidden="true" />Back</button>
+                <span className="fs-dots" role="img" aria-label={`Slide ${n + 1} of ${slides.length}`}>{slides.map((s, k) => <i key={s.title} className={k === n ? "fs-dot fs-here" : "fs-dot"} />)}</span>
+                {/* One main button: Next until the last slide, then the page's own button in its place. */}
+                <span className="fs-main">
+                  <button type="button" className={`fs-step${n >= last ? " fs-off" : ""}`} onClick={() => { if (n + 1 >= last) window.setTimeout(() => more.current?.focus({ preventScroll: true }), 750); setN((v) => Math.min(last, v + 1)); }}>Next<ArrowRight aria-hidden="true" /></button>
+                  <Link ref={more} to={href} className={`fs-full${n >= last ? " fs-ready" : ""}`} onClick={onGo}>{go}<ArrowRight aria-hidden="true" /></Link>
+                </span>
               </div>
             </div>
             <button type="button" className="fs-x" onClick={onClose} aria-label="Close the overview"><X aria-hidden="true" /></button>

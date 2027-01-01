@@ -9,7 +9,7 @@ import { HomeNewOnSite, HomeFounder } from "@/components/home/HomeNewAndFounder"
 import HomeTileIntro from "@/components/HomeTileIntro";
 import RppArrow from "@/components/RppArrow";
 import FilmCarousel from "@/components/home/FilmCarousel";
-import { ArrowRight, Calculator, ClipboardCheck, HandHeart, KeyRound, Scale, Stethoscope } from "lucide-react";
+import { ArrowRight, Calculator, ClipboardCheck, HandHeart, KeyRound, Scale, Stethoscope, ChevronRight } from "lucide-react";
 import { HOMEPAGE_CALCULATOR_CLAIM } from "@/data/calculatorIndex";
 import { HOMEPAGE_GUIDE_CLAIM } from "@/data/guideLibrary";
 import field1200 from "@/assets/hero/hero-care-1200.webp"; /* iStock 1684211965 (licensed Dec 17, 2026) */
@@ -741,6 +741,21 @@ main#main-content.hb h1.hb-h1 span.hb-lead { letter-spacing: 0.13em !important; 
 @media (min-width: 700px) and (hover: hover) {
   main#main-content.hb h1.hb-h1 a.hb-topic:hover { background: #0D3A76; border-color: #0D3A76; color: #ffffff !important; }
 }
+/* Jan 1, 2027 (owner's sketch): the four topics are lines of text, not pills, under a small
+   outline of Washington State. */
+main#main-content.hb h1.hb-h1 span.hb-topicrow.hb-topicrow { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 4px 18px !important; width: 100%; }
+main#main-content.hb h1.hb-h1 span.hb-topics.hb-topics { display: flex !important; flex-direction: column; align-items: center; width: 100%; max-width: 560px; }
+main#main-content.hb h1.hb-h1 span.hb-lead.hb-lead { display: inline-flex !important; align-items: center; gap: 12px; border: 0; padding: 0 !important; margin-bottom: 10px !important; }
+main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { display: flex; justify-content: space-between; gap: 6px; width: auto; min-height: 48px; padding: 6px 2px !important; border: 0; border-bottom: 1px solid #a8a198; border-radius: 0; background: none; box-shadow: none; white-space: normal; text-align: left; text-wrap: balance; font-size: 16px !important; line-height: 1.2 !important; color: #0D3A76 !important; font-family: "Lora RPP", Georgia, "Times New Roman", serif !important; letter-spacing: 0 !important; font-weight: 500 !important; }
+main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic svg { display: block !important; opacity: 1; }
+main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:active { background: #f8f6f2; color: #8F1A2B !important; }
+@media (hover: hover) { main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:hover { background: none; border-color: #8F1A2B; color: #8F1A2B !important; } main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:hover svg { color: #8F1A2B; } }
+@media (min-width: 1000px) {
+  main#main-content.hb h1.hb-h1 span.hb-topics.hb-topics { width: min(40vw, 540px); max-width: none; }
+  main#main-content.hb h1.hb-h1 span.hb-lead.hb-lead { margin-bottom: 14px !important; }
+  main#main-content.hb h1.hb-h1 span.hb-topicrow.hb-topicrow { gap: 8px 26px !important; }
+  main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { min-height: 50px; font-size: clamp(16px, 1.32vw, 18.5px) !important; }
+}
 
 /* "Get a free step-by-step plan" (Dec 18, 2026, David: the plain garnet link looked "cheap
    and weak"): now a full-width row in the same white outlined style as the Medicare and
@@ -976,6 +991,13 @@ const HeroPictures = ({ rot, children }: { rot: HeroRot; children: React.ReactNo
   );
 };
 
+/* A simple outline of Washington State, beside its name (owner's sketch and
+   evergreen color, Jan 1, 2027). */
+const WaOutline = () => (
+  <svg className="hb-wa" viewBox="5 4.5 39 24" width="52" height="32" fill="none" stroke="#245B40" strokeWidth="1.3" strokeLinejoin="round" aria-hidden="true">
+    <path d="M6.7 7.2 9.2 8.9 12.3 9.8 14.3 8.8 13.8 6.4 16.5 7.4 17.3 11.3 19.3 12.3 19.4 9.2 23.4 6H42.3L42.5 24.1H33L30.2 25.6 26 24.9 23.6 26.7 19.8 25.7 17.2 23.2 13.7 23.3 11.3 21.2H9.2L7.9 18.5 8.1 13.5Z" />
+  </svg>
+);
 /* Scroll to the ask box and start its example questions typing. */
 const jumpToAsk = (e: React.MouseEvent<HTMLAnchorElement>) => {
   const box = document.getElementById("rpp-ask");
@@ -1029,14 +1051,14 @@ const RPPHomeV4 = () => {
             <span className="hb-slogan"><span className="hb-life">{lifeWord}{lifeComma && <span className="hb-sr">,</span>}</span> <span className="hb-cont">{t("hero.sloganAccent")}</span></span>{" "}
             <span className="hb-tagline">{t("hero.tagline")}</span>{" "}
             <span className="hb-topics">
-              <span className="hb-lead">{t("hero.topicsLead")}</span>{" "}
+              <span className="hb-lead"><WaOutline />{t("hero.topicsLead")}</span>{" "}
               {/* Dec 23, 2026: the three topics became links (they looked like links and did nothing). */}
               <span className="hb-topicrow">
-              <Link to="/planning-before-a-crisis" className="hb-topic">{t("hero.topic1")}<RppArrow size={26} /><span className="hb-sr">, </span></Link>
-              <Link to="/understanding-housing-care-options" className="hb-topic">{t("hero.topic2")}<RppArrow size={26} /><span className="hb-sr">, </span></Link>
+              <Link to="/planning-before-a-crisis" className="hb-topic">{t("hero.topic1")}<ChevronRight size={20} aria-hidden="true" /><span className="hb-sr">, </span></Link>
+              <Link to="/understanding-housing-care-options" className="hb-topic">{t("hero.topic2")}<ChevronRight size={20} aria-hidden="true" /><span className="hb-sr">, </span></Link>
               {/* Dec 29, 2026 (owner): inherited homes, since many inherit a house without probate. */}
-              <Link to="/guides/inherited-house-washington" className="hb-topic">{t("hero.topic4", "Inherited homes")}<RppArrow size={26} /><span className="hb-sr"> and </span></Link>
-              <Link to="/washington-probate-guide" className="hb-topic">{t("hero.topic3")}<RppArrow size={26} /></Link>
+              <Link to="/guides/inherited-house-washington" className="hb-topic">{t("hero.topic4", "Inherited Homes & Property")}<ChevronRight size={20} aria-hidden="true" /><span className="hb-sr"> and </span></Link>
+              <Link to="/washington-probate-guide" className="hb-topic">{t("hero.topic3")}<ChevronRight size={20} aria-hidden="true" /></Link>
               </span>
             </span>
           </h1>
