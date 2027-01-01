@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { FLOAT_GROW, LOOK } from "@/components/home/filmLook";
+import { FLOAT_GROW } from "@/components/home/filmLook";
 import { X } from "lucide-react";
 
 /**
@@ -78,30 +78,31 @@ const noBreak = (t: string) =>
 
 export const OPEN_MS = 1700;
 export const CLOSE_MS = 900;
-
-const HOLES = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect x='29' y='0' width='42' height='100' rx='9' ry='7' fill='%23f4f2ee'/%3E%3C/svg%3E")`;
+export const EASE_OPEN = "cubic-bezier(.45,.02,.3,1)";
 
 const CSS = `
-.fs-stage { position: relative; min-height: var(--fs-h, 0px); transition: min-height ${OPEN_MS - 300}ms cubic-bezier(.45,.05,.55,.95); }
-.fs-stage.fs-shut { transition-duration: ${CLOSE_MS}ms; }
+.fs-stage { position: relative; min-height: var(--fs-h, 0px); }
 .fs-stage > .fc-view { transition: opacity 1s ease; }
 .fs-stage.fs-open > .fc-view { opacity: .28; pointer-events: none; }
-/* The middle frame itself enlarges (owner, Dec 31, 2026: "the image frame should enlarge, and
-   the summary show on the frame with the faded image behind"). The big frame starts at the
-   small frame's exact size and place (--k is the scale, --cy trims the extra height on
-   phones), grows with its photo bright, then the photo fades and the words come up on it. */
-.fs-panel { position: absolute; z-index: 12; top: 0; left: 50%; width: min(940px, 100%, max(640px, calc((100vh - 255px) / .56))); box-sizing: border-box; padding: 42px 8px; border-radius: 8px;
-  background: linear-gradient(180deg, #2a241f 0%, #1b1714 18%, #161311 50%, #0e0b09 100%);
-  transform-origin: 50% 0; transform: translateX(-50%) translateY(var(--y, 0px)) scale(var(--k, .3)); clip-path: inset(0 0 var(--cy, 0px) 0); opacity: 0; visibility: hidden;
-  transition: transform ${CLOSE_MS}ms cubic-bezier(.45,.05,.55,.95), clip-path ${CLOSE_MS}ms cubic-bezier(.45,.05,.55,.95), opacity 300ms ease ${CLOSE_MS - 300}ms, visibility 0s ${CLOSE_MS}ms; }
-.fs-open .fs-panel { transform: translateX(-50%) translateY(0) scale(1); clip-path: inset(0 0 0 0); opacity: 1; visibility: visible;
-  transition: transform ${OPEN_MS}ms cubic-bezier(.45,.05,.35,1), clip-path ${OPEN_MS}ms cubic-bezier(.45,.05,.35,1), opacity 250ms ease; }
-.fs-panel::before, .fs-panel::after { content: ""; position: absolute; left: 0; right: 0; height: 24px; background: ${HOLES} 0 0 / calc(100% / 16) 100% repeat-x; }
-.fs-panel::before { top: 9px; } .fs-panel::after { bottom: 9px; }
-.fs-in { position: relative; display: flex; flex-direction: column; aspect-ratio: 1 / .56; box-sizing: border-box; border-radius: 6px; overflow: hidden; background: #ffffff; }
+/* The front photo itself enlarges (owner, Dec 31, 2026). The big frame starts at the small
+   photo's exact size, place AND crop, then grows. Jan 1, 2027 (owner's iPhone recording: the
+   growth shook): every moving part below is a transform with the same length and curve, because
+   phones draw those together on the graphics chip. To trim the tall phone frame to the small
+   photo's shape, the window (.fs-win) slides up by --cy while what is in it (.fs-in) slides
+   down by the same amount; the picture (--i*) goes from the small photo's crop to the big one's. */
+.fs-panel { position: absolute; z-index: 12; top: 0; left: 50%; width: min(940px, 100%, max(640px, calc((100vh - 255px) / .56))); box-sizing: border-box; border-radius: 18px; pointer-events: none;
+  transform-origin: 50% 0; transform: translateX(-50%) translateY(var(--y, 0px)) scale(var(--k, .3)); opacity: 0; visibility: hidden; will-change: transform;
+  transition: transform ${CLOSE_MS}ms ${EASE_OPEN}, opacity 250ms ease ${CLOSE_MS - 250}ms, visibility 0s ${CLOSE_MS}ms; }
+.fs-open .fs-panel { transform: translateX(-50%) translateY(0px) scale(1); opacity: 1; visibility: visible; pointer-events: auto; transition: transform ${OPEN_MS}ms ${EASE_OPEN}, opacity 120ms linear; }
+.fs-panel::before { content: ""; position: absolute; inset: 0; border-radius: 18px; box-shadow: 0 22px 50px -20px rgba(28,25,23,.5), 0 4px 14px -6px rgba(28,25,23,.25); opacity: 0; transition: opacity .2s ease; }
+.fs-open .fs-panel::before { opacity: 1; transition: opacity .8s ease ${OPEN_MS - 200}ms; }
+.fs-win { position: relative; overflow: hidden; border-radius: 18px; transform: translateY(calc(var(--cy, 0px) * -1)); transition: transform ${CLOSE_MS}ms ${EASE_OPEN}; will-change: transform; }
+.fs-in { position: relative; display: flex; flex-direction: column; aspect-ratio: 1 / .56; box-sizing: border-box; border-radius: 18px; overflow: hidden; transform: translateY(var(--cy, 0px)); transition: transform ${CLOSE_MS}ms ${EASE_OPEN}; will-change: transform; }
+.fs-open .fs-win, .fs-open .fs-in { transform: translateY(0px); transition-duration: ${OPEN_MS}ms; }
 /* The photo fills the frame and is the link; the words sit over it and let clicks through. */
 a.fs-photo { position: absolute; inset: 0; display: block; }
-a.fs-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+a.fs-photo img { position: absolute; left: 50%; top: 50%; width: var(--iw, 100%) !important; height: var(--ih, 100%) !important; max-width: none !important; margin: calc(var(--ih, 100%) / -2) 0 0 calc(var(--iw, 100%) / -2) !important; object-fit: cover; display: block; transform: translateY(var(--iy, 0px)) scale(var(--is, 1)); transition: transform ${CLOSE_MS}ms ${EASE_OPEN} !important; will-change: transform; }
+.fs-open a.fs-photo img { transform: translateY(0px) scale(1); transition-duration: ${OPEN_MS}ms !important; }
 a.fs-photo::after { content: ""; position: absolute; inset: 0; background: #ffffff; opacity: 0; transition: opacity .3s ease; }
 .fs-open a.fs-photo::after { opacity: .8; transition: opacity 1.1s ease ${OPEN_MS - 100}ms; }
 a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
@@ -139,7 +140,8 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
 @media (hover: hover) { .fs-panel button.fs-step:hover, .fs-panel button.fs-x:hover { background: #0D3A76 !important; color: #ffffff !important; } .fs-panel a.fs-full:hover { color: #ffffff !important; transition: color .3s ease; } .fs-panel a.fs-full:hover::before { opacity: 1; transition: opacity .3s ease; } }
 .fs-panel button:focus-visible, .fs-panel a.fs-full:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 2px; }
 .fc-root .fc-ctl, .fc-root .fc-arrow { transition: opacity .6s ease; }
-.fc-root .fc-capwrap { transition: opacity .5s ease, max-height .9s ease, margin .9s ease; }
+.fc-root .fc-capwrap { transition: opacity .35s ease; }
+.fc-root.fc-soon .fc-capwrap { opacity: 0; }
 .fc-root.fs-has .fc-capwrap { opacity: 0; visibility: hidden; pointer-events: none; }
 .fc-root.fs-has .fc-ctl, .fc-root.fs-has .fc-arrow { opacity: 0; pointer-events: none; visibility: hidden; }
 @media (min-width: 700px) and (max-width: 940px) { .fs-side { padding: 24px 28px 20px; } .fs-panel .fs-slide h3.fs-h { font-size: 30px !important; margin-bottom: 12px !important; } .fs-panel .fs-slide p.fs-p, .fs-panel ul.fs-ul li { font-size: 19px !important; } .fs-panel ul.fs-ul li { margin-bottom: 9px !important; } .fs-in { aspect-ratio: auto; min-height: 380px; } }
@@ -148,25 +150,15 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
   .fc-root .fc-capwrap { max-height: 130px; }
   .fc-root.fs-has .fc-capwrap { max-height: 0 !important; min-height: 0 !important; margin-top: 0 !important; margin-bottom: 0 !important; padding: 0 !important; overflow: hidden; }
   .fs-panel p.fs-topic { margin-right: 50px !important; font-size: 18px !important; letter-spacing: -0.02em !important; padding-bottom: 6px !important; }
-  .fs-panel { width: 100%; padding: 32px 5px; }
-  .fs-panel::before, .fs-panel::after { height: 18px; background-size: calc(100% / 10) 100%; } .fs-panel::before { top: 7px; } .fs-panel::after { bottom: 7px; }
+  .fs-panel { width: 100%; }
   .fs-in { aspect-ratio: auto; min-height: 490px; }
   .fs-side { padding: 20px 18px 18px; }
   .fs-panel .fs-slide h3.fs-h { margin: 0 54px 14px 0 !important; font-size: 28px !important; }
   .fs-panel .fs-slide p.fs-p, .fs-panel ul.fs-ul li { font-size: 20px !important; }
   .fs-foot { justify-content: stretch; }
 }
-@media (prefers-reduced-motion: reduce) { .fs-stage, .fs-stage > .fc-view, .fs-panel, .fs-panel *, .fs-panel a.fs-photo::after, .fs-panel a.fs-full::before { transition: none !important; } }
-${LOOK === "film" ? `
-/* A: the softer, lighter film. */
-.fs-panel { background: linear-gradient(180deg, #857b71 0%, #776d64 50%, #6b6159 100%); }
-` : `
-/* B: the photo alone enlarges, with no film round it. */
-.fs-panel { padding: 0 !important; background: none; border-radius: 18px; box-shadow: 0 22px 50px -20px rgba(28,25,23,.5), 0 4px 14px -6px rgba(28,25,23,.25); }
-.fs-panel::before, .fs-panel::after { content: none !important; }
-.fs-open .fs-panel { clip-path: inset(-60px -60px -80px -60px); }
-.fs-in { border-radius: 18px; }
-`}`;
+@media (prefers-reduced-motion: reduce) { .fs-stage > .fc-view, .fs-panel, .fs-panel::before, .fs-panel *, .fs-panel a.fs-photo img, .fs-panel a.fs-photo::after, .fs-panel a.fs-full::before { transition: none !important; } }
+`;
 
 interface Props {
   open: boolean;
@@ -198,16 +190,26 @@ export default function FilmSlides({ open, slides, title, href, img, srcSet, alt
       const view = s.querySelector<HTMLElement>(".fc-view");
       const frame = s.querySelector<HTMLElement>(".fc-item.fc-on");
       if (view && frame) {
-        /* B has no film: start from the photo itself, which is drawn a little enlarged. */
-        const photo = LOOK === "float" ? frame.querySelector<HTMLElement>(".fc-photo") : null;
-        const w = photo ? photo.offsetWidth * FLOAT_GROW : frame.offsetWidth;
-        const hh = photo ? photo.offsetHeight * FLOAT_GROW : frame.offsetHeight;
-        const mid = frame.offsetHeight / 2;
-        const top = frame.offsetTop + (photo ? mid + (photo.offsetTop - mid) * FLOAT_GROW : 0);
+        const g = FLOAT_GROW;
+        const w = frame.offsetWidth * g;
+        const hh = frame.offsetHeight * g;
         const k = w / p.offsetWidth;
-        p.style.setProperty("--k", k.toFixed(4));
-        p.style.setProperty("--y", `${top}px`);
-        p.style.setProperty("--cy", `${Math.max(0, p.offsetHeight - hh / k)}px`);
+        const W = p.offsetWidth;
+        const Ht = p.offsetHeight;
+        const h0 = Math.min(Ht, hh / k); // the small photo's height, in the big frame's own units
+        /* The whole picture's size at each end: just large enough to cover. */
+        const pic = p.querySelector<HTMLImageElement>("a.fs-photo img");
+        const ar = pic?.naturalWidth ? pic.naturalWidth / pic.naturalHeight : 1.5;
+        const big = Math.max(W, Ht * ar);
+        const small = Math.max(W, h0 * ar);
+        const put = (n: string, v: string) => p.style.setProperty(n, v);
+        put("--k", k.toFixed(5));
+        put("--y", `${(frame.offsetTop - (frame.offsetHeight * (g - 1)) / 2).toFixed(2)}px`);
+        put("--cy", `${(Ht - h0).toFixed(2)}px`);
+        put("--iw", `${big.toFixed(2)}px`);
+        put("--ih", `${(big / ar).toFixed(2)}px`);
+        put("--is", (small / big).toFixed(5));
+        put("--iy", `${((h0 - Ht) / 2).toFixed(2)}px`);
       }
       setH(p.offsetHeight);
     };
@@ -215,7 +217,9 @@ export default function FilmSlides({ open, slides, title, href, img, srcSet, alt
     if (!("ResizeObserver" in window)) return;
     const ro = new ResizeObserver(set);
     ro.observe(p);
-    return () => ro.disconnect();
+    const pic = p.querySelector("a.fs-photo img");
+    pic?.addEventListener("load", set);
+    return () => { ro.disconnect(); pic?.removeEventListener("load", set); };
   }, [slides]);
 
   useEffect(() => {
@@ -234,9 +238,10 @@ export default function FilmSlides({ open, slides, title, href, img, srcSet, alt
       {children}
       {slides.length > 0 && (
         <div ref={panel} className="fs-panel" role="region" aria-label={`Overview: ${title}`} aria-hidden={open ? undefined : true} data-no-pulse>
+          <div className="fs-win">
           <div className="fs-in">
             <Link to={href} className="fs-photo" onClick={onGo} tabIndex={-1} aria-hidden="true">
-              {img ? <img src={img} srcSet={srcSet} sizes="(max-width: 699px) 170vw, 940px" alt={alt} loading="lazy" decoding="async" /> : null}
+              {img ? <img src={img} srcSet={srcSet} sizes="(max-width: 699px) 170vw, 940px" alt={alt} decoding="async" /> : null}
             </Link>
             <div className="fs-side">
               <p className="fs-topic">{title}</p>
@@ -256,6 +261,7 @@ export default function FilmSlides({ open, slides, title, href, img, srcSet, alt
               </div>
             </div>
             <button type="button" className="fs-x" onClick={onClose} aria-label="Close the overview"><X aria-hidden="true" /></button>
+          </div>
           </div>
         </div>
       )}

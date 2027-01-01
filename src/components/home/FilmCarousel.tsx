@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import { Home } from "lucide-react";
 import RppArrow from "@/components/RppArrow";
-import FilmSlides, { CLOSE_MS, FILM_SLIDES } from "@/components/home/FilmSlides";
-import { FLOAT_GROW, LOOK } from "@/components/home/filmLook";
+import FilmSlides, { CLOSE_MS, EASE_OPEN, FILM_SLIDES, OPEN_MS } from "@/components/home/FilmSlides";
+import { FLOAT_GROW } from "@/components/home/filmLook";
 import { FROM_STRIP_KEY } from "@/lib/fromStrip";
 import tileHelping from "@/assets/tiles/tile-helping-loved-one-v3.webp";
 import tileHelpingSm from "@/assets/tiles/tile-helping-loved-one-v3-640.webp";
@@ -26,16 +27,13 @@ import tileMortgage from "@/assets/tiles/tile-behind-on-mortgage-v1.webp";
 import tileMortgageSm from "@/assets/tiles/tile-behind-on-mortgage-v1-640.webp";
 
 /**
- * "What brings you here today?" film strip, rotating (Dec 22, 2026, David, after
- * feedback from real users: the decorative end frames were not clickable). Ten frames
- * on a loop, curved round a drum as the old four-frame strip was (David, Dec 22: "the 3D
- * rounded slide film" adds more than a flat strip). Laptops show five, phones the middle
- * frame with part of each neighbour. Every few seconds the strip slides one frame to the left and stops; the
- * middle frame grows slightly and its caption becomes one short sentence and
- * "Learn more". Arrows and swipe move it by hand: each arrow moves the strip the way it
- * points (David, Dec 22: right arrow = strip moves right), and a swipe moves it with the finger. It stops turning for good once the
- * visitor uses an arrow, swipes or presses pause, pauses while hovered or focused, and
- * never turns for visitors who asked their device for reduced motion.
+ * "What brings you here today?": ten photos standing in a full ring that turns (Jan 1, 2027).
+ * It began as a strip of film (Dec 2026); the owner then asked for the photos alone, "as if the
+ * entire filmstrip contents were there just no filmstrip", with the backs of the far ones
+ * showing. So all ten topics stand on one circle, once each: the chosen one in front, the far
+ * side seen from behind above and between the near ones. The ring turns as ONE piece (a single
+ * transform), which keeps it smooth on iPhones. It never turns by itself: a topic button, an
+ * arrow, a swipe or a click on a photo turns it.
  *
  * Class names start fc- and avoid the index.css substrings (card, tile, section, btn, cta).
  */
@@ -69,12 +67,7 @@ const FRAMES: Frame[] = [
 
 const N = FRAMES.length;
 const H = Math.floor(N / 2); // farthest distance back round the loop
-const HF = N - 1 - H; // farthest distance forward (one less than H when N is even, so no topic shows twice)
 const START = 2; // the middle frame on first view ("I'm planning ahead", with the other original three around it)
-/* The middle frame stays still this long, time to read its caption (Dec 22, 2026). */
-const HOLD_MS = 5000;
-/* The first turn comes sooner, so visitors see at once that the strip moves. */
-const FIRST_MS = 2600;
 const SLIDE_MS = 2000; // one frame's slide (Dec 29, 2026: slowed from 1s, which looked jerky)
 /* Dec 25, 2026 (David: a tap made the strip race to its frame, which felt rigid and
    stressful). Slower and calmer: the strip may lag behind the tap, and it eases past the
@@ -82,15 +75,13 @@ const SLIDE_MS = 2000; // one frame's slide (Dec 29, 2026: slowed from 1s, which
 /* The swing past the middle (a tenth of a frame) and the slow drift back (Dec 25, 2026:
    David asked for a slower settle). */
 const OVER_FRAMES = 0.07; // Dec 29, 2026: smaller swing past for a smoother settle
-/* Dec 29, 2026 (owner): when a topic is chosen, the question box over the photo fades out
-   quickly first, and the strip starts turning only once it has gone. */
-const LEAVE_MS = 450;
+/* A breath between the tap (its button lights at once) and the turn. */
+const LEAVE_MS = 120;
 const OVER_BACK_MS = 1100; // Dec 29, 2026: the gentle swing back after passing the middle
 /* A gentle ease-in-out (sine-shaped): lower top speed than a sharper curve, so the turn reads
    as one calm glide. */
 const GLIDE = "cubic-bezier(.37,0,.63,1)";
-/* The same curves as functions of time, so the back holes can be moved in step with the front
-   by the code (CSS cubic-bezier, solved for x). */
+/* A CSS cubic-bezier as a function of time (solved for x). */
 const bezier = (x1: number, y1: number, x2: number, y2: number) => (t: number) => {
   if (t <= 0) return 0;
   if (t >= 1) return 1;
@@ -106,7 +97,6 @@ const bezier = (x1: number, y1: number, x2: number, y2: number) => (t: number) =
   u = Math.min(1, Math.max(0, u));
   return ((ay * u + by) * u + cy) * u;
 };
-const EASE_GLIDE = bezier(0.37, 0, 0.63, 1);
 /* Dec 29, 2026 (owner): a tap's turn is ONE continuous motion that swings just past the middle
    and flows straight back, with no stop at the far point. The curve's second handle rises above
    1, so the strip passes the target and returns in the same movement. y2 is worked out per turn
@@ -147,57 +137,24 @@ const settleCss = (c: { o: number; p: number }) => {
   return `linear(${pts.join(", ")})`;
 };
 const HAS_LINEAR = typeof window !== "undefined" && typeof window.CSS?.supports === "function" && window.CSS.supports("transition-timing-function", "linear(0, 1)");
-const EASE_SLIDE = bezier(0.45, 0.05, 0.35, 1);
-/* Each frame is a flat panel on a drum; ALPHA is the angle between neighbouring frames.
-   With radius W / (2 tan(ALPHA/2)) the frames' edges touch, so the strip reads as one roll. */
-const ALPHA = (21 * Math.PI) / 180;
-/* Perspective distance in frame widths (the CSS below uses the same number). Closer = deeper curve. */
+/* The ring. STEP is the angle between neighbouring photos (ten make a full circle); R is its
+   radius and PERSP the viewer's distance, both in photo-place widths (--fw). */
+const STEP = 360 / N;
+const R = 1.72;
 const PERSP = 4.2;
-/* Each frame is drawn as SLICES narrow vertical strips, each on its own place on the drum,
-   so the film bends smoothly instead of in flat panels with corners (Dec 22, 2026: "edges
-   should be curved, not edgy"). R is the drum's radius in frame widths: one frame spans ALPHA. */
-const SLICES: number = LOOK === "float" ? 1 : 7; // B: each photo is one flat picture on the curve
-const R = 1 / ALPHA;
-/* Where a frame's centre lands on screen (in frame widths from the middle), how large it
-   looks there, and how wide: captions sit flat under that point. */
-const projected = (d: number) => {
-  const th = d * ALPHA;
-  const tz = R * (Math.cos(th) - 1);
-  const s = PERSP / (PERSP - tz);
-  return { x: R * Math.sin(th) * s, s };
+const PHOTO = 0.92; // a photo's width within its place
+/* Where the near photos' left and right edges land on screen, for the click areas. */
+const edges = (d: number) => {
+  const th = (d * STEP * Math.PI) / 180;
+  const half = (PHOTO / 2) * (d === 0 ? FLOAT_GROW : 0.94);
+  const at = (q: number) => {
+    const x = R * Math.sin(th) + q * Math.cos(th);
+    const z = R * (Math.cos(th) - 1) - q * Math.sin(th);
+    return (x * PERSP) / (PERSP - z);
+  };
+  const a = at(-half), b = at(half);
+  return { l: Math.min(a, b), w: Math.abs(b - a) };
 };
-const slice = (d: number, m: number): React.CSSProperties => {
-  const phi = (d + (m + 0.5) / SLICES - 0.5) * ALPHA;
-  /* Shade at each edge of the slice, so the darkening runs smoothly across the strip
-     instead of in bands (Dec 22, 2026: vertical lines appeared while it turned). */
-  return {
-    "--tx": (R * Math.sin(phi)).toFixed(4),
-    "--tz": (R * (Math.cos(phi) - 1)).toFixed(4),
-    "--ry": `${((phi * 180) / Math.PI).toFixed(2)}deg`,
-    "--sh": Math.min(0.62, 0.1 * (phi / ALPHA) ** 2).toFixed(3),
-    /* Slices past the side face away from the eye, and the browser hides them (backface). */
-    "--m": m,
-  } as React.CSSProperties;
-};
-
-/* The back of the roll: plain film seen from inside, from one side of the drum round the
-   back to the other. Seen from slightly above, a band of it shows over the front frames, so
-   the strip reads as a real loop of film (Dec 22, 2026). It does not turn: it has no photos. */
-const BACK_STEP = ALPHA / SLICES;
-/* Seen from in front, the drum's outline is where a line from the eye just touches it,
-   short of the sides (about 67 degrees round): from there on the inside of the film shows. */
-const SIL = Math.acos(R / (PERSP + R)) - 0.03;
-const BACK = Array.from({ length: Math.ceil((2 * Math.PI - 2 * SIL) / BACK_STEP) + 1 }, (_, n) => {
-  const phi = SIL + n * BACK_STEP;
-  const shade = 0.1 + 0.25 * Math.abs(Math.cos(phi)); // darker at the very back
-  return {
-    "--tx": (R * Math.sin(phi)).toFixed(4),
-    "--tz": (R * (Math.cos(phi) - 1)).toFixed(4),
-    "--ry": `${((phi * 180) / Math.PI).toFixed(2)}deg`,
-    "--bs": shade.toFixed(3),
-    "--n": n,
-  } as React.CSSProperties;
-});
 
 const CSS = `
 .fc-root { position: relative; margin: 0 auto; max-width: 1240px; overflow: hidden; overflow: clip; overflow-clip-margin: 24px; container-type: inline-size; }
@@ -206,106 +163,34 @@ const CSS = `
    nearby text a hair off. One permanent layer for the whole strip, isolated from the page,
    keeps those redraws inside the strip. */
 .fc-root { isolation: isolate; transform: translateZ(0); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-/* The strip is a drum: frames are flat panels around a cylinder that turns. Each frame's
-   place on the drum comes from its distance from the middle (--d), worked out in JS. */
-/* Dec 28, 2026 (owner: keep the frames as wide, just shorter): photos are a wider 1.8:1 crop
-   instead of 3:2 (--ar), so the strip is about 8% shorter at the same width. */
-/* The width units (cqw) measure .fc-root, so the strip and its own height agree. */
-.fc-view { position: relative; --ar: .56; --vis: 4.3; --fw: calc(100cqw / var(--vis)); --hole-h: clamp(11px, calc(var(--fw) * 0.074), 19px); --ft: calc(var(--fw) * .1);
-  height: calc(var(--ft) + (var(--fw) - 8px) * var(--ar) + 72px + 22px); perspective: calc(var(--fw) * 4.2);
-  /* Eye a little above the strip, so the back of the roll peeks over the front. */
-  perspective-origin: 50% calc(var(--ft) - var(--fw) * .13); }
-@media (max-width: 999px) { .fc-view { --vis: 3; } }
-@media (max-width: 699px) { .fc-view { --vis: 1.7; } }
-.fc-track { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
-.fc-item, .fc-back { position: absolute; top: var(--ft); left: 50%; width: var(--fw); height: calc((var(--fw) - 8px) * var(--ar) + 72px); margin: 0 0 0 calc(var(--fw) / -2) !important; padding: 0 !important; list-style: none;
-  transform-style: preserve-3d; transform: scale(1); transform-origin: calc(50% + var(--fw) * var(--ox)) 50% calc(var(--fw) * var(--oz));
-  transition: transform .35s ease, opacity ${SLIDE_MS}ms ease; opacity: var(--op); }
-/* The lit frame: the one the mouse is over, otherwise the middle one. It grows and
-   brightens; the others stay a little dimmer (Dec 22, 2026). */
-/* The lit frame only brightens; nothing grows, so no lines or gaps show at its edges
-   (Dec 22, 2026). The others stay a little dimmer. */
-/* Chosen: once it reaches the middle its photo flashes brighter, then its page opens. */
-@keyframes fc-pulse { 0%, 50%, 100% { filter: brightness(1); } 22%, 72% { filter: brightness(1.3); } }
-.fc-going .fc-item.fc-on .fc-photo { animation: fc-pulse .9s ease-in-out both; }
-.fc-going .fc-item.fc-on .fc-sl::after { opacity: 0; }
-.fc-spin .fc-sl { transition-duration: var(--spd) !important; transition-timing-function: var(--spc, ${GLIDE}) !important; }
-.fc-link { position: absolute; inset: 0; display: block; transform-style: preserve-3d; }
-/* Each slice sits on the drum by turning round its axis (move to the axis, turn, move out to
-   the rim), so while the strip turns every slice travels along the circle and the film never
-   pulls apart at the sides (Dec 22, 2026). */
-.fc-sl { position: absolute; top: 0; height: 100%; left: calc(50% - var(--fw) / ${SLICES} / 2 - 1px); width: calc(var(--fw) / ${SLICES} + 3px); overflow: hidden; background: #161311;
-  transform: translateZ(calc(var(--fw) * -${R.toFixed(4)})) rotateY(var(--ry)) translateZ(calc(var(--fw) * ${R.toFixed(4)}));
-  transition: transform ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-/* Dec 29, 2026 (owner's iPhone recording: the turn looked like a time lapse with frames
-   missing). The darkening used to be a gradient on every slice, redrawn on every frame of a
-   turn. Now each slice's dimming is a plain dark layer whose opacity fades (the graphics chip
-   does that without redrawing), and the shading toward the sides is a second plain layer per slice (below). */
-.fc-sl::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #000; opacity: .55; }
-/* Dec 29, 2026 (owner): a tapped topic's photo lights the instant it is chosen and stays fully
-   lit all the way round, with none of the side shading, until it settles in the middle. */
-.fc-sl::after { transition: opacity 1.2s cubic-bezier(.45,.05,.55,.95); } /* Dec 29, 2026: slow, calm fades */
-.fc-item.fc-lit .fc-sl::after { opacity: 0; }
-.fc-item.fc-lit.fc-on .fc-sl::after { transition-delay: ${Math.round(SLIDE_MS * 0.45)}ms; }
-.fc-spin .fc-item.fc-lit .fc-sl::after, .fc-litnow .fc-item.fc-lit .fc-sl::after { transition-delay: 0ms !important; }
-/* Dec 29, 2026: the shading toward the drum's sides is a dark layer on each slice whose
-   opacity (set from the slice's angle) changes along with the slice's turn, again without any
-   redrawing. (A single overlay was tried first; on wide screens it showed as a grey box.) */
-.fc-sl::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #000; opacity: var(--sh, 0); transition: opacity ${SLIDE_MS}ms cubic-bezier(.45,.05,.35,1); }
-.fc-spin .fc-sl::before { transition-duration: var(--spd) !important; transition-timing-function: var(--spc, ${GLIDE}) !important; }
-.fc-item.fc-jump .fc-sl::before { transition: none !important; }
-.fc-sl > .fc-frame { position: absolute; top: 0; left: calc(var(--fw) / ${SLICES} * var(--m) * -1 + 1px); width: var(--fw); height: 100%; box-sizing: border-box; }
-.fc-item::before, .fc-back::before { content: none !important; }
-.fc-item.fc-jump .fc-sl { transition: none !important; }
-.fc-back { pointer-events: none; transform-style: preserve-3d; }
-.fc-bk { position: absolute; top: 0; height: 100%; left: calc(50% - var(--fw) / ${SLICES} / 2 - 1px); width: calc(var(--fw) / ${SLICES} + 3px);
-  transform: translateZ(calc(var(--fw) * -${R.toFixed(4)})) rotateY(var(--ry)) translateZ(calc(var(--fw) * ${R.toFixed(4)}));
-  /* The top 1.5px fades in, so the back's top edge reads as one straight line instead of
-     small steps where neighbouring slices round to different pixels (Dec 25, 2026). */
-  background: linear-gradient(180deg, rgba(42,36,31,0) 0, #2a241f 1.5px, #141110 30%, #141110 70%, #0b0908);
-  overflow: hidden; outline: 1px solid transparent; }
-/* The back's sprocket holes slide as the strip turns, the opposite way on screen to the
-   front, so front and back read as one loop (Dec 22, 2026). --sh is the turn count. */
-/* Dec 26, 2026: the back holes now follow the front exactly. Each animation frame the code
-   reads how far round the front frames actually are and sets --hx (0 to 1: where the holes are
-   within one frame's worth of pattern; a whole frame looks identical, so it simply wraps). No
-   transition of their own, so they can never move while the front stands still, or lag it.
-   Laptops move a strip with one frame spare (drawn by the graphics card, no jitter); iPhones
-   and iPads move the pattern inside each slice, which Safari always draws. */
-.fc-bk::before, .fc-bk::after { content: ""; position: absolute; left: calc(var(--fw) * -1); right: 0; height: var(--hole-h); will-change: transform;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect x='29' y='0' width='42' height='100' rx='9' ry='7' fill='%23a9a39a'/%3E%3C/svg%3E") repeat-x;
-  background-size: calc(var(--fw) / 8) 100%; background-position: calc(var(--fw) / ${SLICES} * var(--n) * -1) 0;
-  transform: translateX(calc(var(--fw) * var(--hx, 0))); transition: none !important; }
-@supports (-webkit-touch-callout: none) {
-  .fc-bk::before, .fc-bk::after { left: 0; will-change: auto; transform: none;
-    background-position: calc(var(--fw) * var(--hx, 0) - var(--fw) / ${SLICES} * var(--n)) 0; }
-}
-.fc-bk::before { top: calc((34px - var(--hole-h)) / 2); } .fc-bk::after { bottom: calc(38px - 6px - var(--hole-h)); }
-.fc-bk > i { position: absolute; inset: 0; background: rgba(0,0,0,var(--bs)); }
-.fc-item.fc-gone { pointer-events: none; }
-/* 35mm film, after the owner's photo of real negatives (Dec 23, 2026): eight rounded,
-   upright perforations per frame (each about 2 wide by 3 tall, as on real stock), and edge
-   print in film-orange: the frame number and a "RPP 100" stock mark. */
-.fc-frame { position: relative; display: block; padding: 34px 4px 38px; background: linear-gradient(180deg, #2a241f 0%, #1b1714 18%, #161311 45%, #161311 72%, #0e0b09 100%);
-}
-.fc-frame::before, .fc-frame::after { content: ""; position: absolute; left: 0; right: 0; height: var(--hole-h);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect x='29' y='0' width='42' height='100' rx='9' ry='7' fill='%23f4f2ee'/%3E%3C/svg%3E") 0 0 / 12.5% 100% repeat-x; }
-.fc-frame::before { top: calc((34px - var(--hole-h)) / 2); } .fc-frame::after { bottom: calc(38px - 6px - var(--hole-h)); }
-.fc-num { position: absolute; left: 7%; right: 7%; bottom: 3px; display: flex; justify-content: space-between; align-items: baseline; font: 700 9px/1 'DM Sans', 'DM Sans Fallback', sans-serif; letter-spacing: .12em; color: #E0822E; z-index: 1; }
-.fc-num b { font-weight: 800; font-size: 11px; letter-spacing: .08em; }
-/* Dec 25, 2026 (David's iPhone): index.css forces span text to 18px, so the edge print
-   grew over the sprocket holes. Pin the sizes, scaled to the frame width. */
-.fc-root span.fc-num, .fc-root span.fc-num span { font-size: clamp(6px, calc(var(--fw) * 0.045), 9px) !important; line-height: 1 !important; font-weight: 700 !important; }
-.fc-root span.fc-num b { font-size: clamp(7.5px, calc(var(--fw) * 0.055), 11px) !important; line-height: 1 !important; }
-.fc-photo { display: block; aspect-ratio: 1 / .56; overflow: hidden; border-radius: 5px; background: #f7f4ef; }
-.fc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The ring itself: .fc-ring turns, the photos are fixed to it. */
+.fc-view { position: relative; --vis: 3.3; --fw: calc(100cqw / var(--vis)); --ph: calc(var(--fw) * ${PHOTO} * .56); --ft: calc(var(--fw) * .17);
+  height: calc(var(--ft) + var(--ph) * 1.04 + 34px); perspective: calc(var(--fw) * ${PERSP});
+  /* The eye is above the ring, so the far side shows over the near photos. */
+  perspective-origin: 50% calc(var(--ft) + var(--ph) / 2 - var(--fw) * .62); }
+@media (max-width: 999px) { .fc-view { --vis: 2.6; } }
+@media (max-width: 699px) { .fc-view { --vis: 1.5; } }
+.fc-track { position: absolute; inset: 0; margin: 0 !important; padding: 0 !important; list-style: none; pointer-events: none; transform-style: preserve-3d; will-change: transform; transform-origin: 50% 50%;
+  transform: translateZ(calc(var(--fw) * -${R})) rotateY(var(--turn)); transition: transform ${SLIDE_MS}ms ${GLIDE}; }
+.fc-spin .fc-track { transition: transform var(--spd) var(--spc, ${GLIDE}); }
+.fc-item { position: absolute; top: var(--ft); left: 50%; width: calc(var(--fw) * ${PHOTO}); height: var(--ph); margin: 0 0 0 calc(var(--fw) * -${PHOTO} / 2) !important; padding: 0 !important; list-style: none;
+  transform: rotateY(var(--at)) translateZ(calc(var(--fw) * ${R})) scale(.94); transition: transform 1.3s cubic-bezier(.45,.05,.55,.95); }
+.fc-item.fc-on { transform: rotateY(var(--at)) translateZ(calc(var(--fw) * ${R})) scale(${FLOAT_GROW}); }
+.fc-spin .fc-item.fc-on { transition-delay: calc(var(--spd) * .3); }
+.fc-item::before { content: none !important; }
+.fc-photo { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 14px; background: #ffffff; box-shadow: 0 18px 30px -16px rgba(28,25,23,.5), 0 3px 10px -4px rgba(28,25,23,.22); }
+.fc-root .fc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .62 !important; transition: opacity 1.2s cubic-bezier(.45,.05,.55,.95) !important; }
+/* The far side: seen from behind (so mirrored, as film is) and fainter. */
+.fc-root .fc-item.fc-far .fc-photo img { opacity: .3 !important; }
+.fc-root .fc-item.fc-lit .fc-photo img { opacity: 1 !important; }
+.fc-item.fc-far .fc-photo { box-shadow: 0 10px 20px -14px rgba(28,25,23,.35); }
+/* Two places from the front a photo stands edge-on, only a thin dark line, so it rests unseen. */
+.fc-photo { transition: opacity .6s ease; }
+.fc-item.fc-edge .fc-photo { opacity: 0; transition: opacity .6s ease .4s; }
 .fc-ph { display: flex; height: 100%; align-items: center; justify-content: center; color: #8F1A2B; }
 .fc-ph svg { width: 34%; height: 34%; }
-/* The 3D film is drawn only; clicks and hovers land on flat, invisible zones laid over
-   each frame (Dec 22, 2026: the browser could not reliably tell which turned panel was
-   under the mouse). */
-.fc-track { pointer-events: none; }
-.fc-hits { position: absolute; left: 0; right: 0; top: var(--ft); height: calc((var(--fw) - 8px) * var(--ar) + 72px); z-index: 3; }
+/* The ring is drawn only; clicks and hovers land on flat, invisible zones over the near photos. */
+.fc-hits { position: absolute; left: 0; right: 0; top: var(--ft); height: var(--ph); z-index: 3; }
 a.fc-hit { position: absolute; top: 0; height: 100%; left: calc(50% + var(--fw) * var(--hl)); width: calc(var(--fw) * var(--hw)); display: block; }
 /* One caption, under the middle: the lit frame's title, a short sentence and "Learn more".
    It fades from one topic to the next instead of sliding (Dec 22, 2026). */
@@ -425,9 +310,6 @@ button.fc-topic { padding-left: 20px !important; }
   button.fc-topic { min-height: 52px; height: 100%; padding: 6px 12px !important; border-radius: 14px; font-size: 15.5px !important; gap: 8px; }
 }
 
-/* A soft shadow under the drum so it floats, as the old strip did. */
-.fc-view::after { content: ""; position: absolute; left: 8%; right: 8%; top: calc(var(--ft) + (var(--fw) - 8px) * var(--ar) + 72px - 6px); height: 26px; pointer-events: none;
-  background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.30), rgba(0,0,0,0) 70%); filter: blur(2px); }
 .fc-arrow { position: absolute; top: var(--fc-arrow-top, 30%); z-index: 5; display: flex !important; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0 !important; border-radius: 50%; cursor: pointer;
   /* Dec 28, 2026 (owner: the solid navy ones looked too heavy): a light, raised white
      button. Pearl-white face, hairline navy ring, a thin pale edge below and a soft
@@ -467,7 +349,7 @@ button.fc-topic { padding-left: 20px !important; }
   .fc-view { order: 1; } .fc-ctl { order: 2; margin: 0 0 10px; } .fc-under { order: 3; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fc-item, .fc-sl, a.fc-cap { transition: none !important; animation: none !important; }
+  .fc-track, .fc-item, .fc-photo, .fc-photo img, a.fc-cap { transition: none !important; animation: none !important; }
 }
 /* Jan 1, 2027 (owner): the line under the middle topic is gone (the picture show replaces
    it), so the laptop panel becomes the same plain pill phones have. */
@@ -477,41 +359,9 @@ button.fc-topic { padding-left: 20px !important; }
   .fc-root .fc-capwrap a.fc-cap .fc-title { display: inline-flex !important; align-items: center; justify-content: center; min-height: 54px; max-width: 100%; padding: 8px 26px !important; border-radius: 999px; background: #ffffff; border: 4px solid #0D3A76; font-size: 21px !important; line-height: 1.2 !important; letter-spacing: -0.01em !important; }
 }
 .fc-ctl { margin: 0; }
-${LOOK === "film" ? `
-/* A (Jan 1, 2027, owner: the strip is overpowering): lighter, warm-gray film, and everything
-   but the middle photo fades toward the white page instead of toward black. */
-.fc-sl, .fc-frame { background: linear-gradient(180deg, #857b71 0%, #776d64 45%, #6b6159 100%) !important; }
-.fc-sl::after { background: #ffffff !important; opacity: .58; }
-.fc-sl::before { background: #ffffff !important; }
-.fc-bk { background: linear-gradient(180deg, rgba(190,183,175,0) 0, #beb7af 1.5px, #b3aba2 60%, #a79f96) !important; }
-.fc-bk > i { background: rgba(255,255,255,.25) !important; }
-.fc-bk::before, .fc-bk::after { filter: brightness(1.45); }
-.fc-num { color: #ffe3c4 !important; }
-.fc-view::after { opacity: .55; }
-` : `
-/* B (Jan 1, 2027, the owner's idea: "remove the filmstrip so the images are just floating"):
-   the photos keep their places on the curve; the middle one is larger and clear, the others
-   smaller and softer. They hold still: floating is how they look, not something they do. */
-.fc-back, .fc-num, .fc-frame::before, .fc-frame::after, .fc-view::after, .fc-sl::before, .fc-sl::after { display: none !important; content: none !important; }
-.fc-sl { background: none !important; overflow: visible !important; }
-.fc-frame { background: none !important; padding: 30px 14px 42px !important; }
-.fc-photo { border-radius: 14px; background: #ffffff; box-shadow: 0 18px 30px -16px rgba(28,25,23,.5), 0 3px 10px -4px rgba(28,25,23,.22); transition: opacity .8s ease; }
-.fc-root .fc-photo img { opacity: .55 !important; transition: opacity 1.1s cubic-bezier(.45,.05,.55,.95) !important; }
-.fc-root .fc-item.fc-lit .fc-photo img { opacity: 1 !important; }
-.fc-item { transform: scale(.9); transition: transform 1.4s cubic-bezier(.45,.05,.55,.95), opacity ${SLIDE_MS}ms ease; }
-.fc-item.fc-on { transform: scale(${FLOAT_GROW}); }
-/* While turning, the next photo grows only as it nears the middle, so it never overlaps its neighbour. */
-.fc-spin .fc-item.fc-on { transition: transform 1.2s cubic-bezier(.45,.05,.55,.95) calc(var(--spd) * .42); }
-.fc-spin .fc-item:not(.fc-on) { transition: transform .7s cubic-bezier(.45,.05,.55,.95); }
-/* Photos leaving the back of the curve fade late in the turn, not at its start. */
-.fc-item.fc-gone .fc-photo { opacity: 0; transition: opacity .7s ease .5s; }
-.fc-spin .fc-item.fc-gone .fc-photo { transition: opacity .7s ease calc(var(--spd) * .3); }
-/* Larger photos and less empty room, now that no film needs the space. */
-.fc-view { --vis: 3.9; --ft: calc(var(--fw) * .02); margin-bottom: -34px; }
-@media (max-width: 999px) { .fc-view { --vis: 2.7; } }
-@media (max-width: 699px) { .fc-view { --vis: 1.42; } }
-@media (prefers-reduced-motion: reduce) { .fc-photo, .fc-photo img { transition: none !important; } }
-`}`;
+/* Tablets: the chosen topic's name sits between the instruction and the two columns, clear of both. */
+@media (min-width: 700px) and (max-width: 1199px) { .fc-root .fc-under .fc-capwrap { margin: 0 0 20px !important; } }
+`;
 
 /* Dec 28, 2026 (owner): the list of ten only changes when a visitor opens the topic in the
    middle. That choice is kept for the visit, so on coming back the chosen topic is still in
@@ -530,30 +380,18 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   const [memo] = useState<Memo | null>(() => (typeof window === "undefined" ? null : readMemo()));
   const begin = memo?.center ?? START;
   const [i, setI] = useState(begin); // the frame in the middle, counted without wrapping (it keeps growing)
-  const [stopped, setStopped] = useState(true); // Jan 1, 2027 (owner: too much motion): the strip never turns by itself, only when a visitor turns it
-  const [hold, setHold] = useState(false); // paused while hovered, focused or off screen
-  const [inView, setInView] = useState(false);
   const root = useRef<HTMLDivElement | null>(null);
   const view = useRef<HTMLDivElement | null>(null);
   const touchX = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) setStopped(true);
-    const el = root.current;
-    if (!el || !("IntersectionObserver" in window)) { setInView(true); return; }
-    const io = new IntersectionObserver((es) => setInView(es.some((e) => e.isIntersecting)), { threshold: 0.4 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
 
   /* Keep the arrows level with the middle of the photos. */
   useEffect(() => {
     const v = view.current;
     if (!v || !("ResizeObserver" in window)) return;
     const set = () => {
-      const img = v.querySelector<HTMLElement>(".fc-item.fc-on .fc-photo") ?? v.querySelector<HTMLElement>(".fc-photo");
+      const img = v.querySelector<HTMLElement>(".fc-item.fc-on");
       if (!img || !root.current) return;
-      const top = img.getBoundingClientRect().top - root.current.getBoundingClientRect().top + img.offsetHeight / 2 - 24;
+      const top = img.offsetTop + img.offsetHeight / 2 - 24;
       root.current.style.setProperty("--fc-arrow-top", `${Math.max(0, top)}px`);
     };
     const ro = new ResizeObserver(set);
@@ -562,65 +400,27 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     return () => ro.disconnect();
   }, []);
 
-  /* True from the moment a turn reaches its frame, so the photo's question fades up at once
-     (Dec 27, 2026; restored Dec 28). */
-  const [landed, setLanded] = useState(true);
-  const landT = useRef<number | undefined>(undefined);
-  const step = useCallback((d: number) => {
-    setLitNow(false);
-    setLanded(false);
-    window.clearTimeout(landT.current);
-    landT.current = window.setTimeout(() => setLanded(true), SLIDE_MS - 60);
-    setI((x) => x + d);
-  }, []);
-
-  /* Auto-advance. The middle photo shrinks back first, then the strip turns (Dec 22, 2026). */
-  const [settle, setSettle] = useState(false);
-  const first = useRef(true);
-  useEffect(() => {
-    if (stopped || hold || !inView) return;
-    const wait = first.current ? FIRST_MS : HOLD_MS + SLIDE_MS;
-    const t = setTimeout(() => setSettle(true), wait - 1000); // Dec 29, 2026: the question fades out fully before the strip moves
-    const u = setTimeout(() => { first.current = false; setSettle(false); step(1); }, wait);
-    return () => { clearTimeout(t); clearTimeout(u); setSettle(false); };
-  }, [i, stopped, hold, inView, step]);
-
-  const manual = (d: number) => {
-    setStopped(true);
-    setSettle(true);
-    setLeaving(true);
-    window.setTimeout(() => { setLeaving(false); setSettle(false); step(d); }, LEAVE_MS);
-  };
+  const step = useCallback((d: number) => setI((x) => x + d), []);
+  const manual = (d: number) => step(d);
 
   /* A click on any photo or caption turns that frame to the middle, lets it grow, then
      opens its page (Dec 22, 2026). Ctrl/Cmd-click and middle-click still open a new tab,
      and with reduced motion the page opens at once. */
-  /* A move of several frames goes one frame at a time in quick succession, so frames that
-     wrap round the loop do it out of sight behind the drum (Dec 22, 2026). */
   const spinT = useRef<number[]>([]);
   /* Dec 25, 2026: a tap turns the strip in ONE continuous motion straight to its frame,
      instead of a chain of one-frame steps; the chosen frame lights at once. */
   const [spinMs, setSpinMs] = useState<number | null>(null);
-  const [leaving, setLeaving] = useState(false); // the question box is fading out before a tap's turn // the turn's length while turning
-  /* Dec 26, 2026 (laptops still showed breaks: the drum shows more of its round there, and
-     eleven frames cannot cover it while turning five places). The strip is now an endless
-     loop: every frame position u (…, -1, 0, 1, …) shows topic u mod 11, so a turn simply
-     moves along it and new copies of the topics come round the back as needed. At rest the
-     eleven positions around the middle are drawn; during a turn, also every position the
-     turn passes (win). Two copies of one topic are eleven places apart, so never both in view. */
-  const [win, setWin] = useState<{ lo: number; hi: number } | null>(null);
-  /* How far past its place every frame is carried, in frames: the strip glides a little past
-     the middle, then this eases back to 0 and the strip drifts home. */
-  const [nudge] = useState(0);
   const [spinCurve, setSpinCurve] = useState<{ y2: number; c: { o: number; p: number } } | null>(null);
-  const [litNow, setLitNow] = useState(false);
   /* Dec 31, 2026 (owner): a chosen topic that has slides opens into a short overview once the
      strip has turned to it. openK is that topic; slideK stays set while it closes. */
   const [openK, setOpenK] = useState<number | null>(null);
   const [slideK, setSlideK] = useState<number>(() => Math.max(0, FRAMES.findIndex((f) => FILM_SLIDES[f.key])));
   const hovLock = useRef<{ x: number; y: number } | null>(null);
   const openT = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(openT.current), []);
+  const soonT = useRef<number | undefined>(undefined);
+  const [soon, setSoon] = useState(false); // the name under the ring fades just before the photo opens
+  const unopen = () => { window.clearTimeout(openT.current); window.clearTimeout(soonT.current); setSoon(false); };
+  useEffect(() => () => { window.clearTimeout(openT.current); window.clearTimeout(soonT.current); }, []);
   const hasSlides = (k: number) => !!FILM_SLIDES[FRAMES[k].key];
   const toStrip = () => {
     const el = root.current;
@@ -632,12 +432,14 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   };
   /* Opens topic k's overview after the turn (d frames) has come to rest. */
   const openAfter = (k: number, d: number) => {
-    window.clearTimeout(openT.current);
+    unopen();
     if (!hasSlides(k)) return;
     setSlideK(k);
     toStrip();
     const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    openT.current = window.setTimeout(() => setOpenK(k), d === 0 || calm ? 60 : LEAVE_MS + 1300 + 380 * Math.abs(d) + OVER_BACK_MS + 60);
+    const wait = calm ? 60 : d === 0 ? 380 : LEAVE_MS + 1300 + 380 * Math.abs(d) + OVER_BACK_MS + 60;
+    soonT.current = window.setTimeout(() => setSoon(true), Math.max(0, wait - 360));
+    openT.current = window.setTimeout(() => glide(() => { setOpenK(k); setSoon(false); }, OPEN_MS), wait);
   };
   /* "Back to topics" lands here. The page above is still loading then and pushes the strip
      about, so line the heading and strip up under the site header again until the visitor
@@ -659,75 +461,48 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     const ts = [60, 250, 600, 1200, 2000].map((t) => window.setTimeout(align, t));
     return () => { ts.forEach((t) => window.clearTimeout(t)); evs.forEach((e) => window.removeEventListener(e, stop)); };
   }, []);
-  const shut = (e?: React.MouseEvent) => { lockHover(e); window.clearTimeout(openT.current); setOpenK(null); };
+  const shut = (e?: React.MouseEvent) => { lockHover(e); unopen(); glide(() => setOpenK(null), CLOSE_MS); };
   const spin = (d: number) => {
     spinT.current.forEach((t) => window.clearTimeout(t));
     spinT.current = [];
     const n = Math.abs(d);
     if (n === 0) return;
-    const T = 1300 + 380 * n; // one frame 1.7 s, five frames 3.2 s, then the drift back
-    setLitNow(false);
-    setLanded(false);
-    window.clearTimeout(landT.current);
-    setWin((w) => ({ lo: Math.min(w?.lo ?? Infinity, i - H, i + d - H), hi: Math.max(w?.hi ?? -Infinity, i + HF, i + d + HF) }));
-    const y2 = spinY2(n);
-    setSpinCurve({ y2, c: settleC(n, T) });
-    setSpinMs(T + OVER_BACK_MS);
-    setLeaving(true);
-    /* Let the regrouping at the back paint first, then turn. Dec 26, 2026: on iPhone the two
-       steps could land in one paint, and then the regrouped frames slid the long way round,
-       across the front, through the others. So: make the browser take in the regrouping now
-       (reading the layout forces it), then wait for two painted frames before turning. */
-    const turn = () => {
-      setI(i + d);
-      spinT.current.push(window.setTimeout(() => { setLanded(true); }, T));
-      spinT.current.push(window.setTimeout(() => { setLitNow(true); setSpinMs(null); setSpinCurve(null); setWin(null); }, T + OVER_BACK_MS + 60));
-    };
+    const T = 1300 + 380 * n; // one place 1.7 s, five places 3.2 s, then the drift back
     spinT.current.push(window.setTimeout(() => {
-      setLeaving(false);
-      void root.current?.offsetHeight;
-      let go = true;
-      spinT.current.push(window.setTimeout(() => { if (go) { go = false; turn(); } }, 250)); // if frames are throttled
-      requestAnimationFrame(() => requestAnimationFrame(() => { if (go) { go = false; void root.current?.offsetHeight; turn(); } }));
+      setSpinCurve({ y2: spinY2(n), c: settleC(n, T) });
+      setSpinMs(T + OVER_BACK_MS);
+      setI(i + d);
+      spinT.current.push(window.setTimeout(() => { setSpinMs(null); setSpinCurve(null); }, T + OVER_BACK_MS + 60));
     }, LEAVE_MS));
   };
-
   useEffect(() => () => spinT.current.forEach((t) => window.clearTimeout(t)), []);
-  /* The back holes follow the front. The front's turn position is P = i - nudge; whenever it
-     changes, the front's CSS starts a transition of known length and curve, so this replays the
-     same motion in code each animation frame and sets --hx (the holes' place within one frame's
-     worth of pattern). It reads nothing from the page, so it can't disturb the front's motion
-     (Dec 26, 2026: reading the front's position every frame stopped iPhones animating it). */
-  const back = useRef<HTMLLIElement | null>(null);
-  const seg = useRef({ from: begin, to: begin, start: 0, dur: 1, ease: EASE_SLIDE }); // starts where the strip starts (Dec 26, 2026: it began at -START, so the holes spun on arrival)
-  const posAt = (now: number) => {
-    const g = seg.current;
-    const t = Math.min(1, (now - g.start) / g.dur);
-    return g.from + (g.to - g.from) * g.ease(t);
+
+  /* Opening and closing the overview (Jan 1, 2027; the owner's iPhone recording showed the
+     enlarging photo shaking). The page below used to be re-laid out on every frame while the
+     photo grew. Now the new layout is set once, in one go, and everything below then glides from
+     its old place to its new one on the same clock and curve as the photo. */
+  const glides = useRef<Animation[]>([]);
+  const glide = (change: () => void, ms: number) => {
+    const el = root.current;
+    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (!el || calm || typeof el.animate !== "function") { change(); return; }
+    const below: HTMLElement[] = Array.from(el.querySelectorAll<HTMLElement>(".fc-prompt, .fc-list li"));
+    for (let a: HTMLElement | null = el; a && a !== document.body; a = a.parentElement) {
+      for (let b = a.nextElementSibling; b; b = b.nextElementSibling) {
+        if (b instanceof HTMLElement && b.offsetHeight > 0 && !["fixed", "absolute"].includes(getComputedStyle(b).position)) below.push(b);
+      }
+    }
+    const near = below.filter((b) => b.getBoundingClientRect().top < window.innerHeight + 900);
+    const was = near.map((b) => b.getBoundingClientRect().top);
+    const y0 = window.scrollY;
+    flushSync(change);
+    glides.current.forEach((g) => g.cancel());
+    const off = window.scrollY - y0;
+    glides.current = near.flatMap((b, k) => {
+      const d = was[k] - b.getBoundingClientRect().top - off;
+      return Math.abs(d) < 1 ? [] : [b.animate([{ transform: `translateY(${d}px)` }, { transform: "translateY(0px)" }], { duration: ms, easing: EASE_OPEN })];
+    });
   };
-  useLayoutEffect(() => {
-    const now = performance.now();
-    const P = i - nudge;
-    if (P === seg.current.to) return;
-    seg.current = { from: posAt(now), to: P, start: now, dur: spinMs ?? SLIDE_MS, ease: spinMs ? (spinCurve ? (HAS_LINEAR ? settleFn(spinCurve.c) : bezier(SPIN_X1, 0, SPIN_X2, spinCurve.y2)) : EASE_GLIDE) : EASE_SLIDE };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [i, nudge]);
-  useEffect(() => {
-    let raf = 0;
-    let last = NaN;
-    /* Dec 29, 2026: on iPhones and iPads moving the back's holes meant redrawing every back
-       slice on every frame, which starved the front of frames; there the back stays still. */
-    if (typeof window !== "undefined" && window.CSS?.supports?.("-webkit-touch-callout", "none")) return;
-    const tick = () => {
-      raf = requestAnimationFrame(tick);
-      if (!back.current) return;
-      const q = -posAt(performance.now());
-      const hx = Math.round((q - Math.floor(q)) * 10000) / 10000;
-      if (hx !== last) { last = hx; back.current.style.setProperty("--hx", String(hx)); }
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, []);
   const navigate = useNavigate();
   const [going, setGoing] = useState(false);
   const [chosen, setChosen] = useState(false);
@@ -746,21 +521,12 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
      opens its page (Dec 22, 2026). Ctrl/Cmd-click and middle-click still open a new tab. */
   const choose = (e: React.MouseEvent, k: number, href: string) => {
     const d = dist(k);
-    /* Dec 29, 2026 (review: "visitors cannot accidentally open a different guide because the
-       topic changed immediately before clicking"). A click on the card within a moment of the
-       strip changing it by itself only stops the strip on that topic; a second click opens it. */
-    if (e.button === 0 && !stopped && performance.now() - autoAt.current < 1500) {
-      e.preventDefault();
-      setStopped(true);
-      return;
-    }
     /* Opening the middle topic: keep the choice first, because the sitewide pulse may already
        have taken over the click (and will open the page itself). */
     if (d === 0 && e.button === 0) { remember(); if (!hasSlides(k)) fromStrip(href); }
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     if (chosen) return;
-    setStopped(true);
     setHov(null);
     if (d !== 0) { lockHover(e); setPicked(k); spin(d); openAfter(k, d); return; }
     if (hasSlides(k)) { if (openK !== k) openAfter(k, 0); return; } // the middle frame or its pill plays the show
@@ -770,25 +536,21 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     window.setTimeout(() => navigate(href), 950);
   };
 
-  const onTouchStart = (e: React.TouchEvent) => { touchX.current = e.touches[0].clientX; setHold(true); };
+  const onTouchStart = (e: React.TouchEvent) => { touchX.current = e.touches[0].clientX; };
   const onTouchEnd = (e: React.TouchEvent) => {
     const x0 = touchX.current;
     touchX.current = null;
-    setHold(false);
     if (x0 == null) return;
     const dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 40 && openK == null) { window.clearTimeout(openT.current); manual(dx < 0 ? 1 : -1); }
+    if (Math.abs(dx) > 40 && openK == null) { unopen(); manual(dx < 0 ? 1 : -1); }
   };
 
   const active = ((i % N) + N) % N;
-  const autoAt = useRef(-1e9); // when the strip last changed topic by itself
-  useEffect(() => { if (!stopped) autoAt.current = performance.now(); }, [active]); // eslint-disable-line react-hooks/exhaustive-deps
   /* A topic in the list turns the strip, the shortest way, until that topic is in the middle. */
   const goTo = (k: number, e?: React.MouseEvent) => {
     lockHover(e); // the page may scroll the strip under a still mouse
     const d = dist(k);
     setPicked(k);
-    setStopped(true);
     setHov(null);
     if (openK === k) return;
     if (openK != null) {
@@ -827,27 +589,15 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   const litK = chosen || hov == null ? (picked ?? active) : hov;
   /* Distance of topic f from the middle, -5..5: the shortest way round (for choosing a turn). */
   const dist = (f: number) => ((((f - i + H) % N) + N) % N) - H;
-  /* The positions drawn: u, its topic k and its distance d from the middle. */
-  const lo = win ? win.lo : i - H;
-  const hi = win ? win.hi : i + HF;
-  const cells = Array.from({ length: hi - lo + 1 }, (_, n) => {
-    const u = lo + n;
-    return { u, k: ((u % N) + N) % N, d: u - i };
-  });
-
   return (
     <div
       ref={root}
-      className={`fc-root${going ? " fc-going" : ""}${spinMs ? " fc-spin" : ""}${litNow ? " fc-litnow" : ""}${leaving ? " fc-leaving" : ""}${openK != null ? " fs-has" : ""}`}
+      className={`fc-root${going ? " fc-going" : ""}${spinMs ? " fc-spin" : ""}${soon ? " fc-soon" : ""}${openK != null ? " fs-has" : ""}`}
       style={{ "--spd": `${spinMs ?? 1000}ms`, ...(spinCurve ? { "--spc": HAS_LINEAR ? settleCss(spinCurve.c) : `cubic-bezier(${SPIN_X1},0,${SPIN_X2},${spinCurve.y2.toFixed(4)})` } : {}) } as React.CSSProperties}
       role="region"
       aria-roledescription="carousel"
       aria-label="Topics"
-      onMouseEnter={() => setHold(true)}
       onPointerMove={onMove}
-      onMouseLeave={() => setHold(false)}
-      onFocus={() => setHold(true)}
-      onBlur={() => setHold(false)}
     >
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <FilmSlides
@@ -862,54 +612,39 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
         onGo={() => { remember(); fromStrip(FRAMES[slideK].href); }}
       >
       <div ref={view} className="fc-view" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-        <ul className="fc-track">
-          <li ref={back} className="fc-back" aria-hidden="true">
-            {BACK.map((st, n) => <span key={n} className="fc-bk" style={st}><i /></span>)}
-          </li>
-          {cells.map(({ u, k, d }) => {
-            const f = FRAMES[k];
+        <ul className="fc-track" aria-hidden="true" style={{ "--turn": `${-i * STEP}deg` } as React.CSSProperties}>
+          {FRAMES.map((f, k) => {
+            const d = dist(k);
             const on = d === 0;
-            const gone = Math.abs(d) >= 3;
-            const lit = chosen ? on : hov == null ? (spinMs ? (picked != null ? k === picked : on) : on && !settle) : hov === k;
-            const th = (d + nudge) * ALPHA;
+            const lit = k === (spinMs != null || hov == null ? (picked ?? active) : hov);
             return (
-              <li key={u} className={`fc-item${on ? " fc-on" : ""}${lit ? " fc-lit" : ""}${gone ? " fc-gone" : ""}`} style={{ "--op": 1, "--ox": (R * Math.sin(th)).toFixed(4), "--oz": (R * (Math.cos(th) - 1)).toFixed(4) } as React.CSSProperties}>
-                <span className="fc-link" aria-hidden="true">
-                  {Array.from({ length: SLICES }, (_, m) => (
-                    <span key={m} className="fc-sl" style={slice(d + nudge, m)}>
-                      <span className="fc-frame">
-                        <span className="fc-photo">
-                          {f.img ? (
-                            <img src={f.img} srcSet={f.srcSet} sizes="(max-width: 699px) 62vw, (max-width: 999px) 33vw, 250px" alt="" width={640} height={427} loading={Math.abs(k - START) <= 2 ? "eager" : "lazy"} decoding="async" style={f.pos ? { objectPosition: f.pos } : undefined} />
-                          ) : (
-                            <span className="fc-ph"><Home strokeWidth={1.4} /></span>
-                          )}
-                        </span>
-                        <span className="fc-num"><b>{24 + k}</b><span>RPP 100</span><b>▷{24 + k}A</b></span>
-                      </span>
-                    </span>
-                  ))}
+              <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${lit ? " fc-lit" : ""}${Math.abs(d) >= 3 ? " fc-far" : Math.abs(d) === 2 && spinMs == null ? " fc-edge" : ""}`} style={{ "--at": `${k * STEP}deg` } as React.CSSProperties}>
+                <span className="fc-photo">
+                  {f.img ? (
+                    <img src={f.img} srcSet={f.srcSet} sizes="(max-width: 699px) 66vw, (max-width: 999px) 38vw, 360px" alt="" width={640} height={427} loading="lazy" decoding="async" style={f.pos ? { objectPosition: f.pos } : undefined} />
+                  ) : (
+                    <span className="fc-ph"><Home strokeWidth={1.4} /></span>
+                  )}
                 </span>
               </li>
             );
           })}
         </ul>
         <div className="fc-hits">
-          {cells.map(({ u, k, d }) => {
-            const f = FRAMES[k];
-            if (Math.abs(d) > 2) return null;
-            const a = projected(d - 0.5).x;
-            const b = projected(d + 0.5).x;
+          {FRAMES.map((f, k) => {
+            const d = dist(k);
+            if (Math.abs(d) > 1) return null;
+            const z = edges(d);
             return (
               <Link
-                key={u}
+                key={f.key}
                 to={f.href}
                 className="fc-hit"
                 data-home-tile={f.key}
                 data-no-pulse
                 tabIndex={-1}
                 aria-hidden="true"
-                style={{ "--hl": a.toFixed(4), "--hw": (b - a).toFixed(4) } as React.CSSProperties}
+                style={{ "--hl": z.l.toFixed(4), "--hw": z.w.toFixed(4), zIndex: 3 - Math.abs(d) } as React.CSSProperties}
                 onClick={(e) => choose(e, k, f.href)}
                 onPointerEnter={(e) => enter(e, k)}
                 onPointerLeave={(e) => leave(e, k)}
@@ -949,10 +684,10 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
         </ul>
       </div>
       <div className="fc-ctl">
-        <button type="button" className="fc-arrow fc-prev" aria-label="Move the strip left" onClick={() => manual(1)}><RppArrow size={26} /></button>
-        <button type="button" className="fc-arrow fc-next" aria-label="Move the strip right" onClick={() => manual(-1)}><RppArrow size={26} /></button>
+        <button type="button" className="fc-arrow fc-prev" aria-label="Move the strip left" onClick={() => { unopen(); manual(1); }}><RppArrow size={26} /></button>
+        <button type="button" className="fc-arrow fc-next" aria-label="Move the strip right" onClick={() => { unopen(); manual(-1); }}><RppArrow size={26} /></button>
       </div>
-      <p className="sr-only" aria-live="polite">{stopped ? `${FRAMES[active].title}: ${FRAMES[active].line}` : ""}</p>
+      <p className="sr-only" aria-live="polite">{`${FRAMES[active].title}: ${FRAMES[active].line}`}</p>
     </div>
   );
 }
