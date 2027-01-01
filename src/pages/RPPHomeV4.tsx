@@ -722,6 +722,14 @@ main#main-content.hb h1.hb-h1 span.hb-lead { letter-spacing: 0.13em !important; 
   main#main-content.hb h1.hb-h1 a.hb-topic { padding: 0 22px !important; font-size: 18px !important; }
 }
 @media (min-width: 1280px) { main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 40px; } }
+/* Jan 1, 2027 (owner): more breathing room between the lines of hero text on laptops. */
+@media (min-width: 1000px) {
+  main#main-content.hb div.rpp-door-hero div.rpp-door-inner { padding: 44px 0 40px !important; }
+  main#main-content.hb h1.hb-h1 span.hb-tagline { margin-top: 30px; line-height: 1.5 !important; }
+  main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 48px; }
+  main#main-content.hb h1.hb-h1 span.hb-lead { margin-bottom: 28px !important; }
+  main#main-content.hb h1.hb-h1 span.hb-topicrow { gap: 14px !important; }
+}
 @media (max-width: 699px) {
   main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 22px; }
   main#main-content.hb h1.hb-h1 span.hb-lead { margin-bottom: 16px !important; letter-spacing: 0.15em !important; }

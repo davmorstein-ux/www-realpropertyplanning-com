@@ -84,13 +84,19 @@ const STEP = 360 / N;
 const R = 1.72;
 const PERSP = 4.2;
 const PHOTO = 0.92; // a photo's width within its place
+/* Each photo leans a little toward the viewer, most where it would otherwise stand edge-on and
+   show only as a thin line (two places from the front). Jan 1, 2027 (owner: "10 topics but only
+   8 images are visible"). In degrees, by distance from the front. */
+const LEAN = [0, 0, 28, 0, 0, 0];
+const lean = (d: number) => -Math.sign(d) * LEAN[Math.abs(d)];
 /* Where the near photos' left and right edges land on screen, for the click areas. */
 const edges = (d: number) => {
   const th = (d * STEP * Math.PI) / 180;
+  const fa = th + (lean(d) * Math.PI) / 180;
   const half = (PHOTO / 2) * (d === 0 ? FLOAT_GROW : 0.94);
   const at = (q: number) => {
-    const x = R * Math.sin(th) + q * Math.cos(th);
-    const z = R * (Math.cos(th) - 1) - q * Math.sin(th);
+    const x = R * Math.sin(th) + q * Math.cos(fa);
+    const z = R * (Math.cos(th) - 1) - q * Math.sin(fa);
     return (x * PERSP) / (PERSP - z);
   };
   const a = at(-half), b = at(half);
@@ -115,8 +121,8 @@ const CSS = `
   transform: translateZ(calc(var(--fw) * -${R})) rotateY(var(--turn)); transition: transform ${SLIDE_MS}ms ${GLIDE}; }
 .fc-spin .fc-track { transition: transform var(--spd) ${GLIDE}; }
 .fc-item { position: absolute; top: var(--ft); left: 50%; width: calc(var(--fw) * ${PHOTO}); height: var(--ph); margin: 0 0 0 calc(var(--fw) * -${PHOTO} / 2) !important; padding: 0 !important; list-style: none;
-  transform: rotateY(var(--at)) translateZ(calc(var(--fw) * ${R})) scale(.94); transition: transform 1.3s cubic-bezier(.45,.05,.55,.95); }
-.fc-item.fc-on { transform: rotateY(var(--at)) translateZ(calc(var(--fw) * ${R})) scale(${FLOAT_GROW}); }
+  transform: rotateY(var(--at)) translateZ(calc(var(--fw) * ${R})) rotateY(var(--lean, 0deg)) scale(.94); transition: transform 1.3s cubic-bezier(.45,.05,.55,.95); }
+.fc-item.fc-on { transform: rotateY(var(--at)) translateZ(calc(var(--fw) * ${R})) rotateY(var(--lean, 0deg)) scale(${FLOAT_GROW}); }
 .fc-spin .fc-item.fc-on { transition-delay: calc(var(--spd) * .3); }
 .fc-item::before { content: none !important; }
 .fc-photo { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 14px; background: #ffffff; box-shadow: 0 18px 30px -16px rgba(28,25,23,.5), 0 3px 10px -4px rgba(28,25,23,.22); }
@@ -125,9 +131,6 @@ const CSS = `
 .fc-root .fc-item.fc-far .fc-photo img { opacity: .3 !important; }
 .fc-root .fc-item.fc-lit .fc-photo img { opacity: 1 !important; }
 .fc-item.fc-far .fc-photo { box-shadow: 0 10px 20px -14px rgba(28,25,23,.35); }
-/* Two places from the front a photo stands edge-on, only a thin dark line, so it rests unseen. */
-.fc-photo { transition: opacity .6s ease; }
-.fc-item.fc-edge .fc-photo { opacity: 0; transition: opacity .6s ease .4s; }
 .fc-ph { display: flex; height: 100%; align-items: center; justify-content: center; color: #8F1A2B; }
 .fc-ph svg { width: 34%; height: 34%; }
 /* The ring is drawn only; clicks and hovers land on flat, invisible zones over the near photos. */
@@ -607,7 +610,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
             const on = d === 0;
             const lit = k === (spinMs != null || hov == null ? (picked ?? active) : hov);
             return (
-              <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${lit ? " fc-lit" : ""}${Math.abs(d) >= 3 ? " fc-far" : Math.abs(d) === 2 && spinMs == null ? " fc-edge" : ""}`} style={{ "--at": `${k * STEP}deg` } as React.CSSProperties}>
+              <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${lit ? " fc-lit" : ""}${Math.abs(d) >= 3 ? " fc-far" : ""}`} style={{ "--at": `${k * STEP}deg`, "--lean": `${lean(d)}deg` } as React.CSSProperties}>
                 <span className="fc-photo">
                   {f.img ? (
                     <img src={f.img} srcSet={f.srcSet} sizes="(max-width: 699px) 66vw, (max-width: 999px) 38vw, 360px" alt="" width={640} height={427} loading="lazy" decoding="async" style={{ objectPosition: `${f.focus[0] * 100}% ${f.focus[1] * 100}%` }} />
@@ -622,7 +625,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
         <div className="fc-hits">
           {FRAMES.map((f, k) => {
             const d = dist(k);
-            if (Math.abs(d) > 1) return null;
+            if (Math.abs(d) > 2) return null;
             const z = edges(d);
             return (
               <Link
