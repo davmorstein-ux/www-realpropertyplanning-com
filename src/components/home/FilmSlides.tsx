@@ -11,7 +11,9 @@ import { X } from "lucide-react";
  *
  * Wording below was approved by the owner (Jan 1, 2027), keyed by the frame's `key` in
  * FilmCarousel. Every statement must already be on the page it opens, or a page under it.
- * The first slide's title is the visitor's own question.
+ * The topic's name is always on screen, so the
+ * first slide must never repeat it: it opens with one fact worth knowing (owner, Jan 1, 2027:
+ * avoid redundancy "at all costs").
  *
  * Class names start fs- and avoid the index.css substrings (card, tile, section, btn, cta).
  */
@@ -20,52 +22,52 @@ export interface Slide { title: string; text?: string; points?: string[] }
 // eslint-disable-next-line react-refresh/only-export-components
 export const FILM_SLIDES: Record<string, Slide[]> = {
   helpingParent: [
-    { title: "“Mom needs more help. Where do we start?”", text: "Start with safety at home and an early conversation." },
+    { title: "Many parents can stay home longer", text: "Small safety changes often cost just a few hundred dollars." },
     { title: "Safety at home", points: ["Clear loose rugs and cluttered hallways.", "Add grab bars and stair handrails.", "Improve the lighting."] },
     { title: "Talk before a crisis", points: ["Ask what your parent wants.", "Find the will, power of attorney and insurance papers.", "Look at what care costs."] },
   ],
   handlingEstate: [
-    { title: "“Dad passed. What do we do first?”", text: "Very little has to be decided in the first days." },
+    { title: "Not every estate goes through probate", text: "It depends on how the property was titled, whether there’s a living trust and the size of the estate." },
     { title: "Start with these", points: ["Lock up the house and tell the insurance company.", "Look for the original will.", "Order several certified death certificates."] },
-    { title: "Before the house is sold", points: ["Find out if probate is needed.", "Confirm who has authority to sell.", "Learn what the home was worth on the date of death."] },
+    { title: "Before the house is sold", points: ["Add up what it costs to keep the house.", "Confirm who has authority to sell.", "Learn what the home was worth on the date of death."] },
   ],
   planAhead: [
-    { title: "“Are our papers in order?”", text: "The best time to check is while nothing is urgent." },
+    { title: "Planning early takes the pressure off", text: "Decisions can be made calmly, with everyone’s input." },
     { title: "Papers to ask an attorney about", points: ["A will or trust.", "A power of attorney.", "A healthcare directive."] },
     { title: "Why it matters", points: ["A power of attorney must be signed while the person still has legal capacity.", "Without one, a court process may be needed.", "Written wishes can reduce family conflict."] },
   ],
   needProfessional: [
-    { title: "“Who should I call for this?”", text: "It depends on the question you need answered." },
+    { title: "Nobody pays to be listed here", text: "The site’s founder has met every listed professional in person." },
     { title: "Legal, tax and value", points: ["Attorney: wills, probate and authority.", "CPA: taxes on inherited property.", "Appraiser: an independent home value."] },
     { title: "Care and the home", points: ["Senior living advisor: care and housing options.", "Real estate broker: selling the home.", "You contact each one directly."] },
   ],
   inherited: [
-    { title: "“We inherited the house. Keep it or sell?”", text: "Each choice has different costs and taxes." },
+    { title: "Selling soon may mean little or no capital gains tax", text: "The home’s tax value is generally reset to its worth on the date of death." },
     { title: "Your main choices", points: ["Sell it.", "Keep it or rent it out.", "Buy out the other heirs."] },
     { title: "Before you decide", points: ["Confirm who has legal authority.", "Add up taxes, insurance and utilities.", "Ask a CPA about taxes before selling."] },
   ],
   moreCare: [
-    { title: "“Is it time for assisted living?”", text: "It’s one of several choices." },
+    { title: "Start with how much daily help is needed", text: "Choices run from a few hours of help at home to 24-hour care." },
     { title: "More independent", points: ["In-home care: support while staying at home.", "Independent living: less upkeep and more community."] },
     { title: "More daily care", points: ["Assisted living: meals, medication reminders and personal support.", "Adult family home: a smaller, home-like setting.", "Memory care: for Alzheimer’s or other dementia."] },
   ],
   payForCare: [
-    { title: "“How will we pay for Mom’s care?”", text: "Many families start with savings, and some later turn to Medicaid." },
+    { title: "Medicaid isn’t only for the very poor", text: "Many middle-class families rely on it after paying for care uses up their savings." },
     { title: "Medicare and Medicaid", points: ["Medicare covers only short-term skilled care.", "Medicaid can cover long-term care for those who qualify.", "It looks at both medical need and finances."] },
     { title: "Before you apply", points: ["Gifts made in the past five years can delay coverage.", "Special rules protect a spouse living at home.", "Talk with an elder law attorney early."] },
   ],
   sellParentsHome: [
-    { title: "“Should we sell the house to pay for care?”", text: "The home is often the main asset available." },
+    { title: "Assisted living runs about $7,550 a month", text: "That’s the 2025 Washington State median (CareScout survey). Prices vary widely." },
     { title: "Work out the numbers", points: ["What the home is worth.", "What’s left after the mortgage and selling costs.", "How long that could pay for care."] },
     { title: "Before you list it", points: ["Decide whether to sell before or after the move.", "Ask how a sale affects Medicaid.", "Ask about capital gains tax."] },
   ],
   mortgage: [
-    { title: "“We’re behind on the mortgage. Is it too late?”", text: "The earlier you act, the more choices stay open." },
+    { title: "The law gives you time to act", text: "Most owner-occupied homes get at least 120 days’ notice before a foreclosure sale." },
     { title: "Do these first", points: ["Call a free housing counselor at 1-877-894-HOME (4663).", "Answer the lender.", "Keep every notice and watch the dates."] },
     { title: "Possible options", points: ["Catch up or ask for a repayment plan.", "Ask about changing the loan.", "Sell before the foreclosure sale."] },
   ],
   lotRent: [
-    { title: "“Our lot rent keeps going up. What can we do?”", text: "Start with what Washington State law allows." },
+    { title: "You own the home but rent the land", text: "Moving the home can cost tens of thousands of dollars, so most stay where they are." },
     { title: "The rules", points: ["Most communities can’t raise rent more than 5% in 12 months.", "Some exemptions apply.", "Written notice is required at least three months ahead."] },
     { title: "If you plan to sell", points: ["Higher lot rent can lower what a buyer will pay.", "Rent may go up once after a sale.", "Ask the community what the buyer’s rent will be."] },
   ],
@@ -116,7 +118,7 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
 .fs-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
 .fs-slide.fs-on { opacity: 1; visibility: visible; transition: opacity 1s ease .45s, visibility 0s .45s; }
 .fs-panel .fs-slide h3.fs-h { margin: 0 40px 18px 0 !important; font-size: 40px !important; font-weight: 900 !important; line-height: 1.15 !important; letter-spacing: -0.015em !important; color: #0a2f61 !important; text-shadow: 0 0 3px #fff, 0 0 7px rgba(255,255,255,.95), 0 0 14px rgba(255,255,255,.8) !important; outline: none; text-align: left !important; }
-.fs-panel .fs-slide p.fs-p { margin: 0 !important; max-width: 640px; font-size: 25px !important; font-weight: 800 !important; line-height: 1.45 !important; color: #000000 !important; text-shadow: 0 0 3px #fff, 0 0 7px rgba(255,255,255,.95), 0 0 14px rgba(255,255,255,.8) !important; }
+.fs-panel .fs-slide p.fs-p { margin: 0 !important; max-width: 640px; text-wrap: balance !important; font-size: 25px !important; font-weight: 800 !important; line-height: 1.45 !important; color: #000000 !important; text-shadow: 0 0 3px #fff, 0 0 7px rgba(255,255,255,.95), 0 0 14px rgba(255,255,255,.8) !important; }
 .fs-panel ul.fs-ul { margin: 0 !important; padding: 0 !important; list-style: none !important; }
 .fs-panel ul.fs-ul li { position: relative; margin: 0 0 14px !important; padding: 0 0 0 28px !important; list-style: none !important; font-size: 24px !important; font-weight: 800 !important; line-height: 1.35 !important; color: #000000 !important; text-shadow: 0 0 3px #fff, 0 0 7px rgba(255,255,255,.95), 0 0 14px rgba(255,255,255,.8) !important; }
 .fs-panel ul.fs-ul li::before { content: "" !important; position: absolute; left: 0; top: .36em; width: 9px; height: 15px; border-radius: 2px; background: #8F1A2B; }
