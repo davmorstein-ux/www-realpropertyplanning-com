@@ -1,57 +1,60 @@
-/* Where the ten topic photos stand, and how they travel (owner, Jan 1, 2027: "the 10 images need
-   to be evenly spread out"). On a true circle the side photos bunch up behind one another, so
-   each place has its own set position: five in front with equal gaps, five behind at an equal
-   pitch. Everything is in photo-place widths (--fw). Places run from the front (0) round to the
-   back (5); the left side mirrors the right. */
-export const PERSP = 4.2; // the viewer's distance
-export const EYE = 0.8; // how far above the photos the viewer looks from; lifts the far row into view
-export const PHOTO = 0.92; // a photo's width within its place
-export const TALL = 0.6; // its height, as a share of its width
-/* The photo's outline: a rectangle bent slightly around the ring, so its top and bottom edges
-   bow toward the viewer (owner, Jan 1, 2027). On a 1000 by 600 sheet, the same shape as TALL. */
-export const BENT = "M46 4Q500 68 954 4Q1000 0 1000 46V520Q1000 562 954 568Q500 632 46 568Q0 562 0 520V46Q0 0 46 4Z";
-const ACROSS = [0, 0.864, 1.447, 1.11, 0.552, 0]; // middle of the photo on screen, from the centre
-const SIZE = [1, 0.87, 0.8, 0.58, 0.57, 0.56]; // how large distance draws it
-const TURN = [0, 29.5, 32.25, 120.5, 142.25, 180]; // which way it faces; past 90 its back shows
-const GROW = [1.08, 0.94, 0.94, 0.94, 0.94, 0.94];
+/* The oval the ten topic photos stand on (owner, Jan 1, 2027: "the curve of the images should be
+   continuous as if all images were connected, but they are spaces apart ... as if all laid on an
+   ellipse"). Think of one upright strip wrapped round an oval: the photos are pieces of it, so
+   their edges all lie on the same two curves. Distances are in ring units; CSS sets a unit's
+   size (--u). The viewer stands in front (DIST from the nearest point) and looks from above
+   (EYE), which lifts the far side into view. */
+const A = 3; // half the oval's width
+const B = 1.6; // half its depth
+const DIST = 2.6;
+const EYE = 0.56; // low enough that only the tops of the far photos show (owner: half the height)
+export const WIDE = 1; // a photo's length along the strip
+export const HIGH = 0.65; // its height
+export const TOP = 0.17; // from the top of the picture area down to the front photo
+const FRONT = 1.1; // along the strip from one front photo to the next
+const BACK = 1.42; // and from one far photo to the next (farther off, so this looks the same)
 
-/* A place by whole number, any distance round the loop. TURN keeps counting, so a photo that
-   goes past the back never spins the wrong way. */
-const at = (j: number) => {
-  const lap = Math.round(j / 10);
-  const w = j - 10 * lap;
-  const a = Math.abs(w), s = Math.sign(w);
-  return [s * ACROSS[a], SIZE[a], s * TURN[a] + 360 * lap, GROW[a]];
+/* Angle round the oval (0 = front) for a distance along it. */
+const STEPS = 1440;
+const run = [0];
+for (let k = 1; k <= STEPS; k++) {
+  const q = ((k - 0.5) / STEPS) * 2 * Math.PI;
+  run.push(run[k - 1] + Math.hypot(A * Math.cos(q), B * Math.sin(q)) * ((2 * Math.PI) / STEPS));
+}
+const ROUND = run[STEPS];
+const angle = (along: number) => {
+  const s = ((along % ROUND) + ROUND) % ROUND;
+  let lo = 0, hi = STEPS;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (run[m] <= s) lo = m; else hi = m; }
+  return ((lo + (s - run[lo]) / (run[hi] - run[lo])) / STEPS) * 2 * Math.PI;
 };
-const soft = (a: number, b: number) => (a * b > 0 ? (2 * a * b) / (a + b) : 0); // no overshoot
+/* Where each place sits along the strip. The five in front and the five behind are evenly
+   spaced; the turn at each end gets a little more room, so no photo rests folded round it. */
+const stop = (j: number) => {
+  const lap = Math.floor((j + 2) / 5), r = j - lap * 5; // r -2..2 within a row of five
+  return lap * (ROUND / 2) + r * (lap % 2 ? BACK : FRONT);
+};
+export const along = (place: number) => {
+  const j = Math.floor(place), t = place - j;
+  const p = [stop(j - 1), stop(j), stop(j + 1), stop(j + 2)];
+  const m0 = (p[2] - p[0]) / 2, m1 = (p[3] - p[1]) / 2, t2 = t * t, t3 = t2 * t;
+  return (2 * t3 - 3 * t2 + 1) * p[1] + (t3 - 2 * t2 + t) * m0 + (3 * t2 - 2 * t3) * p[2] + (t3 - t2) * m1;
+};
 
-export interface Pose { x: number; z: number; turn: number; grow: number; size: number; across: number }
-export const pose = (u: number): Pose => {
-  const j = Math.floor(u), t = u - j;
-  const [p, q, r, s] = [at(j - 1), at(j), at(j + 1), at(j + 2)];
-  const v = q.map((_, c) => {
-    const d0 = q[c] - p[c], d1 = r[c] - q[c], d2 = s[c] - r[c];
-    const m0 = c === 0 ? (d0 + d1) / 2 : soft(d0, d1);
-    const m1 = c === 0 ? (d1 + d2) / 2 : soft(d1, d2);
-    const t2 = t * t, t3 = t2 * t;
-    return (2 * t3 - 3 * t2 + 1) * q[c] + (t3 - 2 * t2 + t) * m0 + (3 * t2 - 2 * t3) * r[c] + (t3 - t2) * m1;
-  });
-  const [across, size, turn, grow] = v;
-  return { across, size, turn, grow, x: across / size, z: PERSP - PERSP / size };
+export interface Spot { x: number; y: number; size: number; depth: number; front: boolean; turned: number }
+/* A point of the strip on screen: x from the centre, y up from the front photo's middle. */
+export const spot = (s: number): Spot => {
+  const q = angle(s), c = Math.cos(q), n = Math.sin(q);
+  const depth = B * (1 - c), size = DIST / (DIST + depth);
+  return { x: A * n * size, y: EYE * (1 - size), size, depth, front: c > B / (DIST + B), turned: 1 - Math.abs(c / B) / Math.hypot(n / A, c / B) };
 };
-export const poseCss = (u: number) => {
-  const p = pose(u);
-  return `translate3d(calc(var(--fw) * ${p.x.toFixed(4)}), 0px, calc(var(--fw) * ${p.z.toFixed(4)})) rotateY(${p.turn.toFixed(2)}deg) scale(${p.grow.toFixed(4)})`;
-};
-/* The path from one place to another, as evenly timed steps. */
-export const path = (from: number, to: number): Keyframe[] => {
-  const n = Math.max(2, Math.ceil(Math.abs(to - from) * 14));
-  return Array.from({ length: n + 1 }, (_, k) => ({ transform: poseCss(from + ((to - from) * k) / n) }));
-};
-/* A resting photo's outline on screen, for the click areas. */
-export const edges = (d: number) => {
-  const p = pose(d), f = (p.turn * Math.PI) / 180, h = (PHOTO / 2) * p.grow;
-  const on = (q: number) => ((p.x + q * Math.cos(f)) * PERSP) / (PERSP - (p.z - q * Math.sin(f)));
-  const a = on(-h), b = on(h);
-  return { l: Math.min(a, b), w: Math.abs(b - a), up: EYE * (1 - p.size), h: PHOTO * TALL * p.grow * p.size };
+/* A resting photo's box on screen, for the click areas. */
+export const box = (place: number) => {
+  const mid = along(place);
+  let l = 9, r = -9, t = -9, b = 9;
+  for (let k = 0; k <= 12; k++) {
+    const p = spot(mid + (k / 12 - 0.5) * WIDE);
+    l = Math.min(l, p.x); r = Math.max(r, p.x); t = Math.max(t, p.y + (HIGH / 2) * p.size); b = Math.min(b, p.y - (HIGH / 2) * p.size);
+  }
+  return { l, r, t, b };
 };

@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import { Home, ChevronRight } from "lucide-react";
 import RppArrow from "@/components/RppArrow";
 import FilmSlides, { CLOSE_MS, EASE_OPEN, FILM_SLIDES, OPEN_MS } from "@/components/home/FilmSlides";
-import { BENT, edges, EYE, path, PERSP, PHOTO, poseCss, TALL } from "@/components/home/ringPath";
+import { box, HIGH, TOP, WIDE } from "@/components/home/ringPath";
+import TopicRing from "@/components/home/TopicRing";
 import { FROM_STRIP_KEY } from "@/lib/fromStrip";
 import tileHelping from "@/assets/tiles/tile-helping-loved-one-v3.webp";
 import tileHelpingSm from "@/assets/tiles/tile-helping-loved-one-v3-640.webp";
@@ -81,8 +82,6 @@ const turnMs = (n: number) => 1300 + 380 * n;
 /* Starts gently, slows softly and stops right on the chosen photo. Jan 1, 2027 (owner): the small
    swing past the middle and drift back is gone; it read as a miss and made the photo wait. */
 const GLIDE = "cubic-bezier(.42,0,.2,1)";
-const BENT_MASK = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 600' preserveAspectRatio='none'%3E%3Cpath d='${BENT}'/%3E%3C/svg%3E")`;
-
 const CSS = `
 .fc-root { position: relative; margin: 0 auto; max-width: 1240px; overflow: hidden; overflow: clip; container-type: inline-size; }
 /* Dec 25, 2026 (David: the hero caption above the strip jumped each time the strip turned,
@@ -91,32 +90,17 @@ const CSS = `
    keeps those redraws inside the strip. */
 .fc-root { isolation: isolate; transform: translateZ(0); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 /* The ring itself: .fc-ring turns, the photos are fixed to it. */
-.fc-view { position: relative; --vis: 3.6; --fw: calc(100cqw / var(--vis)); --ph: calc(var(--fw) * ${PHOTO} * ${TALL}); --ft: calc(var(--fw) * .255);
-  height: calc(var(--ft) + var(--ph) * 1.04 + 34px); perspective: calc(var(--fw) * ${PERSP});
-  /* The eye is above the ring, so the far side shows over the near photos. */
-  perspective-origin: 50% calc(var(--ft) + var(--ph) / 2 - var(--fw) * ${EYE}); }
-@media (max-width: 999px) { .fc-view { --vis: 3.2; } }
-@media (max-width: 699px) { .fc-view { --vis: 1.5; } }
-.fc-track { position: absolute; inset: 0; margin: 0 !important; padding: 0 !important; list-style: none; pointer-events: none; transform-style: preserve-3d; }
-.fc-item { position: absolute; top: var(--ft); left: 50%; width: calc(var(--fw) * ${PHOTO}); height: var(--ph); margin: 0 0 0 calc(var(--fw) * -${PHOTO} / 2) !important; padding: 0 !important; list-style: none;
-  will-change: transform; }
-.fc-item::before { content: none !important; }
-.fc-photo { position: relative; display: block; width: 100%; height: 100%; }
-/* The bent picture, its light (a little darker toward the turned-away sides) and its soft shadow. */
-.fc-bent { position: absolute; inset: 0; display: block; background: #ffffff; -webkit-mask: ${BENT_MASK} 0 0 / 100% 100% no-repeat; mask: ${BENT_MASK} 0 0 / 100% 100% no-repeat; }
-.fc-bent::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(28,25,23,.16) 0%, rgba(28,25,23,.03) 18%, rgba(255,255,255,.07) 50%, rgba(28,25,23,.03) 82%, rgba(28,25,23,.16) 100%); }
-.fc-photo::before { content: ""; position: absolute; left: 3%; right: 3%; bottom: -11%; height: 24%; background: radial-gradient(closest-side, rgba(28,25,23,.34), rgba(28,25,23,0)); }
-svg.fc-line2 { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; transition: opacity .35s ease; }
-.fc-root .fc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .62 !important; transition: opacity 1.2s cubic-bezier(.45,.05,.55,.95) !important; }
-/* The far side: seen from behind (so mirrored, as film is) and fainter. */
-.fc-root .fc-item.fc-far .fc-photo img { opacity: .3 !important; }
-.fc-root .fc-item.fc-lit .fc-photo img { opacity: 1 !important; }
-.fc-item.fc-far .fc-photo::before { opacity: .45; }
-.fc-ph { display: flex; height: 100%; align-items: center; justify-content: center; color: #8F1A2B; }
-.fc-ph svg { width: 34%; height: 34%; }
+.fc-view { position: relative; --u: calc(100cqw / 4.45); height: calc(var(--u) * ${(TOP + HIGH + 0.13).toFixed(3)}); }
+@media (max-width: 1099px) { .fc-view { --u: calc(100cqw / 4.4); } }
+@media (max-width: 999px) { .fc-view { --u: calc(100cqw / 3.9); } }
+@media (max-width: 699px) { .fc-view { --u: calc(100cqw / 1.62); } }
+canvas.fc-canvas { position: absolute; top: 0; left: -20px; display: block; width: calc(100% + 40px); height: 100%; max-width: none; }
+@media (max-width: 699px) { canvas.fc-canvas { left: -10px; width: calc(100% + 20px); } }
+/* The front photo's place: the enlarging overview starts from here, and the arrows level with it. */
+.fc-item { position: absolute; top: calc(var(--u) * ${TOP}); left: calc(50% - var(--u) * ${WIDE / 2}); width: calc(var(--u) * ${WIDE}); height: calc(var(--u) * ${HIGH}); pointer-events: none; }
 /* The ring is drawn only; clicks and hovers land on flat, invisible zones over the near photos. */
-.fc-hits { position: absolute; left: 0; right: 0; top: var(--ft); height: var(--ph); z-index: 3; }
-a.fc-hit { position: absolute; top: calc(50% - var(--fw) * (var(--hu) + var(--hh) / 2)); height: calc(var(--fw) * var(--hh)); left: calc(50% + var(--fw) * var(--hl)); width: calc(var(--fw) * var(--hw)); display: block; }
+.fc-hits { position: absolute; inset: 0; z-index: 3; }
+a.fc-hit { position: absolute; display: block; left: calc(50% + var(--u) * var(--hl)); top: calc(var(--u) * var(--ht)); width: calc(var(--u) * var(--hw)); height: calc(var(--u) * var(--hh)); }
 /* One caption, under the middle: the lit frame's title, a short sentence and "Learn more".
    It fades from one topic to the next instead of sliding (Dec 22, 2026). */
 /* Under the strip: five topics on the left, the middle topic's caption in the centre, five
@@ -274,7 +258,7 @@ button.fc-topic { padding-left: 20px !important; }
   .fc-view { order: 1; } .fc-ctl { order: 2; margin: 0 0 10px; } .fc-under { order: 3; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fc-photo, .fc-photo img, a.fc-cap { transition: none !important; animation: none !important; }
+  a.fc-cap { transition: none !important; animation: none !important; }
 }
 /* Jan 1, 2027 (owner): the line under the middle topic is gone (the picture show replaces
    it), so the laptop panel becomes the same plain pill phones have. */
@@ -297,7 +281,6 @@ button.fc-topic { padding-left: 20px !important; }
 .fc-foot { bottom: 0; height: 40px; background: #ffffff; }
 .fc-foot::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 900px; background: #ffffff; }
 .fc-foot::after { content: ""; position: absolute; inset: 0; box-sizing: border-box; background: #f8f6f2; border: 1px solid #ddd6cb; border-top: 0; border-radius: 0 0 22px 22px; }
-.fc-root:not(.fc-spin):not(.fc-soon):not(.fs-has) .fc-item.fc-on svg.fc-line2 { opacity: 1; }
 .fc-root a.fc-cap:focus-visible { outline-offset: 0; }
 @media (min-width: 700px) {
   .fc-prev { left: 14px; } .fc-next { right: 14px; }
@@ -369,23 +352,9 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     return () => ro.disconnect();
   }, []);
 
-  /* The turn: every photo runs along its own path to its next place, all on one clock. If a new
-     turn starts midway, they carry on from where they are. */
-  const ring = useRef<HTMLUListElement | null>(null);
+  /* A tap's turn has its own length; an arrow or swipe uses the usual one. */
   const spinRef = useRef<number | null>(null);
-  const run = useRef<{ from: number; to: number; anims: Animation[] }>({ from: begin, to: begin, anims: [] });
-  useLayoutEffect(() => {
-    const was = run.current;
-    if (was.to === i) return;
-    const done = was.anims[0]?.playState === "running" ? was.anims[0].effect?.getComputedTiming().progress ?? 1 : 1;
-    const from = was.from + (was.to - was.from) * done;
-    was.anims.forEach((a) => a.cancel());
-    const els = ring.current ? (Array.from(ring.current.children) as HTMLElement[]) : [];
-    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const anims = calm || typeof els[0]?.animate !== "function" ? [] : els.map((el, k) =>
-      el.animate(path(k - from, k - i), { duration: spinRef.current ?? SLIDE_MS, easing: GLIDE }));
-    run.current = { from, to: i, anims };
-  }, [i]);
+  const turnFor = useCallback(() => spinRef.current ?? SLIDE_MS, []);
 
   const step = useCallback((d: number) => setI((x) => x + d), []);
   const manual = (d: number) => step(d);
@@ -616,31 +585,12 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
         onGo={() => { remember(); fromStrip(FRAMES[slideK].href); }}
       >
       <div ref={view} className="fc-view" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-        <ul className="fc-track" aria-hidden="true" ref={ring}>
-          {FRAMES.map((f, k) => {
-            const d = dist(k);
-            const on = d === 0;
-            const lit = k === (spinMs != null || hov == null ? (picked ?? active) : hov);
-            return (
-              <li key={f.key} className={`fc-item${on ? " fc-on" : ""}${lit ? " fc-lit" : ""}${Math.abs(d) >= 3 ? " fc-far" : ""}`} style={{ transform: poseCss(d) }}>
-                <span className="fc-photo">
-                  <span className="fc-bent">
-                  {f.img ? (
-                    <img src={f.img} srcSet={f.srcSet} sizes="(max-width: 699px) 66vw, (max-width: 999px) 38vw, 360px" alt="" width={640} height={427} loading="lazy" decoding="async" style={{ objectPosition: `${f.focus[0] * 100}% ${f.focus[1] * 100}%` }} />
-                  ) : (
-                    <span className="fc-ph"><Home strokeWidth={1.4} /></span>
-                  )}
-                  </span>
-                  {on ? <svg className="fc-line2" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path d={BENT} fill="none" stroke="#0D3A76" strokeWidth="2.5" vectorEffect="non-scaling-stroke" /></svg> : null}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+        <TopicRing photos={FRAMES} at={i} ms={turnFor} lit={spinMs != null ? null : hov} ring={!soon && openK == null} />
+        <div className="fc-item fc-on" aria-hidden="true" />
         <div className="fc-hits">
           {FRAMES.map((f, k) => {
             const d = dist(k);
-            const z = edges(d);
+            const z = box(d);
             return (
               <Link
                 key={f.key}
@@ -650,7 +600,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
                 data-no-pulse
                 tabIndex={-1}
                 aria-hidden="true"
-                style={{ "--hl": z.l.toFixed(4), "--hw": z.w.toFixed(4), "--hu": z.up.toFixed(4), "--hh": z.h.toFixed(4), zIndex: 6 - Math.abs(d) } as React.CSSProperties}
+                style={{ "--hl": z.l.toFixed(4), "--hw": (z.r - z.l).toFixed(4), "--ht": (TOP + HIGH / 2 - z.t).toFixed(4), "--hh": (z.t - z.b).toFixed(4), zIndex: 6 - Math.abs(d) } as React.CSSProperties}
                 onClick={(e) => choose(e, k, f.href)}
                 onPointerEnter={(e) => enter(e, k)}
                 onPointerLeave={(e) => leave(e, k)}
