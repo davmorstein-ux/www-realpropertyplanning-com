@@ -65,14 +65,14 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
 .fs-deck { display: grid; flex: 1; align-items: center; }
 .fs-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
 .fs-slide.fs-on { opacity: 1; visibility: visible; transition: opacity 1s ease .45s, visibility 0s .45s; }
-.fs-panel .fs-slide h3.fs-h { margin: 0 40px 18px 0 !important; font-size: 38px !important; font-weight: 800 !important; line-height: 1.15 !important; letter-spacing: -0.02em !important; color: #0D3A76 !important; outline: none; text-align: left !important; }
-.fs-panel .fs-slide p.fs-p { margin: 0 !important; max-width: 640px; font-size: 24px !important; font-weight: 600 !important; line-height: 1.45 !important; color: #14110f !important; }
+.fs-panel .fs-slide h3.fs-h { margin: 0 40px 18px 0 !important; font-size: 40px !important; font-weight: 900 !important; line-height: 1.15 !important; letter-spacing: -0.015em !important; color: #0a2f61 !important; text-shadow: 0 0 3px #fff, 0 0 7px rgba(255,255,255,.95), 0 0 14px rgba(255,255,255,.8) !important; outline: none; text-align: left !important; }
+.fs-panel .fs-slide p.fs-p { margin: 0 !important; max-width: 640px; font-size: 25px !important; font-weight: 800 !important; line-height: 1.45 !important; color: #000000 !important; text-shadow: 0 0 3px #fff, 0 0 7px rgba(255,255,255,.95), 0 0 14px rgba(255,255,255,.8) !important; }
 .fs-panel ul.fs-ul { margin: 0 !important; padding: 0 !important; list-style: none !important; }
-.fs-panel ul.fs-ul li { position: relative; margin: 0 0 14px !important; padding: 0 0 0 28px !important; list-style: none !important; font-size: 23px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #14110f !important; }
+.fs-panel ul.fs-ul li { position: relative; margin: 0 0 14px !important; padding: 0 0 0 28px !important; list-style: none !important; font-size: 24px !important; font-weight: 800 !important; line-height: 1.35 !important; color: #000000 !important; text-shadow: 0 0 3px #fff, 0 0 7px rgba(255,255,255,.95), 0 0 14px rgba(255,255,255,.8) !important; }
 .fs-panel ul.fs-ul li::before { content: "" !important; position: absolute; left: 0; top: .36em; width: 9px; height: 15px; border-radius: 2px; background: #8F1A2B; }
 .fs-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .fs-nav { display: flex; align-items: center; gap: 16px; }
-.fs-panel .fs-count { font-size: 18px !important; font-weight: 700 !important; color: #14110f !important; white-space: nowrap; }
+.fs-panel .fs-count { font-size: 19px !important; font-weight: 800 !important; color: #000000 !important; text-shadow: 0 0 3px #fff, 0 0 7px rgba(255,255,255,.95), 0 0 14px rgba(255,255,255,.8) !important; white-space: nowrap; }
 .fs-panel button.fs-step { min-width: 96px; min-height: 50px; padding: 0 22px !important; border: 2px solid #0D3A76 !important; border-radius: 999px; background: #ffffff !important; color: #0D3A76 !important; font-size: 18px !important; font-weight: 700 !important; cursor: pointer; transition: background-color .3s ease, color .3s ease; }
 .fs-panel button.fs-step.fs-off { visibility: hidden; }
 .fs-panel a.fs-full { display: flex !important; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px !important; border-radius: 999px; text-decoration: none !important; font-size: 19px !important; font-weight: 700 !important; color: #ffffff !important; background: linear-gradient(180deg, #2a5ca3 0%, #12458a 38%, #0D3A76 62%, #0a2f61 100%) !important; box-shadow: 0 3px 0 #061f45, 0 8px 14px -6px rgba(6,31,69,.45); }
