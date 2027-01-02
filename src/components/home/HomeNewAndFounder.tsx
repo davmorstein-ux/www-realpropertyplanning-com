@@ -49,7 +49,7 @@ export function HomeNewOnSite() {
   if (items.length === 0) return null;
   return (
     <div className="hn-wrap">
-      <style>{CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <h2 className="hn-title">Latest articles</h2>
       <div className="hn-grid">
         {items.map((n) => (
@@ -80,7 +80,7 @@ const FOUNDER_PORTRAIT_3X = "/founder-portrait-3x.webp";
 export function HomeFounder() {
   return (
     <div className="hn-wrap">
-      <style>{CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <h2 className="hn-title">About <span className="hn-keep">Real Property Planning</span></h2>
       <p className="hn-mission">
         Real Property Planning is an independent educational resource created to help Washington families make informed decisions about aging, housing, inherited property and estate settlement.
