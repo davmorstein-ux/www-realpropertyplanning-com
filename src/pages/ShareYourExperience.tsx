@@ -199,6 +199,10 @@ const ShareYourExperience = () => {
       email: formData.get("email") as string,
       phone: "",
       role: mayPublish ? "testimonial" : "private feedback",
+      /* Jan 2, 2027 (owner): shown in the email's subject line as [testimonial] or [private
+         feedback], so these stand out from contact messages. send-contact-email sends any reason
+         it has no route for to info@. */
+      reason: mayPublish ? "testimonial" : "private feedback",
       message,
       source_page: "/share-your-experience",
       company_website: formData.get("rpp_hp_field") as string,
