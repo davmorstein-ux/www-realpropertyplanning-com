@@ -333,8 +333,8 @@ main#main-content.hb section.hb-band.hb-ask, main#main-content.hb section.hb-ban
    space between the ripple banner and the founder's statement. */
 main#main-content.hb .hb-ripple a.hb-sharepill.hb-sharepill { border-width: 3px; padding: 0 22px !important; min-height: 48px; }
 main#main-content.hb .hb-ripple a.hb-sharepill.hb-sharepill:focus-visible { outline: 3px solid var(--hb-red); outline-offset: 3px; }
-main#main-content.hb section.hb-band.hb-founder-band { padding-top: 16px !important; }
-@media (min-width: 900px) { main#main-content.hb section.hb-band.hb-founder-band { padding-top: 22px !important; } }
+main#main-content.hb section.hb-band.hb-founder-band { padding-top: 32px !important; }
+@media (min-width: 900px) { main#main-content.hb section.hb-band.hb-founder-band { padding-top: 44px !important; } }
 /* Dec 29, 2026 (final resource refinement): four identical two-line buttons, gently
    rounded rectangles, each line kept whole; the grid changes rather than the text shrinking. */
 main#main-content.hb .hb-nums span.hb-what.hb-what.hb-what2 { display: flex !important; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; max-width: 230px; height: 64px; margin: 14px auto 0; padding: 0 10px !important; border: 1.5px solid #8a857f; border-radius: 12px; background: #ffffff; color: #0D3A76 !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.25 !important; text-align: center; box-shadow: none; }
