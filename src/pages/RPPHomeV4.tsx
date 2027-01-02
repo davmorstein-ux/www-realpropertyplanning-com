@@ -790,7 +790,6 @@ main#main-content.hb div.hb-afh3 { display: grid; gap: 26px; background: #192A19
 main#main-content.hb div.hb-afh3 span.hb-afh-name { display: flex; align-items: flex-end; font-size: 40px !important; font-weight: 500 !important; line-height: 1 !important; letter-spacing: 0.16em !important; color: #F3F0EA !important; }
 main#main-content.hb div.hb-afh3 span.hb-afh-name img { height: 1.08em !important; width: auto !important; margin: 0 0.06em 0 0 !important; display: block; }
 main#main-content.hb div.hb-afh3 span.hb-afh-tag { display: block; margin-top: 14px; font-size: 11.5px !important; font-weight: 600 !important; line-height: 1.6 !important; letter-spacing: 0.3em !important; text-transform: uppercase; color: #F3F0EA !important; }
-main#main-content.hb div.hb-afh3 span.hb-afh-rule { display: block; width: 100%; max-width: 360px; height: 2px; margin: 16px 0 0; background: #C0703C; }
 main#main-content.hb div.hb-afh3 span.hb-afh-who { display: block; margin-top: 16px; font-size: 19px !important; font-weight: 600 !important; line-height: 1.4 !important; color: #F3F0EA !important; }
 /* Dec 27, 2026 (owner): the pill's edge is made of the six path colours, from the cubes,
    and it is raised like the cubes: a glossy top, a darker lower half, and a visible
@@ -1221,13 +1220,12 @@ const RPPHomeV4 = () => {
         <section className="hb-band">
           <div className="hb-wrap">
             {/* Dec 26, 2026 (David): the AFH Club tile in the AFH Club hero's look (deep green,
-                spaced wordmark and tagline, copper rule), with AFH Club's six path icons as
+                spaced wordmark and tagline; the copper rule came out Jan 1, 2027), with AFH Club's six path icons as
                 shortcuts to their pages instead of a photo. */}
             <div className="hb-afh3 rpp-dark-surface">
               <div className="hb-afh3-text">
                 <span className="hb-afh-name"><img src={afhGlyph} alt="" width={200} height={194} loading="lazy" decoding="async" />FH Club</span>
                 <span className="hb-afh-tag"><span>Washington State</span> <span>adult family home resource network</span></span>
-                <span className="hb-afh-rule" aria-hidden="true" />
                 <span className="hb-afh-who">Supporting every stage of adult family home ownership.</span>
                 <span className="hb-pill3d"><Link to="/afh-club" data-pulse className="hb-pill">Explore AFH Club</Link></span>
               </div>
