@@ -182,8 +182,7 @@ export default function ProbateDeadlines() {
               Washington has its own estate tax. For deaths from July 1, 2026 the exclusion is $3,000,000 and rates run from 10 to 20
               percent. The figures depend on the date of death: $3,076,000 for deaths from January to June 2026, and rates of 10 to 35
               percent for deaths from July 1, 2025 to June 30, 2026 (
-              <Cite href={DOR_ESTATE_TAX}>Department of Revenue</Cite>). The federal estate tax starts far higher: $15 million per person
-              for deaths in 2026 (<Cite href={IRS_ESTATE_TAX}>IRS</Cite>).
+              <Cite href={DOR_ESTATE_TAX}>Department of Revenue</Cite>). The federal estate tax starts far higher: $15.48 million per person for deaths in 2027 ($15 million for 2026) (<Cite href={IRS_ESTATE_TAX}>IRS</Cite>).
             </p>
             <p>
               Inheriting a house does not trigger the real estate excise tax, but selling it to a buyer does, as with any sale.
