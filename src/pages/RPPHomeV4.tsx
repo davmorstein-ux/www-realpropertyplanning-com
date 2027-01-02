@@ -7,7 +7,6 @@ import SEOHead from "@/components/SEOHead";
 import AskBox from "@/components/AskBox";
 import { HomeNewOnSite, HomeFounder } from "@/components/home/HomeNewAndFounder";
 import HomeTileIntro from "@/components/HomeTileIntro";
-import RppArrow from "@/components/RppArrow";
 import FilmCarousel from "@/components/home/FilmCarousel";
 import { ArrowRight, Calculator, ClipboardCheck, HandHeart, KeyRound, Scale, Stethoscope, ChevronRight } from "lucide-react";
 import { HOMEPAGE_CALCULATOR_CLAIM } from "@/data/calculatorIndex";
@@ -183,14 +182,7 @@ main#main-content.hb section.hb-start h2.hb-h { text-align: center !important; f
 /* Dec 22, 2026 (David): a line under the question. */
 main#main-content.hb section.hb-start h2.hb-h { margin-bottom: 14px !important; }
 /* Stacked on every screen (the question, then the link under it), in the page's dark text. */
-main#main-content.hb section.hb-start p.hb-askjump { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; max-width: none !important; text-align: center !important; margin: 28px auto 0 !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #1c1917 !important; }
-main#main-content.hb section.hb-start p.hb-askjump span.hb-askq { font-size: 18px !important; font-weight: 600 !important; color: #1c1917 !important; }
 /* Dec 28, 2026 (owner): "Ask a question" is a small raised navy pill, like the other buttons. */
-main#main-content.hb section.hb-start p.hb-askjump { gap: 10px; }
-main#main-content.hb section.hb-start p.hb-askjump a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 4px; padding: 0 14px 0 20px !important; border-radius: 999px; background: #ffffff !important; border: 3px solid #0D3A76 !important; box-shadow: 0 4px 10px -8px rgba(13,58,118,.4); font-size: 17px !important; font-weight: 700 !important; color: #0D3A76 !important; text-decoration: none !important; transition: transform .12s ease, box-shadow .12s ease, filter .2s ease; }
-main#main-content.hb section.hb-start p.hb-askjump a svg, main#main-content.hb section.hb-start p.hb-askjump a svg * { color: #0D3A76 !important; stroke: #0D3A76 !important; }
-main#main-content.hb section.hb-start p.hb-askjump a:active { transform: translateY(2px); box-shadow: 0 2px 6px -4px rgba(13,58,118,.45); }
-@media (hover: hover) { main#main-content.hb section.hb-start p.hb-askjump a:hover { background: #eef3fa !important; } }
 main#main-content.hb section.hb-start p.hb-sub { display: block; width: 100%; max-width: none !important; text-align: center !important; margin: 0 auto 18px !important; font-size: 18px !important; font-weight: 500 !important; line-height: 1.35 !important; color: #57534e !important; }
 main#main-content.hb .hb-four { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 36px 16px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
 main#main-content.hb .hb-four > li { margin: 0 !important; padding: 0 !important; list-style: none !important; }
@@ -863,6 +855,19 @@ main#main-content.hb .hb-ripple.hb-ripple { max-width: none; }
 main#main-content.hb .hn-wrap .hn-more { text-align: center; }
 main#main-content.hb .fc-root p.fc-prompt { text-wrap: balance; }
 @media (min-width: 761px) { main#main-content.hb div.hb-afh3.hb-afh3 { max-width: none; } }
+main#main-content.hb section.hb-band.hb-start.hb-start { padding-bottom: 34px !important; }
+@media (min-width: 900px) { main#main-content.hb section.hb-band.hb-start.hb-start { padding-bottom: 48px !important; } }
+main#main-content.hb .hb-ask p.rpp-ask-sub { text-wrap: balance; }
+/* Jan 1, 2027 (owner): "What you'll find here" kept but slimmer: smaller icons and plain linked
+   words with a small chevron, no outlined boxes. */
+html body main#main-content.hb section.hb-offers ul.hb-nums span.hb-what.hb-what.hb-what2 { height: auto; max-width: none; margin: 6px auto 0; padding: 0 !important; border: 0; border-radius: 0; background: none; box-shadow: none; color: #0a2f61 !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.3 !important; }
+html body main#main-content.hb section.hb-offers ul.hb-nums span.hb-what2 > span.hb-l2::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 0 2px 8px; border: solid #0a2f61; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+main#main-content.hb section.hb-offers ul.hb-nums.hb-nums { gap: 22px 12px !important; }
+main#main-content.hb section.hb-offers ul.hb-nums.hb-nums span.hb-fig { height: 48px; }
+main#main-content.hb section.hb-offers ul.hb-nums.hb-nums span.hb-fig svg { width: 44px; height: 44px; }
+main#main-content.hb section.hb-offers ul.hb-nums span.hb-pointer svg { width: 24px; height: 24px; }
+@media (hover: hover) { html body main#main-content.hb section.hb-offers ul.hb-nums a:hover span.hb-what.hb-what2 { background: none; text-decoration: underline; text-underline-offset: 4px; } }
+@media (max-width: 420px) { html body main#main-content.hb section.hb-offers ul.hb-nums span.hb-what.hb-what.hb-what2 { font-size: 17px !important; } }
 `;
 
 /* "What you'll find here" pointer (Dec 15, 2026, David's idea): a navy arrow, the
@@ -1031,17 +1036,6 @@ const WaOutline = () => (
     <path vectorEffect="non-scaling-stroke" d="M6.7 7.2 9.2 8.9 12.3 9.8 14.3 8.8 13.8 6.4 16.5 7.4 17.3 11.3 19.3 12.3 19.4 9.2 23.4 6H42.3L42.5 24.1H33L30.2 25.6 26 24.9 23.6 26.7 19.8 25.7 17.2 23.2 13.7 23.3 11.3 21.2H9.2L7.9 18.5 8.1 13.5Z" />
   </svg>
 );
-/* Scroll to the ask box and start its example questions typing. */
-const jumpToAsk = (e: React.MouseEvent<HTMLAnchorElement>) => {
-  const box = document.getElementById("rpp-ask");
-  if (!box) return;
-  e.preventDefault();
-  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  box.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-  // Dec 27, 2026: start the example questions typing instead of putting the cursor in the
-  // box (the cursor stopped the examples, so the box sat empty).
-  window.dispatchEvent(new Event("rpp-ask-restart"));
-};
 
 /* AFH Club's six paths (the same cubes and pages as on the AFH Club page). */
 const AFH_PATHS = [
@@ -1113,30 +1107,12 @@ const RPPHomeV4 = () => {
                 topics (src/components/home/FilmCarousel.tsx). Dec 26, 2026: the instruction
                 moved under the strip, right above the topic buttons. */}
             <FilmCarousel prompt="Select the topic that best fits your situation." />
-            {/* Dec 26, 2026 (David): for anyone whose situation isn't among the topics, a short
-                link down to the "Ask a question" box (it scrolls there and puts the cursor in it). */}
-            <p className="hb-askjump">
-              <span className="hb-askq">Don&rsquo;t see your situation?</span>
-              <a href="#rpp-ask" onClick={jumpToAsk}>Ask a question<RppArrow size={22} /></a>
-            </p>
           </div>
-        </section>
-
-        {/* Dec 22, 2026 (David): the family-home checklist moved up, right under the film strip. */}
-        <section className="hb-band hb-news">
-          <div className="hb-wrap">
-            <HomeChecklistSignup />
-          </div>
-        </section>
-
-        {/* Dec 24, 2026 (test version): newest articles, from NEW_GUIDES. */}
-        <section className="hb-band">
-          <HomeNewOnSite />
         </section>
 
         <section id="rpp-ask" className="hb-band hb-ask">
           <div className="hb-wrap">
-            <AskBox demo accent="#8F1A2B" titleEnd="" sub="Find answers about housing, aging, inherited property and probate." />
+            <AskBox demo accent="#8F1A2B" titleEnd="" sub="Don’t see your situation? Type your question below." />
             <Link to="/my-plan" className="hb-plan">
               <span className="hb-plan-icon" aria-hidden="true"><ClipboardCheck strokeWidth={1.6} /></span>
               <span className="hb-plan-text">
@@ -1197,6 +1173,10 @@ const RPPHomeV4 = () => {
           </div>
         </section>
 
+        {/* Dec 24, 2026 (test version): newest articles, from NEW_GUIDES. */}
+        <section className="hb-band">
+          <HomeNewOnSite />
+        </section>
 
         {/* Dec 24, 2026 (test version): who is behind the site. */}
         <section className="hb-band hb-founder-band">
@@ -1214,6 +1194,13 @@ const RPPHomeV4 = () => {
                 <p className="hb-sharewrap"><SharePill /></p>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Jan 1, 2027 (owner): the newsletter comes after the help, not before it. */}
+        <section className="hb-band hb-news">
+          <div className="hb-wrap">
+            <HomeChecklistSignup />
           </div>
         </section>
 
