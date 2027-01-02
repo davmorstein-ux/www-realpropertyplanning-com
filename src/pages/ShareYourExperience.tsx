@@ -14,6 +14,7 @@ import { trackTestimonialSubmitted } from "@/lib/siteTracking";
 import { supabase } from "@/integrations/supabase/client";
 import { FEATURED_BROKER } from "@/data/featuredProfessionals";
 
+import FormEmailFallback from "@/components/FormEmailFallback";
 import RppArrow from "@/components/RppArrow";
 const TURNSTILE_SITE_KEY = "0x4AAAAAAD8Pv43WG0GFRJob";
 
@@ -85,6 +86,10 @@ const ShareYourExperience = () => {
   const [formLoadedAt] = useState(() => Date.now());
   const [turnstileToken, setTurnstileToken] = useState("");
   const turnstileContainerRef = useRef<HTMLDivElement>(null);
+  /* The verification box failed to load; cleared if it recovers by itself. */
+  const [blocked, setBlocked] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const typed = (key: string) => ((formRef.current ? (new FormData(formRef.current).get(key) as string) : "") || "").trim();
   const turnstileWidgetIdRef = useRef<string | undefined>(undefined);
 
   useEffect(() => {
@@ -96,10 +101,14 @@ const ShareYourExperience = () => {
         sitekey: TURNSTILE_SITE_KEY,
         callback: (token) => {
           setTurnstileToken(token);
+          setBlocked(false);
           setMissing((m) => (m === "verify" ? null : m));
         },
         "expired-callback": () => setTurnstileToken(""),
-        "error-callback": () => setTurnstileToken(""),
+        "error-callback": () => {
+          setTurnstileToken("");
+          setBlocked(true);
+        },
       });
     };
 
@@ -113,6 +122,9 @@ const ShareYourExperience = () => {
       script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
       script.async = true;
       script.defer = true;
+      script.onerror = () => {
+        if (!cancelled) setBlocked(true);
+      };
       document.body.appendChild(script);
     }
 
@@ -124,7 +136,10 @@ const ShareYourExperience = () => {
       }
     }, 150);
 
-    const timeoutId = window.setTimeout(() => window.clearInterval(pollInterval), 20000);
+    const timeoutId = window.setTimeout(() => {
+      window.clearInterval(pollInterval);
+      if (!cancelled && !window.turnstile) setBlocked(true);
+    }, 20000);
 
     return () => {
       cancelled = true;
@@ -301,6 +316,7 @@ const ShareYourExperience = () => {
                 </div>
 
                 <form
+                  ref={formRef}
                   noValidate
                   onSubmit={handleSubmit}
                   onChange={(e) => {
@@ -473,7 +489,27 @@ const ShareYourExperience = () => {
 
                   <div ref={turnstileContainerRef} tabIndex={-1} />
 
-                  <div role="alert" style={{ paddingBottom: missing ? 18 : 0 }}>{missing && <MissingNote text={MISSING_TEXT[missing]} />}</div>
+                  {blocked && (
+                    <FormEmailFallback
+                      what="your story"
+                      subject={`My experience with Real Property Planning${permission === "no" ? " [private feedback]" : permission === "yes" ? " [testimonial]" : ""}`}
+                      body={() =>
+                        [
+                          typed("testimonial"),
+                          "",
+                          `Name: ${typed("name")}`,
+                          `City: ${typed("city") || "Not provided"}`,
+                          `Situation: ${typed("relationship") || "Not chosen"}`,
+                          `May be published: ${permission === "yes" ? "Yes" : permission === "no" ? "No, private feedback" : "Not chosen yet"}`,
+                          ...(permission === "yes"
+                            ? [`Credit me as: ${CREDIT_OPTIONS.find((o) => o.value === credit)?.label || "Not chosen yet"}`]
+                            : []),
+                        ].join("\n")
+                      }
+                    />
+                  )}
+
+                  <div role="alert" style={{ paddingBottom: missing && !(missing === "verify" && blocked) ? 18 : 0 }}>{missing && !(missing === "verify" && blocked) && <MissingNote text={MISSING_TEXT[missing]} />}</div>
 
                   <Button
                     type="submit"

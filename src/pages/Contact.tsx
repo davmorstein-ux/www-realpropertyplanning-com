@@ -18,6 +18,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useTranslation } from "react-i18next";
 import { FEATURED_APPRAISER, FEATURED_BROKER } from "@/data/featuredProfessionals";
 import { GENERAL_INBOX, REASON_VALUES, isContactReason, recipientFor } from "@/data/contactRouting";
+import FormEmailFallback from "@/components/FormEmailFallback";
 import { trackLead } from "@/lib/leadTracking";
 import { getPreviousPage } from "@/lib/navHistory";
 
@@ -54,6 +55,10 @@ const Contact = () => {
      pressed it, nothing happened, and they left). */
   const [needsVerify, setNeedsVerify] = useState(false);
   const turnstileContainerRef = useRef<HTMLDivElement>(null);
+  /* The verification box failed to load; cleared if it recovers by itself. */
+  const [blocked, setBlocked] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const typed = (key: string) => ((formRef.current ? (new FormData(formRef.current).get(key) as string) : "") || "").trim();
   const turnstileWidgetIdRef = useRef<string | undefined>(undefined);
 
   // Lazy-load the Turnstile script only on this page, then render the widget
@@ -72,10 +77,14 @@ const Contact = () => {
         sitekey: TURNSTILE_SITE_KEY,
         callback: (token) => {
           setTurnstileToken(token);
+          setBlocked(false);
           setNeedsVerify(false);
         },
         "expired-callback": () => setTurnstileToken(""),
-        "error-callback": () => setTurnstileToken(""),
+        "error-callback": () => {
+          setTurnstileToken("");
+          setBlocked(true);
+        },
       });
     };
 
@@ -89,6 +98,9 @@ const Contact = () => {
       script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
       script.async = true;
       script.defer = true;
+      script.onerror = () => {
+        if (!cancelled) setBlocked(true);
+      };
       document.body.appendChild(script);
     }
 
@@ -105,7 +117,10 @@ const Contact = () => {
 
     // Safety net: stop polling after 20s so a genuinely blocked/failed
     // script load doesn't poll forever.
-    const timeoutId = window.setTimeout(() => window.clearInterval(pollInterval), 20000);
+    const timeoutId = window.setTimeout(() => {
+      window.clearInterval(pollInterval);
+      if (!cancelled && !window.turnstile) setBlocked(true);
+    }, 20000);
 
     return () => {
       cancelled = true;
@@ -120,6 +135,7 @@ const Contact = () => {
     if (!turnstileToken) {
       setNeedsVerify(true);
       turnstileContainerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (blocked) return; // the message beside the box already says what to do
       toast({
         title: t("contactPage.toasts.verificationTitle"),
         description: t("contactPage.toasts.verificationDescription"),
@@ -277,7 +293,7 @@ const Contact = () => {
                     {t("contactPage.form.subtitle")}
                   </p>
 
-                  <form onSubmit={handleSubmit} className="space-y-6">
+                  <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
                     <input
                       type="hidden"
                       name="source_page"
@@ -394,7 +410,16 @@ const Contact = () => {
                     </div>
 
                     <div ref={turnstileContainerRef} />
-                    {needsVerify && (
+                    {blocked && (
+                      <FormEmailFallback
+                        what="your message"
+                        subject={`Message for Real Property Planning${reason ? ` [${reason}]` : ""}`}
+                        body={() =>
+                          [typed("message"), "", `Name: ${typed("name")}`, `Phone: ${typed("phone") || "Not provided"}`].join("\n")
+                        }
+                      />
+                    )}
+                    {needsVerify && !blocked && (
                       <p
                         role="alert"
                         style={{ color: "#9a1c1c", fontWeight: 700, fontSize: "18px", lineHeight: 1.4 }}
