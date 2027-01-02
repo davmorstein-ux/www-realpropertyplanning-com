@@ -174,7 +174,7 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
 }
 /* Jan 1, 2027 (owner's sketch): the words sit on white at the left and the photo shows through
    at the right; serif headlines; a bold name and a plain line for each point; dots and Back. */
-@font-face { font-family: "Lora RPP"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/lora-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Lora RPP"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/lora-latin-600-normal.woff2") format("woff2"); }
 @font-face { font-family: "Lora RPP"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/lora-latin-500-normal.woff2") format("woff2"); }
 .fs-panel a.fs-photo::after { background: linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.94) 38%, rgba(255,255,255,.8) 52%, rgba(255,255,255,.4) 66%, rgba(255,255,255,.12) 82%, rgba(255,255,255,.08) 100%); }
 .fs-open .fs-panel a.fs-photo::after { opacity: 1; }

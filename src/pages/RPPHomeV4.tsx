@@ -751,18 +751,19 @@ main#main-content.hb h1.hb-h1 span.hb-topics.hb-topics { display: flex !importan
 main#main-content.hb h1.hb-h1 span.hb-lead.hb-lead { display: flex !important; align-items: center; justify-content: center; gap: 8cqw; width: 100%; border: 0; padding: 0 !important; margin: 0 0 10px !important; white-space: nowrap; font-size: 4.8cqw !important; font-weight: 600 !important; line-height: 1 !important; letter-spacing: max(2px, .52cqw) !important; color: #343434 !important; }
 main#main-content.hb h1.hb-h1 span.hb-lead.hb-lead svg.hb-wa { flex: none; width: 16cqw; height: auto; }
 main#main-content.hb h1.hb-h1 span.hb-topicrow.hb-topicrow { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 2px 18px !important; width: 100%; }
-main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: auto; min-height: 50px; padding: 7px 0 !important; border: 0; border-bottom: 1px solid #cfcfcf; border-radius: 0; background: none; box-shadow: none; white-space: normal; text-align: left; text-wrap: balance; font-family: "Lora RPP", Georgia, "Times New Roman", serif !important; font-size: 17px !important; font-weight: 400 !important; line-height: 1.25 !important; letter-spacing: 0 !important; color: #0D3A76 !important; }
+main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: auto; min-height: 50px; padding: 7px 0 !important; border: 0; border-bottom: 1px solid #b9b9b9; border-radius: 0; background: none; box-shadow: none; white-space: normal; text-align: left; text-wrap: balance; font-family: "Lora RPP", Georgia, "Times New Roman", serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.25 !important; letter-spacing: 0 !important; color: #0a2f61 !important; } /* 600 and darker: the regular weight was hard to read (owner) */
 main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic svg { display: block !important; flex: none; margin-right: -6px; opacity: 1; }
 main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:active { background: none; color: #8F1A2B !important; }
 main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; border-radius: 3px; }
 @media (hover: hover) { main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:hover { background: none; border-color: #8F1A2B; color: #8F1A2B !important; } main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:hover svg { color: #8F1A2B; } }
+@media (max-width: 385px) { main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { font-size: 16px !important; } }
 @media (max-width: 349px) { main#main-content.hb h1.hb-h1 span.hb-topicrow.hb-topicrow { grid-template-columns: minmax(0, 1fr) !important; } }
 @media (min-width: 700px) and (max-width: 999px) { main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { font-size: 18px !important; text-wrap: nowrap; } }
 @media (min-width: 1000px) {
-  main#main-content.hb h1.hb-h1 span.hb-topics.hb-topics { width: min(46vw, 580px); max-width: none; }
+  main#main-content.hb h1.hb-h1 span.hb-topics.hb-topics { width: min(47vw, 620px); max-width: none; }
   main#main-content.hb h1.hb-h1 span.hb-lead.hb-lead { margin-bottom: 14px !important; }
   main#main-content.hb h1.hb-h1 span.hb-topicrow.hb-topicrow { gap: 6px 26px !important; }
-  main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { min-height: 52px; font-size: clamp(16px, 1.45vw, 18.5px) !important; }
+  main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { min-height: 52px; font-size: clamp(16px, 1.42vw, 19.5px) !important; }
 }
 
 /* "Get a free step-by-step plan" (Dec 18, 2026, David: the plain garnet link looked "cheap
