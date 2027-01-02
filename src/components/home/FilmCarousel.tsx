@@ -21,7 +21,8 @@ import standPapers from "@/assets/hero/film-end-couple-800.webp";
 /* Dec 23, 2026 (owner): four frames now use the hero's licensed iStock photos, cropped
    3:2, so each picture matches its topic. */
 import frameInherited from "@/assets/hero/frame-inherited-960.webp";
-import frameCare from "@/assets/hero/frame-care-960.webp";
+import frameCare from "@/assets/hero/frame-home-care-1600.webp"; /* iStock 1396691293 (licensed, file supplied by the owner Jan 1, 2027) */
+import frameCareSm from "@/assets/hero/frame-home-care-960.webp";
 import frameSelling from "@/assets/hero/frame-probate-960.webp";
 import frameLotRent from "@/assets/hero/frame-lot-rent-960.webp";
 import tileMortgage from "@/assets/tiles/tile-behind-on-mortgage-v1.webp";
@@ -58,10 +59,10 @@ interface Frame {
 const FRAMES: Frame[] = [
   { key: "helpingParent", focus: [0.3, 0.1], wide: [1.3, 0], title: "I’m helping a parent", line: "Care, money and housing choices, one step at a time.", href: "/helping-an-aging-parent", img: tileHelpingSm, srcSet: `${tileHelpingSm} 640w, ${tileHelping} 1160w`, alt: "Adult daughter hugging her senior mother on a couch" },
   { key: "handlingEstate", focus: [0.58, 0], wide: [1.25, 0.1], title: "I’m handling an estate", line: "For anyone helping after a death: first steps, probate and the house.", href: "/estate-probate-inherited-property", img: tileEstateSm, srcSet: `${tileEstateSm} 640w, ${tileEstate} 1160w`, alt: "Two women smiling as they look through an old family photo album" },
-  { key: "planAhead", focus: [0.35, 0], wide: [1.4, 0], title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
+  { key: "planAhead", focus: [0.35, 0], wide: [1.5, 0], title: "I’m planning ahead", line: "Wills, powers of attorney and the family home, before a crisis.", href: "/planning-before-a-crisis", img: tilePlanningSm, srcSet: `${tilePlanningSm} 640w, ${tilePlanning} 1160w`, alt: "Smiling older woman watering pink flowers in her garden" },
   { key: "needProfessional", focus: [0.08, 0.2], wide: [1, 0.5], cta: "See the professionals", title: "I need a professional", line: "Independent professionals families contact directly.", href: "/building-your-professional-team", img: tileProSm, srcSet: `${tileProSm} 640w, ${tilePro} 1160w`, alt: "Advisor holding a document and talking with an older couple" },
   { key: "inherited", focus: [0.77, 0.9], wide: [1.25, 0], title: "We inherited a house", line: "Keep it, rent it or sell it: what each choice means.", href: "/guides/inherited-house-washington", img: frameInherited, alt: "A hand turning a key in a white front door, a small wooden house-shaped key ring hanging from it" },
-  { key: "moreCare", focus: [0.7, 0], wide: [1.15, 0], title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", href: "/understanding-housing-care-options", img: frameCare, alt: "An older father and his adult son talking and smiling on a balcony" },
+  { key: "moreCare", focus: [0.69, 0], wide: [1.1, 0], title: "Mom or Dad needs more care", line: "Compare in-home care, assisted living and adult family homes.", href: "/understanding-housing-care-options", img: frameCareSm, srcSet: `${frameCareSm} 960w, ${frameCare} 1600w`, alt: "A caregiver steadying an older man with a cane as they smile at each other in a home kitchen" },
   { key: "payForCare", focus: [0.46, 0], wide: [1.3, 0], title: "How will we pay for care?", line: "How Medicaid and long-term care work in Washington.", href: "/long-term-care/medicaid-and-long-term-care", img: standPapers, alt: "An older couple going over papers at the kitchen table" },
   { key: "sellParentsHome", focus: [0.5, 0.5], wide: [1.3, 0], title: "I’m selling a parent’s home", line: "Using the house to pay for senior living.", href: "/sell-house-fund-senior-living", img: frameSelling, alt: "A brick craftsman bungalow with a Home for Sale sign in the front yard" },
   { key: "mortgage", focus: [0.52, 0], wide: [1.25, 0], title: "I’m behind on my mortgage", line: "Options and deadlines when foreclosure is close.", href: "/facing-foreclosure", img: tileMortgageSm, srcSet: `${tileMortgageSm} 640w, ${tileMortgage} 1160w`, alt: "An older couple going over a letter while she makes a phone call" },
@@ -398,7 +399,14 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     const head = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
     const y = el.getBoundingClientRect().top;
     const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (Math.abs(y - head - 14) > 8) window.scrollBy({ top: y - head - 14, behavior: calm ? "auto" : "smooth" });
+    /* Jan 1, 2027: the site header used to cut through "What brings you here today?". The heading
+       stays in view when it and the open slide both fit; otherwise it goes fully under the header. */
+    const h2 = el.closest("section")?.querySelector("h2")?.getBoundingClientRect();
+    const slide = el.querySelector<HTMLElement>(".fs-panel")?.offsetHeight ?? 0;
+    const lead = h2 ? y - h2.top : 0;
+    const room = h2 && head + 12 + lead + 14 + slide <= window.innerHeight;
+    const want = head + (room ? 12 + lead : h2 ? Math.max(2, y - h2.bottom - 3) : 14);
+    if (Math.abs(y - want) > 2) window.scrollBy({ top: y - want, behavior: calm ? "auto" : "smooth" });
   };
   /* Opens topic k's overview after the turn (d frames) has come to rest. */
   const openAfter = (k: number, d: number) => {

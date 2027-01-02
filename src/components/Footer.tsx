@@ -89,12 +89,9 @@ export const HomeChecklistSignup = () => (
         eyebrow: "Stay informed. Plan with confidence.",
         subhead: "Free newsletter & 7-step Family Home Checklist",
         heading: "",
-        body: "Practical guidance on housing, finances, care and the important decisions that come with life\u2019s transitions.",
-        benefits: [
-          "New guides, articles and planning tools",
-          "The free 7-step Family Home Checklist, delivered directly to your inbox",
-          "A fill-in planning summary to keep with your important documents",
-        ],
+        /* Jan 1, 2027 (owner): shorter; the three bullet points repeated the lines above them. */
+        body: "Practical guidance, new articles and planning resources, delivered to your inbox.",
+        benefits: [],
         cta: "Subscribe for free",
       }}
     />
