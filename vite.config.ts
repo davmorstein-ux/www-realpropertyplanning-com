@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { EXECUTOR_MISTAKES, EXECUTOR_MISTAKES_PRERENDER } from "./src/data/commonExecutorMistakes";
 
 import { markHelmetManaged } from "./src/lib/markHelmetManaged";
 import { defineConfig } from "vite";
@@ -1724,8 +1725,9 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
   "/executor-responsibilities-first-steps/common-mistakes": {
     title: "Common Executor Mistakes — and How to Avoid Them | Real Property Planning",
     description: "Most executor mistakes are avoidable. Here are the ones that trip people up most often — and what to do instead.",
-    h1: "Common Executor Mistakes — and How to Avoid Them",
-    intro: "Most executor mistakes are avoidable. Here are the ones that trip people up most often — and what to do instead.",
+    h1: EXECUTOR_MISTAKES.title,
+    intro: [EXECUTOR_MISTAKES.subtitle, ...EXECUTOR_MISTAKES.opening].join(" "),
+    sections: EXECUTOR_MISTAKES_PRERENDER,
   },
   "/executor-responsibilities-first-steps/first-30-days": {
     title: "Your First 30 Days as Executor | Real Property Planning",
