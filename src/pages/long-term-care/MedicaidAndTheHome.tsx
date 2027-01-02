@@ -134,7 +134,7 @@ const MedicaidAndTheHome = () => (
                 height={1772}
                 loading="lazy"
                 decoding="async"
-                alt="Bar chart of Washington State's Medicaid home equity limit: $572,000 in 2018, $585,000 in 2019, $595,000 in 2020, $603,000 in 2021, $955,000 in 2022 after a state rule change in July, $1,033,000 in 2023, $1,071,000 in 2024, $1,097,000 in 2025, $1,130,000 in 2026, $1,172,000 in 2027, and a scheduled drop to $1,000,000 in 2028."
+                alt="Bar chart of Washington State's Medicaid home equity limit by year. 2018: $572,000. 2019: $585,000. 2020: $595,000. 2021: $603,000. 2022: $955,000, after a state rule change in July. 2023: $1,033,000. 2024: $1,071,000. 2025: $1,097,000. 2026: $1,130,000. 2027: $1,172,000. 2028: a scheduled drop to $1,000,000."
                 style={{ display: "block", width: "100%", maxWidth: 560, height: "auto", margin: "0 auto", border: "1px solid #4a4a4a", borderRadius: 14, background: "#ffffff" }}
               />
               <figcaption style={{ maxWidth: 560, margin: "12px auto 0", fontSize: 17, lineHeight: 1.5, color: "#1c1917" }}>
