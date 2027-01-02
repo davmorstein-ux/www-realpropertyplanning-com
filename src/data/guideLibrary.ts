@@ -138,7 +138,7 @@ export const GUIDE_LIBRARY: GuideGroup[] = [
       { title: "Downsizing & Preparing for a Transition", href: "/downsizing-preparing-for-transition" },
       { title: "Downsizing a Senior's Home: Where to Start", href: "/senior-transitions" },
       { title: "Helping an Aging Parent", href: "/helping-an-aging-parent" },
-      { title: "How Out-of-State Families Can Handle a Washington Property Sale", href: "/guides/out-of-state-families" },
+      { title: "Inheriting a Home in Washington When You Live Out of State", href: "/guides/out-of-state-families" },
       { title: "How Senior Transition Sales Differ From Ordinary Home Sales", href: "/guides/senior-transition-differences" },
       { title: "How to Sell a Parent's House to Pay for Senior Living", href: "/sell-house-fund-senior-living" },
       { title: "Selling a Parent's Home When They Have Dementia", href: "/guides/sell-parents-house-dementia-washington" },
