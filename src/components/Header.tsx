@@ -697,7 +697,7 @@ const Header = () => {
                   }}
                 >
                   <svg className="rpp-connect-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 11.2 21.5 3.5 13.8 22.5 11.6 13.6z" /></svg>
-                  Get Connected
+                  Contact Us
                 </Link>
                 <a href="tel:2069003015"
                   ref={phoneRef}

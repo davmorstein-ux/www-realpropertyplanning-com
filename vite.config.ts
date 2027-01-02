@@ -156,7 +156,7 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
     description:
       "A free educational hub for Washington State (WA) families: plain-language guides and calculators for probate, inherited property, adult family homes, and senior moves, plus a path to the right licensed professional. Call (206) 900-3015.",
     /* Dec 10, 2026 (David): matches the homepage h1 (RPPHomeV4: slogan, state, three topics). Dec 15: "guidance on". */
-    h1: "Life, continued. Free guidance for families with aging parents, on decisions about property, estates and care. Washington State: Estate planning, Senior housing and Probate",
+    h1: "Life, continued. Free guidance for older adults and families navigating housing decisions, inherited property and probate. Washington State: Estate Planning & Wills, Senior Housing & Care, Inherited Homes & Property and Probate & Estate Settlement",
     /* Must match the image RPPHomeV3 actually renders. This still pointed at
        the retired /hero-v2.webp after the 2026 artwork swap, so every page
        load preloaded 243 KB of an image the homepage no longer displays —
@@ -290,7 +290,7 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
     title: "Contact Real Property Planning | Get Connected With the Right Help in Washington State",
     description:
       "Questions about probate, an inherited home, or a senior housing move? Reach Real Property Planning to be pointed to the right guide, tool, or licensed professional. Call (206) 900-3015.",
-    h1: "Get Connected",
+    h1: "Contact Us",
     intro:
       "Real Property Planning is a free educational resource for older adults, their families, and the professionals who work with them across Washington State. Whether you are navigating probate, an inherited property, a senior housing transition, or simply looking for independent professionals, use this page to ask a question and be pointed in the right direction.",
   },

@@ -2,6 +2,7 @@ import { Children, ElementType, ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { sectionStripFor, stripInHeader } from "@/lib/sectionStrip";
 import { SectionBand, SectionTabs } from "@/components/SectionStrip";
+import BackToTopics from "@/components/BackToTopics";
 import ProbateStartHere from "@/components/ProbateStartHere";
 import { PROBATE_START_HERE_ROUTES } from "@/data/probateStartHere";
 
@@ -205,6 +206,7 @@ const HeroBandTitle = ({
         />
         <SectionTabs strip={strip} />
         {PROBATE_START_HERE_ROUTES.includes(pathname.replace(/\/+$/, "") || "/") && <ProbateStartHere inBand />}
+        <BackToTopics />
       </>
     );
   }
@@ -261,6 +263,7 @@ const HeroBandTitle = ({
           {transformChildren(children)}
         </Tag>
       </div>
+      {isH1 && <BackToTopics />}
     </>
   );
 };

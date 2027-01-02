@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { NEW_GUIDES } from "@/data/guideLibrary";
-import { BROKER_PHOTO } from "@/data/featuredProfessionalAssets";
-import { HUB_FOUNDER_NAME, FEATURED_BROKER, FEATURED_APPRAISER } from "@/data/featuredProfessionals";
+import { HUB_FOUNDER_NAME, FEATURED_BROKER } from "@/data/featuredProfessionals";
 
 /**
  * Homepage additions (Dec 24, 2026, test version):
@@ -28,21 +27,18 @@ html body main a.hn-item span.hn-name { display: block; margin-top: 4px; font-fa
 html body main a.hn-item span.hn-blurb { display: block; margin-top: 6px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 15.5px; line-height: 1.5; color: #333333; }
 .hn-more { margin-top: 14px; }
 html body main .hn-more a { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 17px !important; font-weight: 700 !important; color: #1B3A6B !important; text-decoration: none !important; min-height: 44px; }
-.hn-founder { display: flex; gap: 20px; align-items: center; border-top: 1px solid #e7e5e4; border-bottom: 1px solid #e7e5e4; padding: 24px 0; }
-.hn-founder img { flex-shrink: 0; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 1px solid #d6d3d1; }
-html body main .hn-founder p.hn-ftext { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 17px !important; line-height: 1.6 !important; color: #1c1917 !important; margin: 0 !important; }
-html body main .hn-founder p.hn-fname { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 16.5px !important; font-weight: 700 !important; line-height: 1.3 !important; color: #0D3A76 !important; margin: 10px 0 2px !important; }
-html body main .hn-founder p.hn-fcred { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 14.5px !important; line-height: 1.45 !important; color: #57534e !important; margin: 0 0 6px !important; }
-html body main .hn-founder a.hn-flink { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 16.5px !important; font-weight: 700 !important; color: #1B3A6B !important; text-decoration: none !important; min-height: 44px; }
-@media (max-width: 560px) { .hn-founder { flex-direction: column; text-align: center; } }
-.hn-founder.hn-founder2 { align-items: flex-start; gap: 24px; }
-.hn-founder2 img.hn-portrait { flex-shrink: 0; width: 140px; height: 183px; border-radius: 8px; border: 0; object-fit: cover; object-position: center; box-shadow: none; }
-html body main .hn-founder2 p.hn-ftext { color: #252525 !important; }
-html body main .hn-founder2 p.hn-ftext2 { margin-top: 14px !important; }
-html body main .hn-founder2 p.hn-fname { font-size: 19px !important; margin-top: 16px !important; }
-html body main .hn-founder2 p.hn-fcred { color: #444444 !important; font-size: 15px !important; }
-html body main .hn-founder2 a.hn-flink:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; border-radius: 6px; }
-@media (max-width: 560px) { .hn-founder.hn-founder2 { flex-direction: column; align-items: flex-start; text-align: left; gap: 18px; } .hn-founder2 img.hn-portrait { width: 132px; height: 172px; } }
+html body main .hn-wrap p.hn-mission { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; max-width: 680px !important; margin: 0 auto !important; text-align: center !important; text-wrap: balance; font-size: 19px !important; font-weight: 500 !important; line-height: 1.55 !important; color: #1c1917 !important; }
+html body main .hn-wrap span.hn-keep { white-space: nowrap; font: inherit !important; letter-spacing: inherit !important; color: inherit !important; }
+html body main .hn-note a.hn-flink { white-space: nowrap; }
+.hn-note { display: flex; gap: 24px; align-items: flex-start; max-width: 680px; margin: 30px auto 0; text-align: left; }
+.hn-note img.hn-portrait { flex-shrink: 0; width: 104px; height: 136px; border-radius: 8px; border: 0; object-fit: cover; }
+html body main .hn-note blockquote.hn-quote { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+html body main .hn-note blockquote.hn-quote p { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; margin: 0 !important; font-size: 18px !important; font-style: normal !important; font-weight: 400 !important; line-height: 1.55 !important; color: #252525 !important; }
+html body main .hn-note p.hn-fname { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; margin: 14px 0 2px !important; font-size: 18px !important; font-weight: 700 !important; line-height: 1.3 !important; color: #0D3A76 !important; }
+html body main .hn-note p.hn-fcred { font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; margin: 0 0 4px !important; font-size: 15px !important; line-height: 1.45 !important; color: #444444 !important; }
+html body main .hn-note a.hn-flink { display: inline-flex; align-items: center; gap: 6px; font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif; font-size: 17px !important; font-weight: 700 !important; color: #1B3A6B !important; text-decoration: none !important; min-height: 44px; }
+html body main .hn-note a.hn-flink:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; border-radius: 6px; }
+@media (max-width: 560px) { .hn-note { gap: 16px; } .hn-note img.hn-portrait { width: 84px; height: 110px; } html body main .hn-wrap p.hn-mission { font-size: 18px !important; } html body main .hn-note blockquote.hn-quote p { font-size: 17px !important; } }
 `;
 
 /* Dec 30, 2026 (owner): article dates show the month and year only. */
@@ -53,7 +49,7 @@ export function HomeNewOnSite() {
   if (items.length === 0) return null;
   return (
     <div className="hn-wrap">
-      <style>{CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <h2 className="hn-title">Latest articles</h2>
       <div className="hn-grid">
         {items.map((n) => (
@@ -74,27 +70,29 @@ export function HomeNewOnSite() {
   );
 }
 
-/* Dec 29, 2026 (Section 5 review): the founder's original portrait (3:4, no crop to a circle),
-   like an author's photo in a publication, and his statement in two paragraphs. */
+/* Jan 1, 2027 (owner): the site's purpose first, then a small photo and a short note, so the
+   section is about the site without hiding who runs it. The brokerage stays beside "Broker":
+   WAC 308-124B-210 wants the firm's name wherever brokerage services are advertised. Appraisal
+   firm and full credentials are on the About page. */
 const FOUNDER_PORTRAIT = "/founder-portrait.webp";
 const FOUNDER_PORTRAIT_3X = "/founder-portrait-3x.webp";
 
 export function HomeFounder() {
   return (
     <div className="hn-wrap">
-      <style>{CSS}</style>
-      <div className="hn-founder hn-founder2">
-        <img className="hn-portrait" src={FOUNDER_PORTRAIT} srcSet={`${FOUNDER_PORTRAIT} 2x, ${FOUNDER_PORTRAIT_3X} 3x`} alt={`Portrait of ${HUB_FOUNDER_NAME}, founder of Real Property Planning`} width={140} height={183} loading="lazy" decoding="async" />
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <h2 className="hn-title">About <span className="hn-keep">Real Property Planning</span></h2>
+      <p className="hn-mission">
+        Real Property Planning is an independent educational resource created to help Washington families make informed decisions about aging, housing, inherited property and estate settlement.
+      </p>
+      <div className="hn-note">
+        <img className="hn-portrait" src={FOUNDER_PORTRAIT} srcSet={`${FOUNDER_PORTRAIT} 2x, ${FOUNDER_PORTRAIT_3X} 3x`} alt={`Portrait of ${HUB_FOUNDER_NAME}, founder of Real Property Planning`} width={104} height={136} loading="lazy" decoding="async" />
         <div>
-          {/* The founder's own words (statement updated Dec 29, 2026). Signed, so written as "I". */}
-          <p className="hn-ftext">
-            In more than 20 years as a Washington real estate broker and appraiser, I&rsquo;ve helped families navigate estate sales, inherited homes and the difficult decisions that come with aging. I&rsquo;ve seen firsthand how overwhelming these situations can become and how important it is to have reliable information before making decisions.
-          </p>
-          <p className="hn-ftext hn-ftext2">
-            I built Real Property Planning to share what I&rsquo;ve learned and help others move forward with greater clarity and confidence. If you can&rsquo;t find your answer here, please ask.
-          </p>
+          <blockquote className="hn-quote">
+            <p>&ldquo;After more than 20 years of helping Washington families navigate property and life transitions, I recognized the need for a resource where people could find answers before making important decisions.&rdquo;</p>
+          </blockquote>
           <p className="hn-fname">{HUB_FOUNDER_NAME}</p>
-          <p className="hn-fcred">Founder · Certified Residential Appraiser, {FEATURED_APPRAISER.firm} · Broker, {FEATURED_BROKER.brokerage}</p>
+          <p className="hn-fcred">Founder · Washington Real Estate Broker, <span className="hn-keep">{FEATURED_BROKER.brokerage}</span></p>
           <Link to="/about#founder" className="hn-flink">About the founder <svg className="rpp-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></Link>
         </div>
       </div>

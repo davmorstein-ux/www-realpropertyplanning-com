@@ -16,7 +16,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const softCta = `If you would like to talk through your specific situation, ${FEATURED_BROKER.role} is available through Get Connected.`;
+const softCta = `If you would like to talk through your specific situation, ${FEATURED_BROKER.role} is available through the Contact Us page.`;
 
 const faqs = [
   {
