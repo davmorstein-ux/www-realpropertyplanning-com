@@ -104,6 +104,8 @@ const MedicaidAndLongTermCare = () => {
               care. A primary residence, one vehicle, personal belongings, and certain other assets are exempt from the
               asset calculation. However, for nursing home and COPES coverage, home equity above $1,172,000 (2027) makes
               the applicant ineligible unless a spouse, or a child who is under 21, blind or disabled, lives in the home.
+              Under current federal law that ceiling falls to $1 million on January 1, 2028,
+              except for homes on land zoned for agriculture.
             </p>
             <p className={pClass}>
               For married couples, the rules are more complex. The community spouse (the partner who remains at home)
