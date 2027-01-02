@@ -839,6 +839,15 @@ main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a, main#main-content.hb div.hb
   main#main-content.hb div.hb-afh3 ul.hb-afh3-paths { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 14px; }
   main#main-content.hb div.hb-afh3 ul.hb-afh3-paths img { width: 84px !important; }
 }
+/* Jan 1, 2027 (owner: small text in this section too hard to read): the line under the
+   wordmark goes from 11px to 16px on two even lines, with less space between its letters;
+   the six labels go from 14.5px to 17px. */
+main#main-content.hb div.hb-afh3 span.hb-afh-tag.hb-afh-tag { font-size: 16px !important; letter-spacing: 0.08em !important; line-height: 1.5 !important; }
+main#main-content.hb div.hb-afh3 span.hb-afh-tag span { display: inline-block; text-wrap: balance; font: inherit !important; letter-spacing: inherit !important; line-height: inherit !important; color: inherit !important; }
+main#main-content.hb div.hb-afh3 span.hb-afh-who { text-wrap: balance; }
+main#main-content.hb div.hb-afh3 ul.hb-afh3-paths.hb-afh3-paths span { font-size: 17px !important; white-space: nowrap; }
+@media (max-width: 374px) { main#main-content.hb div.hb-afh3 ul.hb-afh3-paths.hb-afh3-paths span { font-size: 15.5px !important; } main#main-content.hb div.hb-afh3 ul.hb-afh3-paths { gap: 14px 4px; } main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a { padding-left: 0; padding-right: 0; } }
+@media (max-width: 420px) { main#main-content.hb div.hb-afh3 span.hb-afh-tag.hb-afh-tag { font-size: 15px !important; letter-spacing: 0.05em !important; } }
 `;
 
 /* "What you'll find here" pointer (Dec 15, 2026, David's idea): a navy arrow, the
@@ -1201,7 +1210,7 @@ const RPPHomeV4 = () => {
             <div className="hb-afh3 rpp-dark-surface">
               <div className="hb-afh3-text">
                 <span className="hb-afh-name"><img src={afhGlyph} alt="" width={200} height={194} loading="lazy" decoding="async" />FH Club</span>
-                <span className="hb-afh-tag">Washington State adult family home resource network</span>
+                <span className="hb-afh-tag"><span>Washington State</span> <span>adult family home resource network</span></span>
                 <span className="hb-afh-rule" aria-hidden="true" />
                 <span className="hb-afh-who">Supporting every stage of adult family home ownership.</span>
                 <span className="hb-pill3d"><Link to="/afh-club" data-pulse className="hb-pill">Explore AFH Club</Link></span>
