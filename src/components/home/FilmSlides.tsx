@@ -220,6 +220,19 @@ i.fs-dot.fs-here { background: #8F1A2B; border-color: #8F1A2B; }
   .fs-panel .fs-main { grid-column: 1 / -1; justify-self: stretch; justify-items: stretch; }
   .fs-panel .fs-in { min-height: 540px; }
 }
+/* Jan 1, 2027 (owner): the words never run over the darker part of the photo. From tablets up they
+   keep to the left 47% of the slide, which stays white; the photo clears right after them. */
+@media (min-width: 700px) {
+  .fs-panel a.fs-photo::after { background: linear-gradient(90deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.96) 40%, rgba(255,255,255,.88) 47%, rgba(255,255,255,.5) 56%, rgba(255,255,255,.16) 68%, rgba(255,255,255,.06) 82%, rgba(255,255,255,.04) 100%); }
+  .fs-panel .fs-deck { grid-template-columns: minmax(0, 46.5%); }
+  main#main-content .fs-panel .fs-slide h3.fs-h.fs-h { max-width: none; font-size: 36px !important; margin-bottom: 16px !important; }
+  .fs-panel .fs-slide p.fs-p.fs-p, .fs-panel .fs-slide ul.fs-ul li { max-width: none; }
+  .fs-panel .fs-slide p.fs-p.fs-p { font-size: 21px !important; }
+  .fs-panel .fs-slide ul.fs-ul li { margin-bottom: 11px !important; }
+  .fs-panel .fs-slide ul.fs-ul span.fs-d { text-wrap: pretty; line-height: 1.35 !important; }
+}
+@media (min-width: 941px) and (max-height: 750px) { .fs-panel { width: min(900px, 100%); } main#main-content .fs-panel .fs-slide h3.fs-h.fs-h { font-size: 32px !important; margin-bottom: 12px !important; } }
+@media (min-width: 700px) and (max-width: 940px) { main#main-content .fs-panel .fs-slide h3.fs-h.fs-h { font-size: 29px !important; margin-bottom: 12px !important; } .fs-panel .fs-slide p.fs-p.fs-p { font-size: 19px !important; } .fs-panel .fs-slide ul.fs-ul strong { font-size: 18.5px !important; } .fs-panel .fs-slide ul.fs-ul span.fs-d { font-size: 17px !important; } }
 @media (prefers-reduced-motion: reduce) { .fs-stage > .fc-view, .fs-panel, .fs-panel::before, .fs-panel *, .fs-panel a.fs-photo img, .fs-panel a.fs-photo::after, .fs-panel a.fs-full::before { transition: none !important; } }
 `;
 
