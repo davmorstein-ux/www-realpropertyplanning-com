@@ -1121,13 +1121,13 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
   },
   "/senior-living/choosing-an-adult-family-home": {
     title: "How to Choose an Adult Family Home in WA: Tour Checklist | Real Property Planning",
-    description: "A Washington State (WA) family's guide to choosing an adult family home: building a shortlist, reading the DSHS record, what to ask on a tour, and a worksheet for comparing two homes side by side.",
+    description: "A Washington family's guide to choosing an adult family home: firsthand observations about cleanliness, staff and management, DSHS inspection records, a tour checklist and a comparison worksheet.",
     h1: "How to Choose an Adult Family Home in Washington State",
     quickAnswerQ: "How do I choose an adult family home in Washington?",
     quickAnswerA: "Build a shortlist from the state's licensing records, read each home's DSHS inspection record, then visit your top two or three, ideally at a mealtime. On the tour, ask who is on duty overnight, which specialty designations the home holds, whether it has a Medicaid contract, and exactly what your parent's care would cost. Ask for the home's Disclosure of Services and its last three years of inspection reports, and compare the homes on the same points before you decide.",
-    intro: "A guide for Washington families choosing an adult family home for a parent or relative: how to narrow the list by location, care needs and payment, how to read a home's DSHS record, the questions to ask on a tour, and a worksheet for comparing two homes. AFH Club does not rate, rank or recommend individual homes.",
+    intro: "A guide for Washington families choosing an adult family home for a parent or relative, informed by the founder's firsthand observations: how to evaluate the living environment, owners, caregivers and care needs, read DSHS inspection records, ask questions on a tour and compare homes. Real Property Planning does not rate, rank or recommend individual homes.",
     faq: routeFaqForMeta("/senior-living/choosing-an-adult-family-home"),
-    article: { datePublished: "2026-10-04", dateModified: "2026-10-04" },
+    article: { datePublished: "2026-10-04", dateModified: "2027-01-01" },
   },
   "/afh-club/violation-history-lookup": {
     title: "How to Look Up AFH Violations & Inspection Reports | AFH Club | Real Property Planning",
