@@ -47,6 +47,26 @@ const DSHS_CHOW_ANSWERS: ArticleSource = {
 };
 
 export const ARTICLE_RECORDS: Record<string, ArticleRecordEntry> = {
+  "/guides/out-of-state-families": {
+    published: "2026-03-27",
+    reviewed: "2027-01-01",
+    changes: [{ date: "2027-01-01", text: "Expanded with the founder's firsthand experience, remote property walkthroughs, local market and condition considerations, professional coordination, and communication guidance." }],
+    sources: [
+      { label: "RCW 11.44.015 — Estate inventory and appraisement", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.44.015" },
+      { label: "RCW 11.68.090 — Personal representative powers and duties", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.68.090" },
+      { label: "RCW 11.36.010 — Nonresident personal representatives permitted", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.36.010" },
+    ],
+  },
+  "/executor-responsibilities-first-steps/common-mistakes": {
+    reviewed: "2027-01-01",
+    changes: [{ date: "2027-01-01", text: "Expanded with the founder's firsthand experience, practical estate property protection, valuation and inspection guidance, and clarification of creditor notice and executor decision-making." }],
+    sources: [
+      { label: "RCW 11.40.020 — Notice to creditors", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.40.020" },
+      { label: "RCW 11.44.015 — Estate inventory and appraisement", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.44.015" },
+      { label: "RCW 11.68.090 — Personal representative powers and duties", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.68.090" },
+      { label: "RCW 11.76.110 — Order of payment of estate debts", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=11.76.110" },
+    ],
+  },
   "/guides/sell-inherited-house-as-is-or-fix": {
     published: "2026-03-28",
     reviewed: "2026-12-30",

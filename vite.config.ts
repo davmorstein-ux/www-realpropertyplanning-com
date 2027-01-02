@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { OUT_OF_STATE_GUIDE, OUT_OF_STATE_PRERENDER } from "./src/data/outOfStateGuide";
+import { EXECUTOR_MISTAKES, EXECUTOR_MISTAKES_PRERENDER } from "./src/data/commonExecutorMistakes";
 
 import { markHelmetManaged } from "./src/lib/markHelmetManaged";
 import { defineConfig } from "vite";
@@ -634,10 +636,12 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
     intro: "When does an estate need a formal appraisal versus a Comparative Market Analysis? A clear breakdown of the differences and when each is appropriate.",
   },
   "/guides/out-of-state-families": {
-    title: "How Out-of-State Families Can Manage a WA Property Sale | Real Property Planning",
-    description: "Practical guidance for remote executors, trustees, heirs, and families managing the sale of inherited or estate property in Washington State (WA) from out of state.",
-    h1: "How Out-of-State Families Manage a Washington Property Sale",
-    intro: "Practical guidance for remote executors, trustees, heirs, and families managing the sale of inherited or estate property in Washington State (WA) from out of state.",
+    title: `${OUT_OF_STATE_GUIDE.title} | Real Property Planning`,
+    description: OUT_OF_STATE_GUIDE.description,
+    h1: OUT_OF_STATE_GUIDE.title,
+    intro: [OUT_OF_STATE_GUIDE.subtitle, ...OUT_OF_STATE_GUIDE.opening].join(" "),
+    sections: OUT_OF_STATE_PRERENDER,
+    article: { datePublished: OUT_OF_STATE_GUIDE.published, dateModified: OUT_OF_STATE_GUIDE.reviewed },
   },
   "/guides/senior-transition-differences": {
     title: "How Senior Transition Sales Differ From Ordinary Home Sales | Real Property Planning",
@@ -1724,8 +1728,9 @@ const ROUTE_METADATA: Record<string, RouteMeta> = {
   "/executor-responsibilities-first-steps/common-mistakes": {
     title: "Common Executor Mistakes — and How to Avoid Them | Real Property Planning",
     description: "Most executor mistakes are avoidable. Here are the ones that trip people up most often — and what to do instead.",
-    h1: "Common Executor Mistakes — and How to Avoid Them",
-    intro: "Most executor mistakes are avoidable. Here are the ones that trip people up most often — and what to do instead.",
+    h1: EXECUTOR_MISTAKES.title,
+    intro: [EXECUTOR_MISTAKES.subtitle, ...EXECUTOR_MISTAKES.opening].join(" "),
+    sections: EXECUTOR_MISTAKES_PRERENDER,
   },
   "/executor-responsibilities-first-steps/first-30-days": {
     title: "Your First 30 Days as Executor | Real Property Planning",
