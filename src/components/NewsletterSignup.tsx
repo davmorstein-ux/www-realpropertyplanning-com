@@ -615,7 +615,7 @@ const NewsletterSignup = ({ variant = "general", source, copy: copyOverride, lis
               <div>
                 {copy.heading && <p className="rpp-news-heading">{copy.heading}</p>}
                 <p className="rpp-news-body">{copy.body}</p>
-                {copy.benefits && (
+                {copy.benefits && copy.benefits.length > 0 && (
                   <ul className="rpp-news-perks">
                     {copy.benefits.map((b) => (
                       <li key={b}>

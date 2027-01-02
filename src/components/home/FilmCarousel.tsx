@@ -398,7 +398,14 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     const head = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
     const y = el.getBoundingClientRect().top;
     const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (Math.abs(y - head - 14) > 8) window.scrollBy({ top: y - head - 14, behavior: calm ? "auto" : "smooth" });
+    /* Jan 1, 2027: the site header used to cut through "What brings you here today?". The heading
+       stays in view when it and the open slide both fit; otherwise it goes fully under the header. */
+    const h2 = el.closest("section")?.querySelector("h2")?.getBoundingClientRect();
+    const slide = el.querySelector<HTMLElement>(".fs-panel")?.offsetHeight ?? 0;
+    const lead = h2 ? y - h2.top : 0;
+    const room = h2 && head + 12 + lead + 14 + slide <= window.innerHeight;
+    const want = head + (room ? 12 + lead : h2 ? Math.max(2, y - h2.bottom - 3) : 14);
+    if (Math.abs(y - want) > 2) window.scrollBy({ top: y - want, behavior: calm ? "auto" : "smooth" });
   };
   /* Opens topic k's overview after the turn (d frames) has come to rest. */
   const openAfter = (k: number, d: number) => {

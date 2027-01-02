@@ -125,20 +125,20 @@ main#main-content.hb .hb-pill svg.hb-pill-arrow { width: 19px; height: 19px; fle
    files themselves. */
 main#main-content.hb div.rpp-door-hero { position: relative; background: #ffffff !important; padding: 34px 0 0 !important; margin: 0 !important; border: 0 !important; }
 main#main-content.hb div.rpp-door-hero div.rpp-door-inner { display: block !important; position: relative; z-index: 2; width: min(480px, calc(100% - 40px)) !important; max-width: none !important; margin: 0 auto !important; padding: 0 !important; }
-main#main-content.hb h1.hb-h1 { margin: 0 !important; padding: 0 !important; text-align: left !important; font-size: 23px !important; line-height: 1.2 !important; color: #1c1917 !important; max-width: none !important; }
-main#main-content.hb h1.hb-h1 span.hb-slogan { display: block; white-space: nowrap; font-size: clamp(36px, 10.6vw, 52px) !important; font-weight: 700 !important; line-height: 1.1 !important; letter-spacing: -0.045em !important; color: #3d3d3d !important; margin: 0; padding: 0.12em 0 0 0.17em; }
-main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-life { display: inline-block; font-family: 'Kaushan Life', 'Kaushan Script', 'DM Sans', 'DM Sans Fallback', cursive !important; font-size: 1.62em !important; font-weight: 400 !important; letter-spacing: 0 !important; line-height: 1 !important; color: var(--hb-red) !important; margin-right: 0.04em; transform: rotate(-7deg); transform-origin: left bottom; }
-main#main-content.hb h1.hb-h1 span.hb-slogan span.hb-cont { font-size: inherit !important; font-weight: inherit !important; letter-spacing: inherit !important; line-height: inherit !important; color: #3d3d3d !important; }
+main#main-content.hb div.hb-h1 { margin: 0 !important; padding: 0 !important; text-align: left !important; font-size: 23px !important; line-height: 1.2 !important; color: #1c1917 !important; max-width: none !important; }
+main#main-content.hb div.hb-h1 p.hb-slogan { display: block; white-space: nowrap; font-size: clamp(36px, 10.6vw, 52px) !important; font-weight: 700 !important; line-height: 1.1 !important; letter-spacing: -0.045em !important; color: #3d3d3d !important; margin: 0; padding: 0.12em 0 0 0.17em; }
+main#main-content.hb div.hb-h1 p.hb-slogan span.hb-life { display: inline-block; font-family: 'Kaushan Life', 'Kaushan Script', 'DM Sans', 'DM Sans Fallback', cursive !important; font-size: 1.62em !important; font-weight: 400 !important; letter-spacing: 0 !important; line-height: 1 !important; color: var(--hb-red) !important; margin-right: 0.04em; transform: rotate(-7deg); transform-origin: left bottom; }
+main#main-content.hb div.hb-h1 p.hb-slogan span.hb-cont { font-size: inherit !important; font-weight: inherit !important; letter-spacing: inherit !important; line-height: inherit !important; color: #3d3d3d !important; }
 /* Dec 22, 2026 (David, from real users' feedback: say what the site is right after the slogan).
    His wording; "guidance", never "help". Logo navy (#00295C) so it stands apart from the grey slogan and topics. */
-main#main-content.hb h1.hb-h1 span.hb-tagline { display: block; max-width: 30em; margin: 18px 0 0 0.2em; white-space: normal; font-size: clamp(17px, 4.6vw, 21px) !important; font-weight: 600 !important; line-height: 1.38 !important; letter-spacing: -0.01em !important; color: #00295C !important; }
-main#main-content.hb h1.hb-h1 span.hb-topics { display: block; margin: 28px 0 0; }
-main#main-content.hb h1.hb-h1 span.hb-topicrow { display: contents; }
-main#main-content.hb h1.hb-h1 a.hb-topic svg { flex: none; color: #0D3A76; opacity: .55; transition: opacity .2s ease, transform .2s ease; }
-@media (hover: hover) { main#main-content.hb h1.hb-h1 a.hb-topic:hover { color: #0D3A76 !important; } main#main-content.hb h1.hb-h1 a.hb-topic:hover svg { opacity: 1; transform: translateX(3px); } }
-main#main-content.hb h1.hb-h1 span.hb-lead { display: inline-block; text-transform: uppercase; font-size: 15px !important; font-weight: 700 !important; line-height: 1.3 !important; letter-spacing: 0.16em !important; color: #3d3d3d !important; padding: 0 0 10px; margin: 0 0 12px; border-bottom: 1px solid #1c1917; white-space: nowrap; }
-main#main-content.hb h1.hb-h1 a.hb-topic { display: flex; align-items: center; gap: 10px; width: max-content; text-decoration: none !important; position: relative; padding: 7px 0; white-space: nowrap; font-size: clamp(22px, 6.4vw, 27px) !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; color: #3d3d3d !important; }
-main#main-content.hb h1.hb-h1 span.hb-sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
+main#main-content.hb div.hb-h1 span.hb-tagline { display: block; max-width: 30em; margin: 18px 0 0 0.2em; white-space: normal; font-size: clamp(17px, 4.6vw, 21px) !important; font-weight: 600 !important; line-height: 1.38 !important; letter-spacing: -0.01em !important; color: #00295C !important; }
+main#main-content.hb div.hb-h1 .hb-topics { display: block; margin: 28px 0 0; }
+main#main-content.hb div.hb-h1 span.hb-topicrow { display: contents; }
+main#main-content.hb div.hb-h1 a.hb-topic svg { flex: none; color: #0D3A76; opacity: .55; transition: opacity .2s ease, transform .2s ease; }
+@media (hover: hover) { main#main-content.hb div.hb-h1 a.hb-topic:hover { color: #0D3A76 !important; } main#main-content.hb div.hb-h1 a.hb-topic:hover svg { opacity: 1; transform: translateX(3px); } }
+main#main-content.hb div.hb-h1 span.hb-lead { display: inline-block; text-transform: uppercase; font-size: 15px !important; font-weight: 700 !important; line-height: 1.3 !important; letter-spacing: 0.16em !important; color: #3d3d3d !important; padding: 0 0 10px; margin: 0 0 12px; border-bottom: 1px solid #1c1917; white-space: nowrap; }
+main#main-content.hb div.hb-h1 a.hb-topic { display: flex; align-items: center; gap: 10px; width: max-content; text-decoration: none !important; position: relative; padding: 7px 0; white-space: nowrap; font-size: clamp(22px, 6.4vw, 27px) !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -0.02em !important; color: #3d3d3d !important; }
+main#main-content.hb div.hb-h1 span.hb-sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
 main#main-content.hb div.rpp-door-hero picture { position: relative; display: block; line-height: 0; margin: 26px 0 0; }
 /* Hero slides (Dec 17, 2026): the pictures share one box; .hb-rot carries the margin. */
 main#main-content.hb div.rpp-door-hero div.hb-rot { position: relative; margin: 26px 0 0; }
@@ -407,9 +407,9 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   main#main-content.hb p.hb-p, main#main-content.hb .hb-ask .rpp-ask-headrow p.rpp-ask-sub { font-size: 21px !important; }
   main#main-content.hb div.rpp-door-hero { padding-top: 44px !important; }
   main#main-content.hb div.rpp-door-hero div.rpp-door-inner { width: min(640px, calc(100% - 80px)) !important; }
-  main#main-content.hb h1.hb-h1 span.hb-slogan { font-size: 62px !important; }
-  main#main-content.hb h1.hb-h1 span.hb-lead { font-size: 16px !important; }
-  main#main-content.hb h1.hb-h1 a.hb-topic { font-size: 30px !important; }
+  main#main-content.hb div.hb-h1 p.hb-slogan { font-size: 62px !important; }
+  main#main-content.hb div.hb-h1 span.hb-lead { font-size: 16px !important; }
+  main#main-content.hb div.hb-h1 a.hb-topic { font-size: 30px !important; }
   main#main-content.hb div.rpp-door-hero picture { margin-top: 34px; }
   main#main-content.hb div.rpp-door-hero div.hb-rot { margin-top: 34px; }
   main#main-content.hb div.rpp-door-hero img.rpp-door-img { aspect-ratio: 155 / 100; object-position: 50% 0; }
@@ -445,9 +445,9 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
      The hero now shares that column (a little wider), centred. */
   main#main-content.hb div.rpp-door-hero { padding: 0 !important; min-height: clamp(660px, 52vw, 790px); display: flex; align-items: center; max-width: 1240px; margin: 0 auto !important; }
   main#main-content.hb div.rpp-door-hero div.rpp-door-inner { width: min(1180px, calc(100% - 40px)) !important; padding: 40px 0 56px !important; }
-  main#main-content.hb h1.hb-h1 { max-width: 44% !important; }
-  main#main-content.hb h1.hb-h1 span.hb-slogan { font-size: clamp(54px, 4.9vw, 70px) !important; }
-  main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 56px; }
+  main#main-content.hb div.hb-h1 { max-width: 44% !important; }
+  main#main-content.hb div.hb-h1 p.hb-slogan { font-size: clamp(54px, 4.9vw, 70px) !important; }
+  main#main-content.hb div.hb-h1 .hb-topics { margin-top: 56px; }
   main#main-content.hb div.rpp-door-hero picture { position: absolute; z-index: 1; top: 0; right: 0; bottom: 150px; width: 58%; margin: 0; }
   main#main-content.hb div.rpp-door-hero picture::after { background:
     linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.93) 5%, rgba(255,255,255,0.72) 11%, rgba(255,255,255,0.4) 18%, rgba(255,255,255,0.14) 25%, rgba(255,255,255,0) 31%),
@@ -461,7 +461,7 @@ main#main-content.hb a.hb-afh span.hb-pill { background: #ffffff !important; col
   main#main-content.hb div.rpp-door-hero picture.hb-slide { inset: 0 0 150px auto; z-index: 1; }
   /* Dec 19, 2026 (David): the headline sits above the photo, so the period after
      "continued" is never covered by the photo's edge when the two overlap. */
-  main#main-content.hb h1.hb-h1 { position: relative; z-index: 5; }
+  main#main-content.hb div.hb-h1 { position: relative; z-index: 5; }
   /* Dec 19, 2026 (David): the showing carousel photo (z-index 2) was painting over the whole
      headline block (also z-index 2, earlier in the page), cutting off that period again. The block
      now sits above the photos; its empty area lets clicks through so the photos stay clickable. */
@@ -655,18 +655,18 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
    should show without scrolling). Tighter spacing, a shorter photo, a smaller caption. */
 @media (max-width: 699px) {
   main#main-content.hb div.rpp-door-hero { padding-top: 14px !important; }
-  main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 22px; }
+  main#main-content.hb div.hb-h1 .hb-topics { margin-top: 22px; }
   /* Dec 25, 2026: centred over the three pills, larger and heavier. */
-  main#main-content.hb h1.hb-h1 span.hb-lead { display: table; margin: 0 auto 22px !important; padding-left: 0.18em !important; font-size: 16.5px !important; font-weight: 800 !important; letter-spacing: 0.18em !important; color: #1c1917 !important; }
-  main#main-content.hb h1.hb-h1 a.hb-topic { padding: 3px 0; font-size: 23px !important; }
+  main#main-content.hb div.hb-h1 span.hb-lead { display: table; margin: 0 auto 22px !important; padding-left: 0.18em !important; font-size: 16.5px !important; font-weight: 800 !important; letter-spacing: 0.18em !important; color: #1c1917 !important; }
+  main#main-content.hb div.hb-h1 a.hb-topic { padding: 3px 0; font-size: 23px !important; }
   /* Dec 25, 2026 (David, test version): the three topics on one line on phones. */
-  main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 30px; }
+  main#main-content.hb div.hb-h1 .hb-topics { margin-top: 30px; }
   /* Then (same day, David): pills instead of arrows, matching the film-strip topic buttons
      below (white, thin warm border, navy text). */
-  main#main-content.hb h1.hb-h1 span.hb-topicrow { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin-top: 10px; }
-  main#main-content.hb h1.hb-h1 a.hb-topic { flex: 1 1 auto; justify-content: center; white-space: nowrap; min-height: 44px; padding: 0 8px !important; border: 1.5px solid #8a857f; border-radius: 999px; background: #ffffff; box-shadow: 0 1px 2px rgba(28,25,23,.06); font-size: clamp(12.5px, 3.75vw, 16px) !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #0D3A76 !important; }
-  main#main-content.hb h1.hb-h1 a.hb-topic svg { display: none !important; }
-  main#main-content.hb h1.hb-h1 a.hb-topic:active { background: #0D3A76; border-color: #0D3A76; color: #ffffff !important; }
+  main#main-content.hb div.hb-h1 span.hb-topicrow { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin-top: 10px; }
+  main#main-content.hb div.hb-h1 a.hb-topic { flex: 1 1 auto; justify-content: center; white-space: nowrap; min-height: 44px; padding: 0 8px !important; border: 1.5px solid #8a857f; border-radius: 999px; background: #ffffff; box-shadow: 0 1px 2px rgba(28,25,23,.06); font-size: clamp(12.5px, 3.75vw, 16px) !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #0D3A76 !important; }
+  main#main-content.hb div.hb-h1 a.hb-topic svg { display: none !important; }
+  main#main-content.hb div.hb-h1 a.hb-topic:active { background: #0D3A76; border-color: #0D3A76; color: #ffffff !important; }
   main#main-content.hb div.rpp-door-hero div.hb-rot { margin-top: 12px; }
   main#main-content.hb div.rpp-door-hero img.rpp-door-img { aspect-ratio: 16 / 10; object-position: 50% 30%; }
   main#main-content.hb div.rpp-door-hero div.hb-rot > picture:not(.hb-slide) img.rpp-door-img { object-position: 50% 0; }
@@ -689,73 +689,73 @@ main#main-content.hb .hb-start span.hb-edge-num { bottom: 4px; left: 50%; transf
    phones (white with a thin warm border and navy words; navy with white words on hover). */
 @media (min-width: 700px) {
   /* "Washington State" centred over the row of pills (the pair is one block, left-aligned). */
-  main#main-content.hb h1.hb-h1 span.hb-topics { display: inline-flex !important; flex-direction: column; align-items: center; }
-  main#main-content.hb h1.hb-h1 span.hb-lead { margin: 0 auto 18px !important; }
+  main#main-content.hb div.hb-h1 .hb-topics { display: inline-flex !important; flex-direction: column; align-items: center; }
+  main#main-content.hb div.hb-h1 span.hb-lead { margin: 0 auto 18px !important; }
   /* The caption under the photo: centred, each line. */
-  main#main-content.hb h1.hb-h1 span.hb-topicrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  main#main-content.hb h1.hb-h1 a.hb-topic { justify-content: center; min-height: 50px; padding: 0 22px !important; border: 1.5px solid #8a857f; border-radius: 999px; background: #ffffff; box-shadow: 0 1px 2px rgba(28,25,23,.06); font-size: 18px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #0D3A76 !important; transition: background .2s ease, color .2s ease, border-color .2s ease; }
-  main#main-content.hb h1.hb-h1 a.hb-topic svg { display: none !important; }
+  main#main-content.hb div.hb-h1 span.hb-topicrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  main#main-content.hb div.hb-h1 a.hb-topic { justify-content: center; min-height: 50px; padding: 0 22px !important; border: 1.5px solid #8a857f; border-radius: 999px; background: #ffffff; box-shadow: 0 1px 2px rgba(28,25,23,.06); font-size: 18px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #0D3A76 !important; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+  main#main-content.hb div.hb-h1 a.hb-topic svg { display: none !important; }
 }
 /* Laptops from 1000 to 1279px and small tablets: the text column is narrow, so the pills
    shrink a little to keep all three on one row. */
 @media (min-width: 1000px) and (max-width: 1279px), (min-width: 700px) and (max-width: 859px) {
-  main#main-content.hb h1.hb-h1 a.hb-topic { padding: 0 clamp(13px, 1.6vw, 20px) !important; font-size: clamp(15.5px, 1.45vw, 18px) !important; }
-  main#main-content.hb h1.hb-h1 span.hb-topicrow { gap: 8px; flex-wrap: nowrap; }
+  main#main-content.hb div.hb-h1 a.hb-topic { padding: 0 clamp(13px, 1.6vw, 20px) !important; font-size: clamp(15.5px, 1.45vw, 18px) !important; }
+  main#main-content.hb div.hb-h1 span.hb-topicrow { gap: 8px; flex-wrap: nowrap; }
 }
 /* Dec 29, 2026 (owner's hero review): four topics in two even rows of two at every size,
    so no pill shrinks or spills over; the gap above "Washington State" is about 28% smaller
    and its letters a little closer. */
-main#main-content.hb h1.hb-h1 span.hb-topicrow { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px !important; flex-wrap: initial; }
-main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic { width: auto; justify-content: center; white-space: nowrap; }
-main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 20px; }
-main#main-content.hb h1.hb-h1 span.hb-lead { letter-spacing: 0.13em !important; }
+main#main-content.hb div.hb-h1 span.hb-topicrow { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px !important; flex-wrap: initial; }
+main#main-content.hb div.hb-h1 span.hb-topicrow a.hb-topic { width: auto; justify-content: center; white-space: nowrap; }
+main#main-content.hb div.hb-h1 .hb-topics { margin-top: 20px; }
+main#main-content.hb div.hb-h1 span.hb-lead { letter-spacing: 0.13em !important; }
 @media (min-width: 700px) {
-  main#main-content.hb h1.hb-h1 span.hb-topicrow { display: inline-grid !important; grid-template-columns: repeat(2, 1fr); }
-  main#main-content.hb h1.hb-h1 a.hb-topic { padding: 0 22px !important; font-size: 18px !important; }
+  main#main-content.hb div.hb-h1 span.hb-topicrow { display: inline-grid !important; grid-template-columns: repeat(2, 1fr); }
+  main#main-content.hb div.hb-h1 a.hb-topic { padding: 0 22px !important; font-size: 18px !important; }
 }
-@media (min-width: 1280px) { main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 40px; } }
+@media (min-width: 1280px) { main#main-content.hb div.hb-h1 .hb-topics { margin-top: 40px; } }
 /* Jan 1, 2027 (owner): more breathing room between the lines of hero text on laptops. */
 @media (min-width: 1000px) {
   main#main-content.hb div.rpp-door-hero div.rpp-door-inner { padding: 44px 0 40px !important; }
   /* "Life", the line under it, the links and the topic box below all start at the same left edge. */
-  main#main-content.hb h1.hb-h1 span.hb-slogan { padding-left: 0; margin-left: -0.085em; }
-  main#main-content.hb h1.hb-h1 span.hb-tagline { margin-top: 30px; margin-left: 0; line-height: 1.5 !important; }
-  main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 48px; }
-  main#main-content.hb h1.hb-h1 span.hb-lead { margin-bottom: 28px !important; }
-  main#main-content.hb h1.hb-h1 span.hb-topicrow { gap: 14px !important; }
+  main#main-content.hb div.hb-h1 p.hb-slogan { padding-left: 0; margin-left: -0.085em; }
+  main#main-content.hb div.hb-h1 span.hb-tagline { margin-top: 30px; margin-left: 0; line-height: 1.5 !important; }
+  main#main-content.hb div.hb-h1 .hb-topics { margin-top: 48px; }
+  main#main-content.hb div.hb-h1 span.hb-lead { margin-bottom: 28px !important; }
+  main#main-content.hb div.hb-h1 span.hb-topicrow { gap: 14px !important; }
 }
 @media (max-width: 699px) {
-  main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 22px; }
-  main#main-content.hb h1.hb-h1 span.hb-lead { margin-bottom: 16px !important; letter-spacing: 0.15em !important; }
-  main#main-content.hb h1.hb-h1 span.hb-topicrow { margin-top: 0; gap: 8px !important; }
-  main#main-content.hb h1.hb-h1 a.hb-topic { padding: 0 10px !important; }
+  main#main-content.hb div.hb-h1 .hb-topics { margin-top: 22px; }
+  main#main-content.hb div.hb-h1 span.hb-lead { margin-bottom: 16px !important; letter-spacing: 0.15em !important; }
+  main#main-content.hb div.hb-h1 span.hb-topicrow { margin-top: 0; gap: 8px !important; }
+  main#main-content.hb div.hb-h1 a.hb-topic { padding: 0 10px !important; }
 }
 /* The question under the photo: its link is now a plain outlined button (no arrow), matching
    "Ask a question" further down. */
 @media (min-width: 700px) and (hover: hover) {
-  main#main-content.hb h1.hb-h1 a.hb-topic:hover { background: #0D3A76; border-color: #0D3A76; color: #ffffff !important; }
+  main#main-content.hb div.hb-h1 a.hb-topic:hover { background: #0D3A76; border-color: #0D3A76; color: #ffffff !important; }
 }
 /* Jan 1, 2027 (owner's reference picture): WASHINGTON STATE with the evergreen outline to its
    right, together about 80% as wide as the four links under them, centered. The links are
    lines of text, two by two, each with a chevron at the far right and a thin gray line under it.
    Sizes follow the width of the links (cqw), so the proportions hold on every screen. */
-main#main-content.hb h1.hb-h1 span.hb-topics.hb-topics { display: flex !important; flex-direction: column; align-items: center; width: 100%; max-width: 560px; container-type: inline-size; }
-main#main-content.hb h1.hb-h1 span.hb-lead.hb-lead { display: flex !important; align-items: center; justify-content: center; gap: 8cqw; width: 100%; border: 0; padding: 0 !important; margin: 0 0 10px !important; white-space: nowrap; font-size: 4.8cqw !important; font-weight: 600 !important; line-height: 1 !important; letter-spacing: max(2px, .52cqw) !important; color: #343434 !important; }
-main#main-content.hb h1.hb-h1 span.hb-lead.hb-lead svg.hb-wa { flex: none; width: 16cqw; height: auto; }
-main#main-content.hb h1.hb-h1 span.hb-topicrow.hb-topicrow { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 2px 18px !important; width: 100%; }
-main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: auto; min-height: 50px; padding: 7px 0 !important; border: 0; border-bottom: 1px solid #b9b9b9; border-radius: 0; background: none; box-shadow: none; white-space: normal; text-align: left; text-wrap: balance; font-family: "Lora RPP", Georgia, "Times New Roman", serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.25 !important; letter-spacing: 0 !important; color: #0a2f61 !important; } /* 600 and darker: the regular weight was hard to read (owner) */
-main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic svg { display: block !important; flex: none; margin-right: -6px; opacity: 1; }
-main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:active { background: none; color: #8F1A2B !important; }
-main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; border-radius: 3px; }
-@media (hover: hover) { main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:hover { background: none; border-color: #8F1A2B; color: #8F1A2B !important; } main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:hover svg { color: #8F1A2B; } }
-@media (max-width: 385px) { main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { font-size: 16px !important; } }
-@media (max-width: 349px) { main#main-content.hb h1.hb-h1 span.hb-topicrow.hb-topicrow { grid-template-columns: minmax(0, 1fr) !important; } }
-@media (min-width: 700px) and (max-width: 999px) { main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { font-size: 18px !important; text-wrap: nowrap; } }
+main#main-content.hb div.hb-h1 .hb-topics.hb-topics { display: flex !important; flex-direction: column; align-items: center; width: 100%; max-width: 560px; container-type: inline-size; }
+main#main-content.hb div.hb-h1 span.hb-lead.hb-lead { display: flex !important; align-items: center; justify-content: center; gap: 8cqw; width: 100%; border: 0; padding: 0 !important; margin: 0 0 10px !important; white-space: nowrap; font-size: 4.8cqw !important; font-weight: 600 !important; line-height: 1 !important; letter-spacing: max(2px, .52cqw) !important; color: #343434 !important; }
+main#main-content.hb div.hb-h1 span.hb-lead.hb-lead svg.hb-wa { flex: none; width: 16cqw; height: auto; }
+main#main-content.hb div.hb-h1 span.hb-topicrow.hb-topicrow { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 2px 18px !important; width: 100%; }
+main#main-content.hb div.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: auto; min-height: 50px; padding: 7px 0 !important; border: 0; border-bottom: 1px solid #b9b9b9; border-radius: 0; background: none; box-shadow: none; white-space: normal; text-align: left; text-wrap: balance; font-family: "Lora RPP", Georgia, "Times New Roman", serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.25 !important; letter-spacing: 0 !important; color: #0a2f61 !important; } /* 600 and darker: the regular weight was hard to read (owner) */
+main#main-content.hb div.hb-h1 span.hb-topicrow a.hb-topic.hb-topic svg { display: block !important; flex: none; margin-right: -6px; opacity: 1; }
+main#main-content.hb div.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:active { background: none; color: #8F1A2B !important; }
+main#main-content.hb div.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; border-radius: 3px; }
+@media (hover: hover) { main#main-content.hb div.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:hover { background: none; border-color: #8F1A2B; color: #8F1A2B !important; } main#main-content.hb div.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:hover svg { color: #8F1A2B; } }
+@media (max-width: 385px) { main#main-content.hb div.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { font-size: 16px !important; } }
+@media (max-width: 349px) { main#main-content.hb div.hb-h1 span.hb-topicrow.hb-topicrow { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (min-width: 700px) and (max-width: 999px) { main#main-content.hb div.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { font-size: 18px !important; text-wrap: nowrap; } }
 @media (min-width: 1000px) {
-  main#main-content.hb h1.hb-h1 span.hb-topics.hb-topics { width: min(47vw, 620px); max-width: none; }
-  main#main-content.hb h1.hb-h1 span.hb-lead.hb-lead { margin-bottom: 14px !important; }
-  main#main-content.hb h1.hb-h1 span.hb-topicrow.hb-topicrow { gap: 6px 26px !important; }
-  main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { min-height: 52px; font-size: clamp(16px, 1.42vw, 19.5px) !important; }
+  main#main-content.hb div.hb-h1 .hb-topics.hb-topics { width: min(47vw, 620px); max-width: none; }
+  main#main-content.hb div.hb-h1 span.hb-lead.hb-lead { margin-bottom: 14px !important; }
+  main#main-content.hb div.hb-h1 span.hb-topicrow.hb-topicrow { gap: 6px 26px !important; }
+  main#main-content.hb div.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { min-height: 52px; font-size: clamp(16px, 1.42vw, 19.5px) !important; }
 }
 
 /* "Get a free step-by-step plan" (Dec 18, 2026, David: the plain garnet link looked "cheap
@@ -855,12 +855,39 @@ main#main-content.hb .hb-ripple.hb-ripple { max-width: none; }
 main#main-content.hb .hn-wrap .hn-more { text-align: center; }
 main#main-content.hb .fc-root p.fc-prompt { text-wrap: balance; }
 @media (min-width: 761px) { main#main-content.hb div.hb-afh3.hb-afh3 { max-width: none; } }
+html body main#main-content.hb h1.hb-h1t { display: block; margin: 0 !important; padding: 0 !important; font-size: inherit !important; line-height: inherit !important; max-width: none !important; }
+html body main#main-content.hb p.hb-slogan.hb-slogan { max-width: none !important; margin-top: 0 !important; margin-bottom: 0 !important; margin-right: 0 !important; }
+/* Jan 1, 2027 (owner): the three tools sit side by side on laptops, stacked on phones and tablets. */
+main#main-content.hb .hb-tools { margin-top: 28px; }
+main#main-content.hb .hb-tools a.hb-plan:first-of-type { margin-top: 0; }
+@media (min-width: 1000px) {
+  main#main-content.hb .hb-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  main#main-content.hb .hb-tools a.hb-plan.hb-plan { margin: 0; max-width: none; gap: 14px; padding: 18px 18px; }
+  main#main-content.hb .hb-tools a.hb-plan span.hb-plan-t { font-size: 19px !important; }
+}
+/* Jan 1, 2027 (owner): a smaller newsletter box: one checklist page beside two short lines, then the form. */
+main#main-content.hb section.hb-news .rpp-news-intro { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 28px; align-items: center; margin-bottom: 22px; }
+main#main-content.hb section.hb-news .rpp-news-intro > p { grid-column: 2; }
+main#main-content.hb section.hb-news .rpp-news-strip { grid-column: 1; grid-row: 2 / 4; width: 96px; margin: 0; }
+main#main-content.hb section.hb-news .rpp-news-intro > div:last-child { grid-column: 2; }
+main#main-content.hb section.hb-news .rpp-news-np { display: none; }
+main#main-content.hb section.hb-news .rpp-news-input.rpp-news-input { flex-basis: min(260px, 100%); min-width: 0; box-sizing: border-box; }
+main#main-content.hb a.hb-plan span.hb-plan-s { text-wrap: pretty; }
+html body main#main-content.hb section.hb-news .rpp-news .rpp-news-intro p:is(.rpp-news-eyebrow, .rpp-news-sub, .rpp-news-body) { text-align: left !important; margin: 0 !important; }
+html body main#main-content.hb section.hb-news .rpp-news .rpp-news-intro p.rpp-news-sub { margin: 8px 0 6px !important; }
+html body main#main-content.hb section.hb-news .rpp-news .rpp-news-intro p.rpp-news-eyebrow.rpp-news-eyebrow { grid-column: 1 / 3; text-align: center !important; margin: 0 0 22px !important; }
+@media (max-width: 699px) {
+  main#main-content.hb section.hb-news .rpp-news-intro { grid-template-columns: 76px minmax(0, 1fr); gap: 0 18px; }
+  main#main-content.hb section.hb-news .rpp-news-strip { width: 76px; --rpp-np-w: 76px; grid-row: 2 / 3; }
+  html body main#main-content.hb section.hb-news .rpp-news .rpp-news-intro p.rpp-news-eyebrow.rpp-news-eyebrow { grid-column: 1 / 3; text-align: center !important; margin: 0 0 18px !important; }
+  main#main-content.hb section.hb-news .rpp-news-intro > div:last-child { grid-column: 1 / 3; margin-top: 14px; }
+}
 /* Jan 1, 2027 (owner, version C): "Life, continued." in one typeface, Lora: "Life," garnet italic,
    "continued." charcoal, comma visible again. The brush script read like a drug advertisement. */
-html body main#main-content.hb h1.hb-h1 span.hb-slogan.hb-slogan { margin-left: 0; padding-left: 0; }
-html body main#main-content.hb h1.hb-h1 span.hb-tagline.hb-tagline { margin-left: 0; }
-html body main#main-content.hb h1.hb-h1 span.hb-slogan.hb-slogan span.hb-life { font-family: 'Lora Life', 'Lora RPP', Georgia, serif !important; font-style: italic !important; font-weight: 600 !important; font-size: 1.12em !important; letter-spacing: -0.01em !important; margin-right: 0; transform: none; }
-html body main#main-content.hb h1.hb-h1 span.hb-slogan.hb-slogan span.hb-cont { font-family: 'Lora Life', 'Lora RPP', Georgia, serif !important; font-weight: 600 !important; font-size: 1.06em !important; letter-spacing: -0.02em !important; }
+html body main#main-content.hb div.hb-h1 p.hb-slogan.hb-slogan { margin-left: 0; padding-left: 0; }
+html body main#main-content.hb div.hb-h1 span.hb-tagline.hb-tagline { margin-left: 0; }
+html body main#main-content.hb div.hb-h1 p.hb-slogan.hb-slogan span.hb-life { font-family: 'Lora Life', 'Lora RPP', Georgia, serif !important; font-style: italic !important; font-weight: 600 !important; font-size: 1.12em !important; letter-spacing: -0.01em !important; margin-right: 0; transform: none; }
+html body main#main-content.hb div.hb-h1 p.hb-slogan.hb-slogan span.hb-cont { font-family: 'Lora Life', 'Lora RPP', Georgia, serif !important; font-weight: 600 !important; font-size: 1.06em !important; letter-spacing: -0.02em !important; }
 main#main-content.hb section.hb-band.hb-start.hb-start { padding-bottom: 34px !important; }
 @media (min-width: 900px) { main#main-content.hb section.hb-band.hb-start.hb-start { padding-bottom: 48px !important; } }
 main#main-content.hb .hb-ask p.rpp-ask-sub { text-wrap: balance; }
@@ -1075,10 +1102,12 @@ const RPPHomeV4 = () => {
             vite.config.ts reads them for the preload links. */}
         <div className="rpp-door-hero" data-door="open">
           <div className="rpp-door-inner">
-          <h1 id="rpp-hero-heading" className="hb-h1">
-            <span className="hb-slogan"><span className="hb-life">{sloganStart}</span> <span className="hb-cont">{t("hero.sloganAccent")}</span></span>{" "}
-            <span className="hb-tagline">{t("hero.tagline")}</span>{" "}
-            <span className="hb-topics">
+          {/* Jan 1, 2027 (owner, from a ChatGPT review): the page's main heading is the sentence that says
+              what the site is. The slogan above it and the links below it are no longer inside it. */}
+          <div className="hb-h1">
+            <p className="hb-slogan"><span className="hb-life">{sloganStart}</span> <span className="hb-cont">{t("hero.sloganAccent")}</span></p>{" "}
+            <h1 id="rpp-hero-heading" className="hb-h1t"><span className="hb-tagline">{t("hero.tagline").replace(/\.$/, "")}<span className="hb-sr"> in Washington State</span>.</span></h1>
+            <nav className="hb-topics" aria-label="Main Washington State topics">
               <span className="hb-lead">{t("hero.topicsLead")}<WaOutline /></span>{" "}
               {/* Dec 23, 2026: the three topics became links (they looked like links and did nothing). */}
               <span className="hb-topicrow">
@@ -1088,8 +1117,8 @@ const RPPHomeV4 = () => {
               <Link to="/guides/inherited-house-washington" className="hb-topic">{t("hero.topic4", "Inherited Homes & Property")}<ChevronRight size={20} aria-hidden="true" /><span className="hb-sr"> and </span></Link>
               <Link to="/washington-probate-guide" className="hb-topic">{t("hero.topic3")}<ChevronRight size={20} aria-hidden="true" /></Link>
               </span>
-            </span>
-          </h1>
+            </nav>
+          </div>
           </div>
           <HeroPictures rot={rot}>
           <picture>
@@ -1114,11 +1143,12 @@ const RPPHomeV4 = () => {
         <section id="rpp-ask" className="hb-band hb-ask">
           <div className="hb-wrap">
             <AskBox demo accent="#8F1A2B" titleEnd="" sub="Don’t see your situation? Type your question below." />
+            <div className="hb-tools">
             <Link to="/my-plan" className="hb-plan">
               <span className="hb-plan-icon" aria-hidden="true"><ClipboardCheck strokeWidth={1.6} /></span>
               <span className="hb-plan-text">
-                <span className="hb-plan-t">Get a free step-by-step plan</span>
-                <span className="hb-plan-s">Answer a few questions to create a plan for a home or senior living transition.</span>
+                <span className="hb-plan-t">Get a free plan</span>
+                <span className="hb-plan-s">Answer a few questions for step-by-step help with a home or senior living move.</span>
               </span>
               <span className="hb-plan-go" aria-hidden="true"><svg className="hb-chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span>
             </Link>
@@ -1140,6 +1170,7 @@ const RPPHomeV4 = () => {
               </span>
               <span className="hb-plan-go" aria-hidden="true"><svg className="hb-chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></span>
             </Link>
+            </div>
           </div>
         </section>
 
@@ -1166,7 +1197,7 @@ const RPPHomeV4 = () => {
                   <span className="hb-fig" aria-hidden="true">
                     <svg className="hb-pro" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="7" r="3.9" /><path d="M4.3 20.6C4.7 15.6 7.9 12.9 12 12.9s7.3 2.7 7.7 7.7" /><path d="M10.5 14.2h3l-.75 1.3.85 4.8L12 22.2l-1.6-1.9.85-4.8z" fill="currentColor" stroke="none" /><g className="hb-wave"><path d="M17.5 15.3 20.6 10.7" /><circle cx="21.1" cy="9.7" r="1.15" /></g></svg>
                   </span>
-                  <span className="hb-what hb-what2"><span className="hb-l1">Connect with</span><span className="hb-l2">professionals</span></span>
+                  <span className="hb-what hb-what2"><span className="hb-l1">Find a</span><span className="hb-l2">professional</span></span>
                 </Link>
               </li>
               <li className="hb-pointer-slot" aria-hidden="true"><OfferPointer listRef={offersRef} /></li>
