@@ -4,9 +4,9 @@
  * Q186, Q190, Q191, Q192 — the house-specific Medicaid questions that were
  * split across four pages).
  *
- * Sources, checked Oct 4, 2026:
- *   - Home exemption, intent to return, the $1,130,000 (2026) equity limit and
- *     when it does not apply, the $2,000 asset limit and the $162,660 (2026)
+ * Sources, originally checked Oct 4, 2026; eligibility figures updated Jan 2, 2027:
+ *   - Home exemption, intent to return, the $1,172,000 (2027) equity limit and
+ *     when it does not apply, the $2,000 asset limit and the $168,720 (2027)
  *     Community Spouse Resource Allowance: repeated from
  *     /long-term-care/medicaid-and-long-term-care and its quick answers, which
  *     cite WAC 182-513-1350. Recheck these figures each January with that page.
@@ -45,12 +45,16 @@ export const MEDICAID_AND_THE_HOME = {
   DESCRIPTION:
     "Usually not while your parent is alive: Apple Health treats the home as exempt while they intend to return or a spouse lives there. What changes if it's sold, gifted, or after death.",
   PUBLISHED: "2026-10-04",
-  REVIEWED: "2026-10-04",
+  REVIEWED: "2027-01-02",
   SHORT_ANSWER:
-    "Usually the house can be kept while your parent receives care. Washington's Apple Health generally treats the home as exempt while your parent intends to return to it, or while a spouse or dependent relative lives there, within a home equity limit ($1,130,000 in 2026). If the house is sold, the cash counts toward the $2,000 asset limit. Giving it away within 60 months before applying can cause a penalty, with some exceptions. After death, the state may seek to recover what it paid for long-term care from the estate, including the house, though recovery is deferred while a spouse or certain children survive.",
+    "Usually the house can be kept while your parent receives care. Washington's Apple Health generally treats the home as exempt while your parent intends to return to it, or while a spouse or dependent relative lives there, within a home equity limit ($1,172,000 in 2027). If the house is sold, the net proceeds generally become countable resources, subject to applicable exclusions. Giving it away within 60 months before applying can cause a penalty, with some exceptions. After death, the state may seek to recover what it paid for long-term care from the estate, including the house, though recovery is deferred while a spouse or certain children survive.",
 };
 
 const SRC = {
+  cms2027: { label: "CMS: 2027 Medicaid standards", href: "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf" },
+  cms2028: { label: "CMS: 2028 home equity changes", href: "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11182025.pdf" },
+  home: { label: "WAC 182-512-0350: home exemption", href: wac("182-512-0350") },
+  reverse: { label: "CFPB: reverse mortgages and moving into care", href: "https://www.consumerfinance.gov/ask-cfpb/what-happens-if-i-have-to-move-out-of-my-home-into-a-nursing-home-or-assisted-living-and-i-have-a-reverse-mortgage-en-243/" },
   exemption: { label: "WAC 182-513-1350", href: wac("182-513-1350") },
   transfers: { label: "WAC 182-513-1363", href: wac("182-513-1363") },
   recoveryForm: { label: "DSHS 14-454: Estate Recovery (2026)", href: "https://www.dshs.wa.gov/sites/default/files/forms/pdf/14-454lp.pdf" },
@@ -67,13 +71,34 @@ export interface MthSection {
 
 export const MTH_SECTIONS: MthSection[] = [
   {
+    id: "a-brokers-perspective",
+    heading: "The family home is there to support your parent",
+    paras: [
+      "From the founder, a Washington real estate broker: In conversations with families preparing to sell an aging parent's home, I sometimes get the impression that they have not considered what years of care may actually cost. The conversation can turn to how the proceeds will be divided among siblings, with only a portion reserved for their parent's care.",
+      "The difficulty arises when a parent lives much longer than anticipated or needs more support than the family originally budgeted for. Eventually the available money can run out, leaving the parent dependent on Medicaid if eligible and with fewer choices in where they receive care.",
+      "I created the Cost of Care Calculator because so many families underestimate the financial commitment. Before deciding what to do with the family home, take the time to understand what the proceeds may need to provide over the rest of your parent's life.",
+    ],
+    cites: [],
+  },
+  {
+    id: "cost-of-care",
+    heading: "How long will the money last?",
+    paras: [
+      "Imagine a parent paying $8,000 a month for care and contributing $3,000 a month from retirement income. The remaining $5,000 comes from savings or the proceeds of the home. That is $60,000 a year, $180,000 over three years, $300,000 over five, $600,000 over ten and $900,000 over fifteen. These are illustrative numbers, not a quote for care, and assume no changes in cost or income.",
+      "Inflation adds another challenge. At a hypothetical 3% annual increase, care costing $8,000 a month today would cost about $9,274 after five years, $10,751 after ten, $12,464 after fifteen and $14,449 after twenty. Actual care costs and income changes vary. A parent's needs may also increase, independently of inflation.",
+      "Use the Cost of Care Calculator to compare care settings and build a realistic budget. Consider the parent's other living expenses, whether retirement income adjusts with inflation, and a reserve for unexpected needs. A financial planner and elder law attorney can help evaluate the assumptions.",
+    ],
+    cites: [],
+  },
+  {
     id: "while-alive",
     heading: "While your parent is alive, the house is usually protected",
     paras: [
       "For Apple Health long-term care, the home is generally an exempt asset: it does not count toward the $2,000 asset limit for a single person. That stays true after your parent moves into a nursing home, adult family home or assisted living, as long as they intend to return home, or a spouse or dependent relative lives there. The house does not have to be sold for your parent to qualify.",
-      "There is a ceiling. For nursing home and COPES coverage, home equity above $1,130,000 (2026) makes the applicant ineligible unless a spouse, or a child who is under 21, blind or disabled, lives in the home. Equity is the value of your parent's share minus the mortgage and other debts on it, so an accurate, documented value matters when the house is close to the limit.",
+      "There is a ceiling. For nursing home and COPES coverage, home equity above $1,172,000 (2027) makes the applicant ineligible unless a spouse, or a dependent child under 21, a blind child or a disabled child lives in the home. Equity is the value of your parent's share minus the mortgage and other debts on it, so an accurate, documented value matters when the house is close to the limit. An undue hardship waiver may be available.",
+      "Looking ahead: beginning January 1, 2028, federal law caps the maximum home equity limit at $1 million for homes on non-agriculturally zoned land. The agricultural-land exception and Washington's implementation should be checked before making a decision.",
     ],
-    cites: [SRC.exemption],
+    cites: [SRC.exemption, SRC.home, SRC.cms2027, SRC.cms2028],
   },
   {
     id: "empty-house",
@@ -88,8 +113,9 @@ export const MTH_SECTIONS: MthSection[] = [
     id: "selling",
     heading: "If the house is sold",
     paras: [
-      "A sale at fair market value is not a penalized transfer, but the money it brings in is no longer exempt. The net proceeds count toward the $2,000 asset limit, so they are generally spent on your parent's care before Apple Health pays. That can be a deliberate plan: private-pay choice first, Medicaid later if it is needed.",
-      "A sale to a family member for less than the house is worth is treated as a partial gift (see the next section). An independent appraisal is the usual way to document that the price was fair.",
+      "A sale at fair market value is generally not a penalized transfer, but the net proceeds normally become countable resources rather than exempt home equity, subject to exclusions such as qualifying replacement-home proceeds. Those funds may be needed for your parent's care before Apple Health pays. Private-pay care now and Medicaid later may offer choices, but eligibility and available placements are not guaranteed.",
+      "A sale to a family member for less than the house is worth is treated as a partial gift (see the next section). An independent appraisal helps document fair market value.",
+      "After a parent has died and a home has been inherited, siblings may agree that one will keep the home and compensate the others for their shares. An independent appraisal can help establish a fair, unbiased value. But that is different from distributing the proceeds of a living parent's home: the parent's financial needs, ownership rights and any applicable fiduciary responsibilities come first.",
     ],
     cites: [SRC.transfers],
   },
@@ -97,7 +123,7 @@ export const MTH_SECTIONS: MthSection[] = [
     id: "giving-it-away",
     heading: "Giving the house to family",
     paras: [
-      "Apple Health looks back 60 months. A gift of the house, adding a child to the title, or a sale to family below fair value within 60 months before applying can cause a penalty period: months when Medicaid will not pay for long-term care. A child who receives the house as a gift also loses the stepped-up tax basis they would get by inheriting it.",
+      "Apple Health looks back 60 months. A gift of the house, adding a child to the title, or a sale to family below fair value within 60 months before applying can cause a penalty period: months when Medicaid will not pay for long-term care. A lifetime gift may also result in a different tax basis than property inherited at death. Consult a tax professional.",
       "Washington's rule allows a home to go, without a penalty, to the person's spouse; to a child under 21; to a child who meets the disability criteria; to a brother or sister who has an equity interest in the home and lived there for at least a year immediately before the parent needed institutional care; or to a son or daughter who lived in the home for at least two years and provided care, documented, that let the parent stay at home rather than move into care. Each exception has conditions; have an elder law attorney confirm one applies before any deed is signed.",
     ],
     cites: [SRC.transfers],
@@ -106,10 +132,30 @@ export const MTH_SECTIONS: MthSection[] = [
     id: "spouse-at-home",
     heading: "If one spouse needs care and the other stays home",
     paras: [
-      "The home stays exempt while the spouse lives in it, and the home equity limit does not apply. The spouse at home may also keep a share of the couple's other assets, the Community Spouse Resource Allowance (up to $162,660 in 2026), plus a minimum monthly income. These rules exist so the healthy spouse is not impoverished by the other's care.",
+      "The home stays exempt while the spouse lives in it, and the home equity limit does not apply. The spouse at home may also keep a share of the couple's other assets, the Community Spouse Resource Allowance (up to $168,720 in 2027), plus a minimum monthly income. These rules exist so the healthy spouse is not impoverished by the other's care.",
       "A transfer of the house to the spouse is also allowed without a penalty. How the couple holds title, and what happens to the house after both die, are worth settling with an elder law attorney early.",
     ],
-    cites: [SRC.exemption, SRC.transfers],
+    cites: [SRC.exemption, SRC.transfers, SRC.cms2027],
+  },
+  {
+    id: "keeping-the-home",
+    heading: "Options if your parent wants to stay at home",
+    paras: [
+      "Most families do not want to take on the ongoing management of a parent's home. If keeping it is an option, compare realistic rental income with maintenance, repairs, taxes, insurance and management costs. A vacant home can also be expensive to maintain.",
+      "For a homeowner who wishes to remain in the home, a reverse mortgage may be one option to explore with an independent HUD-approved housing counselor. It is a loan, not free income: interest and fees reduce equity, taxes and insurance must still be paid, and repayment generally becomes due when the last eligible borrower dies or no longer occupies the home, subject to applicable spouse protections. A prolonged move into care can trigger repayment. Unspent loan proceeds may also affect Medicaid eligibility; review these consequences before borrowing.",
+      "Supplementary income from work or a hobby may help if it is realistic and appropriate for the person's health. The concern is that retirement income may remain relatively fixed while the cost of living and care continues to rise. Compare the options with a financial planner rather than relying on assumptions.",
+    ],
+    cites: [SRC.reverse],
+  },
+  {
+    id: "plan-early",
+    heading: "When should a family start planning?",
+    paras: [
+      "An elder law attorney can help before long-term care is imminent. Starting five or more years ahead, when possible, gives families time to understand the 60-month transfer look-back, the parent's wishes, Medicaid rules and the financial implications of keeping or selling the home.",
+      "There is no single age at which planning should begin. Some people need care in their sixties, while others remain independent into their eighties and beyond. Health, family medical history and existing support needs can help families decide when to start the conversation. Do not wait if care is already needed.",
+      "An inheritance should be what remains after a life well lived, not money set aside at the expense of the person who earned it.",
+    ],
+    cites: [SRC.transfers],
   },
   {
     id: "estate-recovery",
@@ -128,6 +174,7 @@ export const MTH_CHECKLIST: string[] = [
   "Keep paying the property taxes, insurance and utilities, and tell the insurer if the house will be empty.",
   "Get a documented value if the equity may be near the limit, or before any sale to family.",
   "Do not gift the house, add a child to the title, or sell it to family below value without advice from an elder law attorney.",
+  "Use the Cost of Care Calculator to estimate the parent's care budget and account for inflation, income and unexpected expenses.",
   "If the house will be sold, plan how the proceeds will pay for care and when to apply.",
   "After a death, expect DSHS to receive the notice to creditors, and ask the Office of Financial Recovery about deferral or a hardship delay if they may apply.",
 ];
@@ -136,12 +183,12 @@ export const MTH_FAQS = [
   {
     question: "Will Medicaid take my parent's house in Washington?",
     answer:
-      "Not while your parent is alive and qualifies: the home is generally exempt while they intend to return or a spouse or dependent relative lives there, within the equity limit. The risk comes after death, when Washington may recover the cost of long-term care from the estate, including the house. Recovery is deferred while a spouse, a child under 21, or a blind or disabled child survives, and an heir facing undue hardship can ask DSHS to delay recovery.",
+      "Generally not simply because your parent receives Medicaid: the home is generally exempt while they intend to return or a spouse or dependent relative lives there, within the equity limit. A pre-death lien may apply in certain circumstances. Another risk comes after death, when Washington may recover the cost of long-term care from the estate, including the house. Recovery is deferred while a spouse, a child under 21, or a blind or disabled child survives, and an heir facing undue hardship can ask DSHS to delay recovery.",
   },
   {
     question: "Does my mother have to sell her house to qualify for Medicaid?",
     answer:
-      "Generally no. If she intends to return home and her equity is under $1,130,000 (2026), the house is usually exempt and does not have to be sold. Someone still has to pay the taxes, insurance and upkeep, and if she is not expected to return home, DSHS may place a lien on the house that it collects from if the house is later sold.",
+      "Generally no. If she intends to return home and her equity does not exceed $1,172,000 (2027), the house is usually exempt and does not have to be sold. Someone still has to pay the taxes, insurance and upkeep, and if she is not expected to return home, DSHS may place a lien on the house that it collects from if the house is later sold.",
   },
   {
     question: "Can my parent give me the house to protect it from Medicaid?",
@@ -151,7 +198,7 @@ export const MTH_FAQS = [
   {
     question: "Can the spouse at home keep the house if the other spouse needs Medicaid?",
     answer:
-      "Yes. The home stays exempt while the spouse lives there, the equity limit does not apply, and the spouse can keep a share of the couple's assets (up to $162,660 in 2026) plus a minimum monthly income. Estate recovery is deferred while the surviving spouse is alive.",
+      "Yes. The home stays exempt while the spouse lives there, the equity limit does not apply, and the spouse can keep a share of the couple's assets (up to $168,720 in 2027) plus a minimum monthly income. Estate recovery is deferred while the surviving spouse is alive.",
   },
 ];
 
@@ -159,5 +206,5 @@ export const MTH_FAQS = [
 export const MTH_PRERENDER_SECTIONS: string[] = [
   ...MTH_SECTIONS.map((s) => `${s.heading}: ${s.paras.join(" ")}`),
   `Checklist: ${MTH_CHECKLIST.join(" ")}`,
-  "General information, not legal advice. Medicaid figures change each year. The site does not make referrals.",
+  "General information, not legal or financial advice. Medicaid figures change each year. Choose a Washington-licensed elder law attorney and confirm their license with the Washington State Bar Association (wsba.org).",
 ];

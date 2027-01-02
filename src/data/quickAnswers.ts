@@ -29,13 +29,13 @@ export const QUICK_ANSWERS: Record<string, QuickAnswer[]> = {
   "/long-term-care/medicaid-and-long-term-care": [
     {
       q: "Does Medicaid count the house if a parent moves into care?",
-      a: "Usually not while your parent intends to return home, or while a spouse or dependent relative lives there: the home is generally an exempt asset for Apple Health long-term care, within a home equity limit ($1,130,000 in 2026). Once the house is sold, the cash counts toward the $2,000 asset limit for a single person and is generally spent on care before Medicaid pays.",
+      a: "Usually not while your parent intends to return home, or while a spouse or dependent relative lives there: the home is generally an exempt asset for Apple Health long-term care, within a home equity limit ($1,172,000 in 2027). Once the house is sold, proceeds generally count toward the $2,000 asset limit for a single person, subject to applicable exclusions, and may be needed for care before Medicaid pays.",
       source: { label: "WAC 182-513-1350", href: wac("182-513-1350") },
       more: { label: "Selling a parent's house to pay for care", href: "/sell-house-fund-senior-living" },
     },
     {
       q: "Can the spouse at home keep the house and some savings?",
-      a: "Yes, within limits. The home stays exempt while the spouse lives there, and the community spouse may keep a share of the couple's assets, the Community Spouse Resource Allowance (up to $162,660 in 2026), plus a minimum monthly income. These rules exist so the healthy spouse is not impoverished by the other's care; an elder law attorney can explain how they apply before you spend down.",
+      a: "Yes, within limits. The home stays exempt while the spouse lives there, and the community spouse may keep a share of the couple's assets, the Community Spouse Resource Allowance (up to $168,720 in 2027), plus a minimum monthly income. These rules exist so the healthy spouse is not impoverished by the other's care; an elder law attorney can explain how they apply before you spend down.",
       source: { label: "WAC 182-513-1350", href: wac("182-513-1350") },
     },
     {

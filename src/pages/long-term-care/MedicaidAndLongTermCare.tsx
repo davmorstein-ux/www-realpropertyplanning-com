@@ -45,6 +45,7 @@ const MedicaidAndLongTermCare = () => {
 
             <div className="mb-6">
               <ArticleAudioPlayer audioSrc="/audio/medicaid-and-long-term-care.mp3" />
+              <p className={leadClass}>The recording is from an earlier version. The written eligibility figures have been updated for 2027.</p>
             </div>
 
             <p className={pClass}>
@@ -94,20 +95,20 @@ const MedicaidAndLongTermCare = () => {
             </p>
             <p className={pClass}>
               The financial eligibility test looks at both income and assets. For home and community programs such as
-              COPES, the 2026 income limit is $2,982 a month (300% of the $994 SSI rate). For nursing home care there is
+              COPES, the 2027 special income level is $3,087 a month (300% of the $1,029 SSI rate). For nursing home care there is
               no fixed income cap: a person whose income is less than the cost of their care may still qualify, and most
               of their income then goes toward that cost.
             </p>
             <p className={pClass}>
               The resource (asset) limit is $2,000 for a single person, or $3,000 for a married couple who both receive
               care. A primary residence, one vehicle, personal belongings, and certain other assets are exempt from the
-              asset calculation. However, for nursing home and COPES coverage, home equity above $1,130,000 (2026) makes
+              asset calculation. However, for nursing home and COPES coverage, home equity above $1,172,000 (2027) makes
               the applicant ineligible unless a spouse, or a child who is under 21, blind or disabled, lives in the home.
             </p>
             <p className={pClass}>
               For married couples, the rules are more complex. The community spouse (the partner who remains at home)
               is entitled to keep a portion of the couple&apos;s assets, known as the Community Spouse Resource
-              Allowance (up to $162,660 in 2026), as well as a minimum monthly income. These protections exist
+              Allowance (up to $168,720 in 2027), as well as a minimum monthly income. These protections exist
               specifically to prevent the healthy spouse from being impoverished by the cost of the other&apos;s care.
             </p>
             <p className={pClass}>
@@ -121,6 +122,7 @@ const MedicaidAndLongTermCare = () => {
 
             <hr className={hrClass} />
 
+            <p className={pClass}>Source: <a className={inlineLink} href="https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf" target="_blank" rel="noopener noreferrer">CMS 2027 SSI and spousal impoverishment standards</a> and <a className={inlineLink} href="https://app.leg.wa.gov/WAC/default.aspx?cite=182-513-1350" target="_blank" rel="noopener noreferrer">Washington WAC 182-513-1350</a>.</p>
             <h2 className={h2Class}>The Medicaid Spend-Down in Washington</h2>
             <p className={pClass}>
               Many families go through what is called the spend-down: using their own assets to pay for care until they
