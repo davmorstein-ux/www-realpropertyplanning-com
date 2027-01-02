@@ -174,11 +174,11 @@ a.fs-photo:focus-visible { outline: 4px solid #8F1A2B; outline-offset: -4px; }
 }
 /* Jan 1, 2027 (owner's sketch): the words sit on white at the left and the photo shows through
    at the right; serif headlines; a bold name and a plain line for each point; dots and Back. */
+@font-face { font-family: "Lora RPP"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/lora-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Lora RPP"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/lora-latin-500-normal.woff2") format("woff2"); }
 .fs-panel a.fs-photo::after { background: linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.94) 38%, rgba(255,255,255,.8) 52%, rgba(255,255,255,.4) 66%, rgba(255,255,255,.12) 82%, rgba(255,255,255,.08) 100%); }
 .fs-open .fs-panel a.fs-photo::after { opacity: 1; }
-.fs-panel p.fs-topic.fs-topic { position: relative; border: 0; padding: 0 0 14px !important; font-size: 22px !important; text-shadow: none !important; }
-.fs-panel p.fs-topic.fs-topic::after { content: "" !important; position: absolute; left: 0; bottom: 0; width: 74px; height: 3px; background: #8F1A2B; }
+.fs-panel p.fs-topic.fs-topic { position: relative; border: 0; padding: 0 !important; font-size: 22px !important; text-shadow: none !important; }
 .fs-panel .fs-deck { align-items: start; padding: 28px 0 14px; }
 main#main-content .fs-panel .fs-slide h3.fs-h.fs-h { max-width: 540px; margin: 0 0 20px !important; font-family: "Lora RPP", Georgia, "Times New Roman", serif !important; font-size: 40px !important; font-weight: 500 !important; line-height: 1.2 !important; letter-spacing: -0.005em !important; color: #0D3A76 !important; text-shadow: none !important; text-wrap: balance; }
 .fs-panel .fs-slide p.fs-p.fs-p { max-width: 500px; font-size: 22px !important; font-weight: 500 !important; line-height: 1.5 !important; color: #1c1917 !important; text-shadow: none !important; text-wrap: pretty !important; }
@@ -209,7 +209,7 @@ i.fs-dot.fs-here { background: #8F1A2B; border-color: #8F1A2B; }
 }
 @media (max-width: 699px) {
   .fs-panel a.fs-photo::after { background: linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.9) 55%, rgba(255,255,255,.55) 100%); }
-  .fs-panel p.fs-topic.fs-topic { font-size: 18px !important; padding-bottom: 10px !important; }
+  .fs-panel p.fs-topic.fs-topic { font-size: 18px !important; }
   .fs-panel .fs-deck { padding-top: 22px; }
   main#main-content .fs-panel .fs-slide h3.fs-h.fs-h { margin: 0 0 14px !important; font-size: 28px !important; }
   .fs-panel .fs-slide p.fs-p.fs-p { font-size: 19px !important; font-weight: 600 !important; }

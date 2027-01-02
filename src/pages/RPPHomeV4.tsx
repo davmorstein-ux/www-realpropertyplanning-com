@@ -743,21 +743,26 @@ main#main-content.hb h1.hb-h1 span.hb-lead { letter-spacing: 0.13em !important; 
 @media (min-width: 700px) and (hover: hover) {
   main#main-content.hb h1.hb-h1 a.hb-topic:hover { background: #0D3A76; border-color: #0D3A76; color: #ffffff !important; }
 }
-/* Jan 1, 2027 (owner's sketch): the four topics are lines of text, not pills, under a small
-   outline of Washington State. */
-main#main-content.hb h1.hb-h1 span.hb-topicrow.hb-topicrow { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 4px 18px !important; width: 100%; }
-main#main-content.hb h1.hb-h1 span.hb-topics.hb-topics { display: flex !important; flex-direction: column; align-items: center; width: 100%; max-width: 560px; }
-main#main-content.hb h1.hb-h1 span.hb-lead.hb-lead { display: inline-flex !important; align-items: center; gap: 12px; border: 0; padding: 0 !important; margin-bottom: 10px !important; }
-main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { display: flex; justify-content: space-between; gap: 6px; width: auto; min-height: 48px; padding: 6px 2px !important; border: 0; border-bottom: 1px solid #a8a198; border-radius: 0; background: none; box-shadow: none; white-space: normal; text-align: left; text-wrap: balance; font-size: 16px !important; line-height: 1.2 !important; color: #0D3A76 !important; font-family: "Lora RPP", Georgia, "Times New Roman", serif !important; letter-spacing: 0 !important; font-weight: 500 !important; }
-main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic svg { display: block !important; opacity: 1; }
-main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:active { background: #f4f4f4; color: #8F1A2B !important; }
+/* Jan 1, 2027 (owner's reference picture): WASHINGTON STATE with the evergreen outline to its
+   right, together about 80% as wide as the four links under them, centered. The links are
+   lines of text, two by two, each with a chevron at the far right and a thin gray line under it.
+   Sizes follow the width of the links (cqw), so the proportions hold on every screen. */
+main#main-content.hb h1.hb-h1 span.hb-topics.hb-topics { display: flex !important; flex-direction: column; align-items: center; width: 100%; max-width: 560px; container-type: inline-size; }
+main#main-content.hb h1.hb-h1 span.hb-lead.hb-lead { display: flex !important; align-items: center; justify-content: center; gap: 8cqw; width: 100%; border: 0; padding: 0 !important; margin: 0 0 10px !important; white-space: nowrap; font-size: 4.8cqw !important; font-weight: 600 !important; line-height: 1 !important; letter-spacing: max(2px, .52cqw) !important; color: #343434 !important; }
+main#main-content.hb h1.hb-h1 span.hb-lead.hb-lead svg.hb-wa { flex: none; width: 16cqw; height: auto; }
+main#main-content.hb h1.hb-h1 span.hb-topicrow.hb-topicrow { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 2px 18px !important; width: 100%; }
+main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: auto; min-height: 50px; padding: 7px 0 !important; border: 0; border-bottom: 1px solid #cfcfcf; border-radius: 0; background: none; box-shadow: none; white-space: normal; text-align: left; text-wrap: balance; font-family: "Lora RPP", Georgia, "Times New Roman", serif !important; font-size: 17px !important; font-weight: 400 !important; line-height: 1.25 !important; letter-spacing: 0 !important; color: #0D3A76 !important; }
+main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic svg { display: block !important; flex: none; margin-right: -6px; opacity: 1; }
+main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:active { background: none; color: #8F1A2B !important; }
+main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:focus-visible { outline: 3px solid #8F1A2B; outline-offset: 3px; border-radius: 3px; }
 @media (hover: hover) { main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:hover { background: none; border-color: #8F1A2B; color: #8F1A2B !important; } main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:hover svg { color: #8F1A2B; } }
+@media (max-width: 349px) { main#main-content.hb h1.hb-h1 span.hb-topicrow.hb-topicrow { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (min-width: 700px) and (max-width: 999px) { main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { font-size: 18px !important; text-wrap: nowrap; } }
 @media (min-width: 1000px) {
-  main#main-content.hb h1.hb-h1 span.hb-topics.hb-topics { width: min(41vw, 560px); max-width: none; }
+  main#main-content.hb h1.hb-h1 span.hb-topics.hb-topics { width: min(46vw, 580px); max-width: none; }
   main#main-content.hb h1.hb-h1 span.hb-lead.hb-lead { margin-bottom: 14px !important; }
-  main#main-content.hb h1.hb-h1 span.hb-topicrow.hb-topicrow { gap: 8px 26px !important; }
-  main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { min-height: 50px; padding-left: 0 !important; font-size: clamp(16px, 1.32vw, 18.5px) !important; }
-  @media (min-width: 1280px) { main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { font-size: 17.3px !important; text-wrap: nowrap; } }
+  main#main-content.hb h1.hb-h1 span.hb-topicrow.hb-topicrow { gap: 6px 26px !important; }
+  main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { min-height: 52px; font-size: clamp(16px, 1.45vw, 18.5px) !important; }
 }
 
 /* "Get a free step-by-step plan" (Dec 18, 2026, David: the plain garnet link looked "cheap
@@ -997,8 +1002,8 @@ const HeroPictures = ({ rot, children }: { rot: HeroRot; children: React.ReactNo
 /* A simple outline of Washington State, beside its name (owner's sketch and
    evergreen color, Jan 1, 2027). */
 const WaOutline = () => (
-  <svg className="hb-wa" viewBox="5 4.5 39 24" width="52" height="32" fill="none" stroke="#245B40" strokeWidth="1.3" strokeLinejoin="round" aria-hidden="true">
-    <path d="M6.7 7.2 9.2 8.9 12.3 9.8 14.3 8.8 13.8 6.4 16.5 7.4 17.3 11.3 19.3 12.3 19.4 9.2 23.4 6H42.3L42.5 24.1H33L30.2 25.6 26 24.9 23.6 26.7 19.8 25.7 17.2 23.2 13.7 23.3 11.3 21.2H9.2L7.9 18.5 8.1 13.5Z" />
+  <svg className="hb-wa" viewBox="5 4.5 39 24" fill="none" stroke="#245B40" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true">
+    <path vectorEffect="non-scaling-stroke" d="M6.7 7.2 9.2 8.9 12.3 9.8 14.3 8.8 13.8 6.4 16.5 7.4 17.3 11.3 19.3 12.3 19.4 9.2 23.4 6H42.3L42.5 24.1H33L30.2 25.6 26 24.9 23.6 26.7 19.8 25.7 17.2 23.2 13.7 23.3 11.3 21.2H9.2L7.9 18.5 8.1 13.5Z" />
   </svg>
 );
 /* Scroll to the ask box and start its example questions typing. */
@@ -1054,7 +1059,7 @@ const RPPHomeV4 = () => {
             <span className="hb-slogan"><span className="hb-life">{lifeWord}{lifeComma && <span className="hb-sr">,</span>}</span> <span className="hb-cont">{t("hero.sloganAccent")}</span></span>{" "}
             <span className="hb-tagline">{t("hero.tagline")}</span>{" "}
             <span className="hb-topics">
-              <span className="hb-lead"><WaOutline />{t("hero.topicsLead")}</span>{" "}
+              <span className="hb-lead">{t("hero.topicsLead")}<WaOutline /></span>{" "}
               {/* Dec 23, 2026: the three topics became links (they looked like links and did nothing). */}
               <span className="hb-topicrow">
               <Link to="/planning-before-a-crisis" className="hb-topic">{t("hero.topic1")}<ChevronRight size={20} aria-hidden="true" /><span className="hb-sr">, </span></Link>
