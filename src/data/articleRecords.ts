@@ -486,9 +486,15 @@ export const ARTICLE_RECORDS: Record<string, ArticleRecordEntry> = {
   },
   "/long-term-care/medicaid-and-the-family-home": {
     published: "2026-10-04",
-    reviewed: "2026-10-04",
-    changes: [],
+    reviewed: "2027-01-02",
+    changes: [
+      { date: "2027-01-02", text: "Updated the 2027 home equity and spousal resource limits and noted the scheduled 2028 federal home equity change. Added the founder's perspective on preserving proceeds for a parent's lifetime care, illustrative cost and inflation examples, reverse mortgage considerations, and a link to the Cost of Care Calculator." },
+    ],
     sources: [
+      { label: "CMS: 2027 SSI and Spousal Impoverishment Standards", href: "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11242026.pdf" },
+      { label: "CMS: federal home equity limits beginning in 2028", href: "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11182025.pdf" },
+      { label: "WAC 182-512-0350: excluded resources, including the home", href: "https://app.leg.wa.gov/WAC/default.aspx?cite=182-512-0350" },
+      { label: "CFPB: reverse mortgages and moving into care", href: "https://www.consumerfinance.gov/ask-cfpb/what-happens-if-i-have-to-move-out-of-my-home-into-a-nursing-home-or-assisted-living-and-i-have-a-reverse-mortgage-en-243/" },
       { label: "WAC 182-513-1350: resources for long-term care, including the home and the equity limit", href: "https://app.leg.wa.gov/WAC/default.aspx?cite=182-513-1350" },
       { label: "WAC 182-513-1363: asset transfers, the 60-month look-back and home transfers without a penalty", href: "https://app.leg.wa.gov/WAC/default.aspx?cite=182-513-1363" },
       { label: "DSHS 14-454: Estate Recovery (rev. 03/2026)", href: "https://www.dshs.wa.gov/sites/default/files/forms/pdf/14-454lp.pdf" },

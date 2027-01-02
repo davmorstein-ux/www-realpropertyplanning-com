@@ -108,6 +108,7 @@ const MedicaidAndTheHome = () => (
             {/* David's narration (Nov 1, 2026), 3:16. */}
             <div style={{ marginTop: 20 }}>
               <ArticleAudioPlayer audioSrc="/audio/medicaid-and-the-family-home.mp3" />
+              <p className="ptx-small">The recording is from an earlier version. Read the updated 2027 information below.</p>
             </div>
           </div>
         </div>
@@ -123,6 +124,9 @@ const MedicaidAndTheHome = () => (
           {s.paras.map((p) => (
             <p key={p.slice(0, 40)}>{p}</p>
           ))}
+          {s.id === "cost-of-care" && (
+            <p><Link className="ptx-link" to="/cost-of-care-calculator">Use the free Cost of Care Calculator</Link></p>
+          )}
           {s.cites.length > 0 && (
             <div className="ptx-cites" aria-label="Sources">
               {s.cites.map((c) => (
@@ -154,7 +158,7 @@ const MedicaidAndTheHome = () => (
         <div className="ptx-note" style={{ marginTop: 24 }}>
           <p style={{ marginBottom: 0 }}>
             General information, not legal advice. Medicaid figures change every year; DSHS and an elder law attorney can say how the rules apply to your family.
-            The site doesn't make referrals; the people listed below are ones the site's founder has met in person.
+            Choose a Washington-licensed elder law attorney and confirm their license with the Washington State Bar Association (wsba.org).
           </p>
         </div>
       </Section>
