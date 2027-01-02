@@ -47,6 +47,19 @@ const DSHS_CHOW_ANSWERS: ArticleSource = {
 };
 
 export const ARTICLE_RECORDS: Record<string, ArticleRecordEntry> = {
+  "/senior-living/choosing-an-adult-family-home": {
+    published: "2026-10-04",
+    reviewed: "2027-01-01",
+    changes: [{ date: "2027-01-01", text: "Expanded with the founder's firsthand observations, management and caregiver questions, warning signs, future care considerations, and a comparison worksheet." }],
+    sources: [
+      { label: "RCW 70.128.010 — Adult family home definition", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=70.128.010" },
+      { label: "RCW 70.128.080 — Licensing and inspection records", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=70.128.080" },
+      { label: "RCW 70.128.130 — Adult family home requirements", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=70.128.130" },
+      { label: "RCW 70.128.280 — Disclosure of services", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=70.128.280" },
+      { label: "RCW 70.129.110 — Transfer and discharge requirements", href: "https://app.leg.wa.gov/RCW/default.aspx?cite=70.129.110" },
+      { label: "DSHS — Complaint Resolution Unit contact information", href: "https://www.dshs.wa.gov/contact-department-social-and-health-services" },
+    ],
+  },
   "/guides/out-of-state-families": {
     published: "2026-03-27",
     reviewed: "2027-01-01",

@@ -40,6 +40,7 @@ import ArticleAudioPlayer from "@/components/ArticleAudioPlayer";
 import { articleAuthor, articlePublisher } from "@/lib/schema";
 import { DSHS_LOCATOR_URL } from "@/data/afh/inspectionRecord";
 import RouteFAQ from "@/components/RouteFAQ";
+import { FEATURED_BROKER } from "@/data/featuredProfessionals";
 
 const URL = "https://realpropertyplanning.com/senior-living/choosing-an-adult-family-home";
 const rcw = (cite: string) => `https://app.leg.wa.gov/RCW/default.aspx?cite=${cite}`;
@@ -49,10 +50,10 @@ const schema = {
   "@type": "Article",
   headline: "How to Choose an Adult Family Home in Washington State",
   description:
-    "A Washington State (WA) family's guide to choosing an adult family home: building a shortlist, reading the DSHS record, what to ask on a tour, and a worksheet for comparing two homes side by side.",
+    "A Washington family's guide to choosing an adult family home: firsthand observations about cleanliness, staff and management, DSHS inspection records, a tour checklist and a comparison worksheet.",
   url: URL,
   datePublished: "2026-10-04",
-  dateModified: "2026-10-04",
+  dateModified: "2027-01-01",
   author: articleAuthor,
   publisher: articlePublisher,
   isPartOf: { "@type": "WebSite", name: "Real Property Planning", url: "https://realpropertyplanning.com" },
@@ -61,13 +62,24 @@ const schema = {
 /** The tour questions, grouped. Also the rows of the comparison worksheet. */
 const TOUR: { group: string; questions: string[] }[] = [
   {
-    group: "Who lives here, and who cares for them",
+    group: "Living arrangements",
+    questions: [
+      "Which bedroom will my family member occupy?",
+      "Is the room private or shared?",
+      "Can they bring their own furniture and personal belongings?",
+      "Are bathrooms and common areas easily accessible?",
+      "Is there a safe outdoor area?",
+    ],
+  },
+  {
+    group: "Staffing and care",
     questions: [
       "How many residents live here now, and how many is the home licensed for?",
       "Does the provider live here, or a resident manager? Who is in charge when they are away?",
       "How many caregivers are on duty during the day, and how many overnight? Are they awake at night?",
       "Which specialty designations does the home hold: dementia, mental health, developmental disabilities?",
       "What languages do the caregivers speak?",
+      "Who communicates changes in health or behavior to the family?",
     ],
   },
   {
@@ -90,11 +102,22 @@ const TOUR: { group: string; questions: string[] }[] = [
     ],
   },
   {
-    group: "Daily life",
+    group: "Meals and activities",
     questions: [
       "What does a normal day look like? Can we visit at a mealtime?",
       "Can my parent bring their own furniture, keep their routines and have visitors when they like?",
       "What activities are offered, and how often do residents get outside?",
+      "When are meals served? Can dietary needs be accommodated?",
+      "Are outings, games or celebrations available?",
+    ],
+  },
+  {
+    group: "Family involvement",
+    questions: [
+      "When can family members visit?",
+      "Can visits take place in private?",
+      "Can family members participate in meals or activities?",
+      "How does the home keep families informed?",
     ],
   },
   {
@@ -109,6 +132,14 @@ const TOUR: { group: string; questions: string[] }[] = [
 
 const COMPARE_ROWS = [
   "Location and drive time for the family",
+  "Cleanliness and maintenance",
+  "Comfort of living environment",
+  "Owner’s experience and involvement",
+  "Caregiver interactions",
+  "Personal bedroom and accessibility",
+  "Meals and activities",
+  "Family visitation",
+  "Ability to accommodate future care",
   "Residents now / licensed capacity",
   "Provider or resident manager living in the home",
   "Caregivers on duty day / night (awake at night?)",
@@ -173,7 +204,7 @@ const ChoosingAnAdultFamilyHome = () => (
   <>
     <SEOHead
       title="How to Choose an Adult Family Home in WA: Tour Checklist | Real Property Planning"
-      description="A Washington State (WA) family's guide to choosing an adult family home: building a shortlist, reading the DSHS record, what to ask on a tour, and a worksheet for comparing two homes side by side."
+      description="A Washington family's guide to choosing an adult family home: firsthand observations about cleanliness, staff and management, DSHS inspection records, a tour checklist and a comparison worksheet."
       canonical={URL}
       ogType="article"
       schemaJson={schema}
@@ -192,8 +223,10 @@ const ChoosingAnAdultFamilyHome = () => (
 
       <section className="cafh-hero">
         <div className="cafh-wrap">
-          <p className="cafh-eyebrow">For families · Last reviewed October 2026</p>
+          <p className="cafh-eyebrow">For families · Last reviewed January 2027</p>
           <h1 className="cafh-h1">How to Choose an Adult Family Home in Washington State</h1>
+          <p><strong>What families should look for beyond the appearance of the home</strong></p>
+          <p>By {FEATURED_BROKER.name}, Washington Real Estate Broker and Founder of Real Property Planning</p>
           <div className="cafh-answer">
             <p>
               Build a shortlist from the state's licensing records, read each home's DSHS inspection record, then visit
@@ -206,6 +239,7 @@ const ChoosingAnAdultFamilyHome = () => (
           {/* David's narration, cloned voice (Nov 2, 2026), 7:12. */}
           <div className="cafh-noprint" style={{ marginTop: 20 }}>
             <ArticleAudioPlayer audioSrc="/audio/choosing-an-adult-family-home.mp3" />
+            <p className="cafh-src">The audio covers the earlier version of this guide. The written article has been expanded.</p>
           </div>
         </div>
       </section>
@@ -226,7 +260,103 @@ const ChoosingAnAdultFamilyHome = () => (
 
       <section className="cafh-sec">
         <div className="cafh-wrap">
-          <h2 className="cafh-h2" id="shortlist">1. Build a shortlist</h2>
+          <p>Choosing an adult family home for a parent or loved one can be one of the most difficult decisions a family makes. You are not simply choosing a place for someone to live. You are entrusting other people with their safety, dignity, comfort and daily well-being.</p>
+          <p>Through my work with adult family homes throughout Washington State, I have had opportunities to tour homes, meet owners and managers, and observe caregivers interacting with residents.</p>
+          <p>One of the things I have learned is that the appearance of a home does not necessarily reflect the quality of care provided within it.</p>
+          <p>A beautifully remodeled home can make a wonderful first impression, but I am often more interested in the people responsible for running it.</p>
+        </div>
+      </section>
+
+      <section className="cafh-sec alt">
+        <div className="cafh-wrap">
+          <h2 className="cafh-h2">First impressions matter</h2>
+          <p>When I walk into an adult family home, there are several things I immediately notice.</p>
+          <ul className="cafh-check">
+            <li>Is the home clean and free of persistent unpleasant odors?</li>
+            <li>Is it bright, comfortable and welcoming?</li>
+            <li>Are the residents acknowledged and treated with respect?</li>
+            <li>How do the caregivers communicate with them?</li>
+            <li>Does the environment feel like a home or an institutional setting?</li>
+          </ul>
+          <p>I ask myself a fairly simple question:</p>
+          <p><strong>Would I feel comfortable living here?</strong></p>
+          <p>Remember that this may become your loved one's home for the remainder of their life. The surroundings should provide a sense of comfort, familiarity and belonging.</p>
+          <p>A home does not need expensive furnishings or modern finishes to offer that experience.</p>
+        </div>
+      </section>
+
+      <section className="cafh-sec">
+        <div className="cafh-wrap">
+          <h2 className="cafh-h2">A beautiful home does not guarantee excellent care</h2>
+          <p>Adult family home operators compete for residents. Many invest considerably in remodeling, furnishings, landscaping and creating attractive living environments.</p>
+          <p>These improvements can certainly contribute to a resident's quality of life, but attractive surroundings are only one part of the equation.</p>
+          <p>An older home with modest furnishings, compassionate caregivers and an experienced owner may be a better choice than a recently remodeled home with inexperienced management or frequent staff turnover.</p>
+          <p>Private-pay rates and Medicaid reimbursement can also affect the financial resources available to operators. However, the payment arrangement alone should never be considered an indication of the quality of care.</p>
+          <p>Families should place greater emphasis on how the home is managed, maintained and staffed than on how much money has been spent remodeling it.</p>
+        </div>
+      </section>
+
+      <section className="cafh-sec alt">
+        <div className="cafh-wrap">
+          <h2 className="cafh-h2">Get to know the owner and manager</h2>
+          <p>One of my favorite parts of visiting an adult family home is spending time speaking with the owner or manager.</p>
+          <p>These conversations often give me a better understanding of the people behind the business and how passionate they are about the services they provide.</p>
+          <p>When meeting an owner or manager, consider asking:</p>
+          <ul className="cafh-check">
+            <li>How long have you operated adult family homes?</li>
+            <li>What attracted you to this profession?</li>
+            <li>How involved are you in the home's daily operations?</li>
+            <li>How long have your caregivers worked here?</li>
+            <li>How do you communicate with residents' families?</li>
+            <li>Who is responsible when you are away?</li>
+            <li>How do you respond when a family raises a concern?</li>
+          </ul>
+          <p>An experienced owner who treats employees well, takes pride in the home and genuinely enjoys caring for residents can make an enormous difference in the living environment.</p>
+          <p>Pay attention not only to the answers, but also to how those answers are delivered.</p>
+          <p>Do you feel comfortable speaking with this person? Do they listen carefully? Are they forthcoming with information?</p>
+          <p>There should be a level of mutual trust between families and the people responsible for their loved one's care.</p>
+        </div>
+      </section>
+
+      <section className="cafh-sec">
+        <div className="cafh-wrap">
+          <h2 className="cafh-h2">Observe how caregivers interact with residents</h2>
+          <p>During a tour, take time to observe what is happening around you rather than focusing entirely on the person conducting the tour.</p>
+          <p>Notice whether caregivers:</p>
+          <ul className="cafh-check">
+            <li>Speak directly to residents rather than speaking about them as though they are not present.</li>
+            <li>Address residents respectfully.</li>
+            <li>Demonstrate patience when someone is confused or needs assistance.</li>
+            <li>Respect personal space and privacy.</li>
+            <li>Respond attentively when residents ask for something.</li>
+            <li>Communicate in a language and manner the resident can understand.</li>
+          </ul>
+          <p>Effective communication is particularly important when a resident has difficulty hearing, experiences cognitive decline or needs help expressing discomfort.</p>
+          <p>Washington law requires adult family homes to have arrangements for communicating in a resident's primary language and staff capable of communicating in English sufficiently to handle emergencies and understand care plans (<a href={rcw("70.128.130")} target="_blank" rel="noopener noreferrer">RCW 70.128.130</a>).</p>
+          <p><strong>Residents should never lose their dignity simply because they have lost some of their independence.</strong></p>
+        </div>
+      </section>
+
+      <section className="cafh-sec alt">
+        <div className="cafh-wrap">
+          <h2 className="cafh-h2">Warning signs families should not ignore</h2>
+          <p>Not every adult family home will be an appropriate fit. Certain observations should prompt additional questions or further investigation.</p>
+          <ul className="cafh-check">
+            <li>Persistent unpleasant odors or unsanitary conditions.</li>
+            <li>Excessive clutter or poorly maintained living areas.</li>
+            <li>Caregivers speaking disrespectfully to residents.</li>
+            <li>Residents repeatedly asking for assistance without receiving attention.</li>
+            <li>Management unwilling to discuss staffing or inspection records.</li>
+            <li>Vague explanations about services, fees or limitations of care.</li>
+            <li>Repeated or serious state inspection violations.</li>
+          </ul>
+          <p>An isolated incident does not necessarily reflect the overall quality of a home. However, families should not dismiss a pattern of concerning behavior simply because they like the property or its location.</p>
+        </div>
+      </section>
+
+      <section className="cafh-sec">
+        <div className="cafh-wrap">
+          <h2 className="cafh-h2" id="shortlist">Build a shortlist</h2>
           <p>
             An adult family home is a licensed private house caring for two to six residents, or up to eight with
             DSHS approval. Washington has thousands of them, so start by narrowing on the things that rule a home in or
@@ -260,30 +390,41 @@ const ChoosingAnAdultFamilyHome = () => (
 
       <section className="cafh-sec alt">
         <div className="cafh-wrap">
-          <h2 className="cafh-h2" id="record">2. Read the record before you visit</h2>
+          <h2 className="cafh-h2" id="record">Research the home’s reputation and inspection history</h2>
           <p>
             Every licensed home's inspections, complaint investigations and enforcement letters are public. The DSHS
             Locator shows limits and enforcement from the previous three years, and the home itself must keep its last
-            three years of inspection reports available for anyone to read. A citation is not automatically a red
-            flag: look at how serious it was, whether it was repeated, and how the home corrected it.{" "}
+            three years of inspection reports available for anyone to read. A corrected violation does not automatically make a home unsuitable. Consider the seriousness of any violations, whether similar violations have occurred repeatedly, what corrective measures were taken, whether the home returned to compliance and how openly management discusses previous concerns.{" "}
             <Link to="/afh-club/violation-history-lookup">How to look up and read a home's DSHS record</Link>.
           </p>
+          <h2 className="cafh-h2">Make sure the home can meet future care needs</h2>
+          <p>A home that meets your loved one's needs today may not necessarily be able to accommodate them several years from now.</p>
+          <p>Discuss how the home handles:</p>
+          <ul className="cafh-check">
+            <li>Dementia and memory loss.</li>
+            <li>Declining mobility.</li>
+            <li>Medication management.</li>
+            <li>Increasing personal care needs.</li>
+            <li>Nursing delegation.</li>
+            <li>Overnight supervision.</li>
+            <li>Hospice care.</li>
+            <li>Hospital visits and changes in medical conditions.</li>
+          </ul>
           <p>
             Ask each home for its <strong>Disclosure of Services</strong> (DSHS form 10-508). It is the home's own
             statement of what it does: personal care, medication help, nursing and nurse delegation, specialty
             designations, staffing, languages, Medicaid and activities. What it says the home does <em>not</em> do
             matters as much as what it does.
           </p>
+          <p>Understanding these limitations before moving in may help avoid another difficult relocation later.</p>
         </div>
       </section>
 
       <section className="cafh-sec">
         <div className="cafh-wrap">
-          <h2 className="cafh-h2" id="tour-questions">3. What to ask on the tour</h2>
+          <h2 className="cafh-h2" id="tour-questions">Questions to ask when touring an adult family home</h2>
           <p>
-            Washington law requires the provider or a qualified resident manager to live in the home, and a qualified
-            caregiver to be on site whenever a resident is there. Everything else varies from home to home, which is
-            why these questions matter.
+            Whenever possible, tour several homes before making a decision. Include your loved one in the process to the extent they are able and comfortable participating. Washington law generally requires the provider or a qualified resident manager to live in the home, and a qualified caregiver to be on site when a resident is there, subject to applicable exceptions. Staffing and services vary.
           </p>
           <p className="cafh-noprint">
             <button type="button" className="cafh-print" onClick={printPage}>
@@ -311,10 +452,9 @@ const ChoosingAnAdultFamilyHome = () => (
 
       <section className="cafh-sec alt">
         <div className="cafh-wrap">
-          <h2 className="cafh-h2" id="compare">4. Compare two homes side by side</h2>
+          <h2 className="cafh-h2" id="compare">Comparing adult family homes</h2>
           <p>
-            After the visits, homes blur together. Fill in the same facts for each one while they are fresh, then talk
-            it through with your parent and whoever will share the visiting.
+            After visiting several homes, it can become difficult to remember the details of each one. Using the same criteria to compare homes can help families make a more informed decision. Fill in the same facts for each one while they are fresh.
           </p>
           <div className="cafh-tablewrap">
             <table className="cafh-table">
@@ -338,20 +478,18 @@ const ChoosingAnAdultFamilyHome = () => (
             </table>
           </div>
           <p>
-            A home with one old, corrected citation and an owner who explains it openly may be a better choice than a
-            home with a clean page and vague answers. Trust what you saw at the mealtime visit, and how your parent
-            felt there.
+            The most expensive home is not necessarily the best home. Neither is the closest, the newest or the most beautifully decorated. Consider what you saw at the mealtime visit and how your loved one felt there.
           </p>
         </div>
       </section>
 
       <section className="cafh-sec">
         <div className="cafh-wrap">
-          <h2 className="cafh-h2" id="after-move-in">5. After the move: your parent's rights</h2>
+          <h2 className="cafh-h2" id="after-move-in">Understand your loved one's rights</h2>
           <p>
-            Residents of adult family homes have the rights set out in Washington's long-term care residents' rights
+            Moving into an adult family home does not mean surrendering personal rights. Residents of adult family homes have the rights set out in Washington's long-term care residents' rights
             law. A home may move a resident out only for set reasons, such as needs the home can no longer meet, a
-            danger to others, unpaid charges or the home closing, and normally with at least 30 days' written notice.
+            danger to others, unpaid charges or the home closing, and normally with at least 30 days' written notice, subject to statutory exceptions.
             Read the admission agreement's discharge terms before signing.
           </p>
           <p className="cafh-note">
@@ -370,6 +508,17 @@ const ChoosingAnAdultFamilyHome = () => (
             (Disclosure of Services); <a href={rcw("70.129.110")} target="_blank" rel="noopener noreferrer">RCW 70.129.110</a>{" "}
             (transfer and discharge). This site does not rate, rank or recommend individual homes.
           </p>
+        </div>
+      </section>
+
+      <section className="cafh-sec alt">
+        <div className="cafh-wrap">
+          <h2 className="cafh-h2">Final thoughts</h2>
+          <p>When choosing an adult family home, remember that you are selecting far more than a house.</p>
+          <p>You are choosing the people who will assist your loved one when they wake up, prepare their meals, help them through difficult moments and provide companionship when family members cannot be there.</p>
+          <p>The appearance of the property may influence your first impression, but the character of the people caring for your loved one should influence your final decision.</p>
+          <p>Take your time. Meet the owner. Speak with the caregivers. Review the inspection records and ask questions.</p>
+          <p><strong>Above all, choose an environment where your loved one can continue to live with dignity, comfort and a sense of belonging.</strong></p>
         </div>
       </section>
 
