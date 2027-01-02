@@ -56,7 +56,7 @@ export function HomeNewOnSite() {
           <Link key={n.href} to={n.href} className="hn-item">
             {n.img && <img src={n.thumb ?? n.img} alt="" width={96} height={128} loading="lazy" decoding="async" />}
             <span>
-              <span className="hn-tag">{fmt(n.date)}</span>
+              <span className="hn-tag">{n.updated ? "Updated " : ""}{fmt(n.date)}</span>
               <span className="hn-name">{n.title}</span>
               <span className="hn-blurb">{n.blurb}</span>
             </span>

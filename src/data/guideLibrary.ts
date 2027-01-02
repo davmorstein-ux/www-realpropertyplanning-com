@@ -234,8 +234,24 @@ export const GUIDE_LIBRARY: GuideGroup[] = [
  */
 /* thumb: a small 192x256 copy of img for the homepage list (Dec 27, 2026: the full covers
    were about 150 KB each for a 96px picture). Make one for each new entry. */
-export interface NewGuide { title: string; href: string; date: string; blurb: string; img?: string; thumb?: string }
+export interface NewGuide { title: string; href: string; date: string; blurb: string; img?: string; thumb?: string; /** Rewritten, not brand new: the label reads "Updated". */ updated?: boolean }
 export const NEW_GUIDES: NewGuide[] = [
+  {
+    title: "Inheriting a Home in Washington When You Live Out of State",
+    href: "/guides/out-of-state-families",
+    date: "2027-01-01",
+    updated: true,
+    blurb: "Managing an inherited property from a distance: its condition, its value and who can help.",
+    img: "/out-of-state-families-photo-thumb.webp",
+  },
+  {
+    title: "Common Executor Mistakes and How to Avoid Them",
+    href: "/executor-responsibilities-first-steps/common-mistakes",
+    date: "2027-01-01",
+    updated: true,
+    blurb: "Seven mistakes worth avoiding when you settle an estate and manage an inherited home.",
+    img: "/common-executor-mistakes-photo-thumb.webp",
+  },
   {
     title: "What Is a Will?",
     href: "/articles/do-you-have-a-will",
@@ -259,22 +275,6 @@ export const NEW_GUIDES: NewGuide[] = [
     blurb: "How scammers find grieving families, the warning signs, and what to do before anyone pays.",
     img: "/scams-after-a-death-cover.webp",
     thumb: "/scams-after-a-death-cover-thumb.webp",
-  },
-  {
-    title: "Priced Out of Retirement",
-    href: "/articles/priced-out-of-retirement",
-    date: "2026-12-23",
-    blurb: "When owning your home is no longer enough: rising space rent and seniors in manufactured home communities.",
-    img: "/priced-out-of-retirement-cover.webp",
-    thumb: "/priced-out-of-retirement-cover-thumb.webp",
-  },
-  {
-    title: "Owning a Manufactured Home on Rented Land",
-    href: "/articles/manufactured-home-on-rented-land",
-    date: "2026-12-23",
-    blurb: "Lot rent rules, selling, inheriting, living trusts and the 55+ rule in Washington State.",
-    img: "/manufactured-home-on-rented-land-cover.webp",
-    thumb: "/manufactured-home-on-rented-land-cover-thumb.webp",
   },
 ];
 
