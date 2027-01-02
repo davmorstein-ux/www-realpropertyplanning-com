@@ -29,7 +29,7 @@ export const PROBATE_PILLAR = {
     { lead: "Title decides whether probate is needed.", text: "A trust, joint tenancy with right of survivorship, or a transfer on death deed recorded before the death moves the house outside probate. The small estate affidavit cannot transfer real estate." },
     { lead: "A power of attorney ends at death.", text: "The agent who managed a parent's affairs has no authority over the house once the parent has died." },
     { lead: "Value is fixed at the date of death.", text: "That value goes in the inventory and is generally the heirs' new tax basis, so a date-of-death appraisal matters even if the house sells months later." },
-    { lead: "Washington's estate tax starts much lower than the federal tax.", text: "$3 million here against $15 million federally for 2026, so a paid-off house and a retirement account can be enough to require a Washington return." },
+    { lead: "Washington's estate tax starts much lower than the federal tax.", text: "$3 million here against $15.48 million federally for 2027, so a paid-off house and a retirement account can be enough to require a Washington return." },
   ],
 };
 
@@ -144,7 +144,7 @@ export const PROBATE_FAQS = [
   {
     question: "What is the Washington estate tax exemption?",
     answer:
-      "Per the Department of Revenue, Washington's estate tax exclusion is $3,000,000 for deaths from July 1, 2026, with rates from 10 to 20 percent. For deaths from January 1 to June 30, 2026 it was $3,076,000, and for deaths from July 1, 2025 to June 30, 2026 the rates ran 10 to 35 percent. The federal exclusion is $15 million per person for deaths in 2026.",
+      "Per the Department of Revenue, Washington's estate tax exclusion is $3,000,000 for deaths from July 1, 2026, with rates from 10 to 20 percent. For deaths from January 1 to June 30, 2026 it was $3,076,000, and for deaths from July 1, 2025 to June 30, 2026 the rates ran 10 to 35 percent. The federal exclusion is $15.48 million per person for deaths in 2027 ($15 million for 2026).",
   },
 ];
 
@@ -156,7 +156,7 @@ export const PROBATE_PILLAR_SECTIONS: string[] = [
   `Can the house be sold while probate is open? — Usually. With nonintervention powers the personal representative may sell real estate without a court order (RCW 11.68.090), and need not wait for the creditor period to end. Only a solvent estate qualifies. Without them, a sale generally needs a court order and the court's confirmation under chapter 11.56 RCW, unless the will authorizes the sale (RCW 11.56.250). A request for special notice (RCW 11.28.240) brings notice of court filings, but a sale under nonintervention powers involves none.`,
   "How long does probate take? — No fixed length. Creditors have four months after first publication (RCW 11.40.051), so most estates stay open at least that long; most take six months to a year, and disputes or complex property take longer. An estate with nonintervention powers closes by declaration of completion, final if no one petitions within 30 days (RCW 11.68.110).",
   "What is the house worth for the estate? — The inventory values everything as of the date of death (RCW 11.44.015), and that value is generally the heirs' new federal tax basis (26 U.S.C. 1014). A certified appraiser can value the house as of the date of death months later.",
-  "What taxes apply? — Washington estate tax (Department of Revenue): exclusion $3,000,000 for deaths from July 1, 2026, rates 10 to 20 percent; $3,076,000 for January to June 2026; rates 10 to 35 percent for deaths July 1, 2025 to June 30, 2026. Federal: $15 million per person for 2026 (IRS). Inheriting a house is exempt from real estate excise tax; selling it to a buyer is not. Washington's capital gains tax does not apply to real estate.",
+  "What taxes apply? — Washington estate tax (Department of Revenue): exclusion $3,000,000 for deaths from July 1, 2026, rates 10 to 20 percent; $3,076,000 for January to June 2026; rates 10 to 35 percent for deaths July 1, 2025 to June 30, 2026. Federal: $15.48 million per person for 2027, $15 million for 2026 (IRS). Inheriting a house is exempt from real estate excise tax; selling it to a buyer is not. Washington's capital gains tax does not apply to real estate.",
   "Debts and Medicaid — Debts are paid from the estate, not by heirs personally, though a nonprobate beneficiary can be required to contribute (RCW 11.18.200). The notice to creditors is also mailed to the DSHS Office of Financial Recovery (RCW 11.40.020); the state can recover Medicaid long-term care received at 55 or older, and state-funded long-term care at any age, from the estate and from nonprobate assets such as a house passing by transfer on death deed (RCW 43.20B.080, 74.39A.170).",
   "When heirs disagree — An appraisal everyone relies on, a buyout, or a binding agreement under TEDRA (chapter 11.96A RCW). A will contest must be filed within four months of the will being admitted (RCW 11.24.010).",
   `Paths — ${PROBATE_PATHS.map((p) => `${p.title}: ${p.steps.map((s) => s.label).join(", ")}.`).join(" ")} Glossary: /probate-glossary`,

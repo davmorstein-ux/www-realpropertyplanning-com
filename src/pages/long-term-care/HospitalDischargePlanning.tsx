@@ -133,7 +133,7 @@ const HospitalDischargePlanning = () => {
               short-term stay in a skilled nursing facility may be recommended. If the patient was formally admitted as
               a hospital inpatient for at least three days in a row (time &quot;under observation&quot; or in the
               emergency room does not count) and needs daily skilled care, Medicare covers skilled nursing facility care
-              in full for days 1–20, then charges $217 a day (2026) for days 21–100. Nothing is covered after day 100,
+              in full for days 1–20, then charges $222 a day (2027) for days 21–100. Nothing is covered after day 100,
               and coverage can end sooner if skilled care is no longer needed. Ask the hospital in writing whether your
               loved one is an inpatient or under observation, and understand this timeline before agreeing to a skilled
               nursing placement.
