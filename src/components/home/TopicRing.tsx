@@ -174,7 +174,7 @@ export default function TopicRing({ photos, at, ms, lit, ring }: Props) {
         if (line > 0 && front && Math.abs(k - pos - 10 * Math.round((k - pos) / 10)) < 0.01) {
           outline();
           g.globalAlpha = line;
-          g.lineWidth = 2.5 * dpr; g.strokeStyle = "#0D3A76"; g.lineJoin = "round";
+          g.lineWidth = 2.5 * dpr; g.strokeStyle = "#8F1A2B"; g.lineJoin = "round";
           g.stroke();
           g.globalAlpha = 1;
         }

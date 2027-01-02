@@ -311,11 +311,22 @@ button.fc-topic { padding-left: 20px !important; }
 .fc-root .fc-list li { align-self: stretch !important; }
 .fc-root .fc-list li button.fc-topic { height: auto; align-self: stretch; }
 @media (max-width: 699px) { .fc-root .fc-capwrap a.fc-cap .fc-title { font-size: 21px !important; padding: 4px 0 !important; } }
-.fc-root button.fc-topic.fc-now span { font-weight: 700 !important; }
 .fc-root button.fc-topic svg { flex: none; color: #0D3A76; }
 @media (hover: hover) { .fc-root button.fc-topic:not(.fc-now):hover { background: #ffffff !important; border-bottom-color: #8F1A2B !important; } .fc-root button.fc-topic:not(.fc-now):hover svg { color: #8F1A2B; } }
 @media (min-width: 700px) { .fc-root .fc-under .fc-list.fc-l, .fc-root .fc-under .fc-list.fc-r { gap: 4px; } }
 @media (min-width: 1100px) { .fc-root .fc-under { gap: 8px 24px; } }
+/* Jan 1, 2027 (owner: "difficult to read"): every topic is heavier, larger and darker, and the
+   chosen one is red and bold. Its name and its photo's outline are the same red, so they pair. */
+.fc-root button.fc-topic { color: #0a2f61 !important; font-size: 18px !important; line-height: 1.25 !important; letter-spacing: 0 !important; text-wrap: balance; }
+.fc-root button.fc-topic span { font-size: inherit !important; font-weight: 600 !important; letter-spacing: inherit !important; color: inherit !important; }
+.fc-root button.fc-topic.fc-now { color: #8F1A2B !important; border-bottom-color: #8F1A2B !important; box-shadow: inset 0 -3px 0 #8F1A2B; }
+.fc-root button.fc-topic.fc-now span { font-weight: 800 !important; }
+.fc-root button.fc-topic.fc-now svg { color: #8F1A2B; }
+.fc-root .fc-capwrap a.fc-cap .fc-title { color: #8F1A2B !important; }
+@media (hover: hover) { .fc-root button.fc-topic:not(.fc-now):hover { color: #0a2f61 !important; border-bottom-color: #0a2f61 !important; box-shadow: inset 0 -1px 0 #0a2f61; } .fc-root button.fc-topic:not(.fc-now):hover svg { color: #0a2f61; } .fc-root .fc-capwrap a.fc-cap:hover .fc-title { color: #0a2f61 !important; } }
+@media (max-width: 699px) { .fc-root button.fc-topic, .fc-root button.fc-topic.fc-now { font-size: 17px !important; gap: 2px; padding: 8px 0 8px 2px !important; } .fc-root button.fc-topic svg { margin-right: -4px; } .fc-root button.fc-topic.fc-now span { font-weight: 750 !important; letter-spacing: -0.01em !important; } }
+@media (max-width: 385px) { .fc-root button.fc-topic, .fc-root button.fc-topic.fc-now { font-size: 16px !important; } }
+@media (min-width: 1100px) and (max-width: 1239px) { .fc-root button.fc-topic, .fc-root button.fc-topic.fc-now { font-size: 17px !important; padding-left: 2px !important; padding-right: 0 !important; } .fc-root button.fc-topic.fc-now span { font-weight: 750 !important; letter-spacing: -0.01em !important; } }
 `;
 
 /* Dec 28, 2026 (owner): the list of ten only changes when a visitor opens the topic in the
