@@ -855,6 +855,12 @@ main#main-content.hb .hb-ripple.hb-ripple { max-width: none; }
 main#main-content.hb .hn-wrap .hn-more { text-align: center; }
 main#main-content.hb .fc-root p.fc-prompt { text-wrap: balance; }
 @media (min-width: 761px) { main#main-content.hb div.hb-afh3.hb-afh3 { max-width: none; } }
+/* Jan 1, 2027 (owner, version C): "Life, continued." in one typeface, Lora: "Life," garnet italic,
+   "continued." charcoal, comma visible again. The brush script read like a drug advertisement. */
+html body main#main-content.hb h1.hb-h1 span.hb-slogan.hb-slogan { margin-left: 0; padding-left: 0; }
+html body main#main-content.hb h1.hb-h1 span.hb-tagline.hb-tagline { margin-left: 0; }
+html body main#main-content.hb h1.hb-h1 span.hb-slogan.hb-slogan span.hb-life { font-family: 'Lora Life', 'Lora RPP', Georgia, serif !important; font-style: italic !important; font-weight: 600 !important; font-size: 1.12em !important; letter-spacing: -0.01em !important; margin-right: 0; transform: none; }
+html body main#main-content.hb h1.hb-h1 span.hb-slogan.hb-slogan span.hb-cont { font-family: 'Lora Life', 'Lora RPP', Georgia, serif !important; font-weight: 600 !important; font-size: 1.06em !important; letter-spacing: -0.02em !important; }
 main#main-content.hb section.hb-band.hb-start.hb-start { padding-bottom: 34px !important; }
 @media (min-width: 900px) { main#main-content.hb section.hb-band.hb-start.hb-start { padding-bottom: 48px !important; } }
 main#main-content.hb .hb-ask p.rpp-ask-sub { text-wrap: balance; }
@@ -1051,12 +1057,7 @@ const RPPHomeV4 = () => {
   const rot = useHeroRotation();
   const { t } = useTranslation();
   const offersRef = useRef<HTMLUListElement>(null);
-  /* Dec 15, 2026 (David): no comma drawn after the script "Life" (it looked
-     cluttered; the change of font, colour and tilt already makes the pause).
-     The comma stays in the heading text for screen readers and search. */
   const sloganStart = t("hero.sloganStart");
-  const lifeComma = /,\s*$/.test(sloganStart);
-  const lifeWord = sloganStart.replace(/,\s*$/, "");
   return (
     <>
       <SEOHead title={t("seo.title")} description={t("seo.description")} canonical="https://realpropertyplanning.com" />
@@ -1075,7 +1076,7 @@ const RPPHomeV4 = () => {
         <div className="rpp-door-hero" data-door="open">
           <div className="rpp-door-inner">
           <h1 id="rpp-hero-heading" className="hb-h1">
-            <span className="hb-slogan"><span className="hb-life">{lifeWord}{lifeComma && <span className="hb-sr">,</span>}</span> <span className="hb-cont">{t("hero.sloganAccent")}</span></span>{" "}
+            <span className="hb-slogan"><span className="hb-life">{sloganStart}</span> <span className="hb-cont">{t("hero.sloganAccent")}</span></span>{" "}
             <span className="hb-tagline">{t("hero.tagline")}</span>{" "}
             <span className="hb-topics">
               <span className="hb-lead">{t("hero.topicsLead")}<WaOutline /></span>{" "}
