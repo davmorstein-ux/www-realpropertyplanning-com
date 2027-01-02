@@ -30,6 +30,45 @@ const REASON_RECIPIENT: Record<string, string> = {
   "other": "general",
 };
 
+/* Jan 2, 2027 (owner: "The sender should at least receive a thank you note", after his own test
+   reached no inbox). Two additions:
+   1. Share Your Experience messages go to info@ AND to the brokerage inbox, the one address where
+      form mail has been confirmed to arrive.
+   2. The sender gets a short thank-you. It is fixed text with nothing the sender typed in it, so the
+      form cannot be used to mail someone else's words or links to a stranger. It is sent only after
+      the main message was accepted, and a failure here never fails the form. */
+const SHARE_PAGE = "/share-your-experience";
+const THANKS = {
+  testimonial: {
+    subject: "Thank you for sharing your experience",
+    lines: [
+      "Thank you for taking the time to share your experience with Real Property Planning. It was received.",
+      "Nothing is published automatically. Your words will be read first, and you will hear back before they appear anywhere.",
+    ],
+  },
+  private: {
+    subject: "Thank you for your feedback",
+    lines: [
+      "Thank you for your feedback on Real Property Planning. It was received.",
+      "It is private and will not be published.",
+    ],
+  },
+  contact: {
+    subject: "Your message was received",
+    lines: [
+      "Thank you for contacting Real Property Planning. Your message was received and will be read.",
+    ],
+  },
+};
+const thanksHtml = (lines: string[]) => `
+  <div style="font-family:Arial,sans-serif;font-size:18px;line-height:1.6;color:#1c1917;max-width:560px;">
+    ${lines.map((l) => `<p style="margin:0 0 16px;">${l}</p>`).join("")}
+    <p style="margin:0 0 16px;">If you need to add anything, reply to this email.</p>
+    <p style="margin:0 0 16px;"><strong>Real Property Planning</strong><br>
+    <a href="https://realpropertyplanning.com" style="color:#0D3A76;">realpropertyplanning.com</a></p>
+    <p style="margin:0;font-size:15px;color:#44403c;">You are receiving this because this address was entered on a form at realpropertyplanning.com. If that wasn't you, no action is needed.</p>
+  </div>`;
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -134,6 +173,7 @@ serve(async (req) => {
       <p style="color:#888;font-size:12px;">Submitted from: ${source_page ? esc(source_page, 300) : "realpropertyplanning.com/contact"}</p>
     `;
 
+    const isShare = source_page === SHARE_PAGE;
     const emailResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -142,7 +182,9 @@ serve(async (req) => {
       },
       body: JSON.stringify({
         from: "Real Property Planning <contact@realpropertyplanning.com>",
-        to: [RECIPIENT_EMAIL[REASON_RECIPIENT[String(reason)] ?? "general"] ?? TO_EMAIL],
+        to: isShare
+          ? [TO_EMAIL, RECIPIENT_EMAIL.broker]
+          : [RECIPIENT_EMAIL[REASON_RECIPIENT[String(reason)] ?? "general"] ?? TO_EMAIL],
         reply_to: email,
         subject: `New Contact Form Message from ${String(name).replace(/[\r\n]+/g, " ").slice(0, 200)}${reason ? ` [${String(reason).replace(/[\r\n]+/g, " ").slice(0, 100)}]` : ""}`,
         html,
@@ -156,6 +198,26 @@ serve(async (req) => {
         status: 502,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
+    }
+    const sent = await emailResponse.json().catch(() => ({}));
+    console.log("Form email accepted by Resend:", sent?.id ?? "no id", isShare ? "share" : "contact"); // no personal details
+
+    try {
+      const note = isShare ? (role === "private feedback" ? THANKS.private : THANKS.testimonial) : THANKS.contact;
+      const thanks = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: "Real Property Planning <contact@realpropertyplanning.com>",
+          to: [String(email).trim()],
+          reply_to: TO_EMAIL,
+          subject: note.subject,
+          html: thanksHtml(note.lines),
+        }),
+      });
+      if (!thanks.ok) console.error("Thank-you email not accepted:", thanks.status);
+    } catch (err) {
+      console.error("Thank-you email failed:", err);
     }
 
     return new Response(JSON.stringify({ success: true }), {
