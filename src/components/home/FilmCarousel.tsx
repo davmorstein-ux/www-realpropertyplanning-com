@@ -269,7 +269,8 @@ button.fc-topic { padding-left: 20px !important; }
 }
 .fc-ctl { margin: 0; }
 /* One box (Jan 1, 2027): a visitor asked by the owner "did not know the image selection and
-   images were connected". So the photos and the topic buttons share one warm panel; the topic's
+   images were connected". So the photos and the topic buttons share one outlined panel (white with a thin
+   charcoal line; the owner is moving away from cream); the topic's
    name sits right under its photo at every width; and the front photo wears the same navy
    outline as its button. Wide screens put the ten topics in two rows of five, so the photos and
    every topic are in view together. */
@@ -277,10 +278,10 @@ button.fc-topic { padding-left: 20px !important; }
 /* The panel is drawn in two parts so its bottom edge can glide with the topics as a photo opens:
    .fc-box is the whole panel; .fc-foot is its bottom edge, with plain page white hanging below. */
 .fc-box, .fc-foot { position: absolute; z-index: -1; left: 0; right: 0; pointer-events: none; }
-.fc-box { top: 0; bottom: 0; box-sizing: border-box; background: #f8f6f2; border: 1px solid #ddd6cb; border-radius: 22px; }
+.fc-box { top: 0; bottom: 0; box-sizing: border-box; background: #ffffff; border: 1px solid #4a4a4a; border-radius: 22px; }
 .fc-foot { bottom: 0; height: 40px; background: #ffffff; }
 .fc-foot::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 900px; background: #ffffff; }
-.fc-foot::after { content: ""; position: absolute; inset: 0; box-sizing: border-box; background: #f8f6f2; border: 1px solid #ddd6cb; border-top: 0; border-radius: 0 0 22px 22px; }
+.fc-foot::after { content: ""; position: absolute; inset: 0; box-sizing: border-box; background: #ffffff; border: 1px solid #4a4a4a; border-top: 0; border-radius: 0 0 22px 22px; }
 .fc-root a.fc-cap:focus-visible { outline-offset: 0; }
 @media (min-width: 700px) {
   .fc-prev { left: 14px; } .fc-next { right: 14px; }
@@ -290,7 +291,7 @@ button.fc-topic { padding-left: 20px !important; }
   .fc-root .fc-list.fc-l, .fc-root .fc-list.fc-r { justify-self: stretch; max-width: none; }
 }
 @media (min-width: 1100px) {
-  .fc-root { max-width: 1140px; padding: 14px 28px 26px; }
+  .fc-root { max-width: 1180px; /* the hero's width, so the edges line up */ padding: 14px 28px 26px; }
   .fc-root .fc-under { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-areas: none; gap: 10px 12px; }
   .fc-root .fc-under .fc-capwrap { grid-area: 1 / 1 / 2 / -1; margin: 0 !important; }
   .fc-root p.fc-prompt { grid-area: 2 / 1 / 3 / -1; margin: 0 auto 4px !important; }
@@ -301,12 +302,14 @@ button.fc-topic { padding-left: 20px !important; }
 }
 @media (max-width: 699px) { .fc-root { margin: 0 -12px; padding: 12px 10px 16px; } }
 /* Jan 1, 2027 (owner): no pills. The topic's name is plain text under its photo, and the ten
-   topics are lines of text like the four links beside the headline. The chosen one is on white
+   topics are lines of text like the four links beside the headline. The chosen one is bold
    with a navy line, the same navy as its photo's outline. */
 .fc-root .fc-capwrap a.fc-cap .fc-title { min-height: 44px; padding: 4px 12px !important; border: 0; background: none !important; box-shadow: none; margin-bottom: 0; font-size: 23px !important; }
 .fc-root button.fc-topic, .fc-root button.fc-topic.fc-now { justify-content: space-between; gap: 8px; text-align: left; border: 0 !important; border-bottom: 1px solid #a8a198 !important; border-radius: 0; background: transparent !important; box-shadow: none; padding: 8px 4px 8px 6px !important; text-wrap: pretty; transition: background .3s ease, box-shadow .3s ease, color .2s ease; }
 .fc-root button.fc-topic.fc-now { background: #ffffff !important; border-bottom-color: #0D3A76 !important; border-radius: 8px 8px 0 0; box-shadow: inset 0 -3px 0 #0D3A76; font-weight: 700 !important; }
 .fc-root button.fc-topic::after { display: none; }
+.fc-root .fc-list li { align-self: stretch !important; }
+.fc-root .fc-list li button.fc-topic { height: auto; align-self: stretch; }
 @media (max-width: 699px) { .fc-root .fc-capwrap a.fc-cap .fc-title { font-size: 21px !important; padding: 4px 0 !important; } }
 .fc-root button.fc-topic.fc-now span { font-weight: 700 !important; }
 .fc-root button.fc-topic svg { flex: none; color: #0D3A76; }

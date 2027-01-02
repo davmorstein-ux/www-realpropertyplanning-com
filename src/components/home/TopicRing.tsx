@@ -143,7 +143,7 @@ export default function TopicRing({ photos, at, ms, lit, ring }: Props) {
         g.save();
         outline();
         g.clip();
-        g.fillStyle = "#eeebe5";
+        g.fillStyle = "#f1f1f1";
         g.fillRect(0, 0, cv.width, cv.height);
         if (pic && shown[k] > 0) {
           g.globalAlpha = shown[k];
@@ -164,7 +164,7 @@ export default function TopicRing({ photos, at, ms, lit, ring }: Props) {
           g.globalAlpha = 1;
         }
         /* Softer away from the front, and a little shade where the strip turns away. */
-        g.fillStyle = `rgba(251,250,247,${1 - bright[k]})`;
+        g.fillStyle = `rgba(255,255,255,${1 - bright[k]})`;
         g.fillRect(0, 0, cv.width, cv.height);
         const shade = g.createLinearGradient(x0, 0, x1 === x0 ? x0 + 1 : x1, 0);
         for (let n = 0; n <= 4; n++) shade.addColorStop(n / 4, `rgba(28,25,23,${(0.2 * spot(mid + (a + ((b - a) * n) / 4) * WIDE).turned).toFixed(3)})`);

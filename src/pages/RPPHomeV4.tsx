@@ -725,7 +725,9 @@ main#main-content.hb h1.hb-h1 span.hb-lead { letter-spacing: 0.13em !important; 
 /* Jan 1, 2027 (owner): more breathing room between the lines of hero text on laptops. */
 @media (min-width: 1000px) {
   main#main-content.hb div.rpp-door-hero div.rpp-door-inner { padding: 44px 0 40px !important; }
-  main#main-content.hb h1.hb-h1 span.hb-tagline { margin-top: 30px; line-height: 1.5 !important; }
+  /* "Life", the line under it, the links and the topic box below all start at the same left edge. */
+  main#main-content.hb h1.hb-h1 span.hb-slogan { padding-left: 0; margin-left: -0.085em; }
+  main#main-content.hb h1.hb-h1 span.hb-tagline { margin-top: 30px; margin-left: 0; line-height: 1.5 !important; }
   main#main-content.hb h1.hb-h1 span.hb-topics { margin-top: 48px; }
   main#main-content.hb h1.hb-h1 span.hb-lead { margin-bottom: 28px !important; }
   main#main-content.hb h1.hb-h1 span.hb-topicrow { gap: 14px !important; }
@@ -748,13 +750,14 @@ main#main-content.hb h1.hb-h1 span.hb-topics.hb-topics { display: flex !importan
 main#main-content.hb h1.hb-h1 span.hb-lead.hb-lead { display: inline-flex !important; align-items: center; gap: 12px; border: 0; padding: 0 !important; margin-bottom: 10px !important; }
 main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { display: flex; justify-content: space-between; gap: 6px; width: auto; min-height: 48px; padding: 6px 2px !important; border: 0; border-bottom: 1px solid #a8a198; border-radius: 0; background: none; box-shadow: none; white-space: normal; text-align: left; text-wrap: balance; font-size: 16px !important; line-height: 1.2 !important; color: #0D3A76 !important; font-family: "Lora RPP", Georgia, "Times New Roman", serif !important; letter-spacing: 0 !important; font-weight: 500 !important; }
 main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic svg { display: block !important; opacity: 1; }
-main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:active { background: #f8f6f2; color: #8F1A2B !important; }
+main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:active { background: #f4f4f4; color: #8F1A2B !important; }
 @media (hover: hover) { main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:hover { background: none; border-color: #8F1A2B; color: #8F1A2B !important; } main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic:hover svg { color: #8F1A2B; } }
 @media (min-width: 1000px) {
-  main#main-content.hb h1.hb-h1 span.hb-topics.hb-topics { width: min(40vw, 540px); max-width: none; }
+  main#main-content.hb h1.hb-h1 span.hb-topics.hb-topics { width: min(41vw, 560px); max-width: none; }
   main#main-content.hb h1.hb-h1 span.hb-lead.hb-lead { margin-bottom: 14px !important; }
   main#main-content.hb h1.hb-h1 span.hb-topicrow.hb-topicrow { gap: 8px 26px !important; }
-  main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { min-height: 50px; font-size: clamp(16px, 1.32vw, 18.5px) !important; }
+  main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { min-height: 50px; padding-left: 0 !important; font-size: clamp(16px, 1.32vw, 18.5px) !important; }
+  @media (min-width: 1280px) { main#main-content.hb h1.hb-h1 span.hb-topicrow a.hb-topic.hb-topic { font-size: 17.3px !important; text-wrap: nowrap; } }
 }
 
 /* "Get a free step-by-step plan" (Dec 18, 2026, David: the plain garnet link looked "cheap
