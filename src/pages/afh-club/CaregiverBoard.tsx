@@ -2,7 +2,7 @@ import { revealById } from "@/lib/revealScroll";
 /**
  * AFH Caregiver Board (Oct 5, 2026). Caregivers looking for work and adult
  * family homes hiring. Version one is owner-approved: posts and contact
- * messages go to the general inbox through send-contact-email, and approved
+ * messages go to the general inbox through src/lib/sendForm.ts, and approved
  * posts are published from src/data/afhCaregiverBoard.ts (read the privacy note
  * there before adding one). The site is a free connection resource only: it is
  * not the employer, does not verify anyone, and never publishes a poster's
@@ -22,7 +22,7 @@ import HeroBandTitle from "@/components/HeroBandTitle";
 import DisclaimerSection from "@/components/DisclaimerSection";
 import BackToAFHClub from "@/components/BackToAFHClub";
 import { trackLead } from "@/lib/leadTracking";
-import { supabase } from "@/integrations/supabase/client";
+import { sendForm } from "@/lib/sendForm";
 import { useTurnstile } from "@/hooks/useTurnstile";
 import {
   BOARD_AS_OF, CAREGIVER_POSTS, JOB_POSTS, COUNTIES, POSITIONS, SCHEDULES, EXPERIENCE, CREDENTIALS, YEARS,
@@ -162,21 +162,18 @@ function useBoardForm(reason: string, heading: string, extra?: () => string) {
     const skip = ["contact_name", "contact_email", "contact_phone", "rpp_hp_field"];
     const message = `[${heading}]\n${extra ? `${extra()}\n` : ""}\n${formToText(fd, skip)}`;
     try {
-      const { data, error } = await supabase.functions.invoke("send-contact-email", {
-        body: {
-          name: fd.get("contact_name"),
-          email: fd.get("contact_email"),
-          phone: fd.get("contact_phone"),
-          role: "",
-          reason,
-          message,
-          source_page: PATH,
-          company_website: fd.get("rpp_hp_field"),
-          form_loaded_at: String(loadedAt),
-          turnstile_token: ts.token,
-        },
+      await sendForm({
+        name: fd.get("contact_name"),
+        email: fd.get("contact_email"),
+        phone: fd.get("contact_phone"),
+        role: "",
+        reason,
+        message,
+        source_page: PATH,
+        company_website: fd.get("rpp_hp_field"),
+        form_loaded_at: String(loadedAt),
+        turnstile_token: ts.token,
       });
-      if (error || data?.error) throw new Error(data?.error || "send failed");
       setState("sent");
       /* Analytics: only after the server confirmed the send; reason code and
          page only, never what was typed (Nov 2, 2026). */

@@ -1,3 +1,5 @@
+import { handleFormMail } from "./formMail";
+
 /**
  * Tiny Worker in front of the static site (Nov 1, 2026). It runs only for
  * /.well-known/* and /assets/* (see run_worker_first in wrangler.jsonc); every
@@ -19,8 +21,13 @@
  * only failures are marked no-store, so the next reload asks again.
  */
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    /* Form mail (Jan 2, 2027). */
+    if (url.pathname === "/api/send-message") return handleFormMail(request, env, ctx);
+    if (url.pathname.startsWith("/api/")) return new Response("Not found\n", { status: 404, headers: { "cache-control": "no-store" } });
+
     const res = await env.ASSETS.fetch(request);
 
     if (url.pathname.startsWith("/assets/")) {

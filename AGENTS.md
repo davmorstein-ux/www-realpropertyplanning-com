@@ -155,3 +155,11 @@ Files uploaded through Lovable's editor arrive as `name.ext.asset.json` pointers
 - The homepage-only header and footer looks are `HOME_HEADER_CSS` (Header.tsx) and `HOME_FOOTER_CSS` (Footer.tsx). Other pages are unchanged.
 - When a tile photo changes, change its description in `en.json` (`funnel.tiles.*.imgAlt`) too: three had gone stale.
 - Hero (Dec 15, 2026, branch preview/home-field-hero until David says to merge): licensed iStock photo (daughter between her parents in a field) replaces the door. The sky is whitened in the image files (`src/assets/hero/hero-field-*.webp`, master edited from his download), so re-edit any replacement photo the same way. "Life," is Kaushan Script (self-hosted, declared in index.html); the rest is DM Sans. Element names (`rpp-door-hero`, `data-door`, `#rpp-hero-image` inside `<picture>`) are kept because HomeTileIntro and the preload code in vite.config.ts look for them.
+
+## Form mail runs on the site's Cloudflare Worker (Jan 2, 2027)
+- Contact, Share Your Experience and the AFH Caregiver Board send through `src/lib/sendForm.ts` to `/api/send-message` (`worker/formMail.js`, tests in `src/test/formMail.test.ts`). It deploys with the site. Secrets live only in Cloudflare (Worker `realpropertyplanning`, Settings, Variables and Secrets): `RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`.
+- Without the secrets it answers 503 and the page falls back to the old Supabase function (`send-contact-email`, in Lovable's Supabase account). Remove the fallback once the Worker has been sending for a while.
+- Never drop a message silently (August 2026: autofill tripped the hidden field for twelve days). Doubtful messages are delivered, marked "[possible spam]".
+- Senders get a fixed thank-you email with none of their own text in it. Share Your Experience goes to info@ and the brokerage inbox.
+- Adding a secret in Cloudflare's dashboard builds on the newest uploaded version, which can be a preview. Do it right after a deploy of main, with no preview pushed in between.
+- Still on that Supabase account: newsletter-subscribe, push-subscribe, push-check, mcp.

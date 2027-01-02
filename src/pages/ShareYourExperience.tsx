@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { trackTestimonialSubmitted } from "@/lib/siteTracking";
-import { supabase } from "@/integrations/supabase/client";
+import { sendForm } from "@/lib/sendForm";
 import { FEATURED_BROKER } from "@/data/featuredProfessionals";
 
 import FormEmailFallback from "@/components/FormEmailFallback";
@@ -214,9 +214,7 @@ const ShareYourExperience = () => {
       email: formData.get("email") as string,
       phone: "",
       role: mayPublish ? "testimonial" : "private feedback",
-      /* Jan 2, 2027 (owner): shown in the email's subject line as [testimonial] or [private
-         feedback], so these stand out from contact messages. send-contact-email sends any reason
-         it has no route for to info@. */
+      /* Jan 2, 2027 (owner): these must stand out from contact messages in the inbox. */
       reason: mayPublish ? "testimonial" : "private feedback",
       message,
       source_page: "/share-your-experience",
@@ -226,13 +224,7 @@ const ShareYourExperience = () => {
     };
 
     try {
-      const { data, error } = await supabase.functions.invoke("send-contact-email", {
-        body: payload,
-      });
-
-      if (error || data?.error) {
-        throw new Error(data?.error || "Failed to send");
-      }
+      await sendForm(payload);
 
       toast({
         title: "Thank you — it was received",

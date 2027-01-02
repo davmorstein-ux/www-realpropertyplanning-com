@@ -14,7 +14,7 @@ import HeroBandTitle from "@/components/HeroBandTitle";
 import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
+import { sendForm } from "@/lib/sendForm";
 import { useTranslation } from "react-i18next";
 import { FEATURED_APPRAISER, FEATURED_BROKER } from "@/data/featuredProfessionals";
 import { GENERAL_INBOX, REASON_VALUES, isContactReason, recipientFor } from "@/data/contactRouting";
@@ -169,13 +169,7 @@ const Contact = () => {
     };
 
     try {
-      const { data, error } = await supabase.functions.invoke("send-contact-email", {
-        body: payload,
-      });
-
-      if (error || data?.error) {
-        throw new Error(data?.error || "Failed to send");
-      }
+      await sendForm(payload);
 
       toast({
         title: t("contactPage.toasts.successTitle"),

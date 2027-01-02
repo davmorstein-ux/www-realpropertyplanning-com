@@ -62,8 +62,8 @@ import { FEATURED_APPRAISER,  FEATURED_BROKER} from "@/data/featuredProfessional
  *   Google Fonts            index.html stylesheet link — Google receives the
  *                           visitor's IP on every page load
  *   Contact form            Contact.tsx — name, email, phone, message, sent
- *                           via the send-contact-email Supabase edge function
- *   Testimonials            ShareYourExperience.tsx — same edge function
+ *                           via the site's Cloudflare Worker, worker/formMail.js
+ *   Testimonials            ShareYourExperience.tsx — same Worker
  *   Cloudflare Turnstile    bot check on both forms
  *   Supabase                edge functions and client; client is configured
  *                           with storage: localStorage
