@@ -498,7 +498,7 @@ export const PROBATE_GLOSSARY: ProbateGlossaryTerm[] = [
     term: "Federal estate tax",
     category: "Value and taxes",
     definition:
-      "A federal tax that applies only to very large estates: the basic exclusion is $15 million per person for deaths in 2026. Many estates owe no federal tax but still owe, or must file, the Washington estate tax.",
+      "A federal tax that applies only to very large estates: the basic exclusion is $15.48 million per person for deaths in 2027 ($15 million for 2026). Many estates owe no federal tax but still owe, or must file, the Washington estate tax.",
     guide: G.taxes,
     source: { label: "IRS: What's new, estate and gift tax", href: IRS_ESTATE_TAX },
   },

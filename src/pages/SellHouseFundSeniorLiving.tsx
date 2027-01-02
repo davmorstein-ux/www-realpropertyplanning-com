@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: "Does selling the house affect Medicaid eligibility?",
-    a: "Often, yes. While your parent intends to return home, or a spouse or dependent relative lives there, the home is usually an exempt asset for Apple Health (Washington Medicaid) long-term care, within a home equity limit ($1,130,000 in 2026). Once the house is sold, the cash proceeds count toward the asset limit ($2,000 for a single person, WAC 182-513-1350), so they are generally spent on care before Medicaid will pay. Giving proceeds away, or selling to family for less than fair value, within five years (60 months) before applying can cause a penalty period without coverage (WAC 182-513-1363). Consult an elder law attorney before selling if Medicaid is a current or future consideration.",
+    a: "Often, yes. While your parent intends to return home, or a spouse or dependent relative lives there, the home is usually an exempt asset for Apple Health (Washington Medicaid) long-term care, within a home equity limit ($1,172,000 in 2027). Once the house is sold, the cash proceeds count toward the asset limit ($2,000 for a single person, WAC 182-513-1350), so they are generally spent on care before Medicaid will pay. Giving proceeds away, or selling to family for less than fair value, within five years (60 months) before applying can cause a penalty period without coverage (WAC 182-513-1363). Consult an elder law attorney before selling if Medicaid is a current or future consideration.",
   },
   {
     q: "Will my parent owe capital gains tax on the sale?",

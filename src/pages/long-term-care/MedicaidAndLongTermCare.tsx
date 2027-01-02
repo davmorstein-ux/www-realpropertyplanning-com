@@ -94,20 +94,22 @@ const MedicaidAndLongTermCare = () => {
             </p>
             <p className={pClass}>
               The financial eligibility test looks at both income and assets. For home and community programs such as
-              COPES, the 2026 income limit is $2,982 a month (300% of the $994 SSI rate). For nursing home care there is
+              COPES, the 2027 income limit is $3,087 a month (300% of the $1,029 SSI rate). For nursing home care there is
               no fixed income cap: a person whose income is less than the cost of their care may still qualify, and most
               of their income then goes toward that cost.
             </p>
             <p className={pClass}>
               The resource (asset) limit is $2,000 for a single person, or $3,000 for a married couple who both receive
               care. A primary residence, one vehicle, personal belongings, and certain other assets are exempt from the
-              asset calculation. However, for nursing home and COPES coverage, home equity above $1,130,000 (2026) makes
+              asset calculation. However, for nursing home and COPES coverage, home equity above $1,172,000 (2027) makes
               the applicant ineligible unless a spouse, or a child who is under 21, blind or disabled, lives in the home.
+              Under current federal law that ceiling falls to $1 million on January 1, 2028, except for homes on land zoned
+              for agriculture.
             </p>
             <p className={pClass}>
               For married couples, the rules are more complex. The community spouse (the partner who remains at home)
               is entitled to keep a portion of the couple&apos;s assets, known as the Community Spouse Resource
-              Allowance (up to $162,660 in 2026), as well as a minimum monthly income. These protections exist
+              Allowance (up to $168,720 in 2027), as well as a minimum monthly income. These protections exist
               specifically to prevent the healthy spouse from being impoverished by the cost of the other&apos;s care.
             </p>
             <p className={pClass}>

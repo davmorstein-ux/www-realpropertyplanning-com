@@ -4,9 +4,10 @@
  * Q186, Q190, Q191, Q192 — the house-specific Medicaid questions that were
  * split across four pages).
  *
- * Sources, checked Oct 4, 2026:
- *   - Home exemption, intent to return, the $1,130,000 (2026) equity limit and
- *     when it does not apply, the $2,000 asset limit and the $162,660 (2026)
+ * Sources, checked Oct 4, 2026 (yearly figures rechecked Jan 2, 2027: HCA 19-0096, 01/27;
+ * CMS bulletin Nov 24, 2026; $1 million ceiling from Jan 1, 2028: P.L. 119-21 sec. 71108):
+ *   - Home exemption, intent to return, the $1,172,000 (2027) equity limit and
+ *     when it does not apply, the $2,000 asset limit and the $168,720 (2027)
  *     Community Spouse Resource Allowance: repeated from
  *     /long-term-care/medicaid-and-long-term-care and its quick answers, which
  *     cite WAC 182-513-1350. Recheck these figures each January with that page.
@@ -47,7 +48,7 @@ export const MEDICAID_AND_THE_HOME = {
   PUBLISHED: "2026-10-04",
   REVIEWED: "2026-10-04",
   SHORT_ANSWER:
-    "Usually the house can be kept while your parent receives care. Washington's Apple Health generally treats the home as exempt while your parent intends to return to it, or while a spouse or dependent relative lives there, within a home equity limit ($1,130,000 in 2026). If the house is sold, the cash counts toward the $2,000 asset limit. Giving it away within 60 months before applying can cause a penalty, with some exceptions. After death, the state may seek to recover what it paid for long-term care from the estate, including the house, though recovery is deferred while a spouse or certain children survive.",
+    "Usually the house can be kept while your parent receives care. Washington's Apple Health generally treats the home as exempt while your parent intends to return to it, or while a spouse or dependent relative lives there, within a home equity limit ($1,172,000 in 2027). If the house is sold, the cash counts toward the $2,000 asset limit. Giving it away within 60 months before applying can cause a penalty, with some exceptions. After death, the state may seek to recover what it paid for long-term care from the estate, including the house, though recovery is deferred while a spouse or certain children survive.",
 };
 
 const SRC = {
@@ -71,7 +72,8 @@ export const MTH_SECTIONS: MthSection[] = [
     heading: "While your parent is alive, the house is usually protected",
     paras: [
       "For Apple Health long-term care, the home is generally an exempt asset: it does not count toward the $2,000 asset limit for a single person. That stays true after your parent moves into a nursing home, adult family home or assisted living, as long as they intend to return home, or a spouse or dependent relative lives there. The house does not have to be sold for your parent to qualify.",
-      "There is a ceiling. For nursing home and COPES coverage, home equity above $1,130,000 (2026) makes the applicant ineligible unless a spouse, or a child who is under 21, blind or disabled, lives in the home. Equity is the value of your parent's share minus the mortgage and other debts on it, so an accurate, documented value matters when the house is close to the limit.",
+      "There is a ceiling. For nursing home and COPES coverage, home equity above $1,172,000 (2027) makes the applicant ineligible unless a spouse, or a child who is under 21, blind or disabled, lives in the home. Equity is the value of your parent's share minus the mortgage and other debts on it, so an accurate, documented value matters when the house is close to the limit.",
+      "The ceiling is set to drop. Washington uses the federal maximum, and under current federal law that maximum falls to $1 million on January 1, 2028, with no later increases for inflation. Homes on land zoned for agriculture are not affected.",
     ],
     cites: [SRC.exemption],
   },
@@ -106,7 +108,7 @@ export const MTH_SECTIONS: MthSection[] = [
     id: "spouse-at-home",
     heading: "If one spouse needs care and the other stays home",
     paras: [
-      "The home stays exempt while the spouse lives in it, and the home equity limit does not apply. The spouse at home may also keep a share of the couple's other assets, the Community Spouse Resource Allowance (up to $162,660 in 2026), plus a minimum monthly income. These rules exist so the healthy spouse is not impoverished by the other's care.",
+      "The home stays exempt while the spouse lives in it, and the home equity limit does not apply. The spouse at home may also keep a share of the couple's other assets, the Community Spouse Resource Allowance (up to $168,720 in 2027), plus a minimum monthly income. These rules exist so the healthy spouse is not impoverished by the other's care.",
       "A transfer of the house to the spouse is also allowed without a penalty. How the couple holds title, and what happens to the house after both die, are worth settling with an elder law attorney early.",
     ],
     cites: [SRC.exemption, SRC.transfers],
@@ -141,7 +143,7 @@ export const MTH_FAQS = [
   {
     question: "Does my mother have to sell her house to qualify for Medicaid?",
     answer:
-      "Generally no. If she intends to return home and her equity is under $1,130,000 (2026), the house is usually exempt and does not have to be sold. Someone still has to pay the taxes, insurance and upkeep, and if she is not expected to return home, DSHS may place a lien on the house that it collects from if the house is later sold.",
+      "Generally no. If she intends to return home and her equity is under $1,172,000 (2027), the house is usually exempt and does not have to be sold. Someone still has to pay the taxes, insurance and upkeep, and if she is not expected to return home, DSHS may place a lien on the house that it collects from if the house is later sold.",
   },
   {
     question: "Can my parent give me the house to protect it from Medicaid?",
@@ -151,7 +153,7 @@ export const MTH_FAQS = [
   {
     question: "Can the spouse at home keep the house if the other spouse needs Medicaid?",
     answer:
-      "Yes. The home stays exempt while the spouse lives there, the equity limit does not apply, and the spouse can keep a share of the couple's assets (up to $162,660 in 2026) plus a minimum monthly income. Estate recovery is deferred while the surviving spouse is alive.",
+      "Yes. The home stays exempt while the spouse lives there, the equity limit does not apply, and the spouse can keep a share of the couple's assets (up to $168,720 in 2027) plus a minimum monthly income. Estate recovery is deferred while the surviving spouse is alive.",
   },
 ];
 

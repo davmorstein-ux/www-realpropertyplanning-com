@@ -489,6 +489,7 @@ export const ARTICLE_RECORDS: Record<string, ArticleRecordEntry> = {
     reviewed: "2026-10-04",
     changes: [],
     sources: [
+      { label: "HCA: Apple Health Income and Resource Standards, January 1, 2027", href: "https://www.hca.wa.gov/assets/free-or-low-cost/income-standards.pdf" },
       { label: "WAC 182-513-1350: resources for long-term care, including the home and the equity limit", href: "https://app.leg.wa.gov/WAC/default.aspx?cite=182-513-1350" },
       { label: "WAC 182-513-1363: asset transfers, the 60-month look-back and home transfers without a penalty", href: "https://app.leg.wa.gov/WAC/default.aspx?cite=182-513-1363" },
       { label: "DSHS 14-454: Estate Recovery (rev. 03/2026)", href: "https://www.dshs.wa.gov/sites/default/files/forms/pdf/14-454lp.pdf" },

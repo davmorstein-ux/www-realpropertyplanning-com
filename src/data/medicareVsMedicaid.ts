@@ -16,9 +16,9 @@
  *   - Part D out-of-pocket cap $2,100 (2026), $2,400 (2027): CMS CY 2026
  *     Part D redesign instructions; 2027 amount set by CMS April 2026.
  *   - Washington Apple Health standards: HCA "Washington Apple Health Income
- *     and Resource Standards, April 1, 2026" (HCA 19-0096). SSI-related
- *     $994 / $2,000; special income level $2,982; home equity $1,130,000;
- *     federal spousal resource maximum $162,660; QMB $1,483, SLMB $1,616,
+ *     and Resource Standards, January 1, 2027" (HCA 19-0096). SSI-related
+ *     $1,029 / $2,000; special income level $3,087; home equity $1,172,000;
+ *     federal spousal resource maximum $168,720; QMB $1,483, SLMB $1,616,
  *     QI-1 $1,855 for one person. These change each January and April.
  *   - No resource test for Medicare Savings Programs: WAC 182-517-0100(2)(d)
  *     (since Jan 1, 2023, WSR 22-21-043).
@@ -87,7 +87,7 @@ export const MVM_COMPARE: CompareRow[] = [
   { label: "Who runs it", medicare: "The federal government (Medicare, with Social Security handling sign-up).", medicaid: "Washington State with federal money. In Washington it is called Apple Health." },
   { label: "Who qualifies", medicare: "People 65 and older, and younger people on disability for 24 months or with certain conditions. Income does not matter.", medicaid: "People with low income and few savings. For long-term care, the person must also need a nursing-home level of help." },
   { label: "Income and savings test", medicare: "None to qualify. Higher incomes pay more for Parts B and D.", medicaid: "Yes. In 2026 savings must generally be $2,000 or less for one person (the home, a car and some other things don't count)." },
-  { label: "What it costs you", medicare: "Part B is $202.90 a month in 2026 ($209.40 in 2027). Most people pay nothing for Part A. Deductibles and 20% coinsurance apply.", medicaid: "Little or nothing for health care. For long-term care, most of the person's own income goes toward the cost of care each month." },
+  { label: "What it costs you", medicare: "Part B is $209.40 a month in 2027. Most people pay nothing for Part A. Deductibles and 20% coinsurance apply.", medicaid: "Little or nothing for health care. For long-term care, most of the person's own income goes toward the cost of care each month." },
   { label: "Doctors and hospitals", medicare: "Yes (Parts A and B).", medicaid: "Yes, and it fills gaps Medicare leaves for people who have both." },
   { label: "Prescriptions", medicare: "Yes, through a Part D plan or a Medicare Advantage plan.", medicaid: "For people with both, Medicare Part D covers drugs and Extra Help lowers the cost." },
   { label: "Long-term care (help with bathing, dressing, meals, medications)", medicare: "No.", medicaid: "Yes: at home, in adult family homes, in assisted living and in nursing homes." },
@@ -119,7 +119,7 @@ export const MVM_SETTINGS: SettingRow[] = [
   { setting: "Adult family home", medicare: "No", medicaid: "Yes, at homes that accept Medicaid" },
   { setting: "Assisted living", medicare: "No", medicaid: "Yes, at contracted facilities" },
   { setting: "Memory care", medicare: "No", medicaid: "Sometimes, at contracted facilities with dementia care" },
-  { setting: "Nursing home, short rehab after a hospital stay", medicare: "Yes, up to 100 days (days 21 to 100 cost $217 a day in 2026)", medicaid: "Can cover the daily cost for people who qualify" },
+  { setting: "Nursing home, short rehab after a hospital stay", medicare: "Yes, up to 100 days (days 21 to 100 cost $222 a day in 2027)", medicaid: "Can cover the daily cost for people who qualify" },
   { setting: "Nursing home, long-term", medicare: "No", medicaid: "Yes" },
   { setting: "Hospice", medicare: "Yes for hospice services, not room and board", medicaid: "Can pay room and board in a care setting for people who qualify" },
 ];
@@ -137,10 +137,10 @@ export const MVM_FOLDS: Fold[] = [
   {
     heading: "Medicare, part by part (A, B, C and D)",
     paras: [
-      "Part A is hospital insurance: inpatient hospital stays, a short skilled-nursing stay after a hospital stay, hospice and some home health care. Most people pay no premium because they or a spouse paid Medicare taxes for at least 10 years. In 2026 the hospital deductible is $1,736 per benefit period ($1,776 in 2027).",
-      "Part B is medical insurance: doctors, outpatient care, tests, medical equipment and preventive care. The standard premium is $202.90 a month in 2026 ($209.40 in 2027), usually taken out of the Social Security check. The yearly deductible is $283 in 2026 ($292 in 2027), and after that Medicare generally pays 80% and you pay 20%.",
+      "Part A is hospital insurance: inpatient hospital stays, a short skilled-nursing stay after a hospital stay, hospice and some home health care. Most people pay no premium because they or a spouse paid Medicare taxes for at least 10 years. In 2027 the hospital deductible is $1,776 per benefit period.",
+      "Part B is medical insurance: doctors, outpatient care, tests, medical equipment and preventive care. The standard premium is $209.40 a month in 2027, usually taken out of the Social Security check. The yearly deductible is $292 in 2027, and after that Medicare generally pays 80% and you pay 20%.",
       "Part C, called Medicare Advantage, is a private plan that replaces Parts A and B (and usually D) in one package. Plans often have networks, lower premiums and extra benefits, and a yearly limit on what you pay out of pocket.",
-      "Part D is prescription drug coverage, bought from a private plan. Since 2025 there is a yearly cap on what you pay for covered drugs: $2,100 in 2026 and $2,400 in 2027.",
+      "Part D is prescription drug coverage, bought from a private plan. Since 2025 there is a yearly cap on what you pay for covered drugs: $2,400 in 2027.",
       "A Medicare Supplement (Medigap) policy is private insurance that helps pay the 20% and the deductibles left by Parts A and B. It works with Original Medicare, not with Medicare Advantage.",
     ],
   },
@@ -159,9 +159,9 @@ export const MVM_FOLDS: Fold[] = [
   {
     heading: "Who qualifies for Medicaid (Apple Health), and when to apply",
     paras: [
-      "For people 65 and older, Apple Health looks at income and savings. In 2026 the basic limits are $994 a month in income and $2,000 in savings for one person ($3,000 for a couple). The home, one car, household goods and a prepaid funeral generally don't count.",
-      "For long-term care there is a second test: an assessment must show the person needs a nursing-home level of help, even if they are living at home. The income limit for in-home and community care is $2,982 a month in 2026. In a nursing home there is no fixed income cap, but most income goes toward the cost of care.",
-      "A spouse who stays at home can keep a share of the couple's savings (up to $162,660 in 2026) and some income. For nursing home and in-home care, home equity over $1,130,000 makes the applicant ineligible unless a spouse, or a child who is under 21, blind or disabled, lives there.",
+      "For people 65 and older, Apple Health looks at income and savings. In 2027 the basic limits are $1,029 a month in income and $2,000 in savings for one person ($3,000 for a couple). The home, one car, household goods and a prepaid funeral generally don't count.",
+      "For long-term care there is a second test: an assessment must show the person needs a nursing-home level of help, even if they are living at home. The income limit for in-home and community care is $3,087 a month in 2027. In a nursing home there is no fixed income cap, but most income goes toward the cost of care.",
+      "A spouse who stays at home can keep a share of the couple's savings (up to $168,720 in 2027) and some income. For nursing home and in-home care, home equity over $1,172,000 (2027) makes the applicant ineligible unless a spouse, or a child who is under 21, blind or disabled, lives there. Under current federal law the ceiling falls to $1 million on January 1, 2028, except for homes on land zoned for agriculture.",
       "Apply when savings are close to the limit and care is needed, or before a hospital discharge if a parent will need ongoing care. Gifts or transfers for less than fair value in the five years before applying can delay coverage, so talk to an elder law attorney before moving money.",
     ],
     links: [
@@ -240,7 +240,7 @@ export const MVM_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "When should a parent apply for Medicaid?",
-    a: "When their savings are close to the $2,000 limit (2026) and they need ongoing care, or before a hospital discharge if they will need long-term care. Talk to an elder law attorney before giving away money or property, because transfers in the last five years can delay coverage.",
+    a: "When their savings are close to the $2,000 limit (2027) and they need ongoing care, or before a hospital discharge if they will need long-term care. Talk to an elder law attorney before giving away money or property, because transfers in the last five years can delay coverage.",
   },
   {
     q: "Do the new Medicaid work requirements affect seniors?",
