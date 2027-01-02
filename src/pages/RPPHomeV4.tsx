@@ -848,6 +848,22 @@ main#main-content.hb div.hb-afh3 span.hb-afh-who { text-wrap: balance; }
 main#main-content.hb div.hb-afh3 ul.hb-afh3-paths.hb-afh3-paths span { font-size: 17px !important; white-space: nowrap; }
 @media (max-width: 374px) { main#main-content.hb div.hb-afh3 ul.hb-afh3-paths.hb-afh3-paths span { font-size: 15.5px !important; } main#main-content.hb div.hb-afh3 ul.hb-afh3-paths { gap: 14px 4px; } main#main-content.hb div.hb-afh3 ul.hb-afh3-paths a { padding-left: 0; padding-right: 0; } }
 @media (max-width: 420px) { main#main-content.hb div.hb-afh3 span.hb-afh-tag.hb-afh-tag { font-size: 15px !important; letter-spacing: 0.05em !important; } }
+/* Jan 1, 2027 (owner): ONE heading style for every section below the hero (they had been black,
+   red, navy and teal, 28 to 49px, one of them on the left): charcoal black, bold, centred, 38px
+   (phones: sized so "What brings you here today?" fits one line). And TWO widths: 1180px for
+   photos, rows and bands, 760px for reading and forms (newsletter, questions, founder). */
+html body main#main-content.hb :is(section.hb-start h2.hb-h, section.hb-offers h2.hb-h, .hn-wrap h2.hn-title, .hb-ask h2.rpp-ask-h, .hb-ripple h2.hb-ripple-h, section.hb-news .rpp-news .rpp-news-eyebrow.rpp-news-eyebrow.rpp-news-eyebrow) {
+  font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif !important; font-size: clamp(23px, 6.9vw, 34px) !important; font-weight: 700 !important; line-height: 1.15 !important; letter-spacing: -0.035em !important; text-transform: none !important; text-align: center !important; text-wrap: balance; color: #1c1917 !important; }
+@media (min-width: 761px) { html body main#main-content.hb :is(section.hb-start h2.hb-h, section.hb-offers h2.hb-h, .hn-wrap h2.hn-title, .hb-ask h2.rpp-ask-h, .hb-ripple h2.hb-ripple-h, section.hb-news .rpp-news .rpp-news-eyebrow.rpp-news-eyebrow.rpp-news-eyebrow) { font-size: 38px !important; } }
+@media (min-width: 761px) and (max-width: 1099px) { html body main#main-content.hb .hb-ripple h2.hb-ripple-h.hb-ripple-h { font-size: 34px !important; } }
+main#main-content.hb .hn-wrap h2.hn-title { margin-bottom: 22px !important; }
+main#main-content.hb section .hn-wrap { box-sizing: border-box; max-width: 1220px; }
+main#main-content.hb section.hb-founder-band .hn-wrap { max-width: 800px; }
+main#main-content.hb .hb-ripple.hb-ripple { max-width: none; }
+@media (min-width: 1000px) { main#main-content.hb .hb-ripple img.hb-ripple-img.hb-ripple-img { min-height: 380px; } }
+main#main-content.hb .hn-wrap .hn-more { text-align: center; }
+main#main-content.hb .fc-root p.fc-prompt { text-wrap: balance; }
+@media (min-width: 761px) { main#main-content.hb div.hb-afh3.hb-afh3 { max-width: none; } }
 `;
 
 /* "What you'll find here" pointer (Dec 15, 2026, David's idea): a navy arrow, the
@@ -1121,7 +1137,7 @@ const RPPHomeV4 = () => {
 
         <section id="rpp-ask" className="hb-band hb-ask">
           <div className="hb-wrap">
-            <AskBox demo accent="#8F1A2B" titleEnd="." sub="Find answers about housing, aging, inherited property and probate." />
+            <AskBox demo accent="#8F1A2B" titleEnd="" sub="Find answers about housing, aging, inherited property and probate." />
             <Link to="/my-plan" className="hb-plan">
               <span className="hb-plan-icon" aria-hidden="true"><ClipboardCheck strokeWidth={1.6} /></span>
               <span className="hb-plan-text">
@@ -1157,7 +1173,7 @@ const RPPHomeV4 = () => {
           <div className="hb-wrap">
             {/* Heading added Dec 14, 2026 (David: the figures had nothing above them
                 saying what they describe). Neutral voice, no "we". */}
-            <h2 className="hb-h" id="hb-offers-h">What you&rsquo;ll find here.</h2>
+            <h2 className="hb-h" id="hb-offers-h">What you&rsquo;ll find here</h2>
             <ul className="hb-nums" aria-labelledby="hb-offers-h" ref={offersRef}>
               <li><Link to="/guides-and-resources"><span className="hb-fig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" /><path className="hb-leaf hb-leaf1" d="M12 8a4 4 0 0 1 4-4h6v14h-7a3 3 0 0 0-3 3z" fill="#ffffff" /><path className="hb-leaf hb-leaf2" d="M12 8a4 4 0 0 1 4-4h6v14h-7a3 3 0 0 0-3 3z" fill="#ffffff" /><path className="hb-leaf hb-leaf3" d="M12 8a4 4 0 0 1 4-4h6v14h-7a3 3 0 0 0-3 3z" fill="#ffffff" /><path className="hb-leaf hb-leaf4" d="M12 8a4 4 0 0 1 4-4h6v14h-7a3 3 0 0 0-3 3z" fill="#ffffff" /><path className="hb-leaf hb-leaf5" d="M12 8a4 4 0 0 1 4-4h6v14h-7a3 3 0 0 0-3 3z" fill="#ffffff" /><path className="hb-leaf hb-leaf6" d="M12 8a4 4 0 0 1 4-4h6v14h-7a3 3 0 0 0-3 3z" fill="#ffffff" /></svg></span><span className="hb-what hb-what2"><span className="hb-l1"><span className="hb-n"><span className="hb-count" data-to={HOMEPAGE_GUIDE_CLAIM}>{HOMEPAGE_GUIDE_CLAIM}</span>+</span> free</span><span className="hb-l2">guides &amp; articles</span></span></Link></li>
               <li><Link to="/calculators"><span className="hb-fig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="4.5" y="2.5" width="15" height="19" rx="2" /><path d="M8 6.5h8v3H8z" /><g strokeWidth="2.2"><path className="hb-key hb-k1" d="M8.5 13h.01" /><path className="hb-key hb-k2" d="M12 13h.01" /><path className="hb-key hb-k3" d="M15.5 13h.01" /><path className="hb-key hb-k4" d="M8.5 16.5h.01" /><path className="hb-key hb-k5" d="M12 16.5h.01" /><path className="hb-key hb-k6" d="M15.5 16.5v1.5" /></g></svg></span><span className="hb-what hb-what2"><span className="hb-l1"><span className="hb-n"><span className="hb-count" data-to={HOMEPAGE_CALCULATOR_CLAIM}>{HOMEPAGE_CALCULATOR_CLAIM}</span>+</span> planning</span><span className="hb-l2">calculators</span></span></Link></li>
@@ -1192,7 +1208,7 @@ const RPPHomeV4 = () => {
               Photo: iStock 2159172135, full-size file supplied by the owner. */}
           <div className="hb-wrap">
             <div className="hb-ripple">
-              <img className="hb-ripple-img" src="/share-family.webp" srcSet="/share-family-800.webp 800w, /share-family.webp 1400w" sizes="(min-width: 760px) 490px, 100vw" alt="A woman with her arm around an older woman, foreheads touching, both smiling" width={1400} height={933} loading="lazy" decoding="async" />
+              <img className="hb-ripple-img" src="/share-family.webp" srcSet="/share-family-800.webp 800w, /share-family.webp 1400w" sizes="(min-width: 760px) 590px, 100vw" alt="A woman with her arm around an older woman, foreheads touching, both smiling" width={1400} height={933} loading="lazy" decoding="async" />
               <div className="hb-ripple-text">
                 <h2 className="hb-ripple-h">Did this website help you?</h2>
                 <p className="hb-ripple-p">A sentence or two about what was useful can guide another family.</p>

@@ -300,7 +300,7 @@ button.fc-topic { padding-left: 20px !important; }
   .fc-root .fc-list li { display: flex; }
   .fc-root button.fc-topic { height: 100%; min-height: 58px; padding: 6px 14px !important; border-radius: 16px; justify-content: center; text-align: center; font-size: 17px !important; text-wrap: balance; }
 }
-@media (max-width: 699px) { .fc-root { margin: 0 -12px; padding: 12px 10px 16px; } }
+@media (max-width: 699px) { .fc-root { margin: 0; padding: 12px 10px 16px; } }
 /* Jan 1, 2027 (owner): no pills. The topic's name is plain text under its photo, and the ten
    topics are lines of text like the four links beside the headline. The chosen one is bold
    with a navy line, the same navy as its photo's outline. */
@@ -326,7 +326,7 @@ button.fc-topic { padding-left: 20px !important; }
 .fc-root .fc-capwrap a.fc-cap .fc-title { color: #8F1A2B !important; }
 @media (hover: hover) { .fc-root button.fc-topic:not(.fc-now):hover { color: #0a2f61 !important; border-bottom-color: #0a2f61 !important; box-shadow: inset 0 -1px 0 #0a2f61; } .fc-root button.fc-topic:not(.fc-now):hover svg { color: #0a2f61; } .fc-root .fc-capwrap a.fc-cap:hover .fc-title { color: #0a2f61 !important; } }
 @media (max-width: 699px) { .fc-root button.fc-topic, .fc-root button.fc-topic.fc-now { font-size: 17px !important; gap: 2px; padding: 8px 0 8px 2px !important; } .fc-root button.fc-topic svg { margin-right: -4px; } .fc-root button.fc-topic.fc-now span { font-weight: 750 !important; letter-spacing: -0.01em !important; } }
-@media (max-width: 385px) { .fc-root button.fc-topic, .fc-root button.fc-topic.fc-now { font-size: 16px !important; } }
+@media (max-width: 385px) { .fc-root button.fc-topic, .fc-root button.fc-topic.fc-now { font-size: 16px !important; } .fc-root { padding-left: 6px; padding-right: 6px; } .fc-root button.fc-topic svg { margin-left: -4px; margin-right: -6px; } }
 @media (min-width: 1100px) and (max-width: 1239px) { .fc-root button.fc-topic, .fc-root button.fc-topic.fc-now { font-size: 17px !important; padding-left: 2px !important; padding-right: 0 !important; } .fc-root button.fc-topic.fc-now span { font-weight: 750 !important; letter-spacing: -0.01em !important; } }
 `;
 
