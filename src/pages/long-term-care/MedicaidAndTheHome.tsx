@@ -124,6 +124,24 @@ const MedicaidAndTheHome = () => (
           {s.paras.map((p) => (
             <p key={p.slice(0, 40)}>{p}</p>
           ))}
+          {/* Jan 2, 2027 (owner): the limit year by year. Figures: HCA 19-0096 charts, 2018 to 2027;
+              2028: P.L. 119-21 sec. 71108. Add a bar each January. */}
+          {s.id === "while-alive" && (
+            <figure style={{ margin: "22px 0 20px" }}>
+              <img
+                src="/newsletter/medicaid-home-equity-limit.png"
+                width={1440}
+                height={1772}
+                loading="lazy"
+                decoding="async"
+                alt="Bar chart of Washington State's Medicaid home equity limit: $572,000 in 2018, $585,000 in 2019, $595,000 in 2020, $603,000 in 2021, $955,000 in 2022 after a state rule change in July, $1,033,000 in 2023, $1,071,000 in 2024, $1,097,000 in 2025, $1,130,000 in 2026, $1,172,000 in 2027, and a scheduled drop to $1,000,000 in 2028."
+                style={{ display: "block", width: "100%", maxWidth: 560, height: "auto", margin: "0 auto", border: "1px solid #4a4a4a", borderRadius: 14, background: "#ffffff" }}
+              />
+              <figcaption style={{ maxWidth: 560, margin: "12px auto 0", fontSize: 17, lineHeight: 1.5, color: "#1c1917" }}>
+                The 2022 jump came when Washington moved from the lowest limit federal rules allow to the highest. Before that July, it was $636,000.
+              </figcaption>
+            </figure>
+          )}
           {s.id === "cost-of-care" && (
             <p><Link className="ptx-link" to="/cost-of-care-calculator">Use the free Cost of Care Calculator</Link></p>
           )}
