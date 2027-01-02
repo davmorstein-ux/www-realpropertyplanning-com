@@ -316,7 +316,8 @@ button.fc-topic { padding-left: 20px !important; }
 @media (min-width: 700px) { .fc-root .fc-under .fc-list.fc-l, .fc-root .fc-under .fc-list.fc-r { gap: 4px; } }
 @media (min-width: 1100px) { .fc-root .fc-under { gap: 8px 24px; } }
 /* Jan 1, 2027 (owner: "difficult to read"): every topic is heavier, larger and darker, and the
-   chosen one is red and bold. Its name and its photo's outline are the same red, so they pair. */
+   chosen one is red and bold, and so is its name under the photo. The photo's outline stays navy
+   (owner: never red). */
 .fc-root button.fc-topic { color: #0a2f61 !important; font-size: 18px !important; line-height: 1.25 !important; letter-spacing: 0 !important; text-wrap: balance; }
 .fc-root button.fc-topic span { font-size: inherit !important; font-weight: 600 !important; letter-spacing: inherit !important; color: inherit !important; }
 .fc-root button.fc-topic.fc-now { color: #8F1A2B !important; border-bottom-color: #8F1A2B !important; box-shadow: inset 0 -3px 0 #8F1A2B; }
