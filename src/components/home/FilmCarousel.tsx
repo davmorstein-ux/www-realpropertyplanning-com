@@ -329,20 +329,44 @@ button.fc-topic { padding-left: 20px !important; }
 @media (max-width: 699px) { .fc-root button.fc-topic, .fc-root button.fc-topic.fc-now { font-size: 17px !important; gap: 2px; padding: 8px 0 8px 2px !important; } .fc-root button.fc-topic svg { margin-right: -4px; } .fc-root button.fc-topic.fc-now span { font-weight: 750 !important; letter-spacing: -0.01em !important; } }
 @media (max-width: 385px) { .fc-root button.fc-topic, .fc-root button.fc-topic.fc-now { font-size: 16px !important; } .fc-root { padding-left: 6px; padding-right: 6px; } .fc-root button.fc-topic svg { margin-left: -4px; margin-right: -6px; } }
 @media (min-width: 1100px) and (max-width: 1239px) { .fc-root button.fc-topic, .fc-root button.fc-topic.fc-now { font-size: 17px !important; padding-left: 2px !important; padding-right: 0 !important; } .fc-root button.fc-topic.fc-now span { font-weight: 750 !important; letter-spacing: -0.01em !important; } }
+/* Jan 2, 2027 (owner): two named groups (see GROUPS). Phones: a column each. Laptops: a row each.
+   The chosen topic has a pale gray tint and a thin line in place of the thick red one; its words
+   stay red and bold. */
+.fc-root .fc-list .fc-five { display: contents; }
+html body main#main-content.hb .fc-root .fc-list h3.fc-group.fc-group { margin: 0 !important; padding: 0 0 0 6px !important; font-family: "Lora RPP", Georgia, "Times New Roman", serif !important; font-weight: 600 !important; font-size: 23px !important; line-height: 1.2 !important; letter-spacing: -0.01em !important; text-align: left !important; color: #1c1917 !important; }
+.fc-root button.fc-topic.fc-now { background: #f3f3f2 !important; border-bottom-color: #8F1A2B !important; border-radius: 6px 6px 0 0; box-shadow: none !important; }
+@media (min-width: 1100px) {
+  .fc-root .fc-l h3.fc-group { grid-area: 3 / 1 / 4 / -1; } .fc-root .fc-l li { grid-row: 4; }
+  .fc-root .fc-r h3.fc-group { grid-area: 5 / 1 / 6 / -1; margin-top: 14px !important; } .fc-root .fc-r li { grid-row: 6; }
+  html body main#main-content.hb .fc-root .fc-r h3.fc-group.fc-group { margin-top: 14px !important; }
+}
+@media (max-width: 699px) {
+  .fc-root .fc-under { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+  .fc-root p.fc-prompt { margin-top: -14px !important; }
+  html body main#main-content.hb .fc-root .fc-list h3.fc-group.fc-group { grid-row: 3; padding: 6px 0 4px 2px !important; font-size: clamp(16px, 4.5vw, 20px) !important; white-space: nowrap; }
+  .fc-root .fc-l > h3, .fc-root .fc-l li { grid-column: 1; } .fc-root .fc-r > h3, .fc-root .fc-r li { grid-column: 2; }
+  .fc-root .fc-list li:nth-child(1) { grid-row: 4; } .fc-root .fc-list li:nth-child(2) { grid-row: 5; } .fc-root .fc-list li:nth-child(3) { grid-row: 6; } .fc-root .fc-list li:nth-child(4) { grid-row: 7; } .fc-root .fc-list li:nth-child(5) { grid-row: 8; }
+}
+
 `;
 
-/* Dec 28, 2026 (owner): the list of ten only changes when a visitor opens the topic in the
-   middle. That choice is kept for the visit, so on coming back the chosen topic is still in
-   the middle (strip stopped) and a different topic has taken its old place in the list. */
+/* The topic a visitor opened is kept for the visit, so on coming back it is still in the middle. */
 const MEMO_KEY = "rpp-film-choice";
-type Memo = { center: number; slots: number[] };
+type Memo = { center: number };
 function readMemo(): Memo | null {
   try {
     const m = JSON.parse(window.sessionStorage.getItem(MEMO_KEY) || "null") as Memo | null;
-    if (m && Number.isInteger(m.center) && m.center >= 0 && m.center < N && Array.isArray(m.slots) && m.slots.length === N && new Set(m.slots).size === N && m.slots.every((k) => Number.isInteger(k) && k >= 0 && k < N)) return m;
+    if (m && Number.isInteger(m.center) && m.center >= 0 && m.center < N) return m;
   } catch { /* storage unavailable */ }
   return null;
 }
+
+/* Jan 2, 2027 (owner): the ten topics sit under two headings, five in each, so a visitor can go
+   straight to the half that fits. The ring keeps its own order (FRAMES). */
+const GROUPS = [
+  { name: "Care & Planning", side: "fc-l", keys: ["helpingParent", "moreCare", "payForCare", "planAhead", "needProfessional"] },
+  { name: "Property & Estates", side: "fc-r", keys: ["handlingEstate", "inherited", "sellParentsHome", "mortgage", "lotRent"] },
+].map((g) => ({ ...g, topics: g.keys.map((key) => FRAMES.findIndex((f) => f.key === key)) }));
 
 export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
   const [memo] = useState<Memo | null>(() => (typeof window === "undefined" ? null : readMemo()));
@@ -465,7 +489,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     const el = root.current;
     const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (!el || calm || typeof el.animate !== "function") { change(); return; }
-    const below: HTMLElement[] = Array.from(el.querySelectorAll<HTMLElement>(".fc-prompt, .fc-list li, .fc-foot"));
+    const below: HTMLElement[] = Array.from(el.querySelectorAll<HTMLElement>(".fc-prompt, .fc-group, .fc-list li, .fc-foot"));
     for (let a: HTMLElement | null = el; a && a !== document.body; a = a.parentElement) {
       for (let b = a.nextElementSibling; b; b = b.nextElementSibling) {
         if (b instanceof HTMLElement && b.offsetHeight > 0 && !["fixed", "absolute"].includes(getComputedStyle(b).position)) below.push(b);
@@ -554,30 +578,33 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
     spin(d);
     openAfter(k, d);
   };
-  /* The ten topics in the list below (one of the eleven is always left out). The list holds
-     still while the strip turns, and when a topic is tapped it stays in its place, shown as the
-     chosen one. It changes only when the visitor opens the middle topic (see remember). */
   /* The topic just tapped. While the strip turns to it, the list and the caption show only it,
      not each topic the strip passes on the way (which flickered like a short circuit). */
   const [picked, setPicked] = useState<number | null>(null);
   const shown = picked ?? active;
-  /* Every topic has its own button (Dec 30, 2026: 10 topics, five each side). */
-  const [slots] = useState<number[]>(() => memo?.slots ?? FRAMES.map((_, k) => k));
   /* Once the strip has turned to a tapped topic, the tap is done. */
   useEffect(() => { setPicked((p) => (p === active ? null : p)); }, [active]);
-  /* Called as the visitor opens the middle topic: if it is in the list, the topic left out
-     takes its place there, and both are kept for when the visitor comes back. */
+  /* Called as the visitor opens the middle topic, so it is still in the middle on return. */
   function fromStrip(href: string) {
     try { window.sessionStorage.setItem(FROM_STRIP_KEY, href); } catch { /* storage unavailable */ }
   }
   function remember() {
-    try { window.sessionStorage.setItem(MEMO_KEY, JSON.stringify({ center: active, slots })); } catch { /* storage unavailable */ }
+    try { window.sessionStorage.setItem(MEMO_KEY, JSON.stringify({ center: active })); } catch { /* storage unavailable */ }
   }
   const topic = (f: Frame, k: number) => (
     <li key={f.key}>
       <button type="button" className={`fc-topic${k === shown ? " fc-now" : ""}`} aria-pressed={k === shown} onClick={(e) => goTo(k, e)}><span>{f.title}</span><ChevronRight size={20} aria-hidden="true" /></button>
     </li>
   );
+  const group = (n: number) => {
+    const g = GROUPS[n];
+    return (
+      <div className={`fc-list ${g.side}`} role="group" aria-labelledby={`fc-group-${n}`}>
+        <h3 id={`fc-group-${n}`} className="fc-group">{g.name}</h3>
+        <ul className="fc-five">{g.topics.map((k) => topic(FRAMES[k], k))}</ul>
+      </div>
+    );
+  };
   /* The lit frame: the one under the mouse, otherwise the middle one. */
   const litK = chosen || hov == null ? (picked ?? active) : hov;
   /* Distance of topic f from the middle, -5..5: the shortest way round (for choosing a turn). */
@@ -635,9 +662,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
       </FilmSlides>
       <div className="fc-under">
         {prompt ? <p className="fc-prompt">{prompt}</p> : null}
-        <ul className="fc-list fc-l" aria-label="Topics, first half">
-          {slots.slice(0, 5).map((k) => topic(FRAMES[k], k))}
-        </ul>
+        {group(0)}
           <div className="fc-capwrap">
             {FRAMES.map((f, k) => {
               const show = k === litK;
@@ -658,9 +683,7 @@ export default function FilmCarousel({ prompt }: { prompt?: string } = {}) {
               );
             })}
           </div>
-        <ul className="fc-list fc-r" aria-label="Topics, second half">
-          {slots.slice(5).map((k) => topic(FRAMES[k], k))}
-        </ul>
+        {group(1)}
       </div>
       <div className="fc-ctl">
         <button type="button" className="fc-arrow fc-prev" aria-label="Move the strip left" onClick={() => { unopen(); manual(1); }}><RppArrow size={26} /></button>
